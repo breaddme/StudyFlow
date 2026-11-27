@@ -1062,6 +1062,45 @@ button, input, select, textarea {
   font-size: 13px;
 }
 
+/* Code Blocks & Inline Code */
+.code-block {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 12px 14px;
+  margin: 8px 0;
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  white-space: pre;
+  text-align: left;
+  background: #161b26;
+  color: #e6edf3;
+  border: 1px solid #2a3346;
+}
+
+.code-block code {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+[data-theme="dark"] .code-block {
+  background: #090d16;
+  border-color: #253049;
+}
+
+.formula-code {
+  margin: 0;
+}
+
+.inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
 /* 3D Flashcards */
 .flashcard-wrap {
   max-width: 680px;
@@ -1605,5 +1644,11 @@ button, input, select, textarea {
   }
   .formula-math {
     background: #f8fafc !important;
+  }
+  .code-block {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    white-space: pre-wrap;
   }
 }

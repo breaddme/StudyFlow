@@ -89,17 +89,28 @@ function renderLatexBlock(rawLatex) {
   return clean ? renderKatexExpr(clean, true) : `<span class="muted-xs">—</span>`;
 }
 
-function formatPlainSegment(str) {
-  let escaped = escapeHtml(str).replace(/\n/g, "<br>");
-  // Render simple inline **bold** markdown without allowing raw HTML
-  escaped = escaped.replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>");
-  return escaped;
+function renderFormulaMain(f) {
+  if (f?.code && String(f.code).trim()) {
+    return `<pre class="code-block formula-code"><code>${escapeHtml(String(f.code).trimEnd())}</code></pre>`;
+  }
+  return `<div class="formula-math">${renderLatexBlock(f?.latex)}</div>`;
 }
 
-function renderMathText(raw) {
-  const text = String(raw ?? "");
-  if (!text) return "";
+function formatPlainSegment(str) {
+  const codeSpans = [];
+  let out = escapeHtml(str).replace(/`([^`\n]+?)`/g, (_, code) => {
+    codeSpans.push(`<code class="inline-code">${code}</code>`);
+    return `\uE000${codeSpans.length - 1}\uE001`;
+  });
+  // Render simple inline **bold** markdown without allowing raw HTML
+  out = out.replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>");
+  out = out.replace(/\n/g, "<br>");
+  return codeSpans.length
+    ? out.replace(/\uE000(\d+)\uE001/g, (_, idx) => codeSpans[Number(idx)])
+    : out;
+}
 
+function renderMathInlineAndPlain(text) {
   let out = "";
   let buf = "";
   let i = 0;
@@ -163,6 +174,28 @@ function renderMathText(raw) {
   }
 
   flushPlain();
+  return out;
+}
+
+function renderMathText(raw) {
+  const text = String(raw ?? "");
+  if (!text) return "";
+
+  const fenceRe = /```[A-Za-z0-9_+-]*\r?\n([\s\S]*?)```/g;
+  let out = "";
+  let lastIdx = 0;
+  let match;
+  while ((match = fenceRe.exec(text)) !== null) {
+    if (match.index > lastIdx) {
+      out += renderMathInlineAndPlain(text.slice(lastIdx, match.index));
+    }
+    const codeBody = match[1].replace(/\r?\n$/, "");
+    out += `<pre class="code-block"><code>${escapeHtml(codeBody)}</code></pre>`;
+    lastIdx = match.index + match[0].length;
+  }
+  if (lastIdx < text.length) {
+    out += renderMathInlineAndPlain(text.slice(lastIdx));
+  }
   return out;
 }
 
@@ -309,8 +342,9 @@ async function staticApiDispatch(url, options = {}) {
     const name = String(body?.name || "").trim();
     if (!name) throw new Error("Subject 'name' is required.");
     const id = String(body?.id || slugify(name)).trim();
-    if (!/^[a-z0-9_-]{1,48}$/.test(id) || ["app", "graphify-out", "api", "files"].includes(id) || id.startsWith(".") || id.startsWith("_")) {
-      throw new Error("Invalid subject id; use 1-48 chars [a-z0-9_-].");
+    const RESERVED = ["app", "graphify-out", "api", "files", "static", "progress", "node_modules"];
+    if (!/^[A-Za-z0-9_-]{1,48}$/.test(id) || RESERVED.includes(id.toLowerCase()) || id.startsWith(".") || id.startsWith("_")) {
+      throw new Error("Invalid subject id; use 1-48 chars [A-Za-z0-9_-].");
     }
     const current = (await fetchStaticSubjects()).subjects;
     if (current.some((s) => s.id === id)) throw new Error(`Subject '${id}' already exists.`);
@@ -640,7 +674,7 @@ function renderFormulaDrawerBody() {
   const items = state.study.formulas.filter((f) => {
     if (topicFilter !== "all" && f.topicId !== topicFilter) return false;
     if (!query) return true;
-    const hay = `${f.name} ${f.latex} ${f.variables} ${f.whenToUse} ${f.pitfall}`.toLowerCase();
+    const hay = `${f.name || ""} ${f.latex || ""} ${f.code || ""} ${f.variables || ""} ${f.whenToUse || ""} ${f.pitfall || ""}`.toLowerCase();
     return hay.includes(query);
   });
 
@@ -657,7 +691,7 @@ function renderFormulaDrawerBody() {
           <span class="pill pill-primary">${escapeHtml(topic?.code || f.topicId || "Formula")}</span>
           <strong>${escapeHtml(f.name)}</strong>
         </div>
-        <div class="formula-math">${renderLatexBlock(f.latex)}</div>
+        ${renderFormulaMain(f)}
         ${f.variables ? `<p class="formula-detail"><strong>Variables:</strong> ${renderMathText(f.variables)}</p>` : ""}
         ${f.whenToUse ? `<p class="formula-detail"><strong>Use:</strong> ${renderMathText(f.whenToUse)}</p>` : ""}
       </div>
@@ -727,7 +761,7 @@ function renderLinkedFormulasHtml(formulaIds) {
         ${found.map((f) => `
           <div class="card card-compact formula-card">
             <strong>${escapeHtml(f.name)}</strong>
-            <div class="formula-math">${renderLatexBlock(f.latex)}</div>
+            ${renderFormulaMain(f)}
             ${f.variables ? `<p class="formula-detail"><strong>Variables:</strong> ${renderMathText(f.variables)}</p>` : ""}
             ${f.pitfall ? `<div class="formula-pitfall"><strong>Pitfall:</strong> ${renderMathText(f.pitfall)}</div>` : ""}
           </div>
@@ -1671,7 +1705,7 @@ function filteredFormulas() {
   return state.study.formulas.filter((f) => {
     if (topicId !== "all" && f.topicId !== topicId) return false;
     if (!q) return true;
-    const hay = `${f.name} ${f.latex} ${f.variables} ${f.whenToUse} ${f.pitfall}`.toLowerCase();
+    const hay = `${f.name || ""} ${f.latex || ""} ${f.code || ""} ${f.variables || ""} ${f.whenToUse || ""} ${f.pitfall || ""}`.toLowerCase();
     return hay.includes(q);
   });
 }
@@ -1872,7 +1906,7 @@ function renderFormulaCardsHtml(items) {
           <span class="pill pill-primary">${escapeHtml(topic?.code || f.topicId || "Formula")}</span>
           <strong style="font-size:16px;">${escapeHtml(f.name)}</strong>
         </div>
-        <div class="formula-math">${renderLatexBlock(f.latex)}</div>
+        ${renderFormulaMain(f)}
         ${f.variables ? `<p class="formula-detail"><strong>Variables:</strong> ${renderMathText(f.variables)}</p>` : ""}
         ${f.whenToUse ? `<p class="formula-detail"><strong>When to use:</strong> ${renderMathText(f.whenToUse)}</p>` : ""}
         ${f.pitfall ? `<div class="formula-pitfall"><strong>Exam Pitfall:</strong> ${renderMathText(f.pitfall)}</div>` : ""}

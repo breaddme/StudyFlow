@@ -1,0 +1,1912 @@
+{
+  "id": "EGCO",
+  "name": "Computer Programming (C) — Final",
+  "code": "EGCO",
+  "description": "Mahidol University Computer Programming in C Final Exam Scope — Chapters 08–12 (Strings, Pointers, Functions, File I/O & Structures) + Exercises 22–31",
+  "topics": [
+    {
+      "id": "ch08",
+      "code": "CH08",
+      "title": "String",
+      "summary": "Covers C strings as null-terminated 1D character arrays ('\\0'), sizing rules (L + 1 bytes for length L), initialization vs. post-declaration assignment via strcpy, token vs. line input (scanf vs. gets/fgets) and buffer-overflow hazards, <string.h> standard functions (strlen, strcpy, strcat, strcmp, strncmp), 2D string tables (char arr[N][MAX]) with lexicographic sorting, and <ctype.h> character case transformation (toupper, tolower, isalpha) applied to palindrome checking, vowel formatting, and fixed-length string pipelines.",
+      "sourceFiles": [
+        "08-String.pdf",
+        "22-Palindrome.png",
+        "24-String.png"
+      ],
+      "keyPoints": [
+        "In C, a string is a 1D `char` array terminated by `'\\0'`; a string of length `L` requires at least `L + 1` characters, whereas a `char` array without `'\\0'` is NOT a valid string.",
+        "Assigning a string literal with `=` (e.g., `char str[20] = \"mahidol\";`) is valid ONLY in a declaration; later assignment `str = \"mahidol\";` is a compile error because `str` is an array name—use `strcpy(str, \"mahidol\")` instead.",
+        "`strlen(s)` counts characters up to (excluding) `'\\0'`, whereas `sizeof(s)` returns total allocated array bytes.",
+        "`scanf(\"%s\", str)` reads until whitespace and omits `&` before `str`, whereas `fgets(str, sizeof(str), stdin)` reads spaces and preserves the trailing `'\\n'` before `'\\0'`.",
+        "`strcat(dst, src)` appends `src` onto `dst` in place (overwriting `dst`'s old `'\\0'`), and both `strcpy`/`strcat` assume `dst` has enough capacity.",
+        "`strcmp(s1, s2)` returns `0` when equal, `< 0` when `s1 < s2`, and `> 0` when `s1 > s2` in ASCII order (`'A'-'Z'` < `'a'-'z'`); `strncmp(s1, s2, n)` checks at most `n` characters.",
+        "An array of strings `char names[N][MAX]` holds `N` strings of maximum capacity `MAX - 1` characters plus `'\\0'`; swapping two rows requires `strcpy` with a temporary buffer.",
+        "Use `<ctype.h>` helpers (`toupper`, `tolower`, `isalpha`) and always assign their return values back (e.g., `c = tolower((unsigned char)c)`)."
+      ]
+    },
+    {
+      "id": "ch09",
+      "code": "CH09",
+      "title": "Pointer",
+      "summary": "Covers pointer fundamentals (variables holding memory addresses), declaration (`*`) vs. dereferencing (`*`) and address-of (`&`), NULL initialization and wild/dangling pointer hazards, pointer aliasing, type-scaled pointer arithmetic (`p + k` advances by `k * sizeof(*p)` bytes) and pointer subtraction, dereference-increment precedence (`*p++` vs. `(*p)++`), pointer-array equivalence (`a[i] == *(a + i)`) and lvalue rules (`pa++` legal vs. `a++` illegal), array of pointers (`int *ip[N]`), two-pointer in-place array/string traversal, and dynamic heap allocation (`malloc`, `calloc`, `sizeof`, `free` in <stdlib.h>).",
+      "sourceFiles": [
+        "09-Pointer.pdf",
+        "24-Dragon.png",
+        "25-molloc.png",
+        "26-CountWords.png"
+      ],
+      "keyPoints": [
+        "A pointer variable stores a memory address; unary `*` declares a pointer in declarations (`int *p;`) and accesses the pointed-to value in expressions (`*p = 5;`), while `&x` yields the address of `x` (so `&*pa == pa == &a` and `&a = pa;` is invalid).",
+        "Always initialize pointers to `NULL` or a valid target address; dereferencing an uninitialized (wild) or freed (dangling) pointer causes undefined behavior or crashes.",
+        "Pointer arithmetic scales by element size: for `T *p`, `p + k` advances by `k * sizeof(T)` bytes (`1` byte for `char *`, `4` bytes for 32-bit `int *`), and `p2 - p1` yields the element count between two pointers in the same array.",
+        "For array `int a[9]` and pointer `int *pa = a`, `a[i]`, `*(a + i)`, `pa[i]`, and `*(pa + i)` are equivalent, but `pa = a; pa++;` is legal while `a = pa; a++;` fails to compile because an array name is not a modifiable lvalue.",
+        "`sizeof(arr)` equals total array bytes (`N * sizeof(T)`), whereas `sizeof(ptr)` equals pointer size (`4` or `8` bytes depending on architecture).",
+        "Precedence matters: `*p++` parses as `*(p++)` (reads `*p`, then moves pointer `p`), whereas `(*p)++` increments the value `*p` points to without moving `p`.",
+        "`int *ip[3]` is an array of 3 `int *` pointers (each element holds an address, dereferenced via `*ip[i]`).",
+        "`malloc(n * sizeof(T))` allocates uninitialized heap bytes while `calloc(n, sizeof(T))` allocates and zero-initializes; check for `NULL`, release every block once with `free(p)`, and set `p = NULL`."
+      ]
+    },
+    {
+      "id": "ch10",
+      "code": "CH10",
+      "title": "Function",
+      "summary": "Modular program decomposition using standard library and user-defined C functions. Covers function prototypes, the four argument/return combinations, pass-by-value vs. pass-by-pointer (& and *) and array parameter decay, local/global/static variable scope and shadowing, and recursion (base cases, call stack frames, factorial, multiplication by addition, Towers of Hanoi, and exponential gossip spread).",
+      "sourceFiles": [
+        "10-Function.pdf",
+        "27-Triangle.png",
+        "28-BMI.png",
+        "29-Gossip.png"
+      ],
+      "keyPoints": [
+        "A function prototype (`return_type name(param_types);`) before `main()` declares the function signature so the definition can appear after `main()`.",
+        "User-defined functions span four forms: no-arg/void, no-arg/return-value, args/void, and args/return-value.",
+        "Scalar arguments are passed by value (copies): modifying a formal parameter inside the function does NOT change the caller's variable unless a pointer (`&var` passed to `*param`) is used.",
+        "Passing an array (`func(arr)`) passes its base address, so edits to `num[i]` inside `func(int num[])` directly modify the caller's array.",
+        "A local variable with the same name shadows a global variable; `static` local variables are initialized once and preserve their value across calls.",
+        "Every recursive function needs a reachable terminating condition (base case) and a recursive step that shrinks toward it; each call gets an independent stack frame.",
+        "Key lab patterns: `printNumTriangle` sums + `(float)A/B` cast (`27-Triangle.png`), `calBmi` converts cm to m (`28-BMI.png`), Towers of Hanoi takes $2^n - 1$ moves, and `gossip(round)` yields $3^{\\text{round}}$ (`29-Gossip.png`)."
+      ]
+    },
+    {
+      "id": "ch11",
+      "code": "CH11",
+      "title": "File",
+      "summary": "Text and binary file handling in C via `<stdio.h>`. Covers `FILE *` pointers, `fopen()` opening modes (`r`, `w`, `a`, `r+`, `w+`, `a+`, `t`/`b`), `NULL` error guards, `fclose()`, character I/O (`fgetc`/`fputc` with `int` and `EOF`), line I/O (`fgets`/`fputs`), formatted I/O (`fscanf`/`fprintf`), `feof()` priming-read pitfalls, `remove()`/`rename()`, and character-cipher pipelines.",
+      "sourceFiles": [
+        "11-File.pdf",
+        "31-SecretDecoder.png"
+      ],
+      "keyPoints": [
+        "Text files store human-readable ASCII characters (`.c`, `.txt`), whereas binary files store raw bytes (`.exe`, `.obj`) and require the `b` mode flag (`rb`, `wb`).",
+        "Always declare `FILE *fp;` (uppercase `FILE`), check `if (fp == NULL)` after `fopen()`, and call `fclose(fp)` when finished or before reopening in a new mode.",
+        "Mode summary: `\"r\"` fails (`NULL`) if missing; `\"w\"` creates or truncates/overwrites existing content; `\"a\"` creates or appends at end; `+` adds read+write.",
+        "`fgetc(fp)` returns `int` (not `char`) so `EOF` is never confused with a valid character byte; `fputc(ch, fp)` writes one byte without writing `'\\0'`.",
+        "`fgets(str, num, fp)` reads at most `num - 1` chars, retains `'\\n'`, appends `'\\0'`, and returns `NULL` on EOF; `fputs(str, fp)` does NOT auto-append `'\\n'`.",
+        "`feof(fp)` becomes non-zero only AFTER a read hits EOF; naive `while (!feof(fp)) { fscanf(...); printf(...); }` prints the last item twice unless a priming read or `fscanf(...) == N` check is used.",
+        "`remove(\"file\")` and `rename(\"old\", \"new\")` manage files on disk after closing handles; Caesar decoding (`31-SecretDecoder.png`) shifts letters with `'a' + (ch - 'a' - key + 26) % 26`."
+      ]
+    },
+    {
+      "id": "ch12",
+      "code": "CH12",
+      "title": "Structure",
+      "summary": "Composite data types in C: `struct` (independent member storage) vs. `union` (shared memory storage), `typedef` aliases, dot member access (`.`), legal whole-struct assignment (`=`) vs. illegal direct comparisons (`>`/`==`), arrays of structures, nested structures, passing structures by value vs. pointer/array, and structure pointer dereferencing (`(*ptr).m` vs. `ptr->m`) with pointer arithmetic.",
+      "sourceFiles": [
+        "12-Structure.pdf",
+        "30-SquadMVP.png"
+      ],
+      "keyPoints": [
+        "`struct` allocates separate memory for each member, whereas `union` shares one memory block across all members so writing a new member overwrites the previous one.",
+        "Always terminate `struct { ... };` and `union { ... };` definitions with a semicolon `;`.",
+        "`typedef struct { ... } TypeName;` creates an alias so declarations (`TypeName x;`, `TypeName arr[10];`) do not need the `struct` keyword.",
+        "Whole-struct assignment `s1 = s2` is legal and copies all members—including embedded fixed-size arrays (`30-SquadMVP.png` swaps `Player` elements in 3 assignments)—while `s1 == s2` and `s1 > s2` are compile errors.",
+        "Nested and array-of-struct members chain left-to-right with `.` and `[]` (e.g. `p[i].stats.kills`, `&st[i].score`).",
+        "For a struct pointer `pa`, `pa->member` and `(*pa).member` are equivalent; parentheses in `(*pa).member` are mandatory because `.` has higher precedence than `*`.",
+        "Pointer arithmetic on struct arrays advances by `sizeof(StructType)`: `(pa + 1)->a` reads the next element, and `(--pa)->a` steps back one element."
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "id": "f-egco-ch08-01",
+      "topicId": "ch08",
+      "name": "Null-Terminated String Declaration & Initialization",
+      "code": "char str[20] = \"mahidol\";           /* size >= L + 1 for '\\0' */\nchar alt[20] = {'m','a','h','i','d','o','l','\\0'};\n/* Char array, NOT a C-string (no '\\0'): char raw[5] = {'H','e','l','l','o'}; */",
+      "latex": "",
+      "variables": "`L`: visible character count (`strlen`); `L + 1`: minimum `char` array capacity needed to include the trailing null character `'\\0'` (ASCII 0).",
+      "whenToUse": "Declaring string buffers, choosing exact array sizes on exams, and distinguishing valid C-strings from plain character arrays.",
+      "pitfall": "Writing `char s[5] = \"Hello\";` omits `'\\0'` (only 5 bytes fit `'H'`..`'o'`), and writing `str = \"mahidol\";` after declaration is a compile error—use `strcpy(str, \"mahidol\");`."
+    },
+    {
+      "id": "f-egco-ch08-02",
+      "topicId": "ch08",
+      "name": "String I/O (scanf, gets, fgets, printf)",
+      "code": "char word[20], line[200];\nscanf(\"%19s\", word);              /* stops at whitespace; no & needed */\nfgets(line, sizeof(line), stdin); /* reads spaces; keeps '\\n' before '\\0' */\nprintf(\"%s\", line);               /* prints until '\\0' */",
+      "latex": "",
+      "variables": "`word`/`line`: `char[]` decaying to `char *` (do NOT pass `&word`); `%s`: stops at whitespace; `fgets(buf, cap, stdin)`: reads up to `cap - 1` chars and retains `'\\n'` if encountered.",
+      "whenToUse": "Use `scanf(\"%s\", s)` for single words without spaces; use `fgets(s, sizeof(s), stdin)` for whole sentences with spaces (e.g., Count Words).",
+      "pitfall": "Passing `&word` to `scanf(\"%s\", ...)` is a type mismatch; `fgets` keeps `'\\n'` in the buffer (affecting `strlen` and `strcmp` unless stripped); `printf(\"%s\", ...)` on a non-`'\\0'` array reads past bounds."
+    },
+    {
+      "id": "f-egco-ch08-03",
+      "topicId": "ch08",
+      "name": "String Length & Copy (strlen, strcpy in <string.h>)",
+      "code": "#include <string.h>\nchar word1[40] = \"Mahidol\";\nchar word3[40];\nsize_t len = strlen(word1); /* 7: excludes '\\0' */\nstrcpy(word3, word1);       /* copies characters + '\\0' into word3 */",
+      "latex": "",
+      "variables": "`strlen(s)`: returns character count before the first `'\\0'`; `strcpy(dst, src)`: copies `src` (including `'\\0'`) into `dst` and returns `dst`.",
+      "whenToUse": "Measuring logical string length, validating exact lengths (e.g., `strlen(s) == 5`), and assigning or copying strings after declaration.",
+      "pitfall": "Confusing `strlen(s)` (chars up to `'\\0'`) with `sizeof(s)` (total allocated buffer bytes), or overflowing `dst` when `sizeof(dst) < strlen(src) + 1`."
+    },
+    {
+      "id": "f-egco-ch08-04",
+      "topicId": "ch08",
+      "name": "String Concatenation (strcat in <string.h>)",
+      "code": "#include <string.h>\nchar dst[40] = \"Mahidol\";\nchar src[40] = \"Engineer\";\nstrcat(dst, src); /* dst becomes \"MahidolEngineer\", returns dst */",
+      "latex": "",
+      "variables": "`dst`: destination buffer already holding a null-terminated string with enough free room; `src`: string appended starting at `dst`'s original `'\\0'`.",
+      "whenToUse": "Joining strings end-to-end (e.g., concatenating sorted strings into a single combined buffer).",
+      "pitfall": "`strcat(dst, src)` modifies `dst` in place (not `src`) and does NOT check buffer size—`dst` must hold at least `strlen(dst) + strlen(src) + 1` bytes and already end with `'\\0'`."
+    },
+    {
+      "id": "f-egco-ch08-05",
+      "topicId": "ch08",
+      "name": "Lexicographic Comparison (strcmp, strncmp in <string.h>)",
+      "code": "#include <string.h>\nint r1 = strcmp(s1, s2);     /* 0 if equal, <0 if s1<s2, >0 if s1>s2 */\nint r2 = strncmp(s1, s2, n); /* compares at most first n characters */",
+      "latex": "",
+      "variables": "Return value: `0` when identical; negative (`< 0`) when the first differing character in `s1` has smaller unsigned char/ASCII value than in `s2`; positive (`> 0`) when larger; `n`: max characters checked by `strncmp`.",
+      "whenToUse": "Checking equality (`strcmp(s, \"quit\") == 0`), sorting strings alphabetically or descending, and prefix matching (`strncmp`).",
+      "pitfall": "Using `s1 == s2` compares memory addresses instead of string text! Also remember `strcmp` returns `0` for a match (so `if (strcmp(a, b))` is true when they DIFFER), and uppercase `'A'-'Z'` (65–90) precedes lowercase `'a'-'z'` (97–122)."
+    },
+    {
+      "id": "f-egco-ch08-06",
+      "topicId": "ch08",
+      "name": "Array of Strings (char arr[N][MAX]) & Swapping",
+      "code": "char names[3][20] = {\"Scotland\", \"England\", \"Wales\"};\nchar tmp[20];\nstrcpy(tmp, names[0]);\nstrcpy(names[0], names[1]);\nstrcpy(names[1], tmp);",
+      "latex": "",
+      "variables": "`N`: number of strings (rows); `MAX`: buffer width per string (at most `MAX - 1` characters + `'\\0'`); `names[i]`: `i`-th string (`char *` when passed to `printf`, `strcmp`, `strcpy`).",
+      "whenToUse": "Storing lists of fixed-max-length strings and sorting them with `strcmp` and `strcpy` (Fruit Sorting, 24-String).",
+      "pitfall": "Writing `tmp = names[0]; names[0] = names[1];` causes a compile error because each row `names[i]` is a non-assignable `char[20]` array—swap via `strcpy` and a temporary buffer."
+    },
+    {
+      "id": "f-egco-ch08-07",
+      "topicId": "ch08",
+      "name": "Character Classification & Case Helpers (<ctype.h>)",
+      "code": "#include <ctype.h>\nchar lo = (char)tolower((unsigned char)ch); /* 'A'..'Z' -> 'a'..'z' */\nchar up = (char)toupper((unsigned char)ch); /* 'a'..'z' -> 'A'..'Z' */\nint letter = isalpha((unsigned char)ch);",
+      "latex": "",
+      "variables": "`tolower`/`toupper`: return converted character value (non-letters unchanged); `isalpha(c)`: non-zero if `'A'-'Z'` or `'a'-'z'`; `isspace(c)`: non-zero for whitespace (`' '`, `'\\t'`, `'\\n'`).",
+      "whenToUse": "Case-insensitive palindrome checks, vowel uppercasing/lower-casing, and word-boundary capitalization while traversing a sentence.",
+      "pitfall": "Calling `toupper(s[i]);` without assigning `s[i] = toupper((unsigned char)s[i]);` leaves `s[i]` unchanged because C passes `s[i]` by value."
+    },
+    {
+      "id": "f-egco-ch09-01",
+      "topicId": "ch09",
+      "name": "Pointer Declaration, Address-of (&), and Dereference (*)",
+      "code": "int a = 2;\nint *pa = &a;  /* '*' in declaration: pa holds address of an int */\n*pa = 10;      /* '*' in expression: dereference -> modifies a to 10 */\n/* Identities: &*pa == pa == *&pa == &a; &pa is pa's own address */",
+      "latex": "",
+      "variables": "`&x`: address-of operator yielding address of variable `x`; `*p` (in expression): indirection/dereference operator accessing data at the address held in `p`; `%p`: `printf` format specifier for pointers.",
+      "whenToUse": "Indirectly reading or updating a variable through its address and tracing `&`/`*` address expressions.",
+      "pitfall": "Writing `&a = pa;` is a compile error (`&a` is not an lvalue). Using `*p` before initializing `p` to a valid address (wild pointer) causes undefined behavior or crashes."
+    },
+    {
+      "id": "f-egco-ch09-02",
+      "topicId": "ch09",
+      "name": "NULL Initialization & Pointer Aliasing",
+      "code": "int *p1 = NULL, *p2 = NULL;\nint x = 123, y = 456;\np1 = &x;\np2 = p1;     /* aliasing: p2 holds the same address as p1 (&x) */\n*p2 = y;     /* writes 456 into x through p2 */",
+      "latex": "",
+      "variables": "`NULL`: null pointer constant indicating the pointer currently points nowhere; `p2 = p1`: copies the address stored in `p1` into `p2` so both point to `x`.",
+      "whenToUse": "Safely initializing pointers before assignment, testing `if (p != NULL)`, and tracing multi-pointer assignments.",
+      "pitfall": "Dereferencing `NULL` crashes at runtime, and confusing `p2 = p1` (address copy / aliasing) with `*p2 = *p1` (value copy between two valid targets) flips program semantics."
+    },
+    {
+      "id": "f-egco-ch09-03",
+      "topicId": "ch09",
+      "name": "Typed Pointer Arithmetic & Pointer Subtraction",
+      "code": "int a[4] = {10, 20, 30, 40};\nint *ip = a;         /* e.g. base address 2345 */\nip++;                /* moves by 1 * sizeof(int) = 4 bytes -> 2349 */\nint *end = &a[3];\nptrdiff_t n = end - ip; /* element distance: 3 - 1 = 2 (NOT bytes!) */",
+      "latex": "",
+      "variables": "`p + k`: new address = `addr(p) + k * sizeof(*p)` (`1 * k` bytes for `char *`, `4 * k` bytes when `sizeof(int) == 4`); `p2 - p1`: number of array elements between `p1` and `p2`.",
+      "whenToUse": "Stepping across typed arrays (`char *`, `int *`, `double *`) and calculating element offsets between two pointers into the same array.",
+      "pitfall": "Assuming `ip++` adds `1` byte—it always scales by `sizeof(*ip)` bytes! Also, adding two pointers (`p1 + p2`) is illegal in C."
+    },
+    {
+      "id": "f-egco-ch09-04",
+      "topicId": "ch09",
+      "name": "Pointer-Array Equivalence, Lvalue Rules & sizeof",
+      "code": "int a[9] = {0}, *pa = a; /* a decays to &a[0] */\nint v1 = a[5];           /* identical to *(a + 5) */\nint v2 = *(pa + 5);      /* identical to pa[5] and a[5] */\npa++;                    /* LEGAL: pa is a pointer variable */\n/* a++;  a = pa;         // ILLEGAL: array name is not an lvalue */",
+      "latex": "",
+      "variables": "`a[i]` is compiled as `*(a + i)`; `sizeof(a)` returns total array bytes (`9 * sizeof(int)`), while `sizeof(pa)` returns pointer size (`4` or `8` bytes).",
+      "whenToUse": "Converting between `a[i]` and `*(a + i)`, checking whether assignments/increments compile, and avoiding `sizeof` bugs on arrays vs. pointers.",
+      "pitfall": "Writing `a = pa;` or `a++;` fails to compile because an array name is not a modifiable lvalue; passing an array to a function decays it to a pointer, so `sizeof(param)` inside a function gives pointer size, not array size."
+    },
+    {
+      "id": "f-egco-ch09-05",
+      "topicId": "ch09",
+      "name": "Dereference & Increment Precedence (*p++ vs. (*p)++)",
+      "code": "int a[3] = {10, 20, 30}, *p = a;\nint x = *p++;    /* yields *p (10), then advances p to &a[1] */\nint y = (*p)++;  /* yields *p (20), increments a[1] to 21; p stays */\nint z = *++p;    /* advances p to &a[2], then yields *p (30) */",
+      "latex": "",
+      "variables": "Postfix `++` has higher precedence than unary `*`, so `*p++` means `*(p++)` (advance pointer, read old slot); parentheses `(*p)++` increment the target value instead.",
+      "whenToUse": "Tracing pointer-walk loops (`printf(\"%d \", *(pa++))`, Dragon's Half Gold) and diagnosing off-by-one pointer mutations.",
+      "pitfall": "Writing `*p++` when trying to increment the pointed-to element (`(*p)++`), or forgetting to reset `p = a;` before starting a second pass over the array."
+    },
+    {
+      "id": "f-egco-ch09-06",
+      "topicId": "ch09",
+      "name": "Array of Pointers (int *ip[N] / char *sp[N])",
+      "code": "int a = 154, b = 267, c = 389;\nint *ip[3];           /* array of 3 int* pointers */\nip[0] = &a; ip[1] = &b; ip[2] = &c;\n*ip[1] = 500;         /* [] binds tighter than *: modifies b to 500 */",
+      "latex": "",
+      "variables": "`ip[i]`: pointer stored in slot `i` (`int *`); `*ip[i]`: equivalent to `*(ip[i])`, dereferencing the `i`-th pointer to access its target `int`.",
+      "whenToUse": "Storing pointers to separate variables or jagged string literals (`char *msgs[]`) without copying full rows.",
+      "pitfall": "Confusing `int *ip[3]` (array of 3 `int *` pointers) with `int (*ip)[3]` (one pointer to a 3-`int` array), or dereferencing `*ip[i]` before assigning valid addresses."
+    },
+    {
+      "id": "f-egco-ch09-07",
+      "topicId": "ch09",
+      "name": "Two-Pointer Reversal & Pointer String Walk",
+      "code": "for (int *pa = a, *pb = a + n - 1; pa < pb; pa++, pb--) {\n    int tmp = *pa; *pa = *pb; *pb = tmp;\n}\nfor (char *p = s; *p != '\\0' && *p != '\\n'; p++) { /* visit *p */ }",
+      "latex": "",
+      "variables": "`pa`, `pb`: opposing pointers moving inward while `pa < pb` (equivalent to `n / 2` swaps); `char *p`: walks byte-by-byte until `'\\0'` (or `fgets` trailing `'\\n'`).",
+      "whenToUse": "Reversing an array in place with pointers (Slide 16) and counting/transforming words in `fgets` buffers (Count Words).",
+      "pitfall": "Looping `n` times instead of `n / 2` (or `pa < pb`) reverses the array twice back to its original order; forgetting to stop at `'\\0'` walks out of bounds."
+    },
+    {
+      "id": "f-egco-ch09-08",
+      "topicId": "ch09",
+      "name": "Dynamic Heap Allocation (malloc, calloc, sizeof, free)",
+      "code": "#include <stdlib.h>\ndouble *arr = (double *)malloc(n * sizeof(double)); /* uninitialized */\nint    *cnt = (int *)calloc(n, sizeof(int));       /* zero-initialized */\nif (arr == NULL || cnt == NULL) { /* handle OOM */ }\nfree(arr); arr = NULL;\nfree(cnt); cnt = NULL;",
+      "latex": "",
+      "variables": "`malloc(bytes)`: allocates `bytes` uninitialized heap bytes; `calloc(n, elem_size)`: allocates `n * elem_size` zeroed bytes; both return `void *` or `NULL` on failure; `free(ptr)`: releases heap memory.",
+      "whenToUse": "Allocating arrays whose count `n` is known only at runtime (e.g., Average Score with `malloc`).",
+      "pitfall": "Passing `n` instead of `n * sizeof(type)` to `malloc`; assuming `malloc` zeroes memory (only `calloc` does); forgetting `free(p)` (memory leak); or using/freeing `p` after `free(p)` (dangling pointer / double free) or freeing a stack array."
+    },
+    {
+      "id": "f-egco-ch10-01",
+      "topicId": "ch10",
+      "name": "Function Prototype, Call & Definition",
+      "code": "int square(int);          /* Prototype before main */\n\nint main(void) {\n    int y = square(5);    /* Function call */\n    return 0;\n}\n\nint square(int m) {       /* Implementation */\n    return m * m;\n}",
+      "latex": "",
+      "variables": "return_type: type returned (or void); parameter types in prototype (names optional); semicolon required on prototype.",
+      "whenToUse": "Place a prototype above main() whenever the function implementation appears below main() (or in a separate section).",
+      "pitfall": "Omitting the trailing semicolon on the prototype, omitting the prototype before calling a function defined below main(), or adding a semicolon after the function header `int square(int m); { ... }`."
+    },
+    {
+      "id": "f-egco-ch10-02",
+      "topicId": "ch10",
+      "name": "Pass-by-Value vs. Pass-by-Pointer",
+      "code": "void bumpVal(int m)   { m = m + 2; }      /* Copy only: caller unchanged */\nvoid bumpPtr(int *m)  { *m = *m + 2; }    /* Dereference modifies caller */\n\nint x = 5;\nbumpVal(x);      /* x is still 5 */\nbumpPtr(&x);     /* Pass address &x; x becomes 7 */",
+      "latex": "",
+      "variables": "int *m: pointer parameter receiving caller's address (&x); *m: dereferenced caller variable.",
+      "whenToUse": "Use pass-by-pointer whenever a function must modify caller variables or return multiple outputs.",
+      "pitfall": "Passing `x` instead of `&x` to a pointer parameter, or expecting pass-by-value `m = m + 2` to change `x` in `main()`."
+    },
+    {
+      "id": "f-egco-ch10-03",
+      "topicId": "ch10",
+      "name": "Passing Arrays to Functions (Decay to Pointer)",
+      "code": "int FindMax(int num[], int n) {   /* Equivalent to int *num */\n    int maximum = num[0];\n    for (int i = 1; i < n; i++)\n        if (num[i] > maximum) maximum = num[i];\n    return maximum;\n}\n/* Call: max = FindMax(number, 5); */",
+      "latex": "",
+      "variables": "num[]: receives base address of caller's array; n: element count passed explicitly.",
+      "whenToUse": "Whenever a function inspects or modifies elements of an array without copying the whole array.",
+      "pitfall": "Calling `FindMax(number[5])` (passes single element/out-of-bounds value instead of array base address) or writing `sizeof(num)` inside the function expecting total array bytes (it returns pointer size!)."
+    },
+    {
+      "id": "f-egco-ch10-04",
+      "topicId": "ch10",
+      "name": "Local, Global & static Variable Scope",
+      "code": "int a = 1, b = 1;           /* Global variables */\n\nvoid assign(int x) {\n    int a = 5;              /* Local a shadows global a */\n    static int count = 0;   /* Initialized once; persists across calls */\n    b = 6;                  /* Modifies global b */\n    x++; count++;           /* x is local copy; count retains value */\n}",
+      "latex": "",
+      "variables": "Global: visible to all functions below declaration; Local: scoped to block/function; static local: block-scoped but lifetime spans entire program.",
+      "whenToUse": "Track scope shadowing in exam trace questions or retain state across repeated calls with `static`.",
+      "pitfall": "Assuming `int a;` inside a function refers to global `a` (it creates a new uninitialized local variable that shadows global `a`), or assuming `static int count = 0;` resets to `0` on every call."
+    },
+    {
+      "id": "f-egco-ch10-05",
+      "topicId": "ch10",
+      "name": "Recursion Pattern & Towers of Hanoi",
+      "code": "int multiply(int m, int n) {\n    if (n == 1) return m;                /* Base / terminating case */\n    return m + multiply(m, n - 1);       /* Recursive step */\n}\n\n/* Towers of Hanoi: 2^n - 1 moves for n disks */\nvoid move(int n, int src, int dst, int tmp) {\n    if (n > 0) {\n        move(n - 1, src, tmp, dst);\n        printf(\"Move %d -> %d\\n\", src, dst);\n        move(n - 1, tmp, dst, src);\n    }\n}",
+      "latex": "",
+      "variables": "Base case stops recursion; recursive step progresses arguments toward base case with a new independent stack frame.",
+      "whenToUse": "Use for problems reducible to smaller instances of themselves (factorial, `multiply`, `gossip(round)`, Towers of Hanoi).",
+      "pitfall": "Missing or unreachable terminating condition (causes infinite recursion / stack overflow) or expecting local variables to be shared across recursive stack frames."
+    },
+    {
+      "id": "f-egco-ch11-01",
+      "topicId": "ch11",
+      "name": "FILE Pointer, fopen() NULL Guard & fclose()",
+      "code": "#include <stdio.h>\nFILE *fp;\nif ((fp = fopen(\"myfile.txt\", \"r\")) == NULL) {\n    printf(\"Error! Cannot open file.\\n\");\n    return 1;\n}\n/* ... process file ... */\nfclose(fp);",
+      "latex": "",
+      "variables": "FILE: uppercase struct type in <stdio.h>; fp: file stream pointer; NULL: returned if opening fails.",
+      "whenToUse": "Standard boilerplate for opening any file safely and releasing the stream cleanly.",
+      "pitfall": "Writing lowercase `file *fp`, dereferencing/reading `fp` without checking `fp == NULL`, or forgetting `fclose(fp)` before reopening the same file in another mode."
+    },
+    {
+      "id": "f-egco-ch11-02",
+      "topicId": "ch11",
+      "name": "fopen() Modes (r, w, a, r+, w+, a+, b)",
+      "code": "fopen(\"f.txt\", \"r\");   /* Read only; NULL if missing */\nfopen(\"f.txt\", \"w\");   /* Write; creates or OVERWRITES existing */\nfopen(\"f.txt\", \"a\");   /* Append at end; creates if missing */\nfopen(\"f.txt\", \"r+\");  /* Read & write; file MUST exist */\nfopen(\"f.txt\", \"w+\");  /* Read & write; truncates existing */\nfopen(\"f.txt\", \"a+\");  /* Read & append; creates if missing */\n/* Add 'b' for binary files: \"rb\", \"wb\", \"ab\", \"r+b\" */",
+      "latex": "",
+      "variables": "\"t\" (text, default) vs. \"b\" (binary); \"+\" enables both reading and writing.",
+      "whenToUse": "Choose \"r\" to inspect without modifying, \"w\" for fresh output, and \"a\" to preserve prior records while adding new ones.",
+      "pitfall": "Opening an existing file with `\"w\"` or `\"w+\"` wipes all existing data immediately, and opening a nonexistent file with `\"r\"` or `\"r+\"` returns `NULL`."
+    },
+    {
+      "id": "f-egco-ch11-03",
+      "topicId": "ch11",
+      "name": "Character File I/O: fgetc() & fputc()",
+      "code": "int ch;                          /* Must be int to detect EOF */\nwhile ((ch = fgetc(inFp)) != EOF) {\n    fputc(ch, outFp);\n}",
+      "latex": "",
+      "variables": "fgetc(fp): reads 1 byte promoted to int (or EOF on end/error); fputc(ch, fp): writes 1 byte and returns ch or EOF.",
+      "whenToUse": "Process a text file character-by-character (e.g., counting characters, Caesar cipher decoding in `31-SecretDecoder.png`).",
+      "pitfall": "Storing `fgetc(fp)` in a `char` instead of `int` (risks misidentifying `EOF` or failing on `0xFF` when `char` is unsigned), or passing arguments to `fputc(fp, ch)` in reverse order."
+    },
+    {
+      "id": "f-egco-ch11-04",
+      "topicId": "ch11",
+      "name": "Line / String File I/O: fgets() & fputs()",
+      "code": "char str[80];\nwhile (fgets(str, 80, inFp) != NULL) {\n    printf(\"%s\", str);           /* fgets keeps '\\n' if read */\n}\nfputs(\"Hello\\n\", outFp);        /* fputs does NOT add '\\n' */",
+      "latex": "",
+      "variables": "str: destination buffer; num (80): max buffer size (reads at most num - 1 chars plus '\\0'); returns NULL at EOF.",
+      "whenToUse": "Read text files safely line-by-line or write raw strings without format specifier interpretation.",
+      "pitfall": "Assuming `fgets(buf, 6, fp)` reads 6 characters (it reads at most 5 plus `'\\0'`, leaving the rest of the line for the next `fgets`), or expecting `fputs()` to add `'\\n'` automatically like `puts()`."
+    },
+    {
+      "id": "f-egco-ch11-05",
+      "topicId": "ch11",
+      "name": "Formatted I/O (fscanf / fprintf) & feof() Priming Read",
+      "code": "int acc; char name[30]; float bal;\nfscanf(fp, \"%d %29s %f\", &acc, name, &bal);   /* Priming read */\nwhile (!feof(fp)) {\n    printf(\"%d %s %.2f\\n\", acc, name, bal);\n    fscanf(fp, \"%d %29s %f\", &acc, name, &bal);\n}",
+      "latex": "",
+      "variables": "feof(fp): returns non-zero (1) only AFTER an attempt to read past EOF; 0 otherwise.",
+      "whenToUse": "Read or write structured whitespace-separated columns in text files, ensuring `fprintf` delimiters match `fscanf`.",
+      "pitfall": "Using `while (!feof(fp)) { fscanf(...); printf(...); }` without a priming read—when trailing whitespace/newline precedes EOF, the last record prints TWICE."
+    },
+    {
+      "id": "f-egco-ch12-01",
+      "topicId": "ch12",
+      "name": "struct vs. union Declaration & Storage",
+      "code": "struct Student {        /* Each member has its own memory */\n    char name[30];\n    float score;\n} st1, st2;\n\nunion Value {           /* All members share the SAME memory */\n    int number;\n    float price;\n} book;",
+      "latex": "",
+      "variables": "struct size >= sum of member sizes; union size >= size of largest member (overwriting one member replaces the others).",
+      "whenToUse": "Use `struct` to store multiple related fields simultaneously; use `union` to save memory when only one member is active at a time.",
+      "pitfall": "Forgetting the `;` after `}`, trying to read an overwritten `union` member, or comparing two structs directly with `if (st1 == st2)` or `if (st2 > st1)` (compile error in C)."
+    },
+    {
+      "id": "f-egco-ch12-02",
+      "topicId": "ch12",
+      "name": "typedef struct & Whole-Struct Assignment",
+      "code": "typedef struct {\n    int kills, assists, deaths;\n} Score;\n\ntypedef struct {\n    char name[30];\n    Score stats;\n} Player;\n\nPlayer tmp = p[i]; p[i] = p[j]; p[j] = tmp;  /* Copies name & stats */",
+      "latex": "",
+      "variables": "typedef creates a standalone type name so variables omit `struct`; `=` performs member-wise copy including embedded arrays.",
+      "whenToUse": "Cleanly declare structs, arrays of structs, and function parameters, or swap structs during sorting (`30-SquadMVP.png`).",
+      "pitfall": "Writing `struct Player` after an anonymous `typedef struct { ... } Player;` (the struct has no tag, so only `Player` is valid), or assuming `=` fails on structs containing `char name[30]`."
+    },
+    {
+      "id": "f-egco-ch12-03",
+      "topicId": "ch12",
+      "name": "Array of Structures & Nested Member Access",
+      "code": "struct Time { int hour, min, sec; };\nstruct SMS  { char sender[20]; struct Time t; };\n\nstruct SMS list[40] = { {\"Pisut\", {9, 30, 5}} };\nlist[0].t.hour = 10;\nscanf(\"%d\", &list[0].t.min);   /* . binds tighter than & */",
+      "latex": "",
+      "variables": "index selects element `list[i]`; dot `.` accesses members and nested struct fields left-to-right.",
+      "whenToUse": "Represent tabular records (e.g., 40 students or squad players) and multi-part fields like timestamps or stats.",
+      "pitfall": "Writing `&list.t.min[0]` or omitting `[i]` on an array of structs, or passing `list[i].name` with `&` in `scanf(\"%s\", ...)` (`name` is already a `char*` address)."
+    },
+    {
+      "id": "f-egco-ch12-04",
+      "topicId": "ch12",
+      "name": "Structure Pointer Access (-> vs. (*ptr).member)",
+      "code": "typedef struct { int x, y; } Point;\nPoint pt = {1, 4};\nPoint *pa = &pt;\n\npa->y = 10;          /* Arrow operator: dereference + member access */\n(*pa).x = 5;         /* Equivalent; parentheses around *pa required */\nscanf(\"%d\", &pa->x); /* -> binds tighter than & */",
+      "latex": "",
+      "variables": "pa: pointer to Point; pa->y is shorthand for (*pa).y.",
+      "whenToUse": "Access or modify struct members through a pointer or pointer arithmetic (`(pa + 1)->x`).",
+      "pitfall": "Writing `*pa.x` or `*(--pa).a` without parentheses—because `.` has higher precedence than `*` and `--`, C parses `*pa.x` as `*(pa.x)`, causing a compile error."
+    },
+    {
+      "id": "f-egco-ch12-05",
+      "topicId": "ch12",
+      "name": "Passing Structs by Value vs. Pointer / Array",
+      "code": "void show(Complex s)        { printf(\"%d %d\", s.r, s.c); } /* Value copy */\nvoid readOne(Complex *px)   { scanf(\"%d %d\", &px->r, &px->c); }\nvoid readArr(Complex px[], int n) {\n    for (int i = 0; i < n; i++)\n        scanf(\"%d %d\", &px[i].r, &(px + i)->c);\n}",
+      "latex": "",
+      "variables": "Complex s: receives an independent copy; Complex *px / Complex px[]: accesses caller's struct(s) directly.",
+      "whenToUse": "Pass by value for read-only small structs (`points(Score s)`); pass a pointer or struct array to mutate caller data (`readOne(&x)` / `sortPlayers(p, n)`).",
+      "pitfall": "Trying to modify a caller struct inside a pass-by-value function `void read(Complex px)`—edits only change the local copy and disappear on return."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "fc-egco-ch08-01",
+      "topicId": "ch08",
+      "front": "What makes a `char` array a valid C string, and how many elements are required to store a string of length `L`?",
+      "back": "A C string must end with the null character `'\\0'`. Storing a string of length `L` requires an array of at least `L + 1` characters (`L` data chars + `'\\0'`).",
+      "hint": "Don't forget the hidden sentinel byte at index `L`."
+    },
+    {
+      "id": "fc-egco-ch08-02",
+      "topicId": "ch08",
+      "front": "Why is `char str[20] = \"mahidol\";` valid, whereas `char str[20]; str = \"mahidol\";` fails to compile?",
+      "back": "Using `=` with a string literal is allowed ONLY in a declaration. After declaration, `str` is an array name (not an assignable lvalue), so you must use `strcpy(str, \"mahidol\");`.",
+      "hint": "Slide 8*** rule: `=` in declaration only."
+    },
+    {
+      "id": "fc-egco-ch08-03",
+      "topicId": "ch08",
+      "front": "What is the difference between `strlen(s)` and `sizeof(s)` for `char s[20] = \"Mahidol\";`?",
+      "back": "`strlen(s)` returns `7` (characters before `'\\0'`). `sizeof(s)` returns `20` (total allocated bytes of the array).",
+      "hint": "Runtime characters up to `'\\0'` vs. compile-time array capacity."
+    },
+    {
+      "id": "fc-egco-ch08-04",
+      "topicId": "ch08",
+      "front": "Compare `scanf(\"%s\", str)` and `fgets(str, sizeof(str), stdin)` when reading `\"A man\\n\"`.",
+      "back": "`scanf(\"%s\", str)` stops at whitespace and reads only `\"A\"` (no `&` before `str`). `fgets` reads spaces too and keeps `'\\n'` before `'\\0'`, storing `\"A man\\n\"`.",
+      "hint": "Whitespace delimiter vs. newline-preserving line input."
+    },
+    {
+      "id": "fc-egco-ch08-05",
+      "topicId": "ch08",
+      "front": "What happens if you pass `char arr[5] = {'H','e','l','l','o'};` (no `'\\0'`) to `printf(\"%s\", arr)`?",
+      "back": "`printf` does not check array capacity—it keeps printing bytes past the end of `arr` in memory until it happens to hit a `'\\0'` byte (undefined behavior / garbage output).",
+      "hint": "`%s` searches for `'\\0'`, not the array size."
+    },
+    {
+      "id": "fc-egco-ch08-06",
+      "topicId": "ch08",
+      "front": "Given `char w1[40] = \"Mahidol\", w2[40] = \"Engineer\";`, what do `strcat(w1, w2)` and `w2` hold afterward?",
+      "back": "`w1` becomes `\"MahidolEngineer\"` (and `strcat` returns `w1`), while `w2` remains unchanged (`\"Engineer\"`).",
+      "hint": "`strcat(dst, src)` mutates the first argument `dst`."
+    },
+    {
+      "id": "fc-egco-ch08-07",
+      "topicId": "ch08",
+      "front": "What do the return values of `strcmp(s1, s2)` (`0`, `< 0`, `> 0`) mean, and why is `s1 == s2` wrong for comparing C strings?",
+      "back": "`0` means equal, `< 0` means `s1 < s2` in ASCII order, `> 0` means `s1 > s2`. Writing `s1 == s2` compares array base addresses, not characters!",
+      "hint": "`0` = equal; uppercase `'A'` (65) < lowercase `'a'` (97)."
+    },
+    {
+      "id": "fc-egco-ch08-08",
+      "topicId": "ch08",
+      "front": "In `char names[3][20] = {\"Scotland\", \"England\", \"Wales\"};`, what do `[3]` and `[20]` represent, and how do you swap `names[0]` and `names[1]`?",
+      "back": "`3` is the number of strings, and `20` is the maximum character array length per string (max 19 chars + `'\\0'`). Swap using a `char tmp[20]` buffer and three `strcpy` calls.",
+      "hint": "Rows = strings, cols = max buffer length; use `strcpy`."
+    },
+    {
+      "id": "fc-egco-ch08-09",
+      "topicId": "ch08",
+      "front": "What common mistake happens when calling `toupper(c)` or `tolower(c)` from `<ctype.h>`?",
+      "back": "Forgetting to store the return value! Writing `toupper(c);` does nothing because C passes `c` by value; you must write `c = toupper((unsigned char)c);`.",
+      "hint": "Pure value-returning function, not pass-by-pointer."
+    },
+    {
+      "id": "fc-egco-ch09-01",
+      "topicId": "ch09",
+      "front": "What are the two meanings of unary `*` in C, and given `int a = 2, *pa = &a;`, what is the difference between `&*pa`, `*&pa`, and `&pa`?",
+      "back": "In a declaration (`int *pa;`), `*` marks `pa` as a pointer; in an expression (`*pa`), `*` dereferences to access `a` (`2`). `&*pa` and `*&pa` both equal `pa` (`&a`), whereas `&pa` is the address of the pointer variable `pa` itself.",
+      "hint": "`&` and `*` cancel on `*pa`, leaving `pa` (`&a`)."
+    },
+    {
+      "id": "fc-egco-ch09-02",
+      "topicId": "ch09",
+      "front": "Why does `&a = pa;` fail to compile, and why should you initialize unused pointers to `NULL`?",
+      "back": "`&a` produces an rvalue address, not an assignable memory variable (lvalue). Initializing pointers to `NULL` avoids wild pointers that point to random unauthorized memory.",
+      "hint": "You cannot assign to an address expression `&a`."
+    },
+    {
+      "id": "fc-egco-ch09-03",
+      "topicId": "ch09",
+      "front": "If `int *ip` points to `a[0]` at decimal address `2345` and `sizeof(int) == 4`, what address does `ip` hold after `ip++`?",
+      "back": "`2349` (NOT `2346`), because incrementing a pointer advances it by `1 * sizeof(*ip)` bytes (`4` bytes for `int`, `1` byte for `char`).",
+      "hint": "Pointer arithmetic scales by `sizeof` the pointed-to type."
+    },
+    {
+      "id": "fc-egco-ch09-04",
+      "topicId": "ch09",
+      "front": "Given `int *pa, a[9]; pa = a;`, why are `pa = a;` and `pa++;` legal while `a = pa;` and `a++;` are compile errors?",
+      "back": "A pointer (`pa`) is a modifiable variable that holds an address, whereas an array name (`a`) represents a fixed compile-time address and is NOT a modifiable lvalue.",
+      "hint": "Pointer = variable; array name = fixed non-assignable address."
+    },
+    {
+      "id": "fc-egco-ch09-05",
+      "topicId": "ch09",
+      "front": "For `int a[9]; int *pa = a;` (with `sizeof(int) == 4`, `sizeof(int *) == 8`), what are `sizeof(a)` vs. `sizeof(pa)` and why?",
+      "back": "`sizeof(a)` is `36` (`9 * 4` bytes for the whole array), whereas `sizeof(pa)` is `8` (the size of a single pointer variable holding an address).",
+      "hint": "`sizeof` on an array does NOT decay to a pointer."
+    },
+    {
+      "id": "fc-egco-ch09-06",
+      "topicId": "ch09",
+      "front": "What is the difference between `*p++` and `(*p)++` when `p` points into an `int` array?",
+      "back": "`*p++` parses as `*(p++)`: it reads `*p` and advances the pointer `p` to the next element. `(*p)++` reads `*p` and increments the pointed-to integer value while keeping `p` unchanged.",
+      "hint": "Postfix `++` binds tighter than unary `*`."
+    },
+    {
+      "id": "fc-egco-ch09-07",
+      "topicId": "ch09",
+      "front": "How do `int *ip[3]` and `int (*ip)[3]` differ, and how do you dereference an element of `int *ip[3]`?",
+      "back": "`int *ip[3]` is an array of 3 `int *` pointers (dereference element `i` with `*ip[i]`). `int (*ip)[3]` is a single pointer to an array of 3 `int`s.",
+      "hint": "`[]` has higher precedence than `*`."
+    },
+    {
+      "id": "fc-egco-ch09-08",
+      "topicId": "ch09",
+      "front": "Compare `malloc(n * sizeof(int))` and `calloc(n, sizeof(int))` from `<stdlib.h>`.",
+      "back": "`malloc` takes one total-byte argument and leaves heap memory uninitialized (garbage). `calloc` takes `(count, element_size)` and initializes all allocated bytes to `0`. Both return `NULL` on failure.",
+      "hint": "`c` in `calloc` = clear (zero-initialized)."
+    },
+    {
+      "id": "fc-egco-ch09-09",
+      "topicId": "ch09",
+      "front": "What is the difference between a memory leak and a dangling pointer when using `malloc` and `free`?",
+      "back": "A memory leak happens when heap memory allocated by `malloc`/`calloc` is never released with `free()` (or its pointer is overwritten). A dangling pointer still holds an address after `free(p)` (or points to an out-of-scope variable)—set `p = NULL;` after `free(p)`.",
+      "hint": "Leak = forgot `free`; dangling = using address after `free`."
+    },
+    {
+      "id": "fc-egco-ch10-01",
+      "topicId": "ch10",
+      "front": "When is a **function prototype** required in C, and what syntax rules apply to it?",
+      "back": "It is required before `main()` (or before any call site) whenever the function's implementation appears **after** the caller. Syntax: `return_type name(param_types);` — parameter names are optional, but the **trailing semicolon is mandatory**.",
+      "hint": "Declaration before use; semicolon at the end."
+    },
+    {
+      "id": "fc-egco-ch10-02",
+      "topicId": "ch10",
+      "front": "Why does calling `increment(i, x)` with `void increment(int m, float n)` fail to change `i` and `x` in `main()`, while `increment(&i, &x)` with `int *m, float *n` succeeds?",
+      "back": "`increment(i, x)` uses **pass-by-value**, copying `i` and `x` into separate local parameters `m` and `n`. Passing `&i, &x` to pointer parameters `int *m, float *n` lets `*m = ...` dereference and mutate the caller's memory directly.",
+      "hint": "Value copies vs. memory addresses (`&` and `*`)."
+    },
+    {
+      "id": "fc-egco-ch10-03",
+      "topicId": "ch10",
+      "front": "If `FindMax(int num[])` modifies `num[0] = 99`, why does `number[0]` in `main()` change too?",
+      "back": "Passing an array name passes its **base memory address** (array-to-pointer decay), NOT a copy of the elements. Inside the function, `num[i]` reads and writes the caller's original array.",
+      "hint": "Array name = address of element `0`."
+    },
+    {
+      "id": "fc-egco-ch10-04",
+      "topicId": "ch10",
+      "front": "Given global `int a = 1, b = 1;`, what happens if `assign()` declares `int a; a = 5; b = 6;`?",
+      "back": "Local `int a;` **shadows** global `a`, so `a = 5` changes only the local `a` (global `a` stays `1`). Because there is no local `b`, `b = 6` modifies **global `b`** to `6`.",
+      "hint": "Local declaration hides same-named global."
+    },
+    {
+      "id": "fc-egco-ch10-05",
+      "topicId": "ch10",
+      "front": "How does a `static` local variable differ from an ordinary local variable inside a C function?",
+      "back": "Both have local (function/block) visibility, but a normal local variable is recreated and reinitialized on every call, whereas a **`static` local variable** is initialized only **once** and retains its value between calls.",
+      "hint": "Local scope, whole-program lifetime."
+    },
+    {
+      "id": "fc-egco-ch10-06",
+      "topicId": "ch10",
+      "front": "What are the two essential parts of a recursive function, and how many moves does Towers of Hanoi take for $n$ disks (plus `gossip(round)` formula)?",
+      "back": "1) A **terminating condition (base case)** and 2) a **recursive step** moving toward it. Towers of Hanoi takes $2^n - 1$ moves; `gossip(round)` with 3 new friends per person per round returns $3^{\\text{round}}$ new people.",
+      "hint": "Base case prevents stack overflow; binary vs. ternary growth."
+    },
+    {
+      "id": "fc-egco-ch11-01",
+      "topicId": "ch11",
+      "front": "Contrast **text files** and **binary files** in C, including the `fopen()` mode suffix for binary files.",
+      "back": "**Text files** (`.c`, `.txt`) store readable ASCII characters (`\"r\"`, `\"w\"`, `\"a\"`, optionally `\"rt\"`/`\"wt\"`). **Binary files** (`.exe`, `.obj`) store raw computer-readable bytes and require `'b'` in the mode (`\"rb\"`, `\"wb\"`, `\"ab\"`, `\"r+b\"`).",
+      "hint": "ASCII characters vs. raw bytes (`b`)."
+    },
+    {
+      "id": "fc-egco-ch11-02",
+      "topicId": "ch11",
+      "front": "How do `fopen()` modes `\"r\"`, `\"w\"`, `\"a\"`, and `\"r+\"` behave if the file already exists vs. does not exist?",
+      "back": "- `\"r\"`: read-only; returns `NULL` if missing.\n- `\"w\"`: write; creates if missing, **overwrites/truncates** if it exists.\n- `\"a\"`: append; creates if missing, writes at end preserving old data.\n- `\"r+\"`: read+write; file **must exist** (`NULL` if missing).",
+      "hint": "`w` wipes; `a` appends; `r`/`r+` require existence."
+    },
+    {
+      "id": "fc-egco-ch11-03",
+      "topicId": "ch11",
+      "front": "Why MUST the return value of `fgetc(fp)` be stored in an `int` variable rather than a `char`?",
+      "back": "`fgetc(fp)` returns an `unsigned char` promoted to `int` (`0..255`), or **`EOF`** (typically `-1`). A `char` cannot reliably hold both all 256 byte values and `EOF` (unsigned `char` can never equal `-1`; signed `char` collides with byte `0xFF`).",
+      "hint": "256 valid byte values + 1 `EOF` sentinel > 256 `char` states."
+    },
+    {
+      "id": "fc-egco-ch11-04",
+      "topicId": "ch11",
+      "front": "What does `fgets(str, 10, fp)` read, how does it handle `'\\n'` and `'\\0'`, and how does `fputs()` differ from `puts()`?",
+      "back": "`fgets(str, 10, fp)` reads at most **9 characters** (`num - 1`), stops after reading `'\\n'` (**keeping** `'\\n'` in `str`), appends `'\\0'`, and returns `NULL` on EOF. `fputs(str, fp)` writes `str` to `fp` and does **NOT** auto-append `'\\n'` (unlike `puts`).",
+      "hint": "`num - 1` chars + `'\\0'`; `fputs` has no free newline."
+    },
+    {
+      "id": "fc-egco-ch11-05",
+      "topicId": "ch11",
+      "front": "Why can `while (!feof(fp)) { fscanf(fp, \"%d\", &n); printf(\"%d\\n\", n); }` print the last number twice, and how do you fix it?",
+      "back": "`feof(fp)` only returns non-zero (`1`) **after** a read hits EOF. After reading the last number, trailing whitespace keeps `feof` at `0`; the next `fscanf` fails at EOF without updating `n`, and `printf` prints the stale `n`. Fix with a **priming read** before the loop (or check `fscanf(...) == 1`).",
+      "hint": "`feof` detects *past* failure, not *upcoming* EOF."
+    },
+    {
+      "id": "fc-egco-ch11-06",
+      "topicId": "ch11",
+      "front": "What do `remove(\"a.txt\")` and `rename(\"old.txt\", \"new.txt\")` do, and what must happen before calling them on an open file?",
+      "back": "`remove` deletes a file and `rename` renames/moves it (both in `<stdio.h>`, returning `0` on success). Any open `FILE *` pointing to that file must be **closed with `fclose(fp)`** first.",
+      "hint": "Flush and release the stream with `fclose` first."
+    },
+    {
+      "id": "fc-egco-ch12-01",
+      "topicId": "ch12",
+      "front": "What is the key memory difference between a `struct` and a `union` in C?",
+      "back": "A **`struct`** gives each member its own separate storage location (total size $\\ge$ sum of members). A **`union`** shares a **single** storage space among all members (size $\\ge$ largest member), so assigning one member overwrites the others.",
+      "hint": "Separate boxes (`struct`) vs. one shared box (`union`)."
+    },
+    {
+      "id": "fc-egco-ch12-02",
+      "topicId": "ch12",
+      "front": "What does `typedef struct { char name[30]; float score; } student;` accomplish?",
+      "back": "It defines an alias **`student`** for the structure type so variables, arrays, pointers, and parameters can be declared as `student st[40];` without repeating the `struct` keyword.",
+      "hint": "`typedef` turns the name after `}` into a type alias, not a variable."
+    },
+    {
+      "id": "fc-egco-ch12-03",
+      "topicId": "ch12",
+      "front": "Given `struct student st1, st2;`, which whole-struct operations are legal (`st1 = st2` vs. `st1 == st2` vs. `st2 > st1`)?",
+      "back": "**Assignment (`st1 = st2`) is legal** and copies every member (including embedded fixed-size arrays like `char name[30]`). **Comparison operators (`==`, `!=`, `<`, `>`) on whole structs are ILLEGAL** and fail to compile—compare individual members instead.",
+      "hint": "Copy yes (`=`), compare no (`>`, `==`)."
+    },
+    {
+      "id": "fc-egco-ch12-04",
+      "topicId": "ch12",
+      "front": "If `Point *pa = &pt;`, why does `*pa.x` fail to compile while `(*pa).x` and `pa->x` work?",
+      "back": "The dot operator **`.` has higher precedence than `*`** (and `++`/`--`). Without parentheses, `*pa.x` parses as `*(pa.x)`, trying to use `.` on a pointer. Both `(*pa).x` and `pa->x` dereference `pa` first.",
+      "hint": "`.` beats `*`; use `(*pa).x` or `pa->x`."
+    },
+    {
+      "id": "fc-egco-ch12-05",
+      "topicId": "ch12",
+      "front": "Given `point A[3] = {{\"aa\",1}, {\"bb\",2}, {\"cc\",3}};` and `point *pa = &A[1];`, what do `(pa + 1)->a` and `(--pa)->a` evaluate to?",
+      "back": "`pa` starts at `&A[1]`. `(pa + 1)->a` reads `A[2].a` = **`3`** without changing `pa`. Then `(--pa)->a` decrements `pa` to `&A[0]` and reads `A[0].a` = **`1`**.",
+      "hint": "Pointer arithmetic scales by `sizeof(point)`."
+    },
+    {
+      "id": "fc-egco-ch12-06",
+      "topicId": "ch12",
+      "front": "In `30-SquadMVP.png`, why can `sortPlayers(Player p[], int n)` swap two `Player` structs (with `char name[30]` and `Score stats`) in just 3 `=` assignments?",
+      "back": "Because `=` on a `struct` copies **all members by value**, including the entire `char name[30]` array and the nested `Score stats` struct inside `Player`, so `Player tmp = p[i]; p[i] = p[j]; p[j] = tmp;` swaps everything cleanly.",
+      "hint": "Standalone arrays can't use `=`, but arrays wrapped inside a `struct` can."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-egco-ch08-01",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "prompt": "In C, what is the minimum number of elements a `char` array must have to safely store a string of visible length `L = 12`?",
+      "choices": [
+        "12 elements",
+        "13 elements",
+        "11 elements",
+        "24 elements"
+      ],
+      "answerIndex": 1,
+      "hint": "Every C string ends with one special sentinel character.",
+      "solution": "A C string is a 1D `char` array ending with the null terminator `'\\0'`. Therefore, storing a string of length `L = 12` requires `L + 1 = 13` characters (`indices 0..11` for characters and `index 12` for `'\\0'`).",
+      "formulaIds": [
+        "f-egco-ch08-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-02",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "prompt": "Which declaration creates a valid null-terminated C string (rather than a non-string character array)?",
+      "choices": [
+        "`char s[5] = {'H', 'e', 'l', 'l', 'o'};`",
+        "`char s[5] = \"Hello\";`",
+        "`char s[6] = {'H', 'e', 'l', 'l', 'o', '\\0'};`",
+        "`char s[] = {'H', 'e', 'l', 'l', 'o'};`"
+      ],
+      "answerIndex": 2,
+      "hint": "Count the characters in `\"Hello\"` plus the mandatory `'\\0'` terminator.",
+      "solution": "Only `char s[6] = {'H', 'e', 'l', 'l', 'o', '\\0'};` contains the trailing `'\\0'` terminator. The other three declarations create 5-byte arrays holding `'H','e','l','l','o'` with NO room for `'\\0'`, so they are character arrays, not valid C strings.",
+      "formulaIds": [
+        "f-egco-ch08-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-03",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "prompt": "What happens when the following C statements are compiled?\n```c\nchar str[20];\nstr = \"mahidol\";\n```",
+      "choices": [
+        "Compile error: `str` is an array (not assignable with `=`); use `strcpy(str, \"mahidol\");` instead",
+        "It compiles cleanly and copies `\"mahidol\\0\"` into `str[0..7]`",
+        "It compiles cleanly and stores only `'m'` in `str[0]`",
+        "It compiles cleanly but causes a segmentation fault at runtime"
+      ],
+      "answerIndex": 0,
+      "hint": "Recall the `Note***` rule from Chapter 8 on when `=` is permitted with string literals.",
+      "solution": "Assigning a string literal with `=` is permitted ONLY in the declaration statement (`char str[20] = \"mahidol\";`). After declaration, `str` is an aggregate array name (not a modifiable lvalue), so `str = \"mahidol\";` is a compile error; `strcpy(str, \"mahidol\");` must be used instead.",
+      "formulaIds": [
+        "f-egco-ch08-01",
+        "f-egco-ch08-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-04",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "prompt": "What is the exact output of the following C code?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[20] = \"Mahidol\";\n    char t[] = \"Hi\";\n    printf(\"%zu %zu %zu %zu\", strlen(s), sizeof(s), strlen(t), sizeof(t));\n    return 0;\n}\n```",
+      "choices": [
+        "`7 7 2 2`",
+        "`8 20 3 3`",
+        "`7 20 2 2`",
+        "`7 20 2 3`"
+      ],
+      "answerIndex": 3,
+      "hint": "`strlen` excludes `'\\0'`, while `sizeof` on an array counts all allocated bytes including `'\\0'`.",
+      "solution": "`strlen(s)` counts the 7 letters of `\"Mahidol\"` (`7`). `sizeof(s)` is the full declared array size (`20`). For `char t[] = \"Hi\";`, `strlen(t)` is `2`, while the compiler sizes `t` to 3 bytes (`'H'`, `'i'`, `'\\0'`), so `sizeof(t)` is `3`. Output: `7 20 2 3`.",
+      "formulaIds": [
+        "f-egco-ch08-01",
+        "f-egco-ch08-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-05",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "prompt": "What is printed by the following C code?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[20] = \"Computer\";\n    s[4] = '\\0';\n    printf(\"%s %zu\", s, strlen(s));\n    return 0;\n}\n```",
+      "choices": [
+        "`Comp 8`",
+        "`Comp 4`",
+        "`Computer 8`",
+        "`Compu 5`"
+      ],
+      "answerIndex": 1,
+      "hint": "Both `printf(\"%s\", ...)` and `strlen(...)` stop immediately when they encounter the first `'\\0'`.",
+      "solution": "Indices `0..3` hold `'C'`, `'o'`, `'m'`, `'p'`. Assigning `s[4] = '\\0'` overwrites `'u'` with a null terminator. `printf(\"%s\")` and `strlen(s)` both stop at index `4`, printing `Comp` and length `4`.",
+      "formulaIds": [
+        "f-egco-ch08-01",
+        "f-egco-ch08-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-06",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "prompt": "Trace the `<string.h>` calls below. What is printed?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char w1[30] = \"EGCO\";\n    char w2[30] = \"111\";\n    char w3[30];\n    strcpy(w3, w1);\n    strcat(w1, w2);\n    printf(\"%s %s %s\", w1, w2, w3);\n    return 0;\n}\n```",
+      "choices": [
+        "`EGCO 111EGCO EGCO`",
+        "`EGCO111 111 EGCO111`",
+        "`EGCO111 111 EGCO`",
+        "`111EGCO 111 EGCO`"
+      ],
+      "answerIndex": 2,
+      "hint": "`strcpy(w3, w1)` copies into `w3` before `strcat(w1, w2)` modifies `w1` in place.",
+      "solution": "1. `strcpy(w3, w1)` copies `\"EGCO\"` into `w3` (independent array).\n2. `strcat(w1, w2)` appends `w2` (`\"111\"`) onto the end of `w1`, making `w1` equal `\"EGCO111\"` while `w2` stays `\"111\"` and `w3` stays `\"EGCO\"`.\nOutput: `EGCO111 111 EGCO`.",
+      "formulaIds": [
+        "f-egco-ch08-03",
+        "f-egco-ch08-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-07",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "prompt": "What is the exact output of the following `<string.h>` comparison trace?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char a[] = \"Mahidol\";\n    char b[] = \"Engineer\";\n    char c[] = \"Mahogany\";\n    int r1 = strcmp(a, \"Mahidol\") == 0;\n    int r2 = strcmp(a, b) > 0;\n    int r3 = strncmp(a, c, 3) == 0;\n    int r4 = strcmp(\"cat\", \"car\") < 0;\n    printf(\"%d %d %d %d\", r1, r2, r3, r4);\n    return 0;\n}\n```",
+      "choices": [
+        "`1 1 1 0`",
+        "`1 0 1 0`",
+        "`1 1 0 1`",
+        "`0 1 1 0`"
+      ],
+      "answerIndex": 0,
+      "hint": "Compare the first differing characters in ASCII order (`'M'` vs. `'E'`, `'t'` vs. `'r'`).",
+      "solution": "- `r1`: `strcmp(\"Mahidol\", \"Mahidol\")` is `0`, so `r1 = 1`.\n- `r2`: `'M'` (77) > `'E'` (69), so `strcmp(a, b) > 0` is true (`1`).\n- `r3`: First 3 chars of `\"Mahidol\"` and `\"Mahogany\"` are both `\"Mah\"`, so `strncmp(a, c, 3) == 0` is true (`1`).\n- `r4`: `\"cat\"` and `\"car\"` differ at `'t'` vs. `'r'`; since `'t' > 'r'`, `strcmp(\"cat\", \"car\") > 0`, making `< 0` false (`0`).\nOutput: `1 1 1 0`.",
+      "formulaIds": [
+        "f-egco-ch08-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-08",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "prompt": "Suppose `char s[40];` and the user types `Mahidol University` followed by Enter. Which statement accurately describes `scanf(\"%s\", s)` versus `fgets(s, sizeof(s), stdin)`?",
+      "choices": [
+        "Both `scanf(\"%s\", s)` and `fgets` store `\"Mahidol University\"` without `'\\n'`",
+        "`scanf(\"%s\", s)` requires `&s` and reads spaces; `fgets` stops at the space",
+        "`scanf(\"%s\", s)` stores `\"Mahidol University\"`; `fgets` discards `\"Mahidol\"`",
+        "`scanf(\"%s\", s)` stops at the space and stores `\"Mahidol\"`; `fgets` reads spaces and keeps `'\\n'` before `'\\0'`"
+      ],
+      "answerIndex": 3,
+      "hint": "`%s` breaks on whitespace, while `fgets` reads up to and including the newline.",
+      "solution": "`scanf(\"%s\", s)` skips leading whitespace and stops reading at the first whitespace character, leaving `\"Mahidol\"` in `s`. `fgets(s, sizeof(s), stdin)` reads the full line including spaces and stores the trailing `'\\n'` before `'\\0'` (`\"Mahidol University\\n\"`).",
+      "formulaIds": [
+        "f-egco-ch08-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-09",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "prompt": "What is the output of this 2D string array snippet?\n```c\n#include <stdio.h>\n\nint main(void) {\n    char names[3][20] = {\"Scotland\", \"England\", \"Wales\"};\n    names[1][3] = '\\0';\n    printf(\"%s-%c\", names[1], names[2][1]);\n    return 0;\n}\n```",
+      "choices": [
+        "`Engl-W`",
+        "`Eng-a`",
+        "`England-a`",
+        "`Eng-l`"
+      ],
+      "answerIndex": 1,
+      "hint": "`names[1]` is row 1 (`\"England\"`), and setting index `3` to `'\\0'` truncates it after 3 characters.",
+      "solution": "`names[1]` is `\"England\"` (`'E'`, `'n'`, `'g'`, `'l'`, ...). Setting `names[1][3] = '\\0'` overwrites `'l'`, so `%s` prints `Eng`. `names[2]` is `\"Wales\"`, and `names[2][1]` is `'a'`. Output: `Eng-a`.",
+      "formulaIds": [
+        "f-egco-ch08-06",
+        "f-egco-ch08-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-10",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "prompt": "Trace one adjacent-swap pass inspired by the Fruit Sorting exercise. What is printed?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char f[4][10] = {\"orange\", \"banana\", \"mango\", \"apple\"};\n    char tmp[10];\n    for (int i = 0; i < 3; i++) {\n        if (strcmp(f[i], f[i + 1]) > 0) {\n            strcpy(tmp, f[i]);\n            strcpy(f[i], f[i + 1]);\n            strcpy(f[i + 1], tmp);\n        }\n    }\n    printf(\"%s %s %s %s\", f[0], f[1], f[2], f[3]);\n    return 0;\n}\n```",
+      "choices": [
+        "`apple banana mango orange`",
+        "`banana orange mango apple`",
+        "`banana mango apple orange`",
+        "`orange mango banana apple`"
+      ],
+      "answerIndex": 2,
+      "hint": "Trace `i = 0`, `i = 1`, and `i = 2` in order; `\"orange\"` is larger than every other fruit name here.",
+      "solution": "- `i = 0`: `strcmp(\"orange\", \"banana\") > 0` -> swap -> `[\"banana\", \"orange\", \"mango\", \"apple\"]`.\n- `i = 1`: `strcmp(\"orange\", \"mango\") > 0` -> swap -> `[\"banana\", \"mango\", \"orange\", \"apple\"]`.\n- `i = 2`: `strcmp(\"orange\", \"apple\") > 0` -> swap -> `[\"banana\", \"mango\", \"apple\", \"orange\"]`.\nNotice a single pass bubbles the largest word (`\"orange\"`) to the end, giving `banana mango apple orange`.",
+      "formulaIds": [
+        "f-egco-ch08-05",
+        "f-egco-ch08-06"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-11",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "24-String.png",
+      "prompt": "Following the `24-String.png` exercise (sort 5-letter strings descending, concatenate, and print characters whose index is divisible by 3), what is the exact output?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char w[3][10] = {\"apple\", \"zebra\", \"tiger\"};\n    char tmp[10], out[40] = \"\";\n    for (int i = 0; i < 2; i++) {\n        for (int j = i + 1; j < 3; j++) {\n            if (strcmp(w[i], w[j]) < 0) {\n                strcpy(tmp, w[i]); strcpy(w[i], w[j]); strcpy(w[j], tmp);\n            }\n        }\n    }\n    for (int i = 0; i < 3; i++) strcat(out, w[i]);\n    for (int i = 0; out[i] != '\\0'; i++) {\n        if (i % 3 == 0) putchar(out[i]);\n    }\n    return 0;\n}\n```",
+      "choices": [
+        "`zrirp`",
+        "`zebratigerapple`",
+        "`ztipl`",
+        "`altrb`"
+      ],
+      "answerIndex": 0,
+      "hint": "Descending order puts `\"zebra\"` first, then `\"tiger\"`, then `\"apple\"`. Check indices `0, 3, 6, 9, 12`.",
+      "solution": "1. Descending sort (`strcmp(w[i], w[j]) < 0` swaps) orders `w` as `\"zebra\"`, `\"tiger\"`, `\"apple\"`.\n2. Concatenation yields `out = \"zebratigerapple\"` (indices `0..14`).\n3. Characters at `i % 3 == 0`: `out[0]='z'`, `out[3]='r'`, `out[6]='i'`, `out[9]='r'`, `out[12]='p'`.\nOutput: `zrirp`.",
+      "formulaIds": [
+        "f-egco-ch08-04",
+        "f-egco-ch08-05",
+        "f-egco-ch08-06"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-12",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "prompt": "Following the Reverse & Vowel pattern in `08-String.pdf` (reverse string, uppercase vowels, lowercase consonants, count vowels), what does this code print?\n```c\n#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    char s[] = \"Code\";\n    int n = strlen(s), v = 0;\n    for (int i = n - 1; i >= 0; i--) {\n        char c = tolower((unsigned char)s[i]);\n        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {\n            v++;\n            putchar(toupper((unsigned char)c));\n        } else {\n            putchar(c);\n        }\n    }\n    printf(\" %d\", v);\n    return 0;\n}\n```",
+      "choices": [
+        "`edoc 2`",
+        "`EdOC 2`",
+        "`eDoC 2`",
+        "`EdOc 2`"
+      ],
+      "answerIndex": 3,
+      "hint": "Iterate from index `3` down to `0`: `'e'`, `'d'`, `'o'`, `'C'`.",
+      "solution": "Tracing `i = 3..0` on `\"Code\"`:\n- `i=3`: `'e'` -> vowel (`v=1`) -> `'E'`\n- `i=2`: `'d'` -> consonant -> `'d'`\n- `i=1`: `'o'` -> vowel (`v=2`) -> `'O'`\n- `i=0`: `'C'` -> `tolower` gives `'c'` (consonant) -> `'c'`\nOutput: `EdOc 2`.",
+      "formulaIds": [
+        "f-egco-ch08-03",
+        "f-egco-ch08-07"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-13",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "22-Palindrome.png",
+      "prompt": "Trace this space-skipping, case-insensitive palindrome checker (based on `22-Palindrome.png`). What does it print?\n```c\n#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    char s[] = \"A ba\";\n    int i = 0, j = (int)strlen(s) - 1, match = 1;\n    while (i < j) {\n        while (i < j && s[i] == ' ') i++;\n        while (i < j && s[j] == ' ') j--;\n        if (tolower((unsigned char)s[i]) != tolower((unsigned char)s[j])) {\n            match = 0;\n            break;\n        }\n        i++;\n        j--;\n    }\n    printf(\"%d %d %d\", match, i, j);\n    return 0;\n}\n```",
+      "choices": [
+        "`1 2 2`",
+        "`1 3 1`",
+        "`0 1 2`",
+        "`1 2 1`"
+      ],
+      "answerIndex": 1,
+      "hint": "Notice `s[1]` is `' '`, so in iteration 2 `i` skips the space to reach `2`, and THEN `i++` and `j--` both execute!",
+      "solution": "Indices of `\"A ba\"`: `0:'A', 1:' ', 2:'b', 3:'a'` (`strlen=4`, so `i=0, j=3`).\n- Iter 1 (`0 < 3`): no spaces at `0` or `3`; `tolower('A') == tolower('a')`, so `i` becomes `1`, `j` becomes `2`.\n- Iter 2 (`1 < 2`): inner `while` skips space at `s[1]`, advancing `i` to `2`. Now `i == j == 2`; `tolower(s[2]) != tolower(s[2])` is false, so `i++` makes `i = 3` and `j--` makes `j = 1`.\n- Loop terminates (`3 < 1` false) with `match = 1`. Output: `1 3 1`.",
+      "formulaIds": [
+        "f-egco-ch08-03",
+        "f-egco-ch08-07"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-14",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "prompt": "Which statement correctly identifies BOTH string traps in C: (1) passing `char buf[5] = {'H','e','l','l','o'};` to `printf(\"%s\", buf)` and (2) comparing two `char` arrays using `if (s1 == s2)`?",
+      "choices": [
+        "`printf` prints 5 characters and stops; `s1 == s2` compares string lengths",
+        "`printf` raises a compile error; `s1 == s2` compares characters from index 0",
+        "`printf` reads past `buf` until a `'\\0'` byte is hit in memory (undefined behavior); `s1 == s2` compares array base addresses instead of text",
+        "`printf` inserts `'\\0'` at `buf[5]`; `s1 == s2` is valid only when `s1` and `s2` have equal length"
+      ],
+      "answerIndex": 2,
+      "hint": "Neither `printf(\"%s\", ...)` nor `==` inspects array bounds or contents automatically.",
+      "solution": "`printf(\"%s\", buf)` relies exclusively on finding `'\\0'` and does not know `buf`'s size, so missing `'\\0'` causes out-of-bounds reading (undefined behavior). Meanwhile, `s1 == s2` compares the decayed base addresses of the two arrays rather than their characters—use `strcmp(s1, s2) == 0` to compare contents.",
+      "formulaIds": [
+        "f-egco-ch08-01",
+        "f-egco-ch08-02",
+        "f-egco-ch08-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-01",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "Given `int a = 2, *pa = &a;`, which line in `09-Pointer.pdf` is INVALID and fails to compile?",
+      "choices": [
+        "`printf(\"%p\", (void *)&*pa);`",
+        "`printf(\"%p\", (void *)*&pa);`",
+        "`&a = pa;`",
+        "`printf(\"%p\", (void *)&pa);`"
+      ],
+      "answerIndex": 2,
+      "hint": "Look for an attempt to assign a value to an expression that is not a variable in memory.",
+      "solution": "`&a = pa;` fails to compile because `&a` evaluates to a temporary address value (rvalue), not a modifiable variable (lvalue). By contrast, `&*pa` and `*&pa` both evaluate to `pa` (`&a`), and `&pa` is the address of the pointer variable `pa` itself.",
+      "formulaIds": [
+        "f-egco-ch09-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-02",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "What is the exact output of the following C pointer trace?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int *pa, a = 123, b = 456, c = 789;\n    pa = &a;\n    b = *pa;\n    *pa = c;\n    printf(\"%d %d %d %d\", *pa, a, b, c);\n    return 0;\n}\n```",
+      "choices": [
+        "`789 789 123 789`",
+        "`789 123 123 789`",
+        "`789 789 789 789`",
+        "`123 789 456 789`"
+      ],
+      "answerIndex": 0,
+      "hint": "Check `b = *pa;` BEFORE `*pa = c;` updates `a`.",
+      "solution": "1. `pa = &a;` makes `pa` point to `a` (`123`).\n2. `b = *pa;` reads `a` (`123`) and stores `123` into `b`.\n3. `*pa = c;` writes `789` into the variable `pa` points to (`a`), so `a` becomes `789` (`b` remains `123`).\nOutput: `789 789 123 789`.",
+      "formulaIds": [
+        "f-egco-ch09-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-03",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "Trace the pointer aliasing statements below. What is printed?\n```c\n#include <stdio.h>\n\nint main(void) {\n    char a = 'M', b = 'F', *cp1, *cp2;\n    cp1 = &a;\n    cp2 = cp1;\n    *cp2 = 'K';\n    b = *cp1;\n    printf(\"%c %c\", a, b);\n    return 0;\n}\n```",
+      "choices": [
+        "`M F`",
+        "`M K`",
+        "`K F`",
+        "`K K`"
+      ],
+      "answerIndex": 3,
+      "hint": "`cp2 = cp1` makes BOTH pointers hold `&a`.",
+      "solution": "`cp1` holds `&a`, and `cp2 = cp1` copies `&a` into `cp2`. Thus `*cp2 = 'K'` modifies `a` to `'K'`. Next, `b = *cp1` reads `*cp1` (which is still `a`, now `'K'`) into `b`. Output: `K K`.",
+      "formulaIds": [
+        "f-egco-ch09-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-04",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "Assume `sizeof(int) == 4` and `int a[5] = {10, 20, 30, 40, 50};` begins at decimal memory address `2345`. After executing:\n```c\nint *ip = a;\nip += 2;\n```\nwhat are the decimal address stored in `ip` and the value `*ip`?",
+      "choices": [
+        "Address `2347`, value `30`",
+        "Address `2353`, value `30`",
+        "Address `2353`, value `20`",
+        "Address `2349`, value `20`"
+      ],
+      "answerIndex": 1,
+      "hint": "Adding `2` to an `int *` moves by `2 * sizeof(int)` bytes, not `2` bytes.",
+      "solution": "`ip = a` sets `ip` to `&a[0]` (`2345`). Pointer arithmetic scales by `sizeof(int) = 4`, so `ip += 2` advances `ip` by `2 * 4 = 8` bytes to `2345 + 8 = 2353`, pointing at `a[2]`, whose value `*ip` is `30`.",
+      "formulaIds": [
+        "f-egco-ch09-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-05",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "What is the exact output of this pointer subtraction and offset snippet?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int arr[] = {5, 10, 15, 20, 25, 30};\n    int *p1 = &arr[1];\n    int *p2 = arr + 5;\n    printf(\"%td %d\", p2 - p1, *(p1 + 2));\n    return 0;\n}\n```",
+      "choices": [
+        "`16 20`",
+        "`4 15`",
+        "`4 20`",
+        "`5 25`"
+      ],
+      "answerIndex": 2,
+      "hint": "Subtracting two pointers in the same array returns the element count, not byte distance.",
+      "solution": "`p1` points to `arr[1]` (`10`), and `p2 = arr + 5` points to `arr[5]` (`30`). Pointer subtraction `p2 - p1` yields the element difference `5 - 1 = 4`. `*(p1 + 2)` accesses `arr[1 + 2] = arr[3] = 20`. Output: `4 20`.",
+      "formulaIds": [
+        "f-egco-ch09-03",
+        "f-egco-ch09-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-06",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "On a 64-bit platform (`sizeof(int) == 4`, `sizeof(int *) == 8`), consider `int a[9]; int *pa = a;`. Which statement is TRUE?",
+      "choices": [
+        "`pa = a;` and `pa++;` compile, while `a = pa;` and `a++;` fail to compile; `sizeof(a)` is `36` and `sizeof(pa)` is `8`",
+        "Both `pa++;` and `a++;` compile; `sizeof(a)` and `sizeof(pa)` are both `8`",
+        "`a = pa;` compiles, while `pa++;` fails to compile; `sizeof(a)` is `36` and `sizeof(pa)` is `4`",
+        "`pa++` increments by 1 byte, while `a++` increments by 4 bytes; `sizeof(a)` is `9`"
+      ],
+      "answerIndex": 0,
+      "hint": "A pointer is a variable; an array name is not a modifiable lvalue, and `sizeof` sees the whole array vs. just one pointer.",
+      "solution": "`pa` is a pointer variable, so `pa = a;` and `pa++;` are legal. `a` is an array name (not an assignable lvalue), so `a = pa;` and `a++;` are illegal compile errors. `sizeof(a)` is `9 * 4 = 36` bytes, whereas `sizeof(pa)` is the pointer size `8` bytes.",
+      "formulaIds": [
+        "f-egco-ch09-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-07",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "Carefully trace operator precedence (`*p++` vs. `(*p)++` vs. `*++p`). What does this code output?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int a[4] = {10, 20, 30, 40};\n    int *p = a;\n    int x = *p++;\n    int y = (*p)++;\n    int z = *++p;\n    printf(\"%d %d %d | %d %d\", x, y, z, a[1], (int)(p - a));\n    return 0;\n}\n```",
+      "choices": [
+        "`11 20 30 | 21 2`",
+        "`20 21 30 | 21 2`",
+        "`10 21 30 | 21 3`",
+        "`10 20 30 | 21 2`"
+      ],
+      "answerIndex": 3,
+      "hint": "Postfix `++` returns the old value before incrementing; `*p++` moves `p`, whereas `(*p)++` increments the element `*p`.",
+      "solution": "Start: `p = &a[0]`.\n1. `x = *p++`: reads `a[0]` (`10`) into `x`, then advances `p` to `&a[1]`.\n2. `y = (*p)++`: reads `a[1]` (`20`) into `y`, then post-increments `a[1]` to `21`; `p` stays at `&a[1]`.\n3. `z = *++p`: pre-increments `p` to `&a[2]`, then reads `a[2]` (`30`) into `z`.\nAt `printf`: `x=10, y=20, z=30, a[1]=21, p - a = 2`. Output: `10 20 30 | 21 2`.",
+      "formulaIds": [
+        "f-egco-ch09-05",
+        "f-egco-ch09-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-08",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "24-Dragon.png",
+      "prompt": "Inspired by `24-Dragon.png` (halving piles via pointer walk and integer division), what does this C code print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int gold[4] = {10, 25, 30, 41};\n    int *p = gold;\n    for (int i = 0; i < 4; i++) {\n        *p = *p / 2;\n        p++;\n    }\n    p = gold;\n    printf(\"%d %d\", *(p + 1), *(p + 3));\n    return 0;\n}\n```",
+      "choices": [
+        "`12.5 20.5`",
+        "`12 20`",
+        "`13 21`",
+        "`25 41`"
+      ],
+      "answerIndex": 1,
+      "hint": "Both `*p` and `2` are `int`s, so `*p / 2` truncates any remainder; then `p = gold` resets `p` to index `0`.",
+      "solution": "Walking `p` across `gold[0..3]` performs integer division by 2 on each element: `{5, 12, 15, 20}`. Resetting `p = gold` makes `*(p + 1) = gold[1] = 12` and `*(p + 3) = gold[3] = 20`. Output: `12 20`.",
+      "formulaIds": [
+        "f-egco-ch09-03",
+        "f-egco-ch09-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-09",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "Using pointer-array equivalence (`a[i] == *(a + i)`), what is the exact output of the following C code?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int a[5] = {2, 4, 6, 8, 10};\n    int *pa = a + 1;\n    printf(\"%d %d %d\", pa[2], *(pa + 3), *(a + 1));\n    return 0;\n}\n```",
+      "choices": [
+        "`6 8 4`",
+        "`4 10 2`",
+        "`8 10 4`",
+        "`8 10 2`"
+      ],
+      "answerIndex": 2,
+      "hint": "`pa` starts at `&a[1]` (value `4`), so `pa[k]` means `*(pa + k)` = `a[1 + k]`.",
+      "solution": "`pa = a + 1` points to `a[1]` (`4`).\n- `pa[2]` is `*(pa + 2) = a[1 + 2] = a[3] = 8`.\n- `*(pa + 3)` is `a[1 + 3] = a[4] = 10`.\n- `*(a + 1)` is `a[1] = 4`.\nOutput: `8 10 4`.",
+      "formulaIds": [
+        "f-egco-ch09-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-10",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "Trace this array-of-pointers snippet (`int *ip[3]`). What is printed?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int a = 15, b = 26, c = 38;\n    int *ip[3] = {&a, &b, &c};\n    *ip[0] += 5;\n    ip[1] = ip[2];\n    *ip[1] -= 8;\n    printf(\"%d %d %d\", a, b, c);\n    return 0;\n}\n```",
+      "choices": [
+        "`20 26 30`",
+        "`20 18 38`",
+        "`20 30 30`",
+        "`15 26 30`"
+      ],
+      "answerIndex": 0,
+      "hint": "Watch what `ip[1] = ip[2];` does BEFORE `*ip[1] -= 8;` runs.",
+      "solution": "1. `*ip[0] += 5` adds `5` to `a`, so `a = 20`.\n2. `ip[1] = ip[2]` redirects `ip[1]` from `&b` to `&c` (leaving `b = 26` untouched).\n3. `*ip[1] -= 8` subtracts `8` from `c`, making `c = 30`.\nOutput: `20 26 30`.",
+      "formulaIds": [
+        "f-egco-ch09-06",
+        "f-egco-ch09-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-11",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "In Slide 16 of `09-Pointer.pdf`, the in-place reversal loop stops at `i < SIZE / 2`. What does this buggy version print if `i < 4` is used instead?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int a[4] = {1, 2, 3, 4};\n    int *pa = &a[0], *pb = &a[3];\n    for (int i = 0; i < 4; i++) {\n        int tmp = *pa; *pa = *pb; *pb = tmp;\n        pa++; pb--;\n    }\n    printf(\"%d %d %d %d\", a[0], a[1], a[2], a[3]);\n    return 0;\n}\n```",
+      "choices": [
+        "`4 3 2 1`",
+        "`4 2 3 1`",
+        "`2 1 4 3`",
+        "`1 2 3 4`"
+      ],
+      "answerIndex": 3,
+      "hint": "Trace all 4 swaps—each pair of elements gets swapped twice!",
+      "solution": "- `i=0`: swaps `a[0]` and `a[3]` -> `{4, 2, 3, 1}`.\n- `i=1`: swaps `a[1]` and `a[2]` -> `{4, 3, 2, 1}`.\n- `i=2`: `pa=&a[2], pb=&a[1]`, swaps `a[2]` and `a[1]` back -> `{4, 2, 3, 1}`.\n- `i=3`: `pa=&a[3], pb=&a[0]`, swaps `a[3]` and `a[0]` back -> `{1, 2, 3, 4}`.\nRunning `SIZE` iterations instead of `SIZE / 2` swaps every pair twice, leaving `1 2 3 4`.",
+      "formulaIds": [
+        "f-egco-ch09-07"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-12",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "26-CountWords.png",
+      "prompt": "Trace this Count Words pointer-walking loop (from `26-CountWords.png`) where `fgets` left a trailing `'\\n'`. What is printed?\n```c\n#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n    char sentence[40] = \"  c  FUN!\\n\";\n    char *p = sentence;\n    int words = 0, in_word = 0;\n    while (*p != '\\0' && *p != '\\n') {\n        if (isalpha((unsigned char)*p)) {\n            if (!in_word) {\n                words++;\n                in_word = 1;\n                *p = (char)toupper((unsigned char)*p);\n            } else {\n                *p = (char)tolower((unsigned char)*p);\n            }\n        } else if (*p == ' ') {\n            in_word = 0;\n        }\n        p++;\n    }\n    if (*p == '\\n') *p = '\\0';\n    printf(\"%d|%s\", words, sentence);\n    return 0;\n}\n```",
+      "choices": [
+        "`4|  C  Fun!`",
+        "`2|  C  Fun!`",
+        "`2|C Fun!`",
+        "`3|  C  Fun!`"
+      ],
+      "answerIndex": 1,
+      "hint": "Leading and multiple consecutive spaces do NOT increment `words`; only entering a letter while `in_word == 0` counts a word.",
+      "solution": "- Two leading `' '` keep `in_word = 0` (`sentence[0..1]` stay spaces).\n- `'c'`: `isalpha` true and `!in_word`, so `words = 1`, `in_word = 1`, becomes `'C'`.\n- Next two `' '` set `in_word = 0`.\n- `'F'`: `words = 2`, `in_word = 1`, stays `'F'`; `'U'`, `'N'` have `in_word == 1` so become `'u'`, `'n'`.\n- `'!'`: neither `isalpha` nor `' '`, left as `'!'`.\n- Loop stops at `'\\n'`, replaced with `'\\0'`. Output: `2|  C  Fun!`.",
+      "formulaIds": [
+        "f-egco-ch09-07",
+        "f-egco-ch08-07",
+        "f-egco-ch08-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-13",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "Which statement about dynamic memory allocation in `<stdlib.h>` (`malloc`, `calloc`, `free`) is TRUE?",
+      "choices": [
+        "`malloc(n * sizeof(int))` initializes all elements to `0`, whereas `calloc` leaves garbage values",
+        "`free(p)` automatically resets `p` to `NULL` and can safely free local stack arrays",
+        "`calloc(n, sizeof(int))` zero-initializes the allocated block, whereas `malloc(n * sizeof(int))` leaves contents uninitialized; both return `NULL` if allocation fails",
+        "`malloc(n)` automatically allocates `n * sizeof(int)` bytes when assigned to an `int *`"
+      ],
+      "answerIndex": 2,
+      "hint": "`malloc` takes a raw byte count and does not zero memory; `free` never modifies the caller's pointer variable.",
+      "solution": "`calloc(n, elem_size)` allocates `n * elem_size` bytes and sets every byte to `0`, while `malloc(bytes)` allocates raw uninitialized bytes. Both return `NULL` on failure. `free(p)` only releases heap blocks from `malloc`/`calloc`/`realloc` and does NOT automatically set `p = NULL`.",
+      "formulaIds": [
+        "f-egco-ch09-08"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-14",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "25-molloc.png",
+      "prompt": "Trace this dynamic heap allocation snippet (based on `calloc` and pointer arithmetic). What does it print?\n```c\n#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *p = (int *)calloc(4, sizeof(int));\n    if (p == NULL) return 1;\n    for (int i = 0; i < 4; i++) {\n        *(p + i) += i * 3;\n    }\n    int *q = p + 2;\n    *q = *(p + 1) + *(p + 3);\n    printf(\"%d %d %d %d\", p[0], p[1], p[2], p[3]);\n    free(p);\n    return 0;\n}\n```",
+      "choices": [
+        "`0 3 12 9`",
+        "`0 3 6 9`",
+        "`0 3 9 9`",
+        "`3 6 12 9`"
+      ],
+      "answerIndex": 0,
+      "hint": "`calloc` starts all 4 elements at `0`, then `q = p + 2` aliases `p[2]`.",
+      "solution": "1. `calloc(4, sizeof(int))` initializes `{0, 0, 0, 0}`.\n2. Loop adds `i * 3`, producing `{0, 3, 6, 9}`.\n3. `q = p + 2` points to `p[2]`; `*q = p[1] + p[3] = 3 + 9 = 12`, overwriting `p[2]` with `12`.\nOutput: `0 3 12 9` (and `free(p)` cleanly releases heap memory).",
+      "formulaIds": [
+        "f-egco-ch09-08",
+        "f-egco-ch09-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-01",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "A C program defines `int compute(int x, float y) { ... }` **below** `main()`. Which function prototype placed **above** `main()` is valid?",
+      "choices": [
+        "`int compute(int, float);`",
+        "`int compute(int, float)`",
+        "`compute(int x, float y);`",
+        "`int compute(x, y);`"
+      ],
+      "answerIndex": 0,
+      "hint": "A function prototype requires the return type, parameter types (names optional), and a trailing semicolon.",
+      "solution": "A C function prototype has the form `return_type name(param_type_1, param_type_2);`. Parameter names are optional in the prototype, but the return type (`int`), parameter types (`int, float`), and trailing semicolon (`;`) are all required.",
+      "formulaIds": [
+        "f-egco-ch10-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-02",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "What does the following C program print?\n```c\n#include <stdio.h>\nvoid increment(int m, float n) {\n    int i = 2;\n    m = m + i;\n    n = n + i;\n    printf(\"%d %.1f | \", m, n);\n}\nint main(void) {\n    int i = 5;\n    float x = 3.5f;\n    increment(i, x);\n    printf(\"%d %.1f\\n\", i, x);\n    return 0;\n}\n```",
+      "choices": [
+        "`7 5.5 | 7 5.5`",
+        "`7 5.5 | 2 3.5`",
+        "`5 3.5 | 7 5.5`",
+        "`7 5.5 | 5 3.5`"
+      ],
+      "answerIndex": 3,
+      "hint": "Check whether `increment` receives copies or pointers, and which variable `int i = 2;` refers to.",
+      "solution": "Inside `increment(int m, float n)`, `i = 2` is local to `increment` and does not affect `i` in `main()`. Adding `i` updates the local copies `m` (`5 + 2 = 7`) and `n` (`3.5 + 2 = 5.5`), printing `7 5.5 | `. Because C passes scalar arguments by value, `i` and `x` in `main()` remain `5` and `3.5`.",
+      "formulaIds": [
+        "f-egco-ch10-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-03",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "What does the following C program print?\n```c\n#include <stdio.h>\nvoid increment(int *m, float *n) {\n    int i = 2;\n    *m = *m + i;\n    *n = *n + i;\n}\nvoid square(int *m) {\n    *m = (*m) * (*m);\n}\nint main(void) {\n    int i = 3;\n    float x = 1.5f;\n    increment(&i, &x);\n    increment(&i, &x);\n    square(&i);\n    printf(\"%d %.1f\\n\", i, x);\n    return 0;\n}\n```",
+      "choices": [
+        "`9 1.5`",
+        "`25 3.5`",
+        "`49 5.5`",
+        "`49 3.5`"
+      ],
+      "answerIndex": 2,
+      "hint": "Trace `*m` and `*n` across BOTH calls to `increment(&i, &x)` before `square(&i)` runs.",
+      "solution": "Each call to `increment(&i, &x)` adds `2` directly to `i` and `x` via dereferenced pointers: after the 1st call, `i = 5, x = 3.5`; after the 2nd call, `i = 7, x = 5.5`. Then `square(&i)` sets `i = 7 * 7 = 49`. Output: `49 5.5`.",
+      "formulaIds": [
+        "f-egco-ch10-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-04",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "What is the exact output of this global vs. local scope program?\n```c\n#include <stdio.h>\nvoid assign(int, int);\nint a = 1, b = 1;\nint main(void) {\n    assign(a, b);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\nvoid assign(int x, int y) {\n    int a;\n    a = 5; b = 6;\n    x++;\n    printf(\"%d %d %d %d | \", a, b, x, y);\n}\n```",
+      "choices": [
+        "`5 6 2 1 | 5 6`",
+        "`5 1 2 1 | 1 1`",
+        "`5 6 2 1 | 2 6`",
+        "`5 6 2 1 | 1 6`"
+      ],
+      "answerIndex": 3,
+      "hint": "Inside `assign`, `int a;` declares a new local `a`, whereas `b` has no local declaration.",
+      "solution": "Inside `assign`, `int a;` shadows global `a`, so `a = 5` writes only to local `a` (global `a` stays `1`). There is no local `b`, so `b = 6` updates **global `b`** to `6`. Parameter `x` is a copy of `a` (`1`), so `x++` makes `x = 2` and `y = 1`. Thus `assign` prints `5 6 2 1 | `, and `main()` prints `1 6`.",
+      "formulaIds": [
+        "f-egco-ch10-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-05",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "What does the following C program print?\n```c\n#include <stdio.h>\nint step(int n) {\n    static int s = 1;\n    int k = 1;\n    s += n;\n    k += n;\n    return s + k;\n}\nint main(void) {\n    int r1 = step(2);\n    int r2 = step(2);\n    int r3 = step(3);\n    printf(\"%d %d %d\\n\", r1, r2, r3);\n    return 0;\n}\n```",
+      "choices": [
+        "`6 6 8`",
+        "`6 8 11`",
+        "`6 8 12`",
+        "`5 7 11`"
+      ],
+      "answerIndex": 2,
+      "hint": "`static int s = 1;` keeps its value across calls, while `int k = 1;` resets every call.",
+      "solution": "1. `step(2)`: `s` goes `1 -> 3`, `k` is `1 -> 3`, returns `3 + 3 = 6`.\n2. `step(2)`: `s` persists (`3 -> 5`), `k` resets (`1 -> 3`), returns `5 + 3 = 8`.\n3. `step(3)`: `s` persists (`5 -> 8`), `k` resets (`1 -> 4`), returns `8 + 4 = 12`.\nOutput: `6 8 12`.",
+      "formulaIds": [
+        "f-egco-ch10-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-06",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "What does the following array-passing program output?\n```c\n#include <stdio.h>\nint tweak(int num[], int n) {\n    int sum = 0;\n    for (int i = 0; i < n; i++) {\n        if (num[i] % 2 == 0) num[i] += 5;\n        sum += num[i];\n    }\n    return sum;\n}\nint main(void) {\n    int arr[4] = {3, 4, 7, 2};\n    int s = tweak(arr, 4);\n    printf(\"%d %d %d\\n\", arr[1], arr[3], s);\n    return 0;\n}\n```",
+      "choices": [
+        "`4 2 16`",
+        "`9 7 16`",
+        "`9 7 26`",
+        "`4 2 26`"
+      ],
+      "answerIndex": 2,
+      "hint": "Arrays pass by base address, and `sum += num[i]` executes AFTER `num[i] += 5`.",
+      "solution": "Passing `arr` passes its base address, so edits to `num[i]` mutate `arr` in `main()`. Even elements `arr[1] = 4` and `arr[3] = 2` become `9` and `7`, turning `arr` into `{3, 9, 7, 7}`. `sum` accumulates `3 + 9 + 7 + 7 = 26`. Output: `9 7 26`.",
+      "formulaIds": [
+        "f-egco-ch10-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-07",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "27-Triangle.png",
+      "prompt": "In `27-Triangle.png`, `printNumTriangle(n)` prints rows `1`, `12`, ..., `12...n` and returns the sum of all numbers printed, while `showResults(int a, int b, int s1, int s2)` displays `A/B`. For `a = 3, b = 2`, what does this code print?\n```c\nint printNumTriangle(int n) {\n    int sum = 0;\n    for (int i = 1; i <= n; i++)\n        for (int j = 1; j <= i; j++)\n            sum += j;\n    return sum;\n}\n/* Inside main: a = 3, b = 2 */\nprintf(\"%d %.2f %d\\n\", printNumTriangle(a) + printNumTriangle(b), (float)a / b, a / b);\n```",
+      "choices": [
+        "`14 1.50 1`",
+        "`14 1.00 1`",
+        "`10 1.50 1`",
+        "`14 1.50 2`"
+      ],
+      "answerIndex": 0,
+      "hint": "Sum `1 + (1+2) + (1+2+3)` for `a = 3` and `1 + (1+2)` for `b = 2`, then distinguish `(float)a / b` from integer `a / b`.",
+      "solution": "`printNumTriangle(3)` sums `1 + (1+2) + (1+2+3) = 10`, and `printNumTriangle(2)` sums `1 + (1+2) = 4`, so `10 + 4 = 14`. `(float)a / b` performs floating-point division giving `1.50`, whereas `a / b` performs integer division truncating `3 / 2` to `1`. Output: `14 1.50 1`.",
+      "formulaIds": [
+        "f-egco-ch10-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-08",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "28-BMI.png",
+      "prompt": "In `28-BMI.png`, `float calBmi(float w, float h)` receives weight `w` in **kg** and height `h` in **cm**, and computes $\\text{BMI} = \\text{weight(kg)} / \\text{height(m)}^2$. Which implementation correctly returns `19.53` for Person 3 (`w = 50`, `h = 160`)?",
+      "choices": [
+        "`return w / (h * h);`",
+        "`float m = h / 100.0f; return w / (m * m);`",
+        "`return (w / h) * 100.0f;`",
+        "`float m = h / 100.0f; return w / m * m;`"
+      ],
+      "answerIndex": 1,
+      "hint": "Convert `h` from centimeters to meters first, and parenthesize `m * m` in the denominator.",
+      "solution": "160 cm equals $160 / 100.0 = 1.60\\text{ m}$, so $\\text{BMI} = 50 / (1.60 \\times 1.60) = 50 / 2.56 = 19.53125 \\approx 19.53$. Option A omits the cm-to-m conversion, Option C multiplies by 100 once instead of squaring `h/100`, and Option D evaluates `(w / m) * m = w` because `/` and `*` associate left-to-right.",
+      "formulaIds": [
+        "f-egco-ch10-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-09",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "What value does `f(6, 4)` return in the following recursive C function?\n```c\nint f(int m, int n) {\n    if (n <= 1) return m;\n    return m + f(m - 1, n - 1);\n}\n```",
+      "choices": [
+        "`15`",
+        "`18`",
+        "`21`",
+        "`24`"
+      ],
+      "answerIndex": 1,
+      "hint": "Expand each suspended call frame until `n <= 1`.",
+      "solution": "Trace the recursive chain:\n- `f(6, 4)` = `6 + f(5, 3)`\n- `f(5, 3)` = `5 + f(4, 2)`\n- `f(4, 2)` = `4 + f(3, 1)`\n- `f(3, 1)` hits the base case `n <= 1` and returns `3`.\nUnwinding back up: `4 + 3 = 7`, `5 + 7 = 12`, `6 + 12 = 18`.",
+      "formulaIds": [
+        "f-egco-ch10-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-10",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "29-Gossip.png",
+      "prompt": "In `29-Gossip.png`, `gossip(0) = 1` and every round each person who knows the secret tells 3 new friends (`return 3 * gossip(round - 1);`). What does `gossip(5)` return, and in which round do at least 66 million **new** people hear it in that single round?",
+      "choices": [
+        "`gossip(5) = 81`, Round `16`",
+        "`gossip(5) = 243`, Round `16`",
+        "`gossip(5) = 243`, Round `17`",
+        "`gossip(5) = 729`, Round `18`"
+      ],
+      "answerIndex": 2,
+      "hint": "`gossip(r)` computes $3^r$. Check $3^{16}$ vs. $3^{17}$ against $66{,}000{,}000$.",
+      "solution": "By recursion, `gossip(r)` equals $3^r$: `gossip(0)=1`, `gossip(1)=3`, `gossip(2)=9`, ..., `gossip(5) = 3^5 = 243`. For Thailand's population of 66 million: $3^{16} = 43{,}046{,}721 < 66{,}000{,}000$, while $3^{17} = 129{,}140{,}163 \\ge 66{,}000{,}000$. So Round `17` is the first round reaching 66 million new listeners.",
+      "formulaIds": [
+        "f-egco-ch10-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-01",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "prompt": "Which snippet correctly declares a file pointer, opens `\"scores.txt\"` for reading, and checks whether opening failed?",
+      "choices": [
+        "`FILE *fp = fopen(\"scores.txt\", \"r\"); if (fp == NULL) return 1;`",
+        "`file *fp = fopen(\"scores.txt\", \"r\"); if (fp == EOF) return 1;`",
+        "`FILE fp = fopen(\"scores.txt\", \"r\"); if (fp == NULL) return 1;`",
+        "`FILE *fp = fopen(\"scores.txt\", \"w\"); if (fp == NULL) return 1;`"
+      ],
+      "answerIndex": 0,
+      "hint": "`FILE` is uppercase, `fopen` returns a `FILE *`, and failure returns `NULL` (not `EOF`).",
+      "solution": "`FILE` in `<stdio.h>` must be uppercase, `fp` must be a pointer (`FILE *fp`), `\"r\"` opens for reading, and `fopen` returns `NULL` (not `EOF`) if the file cannot be opened.",
+      "formulaIds": [
+        "f-egco-ch11-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-02",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "prompt": "Suppose `\"log.txt\"` already exists and contains `\"Hello\"`. What happens if you call `fopen(\"log.txt\", \"w\")` versus `fopen(\"log.txt\", \"a\")` versus `fopen(\"nonexistent.txt\", \"r+\")`?",
+      "choices": [
+        "`\"w\"` appends after `\"Hello\"`; `\"a\"` erases `\"Hello\"`; `\"r+\"` creates `nonexistent.txt`",
+        "`\"w\"` overwrites/truncates `\"Hello\"`; `\"a\"` writes after `\"Hello\"`; `\"r+\"` creates `nonexistent.txt`",
+        "`\"w\"` fails with `NULL`; `\"a\"` overwrites `\"Hello\"`; `\"r+\"` returns `NULL`",
+        "`\"w\"` overwrites/truncates `\"Hello\"`; `\"a\"` writes after `\"Hello\"`; `\"r+\"` returns `NULL`"
+      ],
+      "answerIndex": 3,
+      "hint": "Look closely at whether each mode creates a missing file or preserves existing contents.",
+      "solution": "`\"w\"` truncates an existing file to zero length (overwriting `\"Hello\"`), `\"a\"` preserves `\"Hello\"` and positions writes at the end of the file, and `\"r+\"` requires the file to already exist—otherwise `fopen` returns `NULL`.",
+      "formulaIds": [
+        "f-egco-ch11-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-03",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "prompt": "Assuming all `fopen` calls succeed, what are the final contents of `\"out.txt\"` after this code runs?\n```c\nFILE *fp = fopen(\"out.txt\", \"w\");\nfprintf(fp, \"AB\");\nfclose(fp);\n\nfp = fopen(\"out.txt\", \"a\");\nfputs(\"CD\", fp);\nfclose(fp);\n\nfp = fopen(\"out.txt\", \"w\");\nfputc('E', fp);\nfclose(fp);\n```",
+      "choices": [
+        "`\"ABCDE\"`",
+        "`\"CDE\"`",
+        "`\"E\"`",
+        "`\"EBCD\"`"
+      ],
+      "answerIndex": 2,
+      "hint": "Trace the effect of the third `fopen(\"out.txt\", \"w\")`.",
+      "solution": "The 1st open (`\"w\"`) writes `\"AB\"`. The 2nd open (`\"a\"`) appends `\"CD\"`, making `\"ABCD\"`. However, the 3rd open uses `\"w\"` again, which **truncates/erases** `\"ABCD\"` before writing `'E'`. Final file contents: `\"E\"`.",
+      "formulaIds": [
+        "f-egco-ch11-01",
+        "f-egco-ch11-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-04",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "prompt": "In `11-File.pdf` (Slide 25), the `fgetc` loop declares `int i;` rather than `char i;` before checking `if (i == EOF) break;`. Why is `int` required?",
+      "choices": [
+        "Because `fgetc` reads 4-byte integers instead of characters",
+        "Because `fgetc` returns the byte's ASCII hex code as an integer array",
+        "Because `putchar(i)` only accepts `int` and refuses `char` arguments",
+        "Because `EOF` is a negative `int` value outside `unsigned char` range and could collide with a valid byte `0xFF` in signed `char`"
+      ],
+      "answerIndex": 3,
+      "hint": "`fgetc` returns all 256 possible byte values (`0..255`) PLUS a distinct sentinel `EOF` (typically `-1`).",
+      "solution": "`fgetc(fp)` returns an `unsigned char` cast to `int` (`0..255`), or `EOF` (usually `-1`). A `char` only has 256 distinct values: if `char` is unsigned, `i == EOF` can never be true; if `char` is signed, byte `0xFF` becomes `-1` and prematurely triggers `EOF`.",
+      "formulaIds": [
+        "f-egco-ch11-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-05",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "prompt": "If `\"data.txt\"` contains the exact characters `C10\\nOK`, what does the following code print?\n```c\nFILE *fp = fopen(\"data.txt\", \"r\");\nint ch, count = 0;\nwhile ((ch = fgetc(fp)) != EOF) {\n    if (ch >= 'A' && ch <= 'Z') count++;\n}\nfclose(fp);\nprintf(\"%d\\n\", count);\n```",
+      "choices": [
+        "`2`",
+        "`3`",
+        "`5`",
+        "`6`"
+      ],
+      "answerIndex": 1,
+      "hint": "`fgetc` reads one byte at a time, including digits and `'\\n'`, and only `'A'..'Z'` increment `count`.",
+      "solution": "`fgetc` reads `'C'`, `'1'`, `'0'`, `'\\n'`, `'O'`, `'K'`, then `EOF`. Only `'C'`, `'O'`, and `'K'` satisfy `ch >= 'A' && ch <= 'Z'`, so `count` becomes `3`.",
+      "formulaIds": [
+        "f-egco-ch11-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-06",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "prompt": "Suppose `\"msg.txt\"` contains two lines:\n`Programming`\n`Hi`\nWhat do `b1` and `b2` hold after executing these two `fgets` calls?\n```c\nchar b1[16], b2[16];\nfgets(b1, 6, fp);\nfgets(b2, 16, fp);\n```",
+      "choices": [
+        "`b1` = `\"Progra\"`, `b2` = `\"Hi\\n\"`",
+        "`b1` = `\"Progr\"`, `b2` = `\"Hi\\n\"`",
+        "`b1` = `\"Progr\"`, `b2` = `\"amming\\n\"`",
+        "`b1` = `\"Programming\\n\"`, `b2` = `\"Hi\\n\"`"
+      ],
+      "answerIndex": 2,
+      "hint": "`fgets(b1, 6, fp)` reads at most `6 - 1 = 5` characters, leaving the rest of line 1 unread in the stream.",
+      "solution": "`fgets(str, num, fp)` reads at most `num - 1` characters, stopping earlier only if `'\\n'` or `EOF` is reached. So `fgets(b1, 6, fp)` reads 5 characters (`\"Progr\"` + `'\\0'`) and leaves the file pointer before `'a'`. The next `fgets(b2, 16, fp)` continues from `'a'` through `'\\n'`, storing `\"amming\\n\"`.",
+      "formulaIds": [
+        "f-egco-ch11-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-07",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "prompt": "Given a file containing `10 20 \\n`, why does this loop print `10 20 20` instead of `10 20`?\n```c\nwhile (!feof(fp)) {\n    fscanf(fp, \"%d\", &num);\n    printf(\"%d \", num);\n}\n```",
+      "choices": [
+        "`feof(fp)` returns `1` before the first read, forcing an extra iteration",
+        "`feof(fp)` resets the file cursor back one token on trailing newlines",
+        "`fscanf` reads spaces as `20` unless `\"%d \"` is used",
+        "`feof(fp)` only becomes true AFTER a read attempts to read past EOF, so after reading `20` the loop runs once more, `fscanf` fails without changing `num`, and `20` prints again"
+      ],
+      "answerIndex": 3,
+      "hint": "Recall when C sets the stream's end-of-file indicator: before reading the last token, or after trying to read past it?",
+      "solution": "After reading `20`, trailing whitespace remains before EOF, so `feof(fp)` is still `0`. Entering the loop again, `fscanf` skips the whitespace, hits EOF, fails to assign `num` (leaving `num == 20`), and sets the EOF flag—then `printf` outputs `20` a second time. Using a priming read (`fscanf` before `while (!feof(fp))` and at the end of the body, or `while (fscanf(fp, \"%d\", &num) == 1)`) avoids this.",
+      "formulaIds": [
+        "f-egco-ch11-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-08",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "prompt": "What does the following `fputs`/`fprintf`/`fscanf` sequence print?\n```c\nFILE *fp = fopen(\"pair.txt\", \"w\");\nfputs(\"Hi\", fp);\nfputs(\"There\", fp);\nfprintf(fp, \" %d\\n\", 42);\nfclose(fp);\n\nfp = fopen(\"pair.txt\", \"r\");\nchar s[32];\nint n = 0;\nfscanf(fp, \"%s %d\", s, &n);\nfclose(fp);\nprintf(\"%s %d\\n\", s, n);\n```",
+      "choices": [
+        "`Hi 0`",
+        "`Hi 42`",
+        "`HiThere 42`",
+        "`HiThere\\n 42`"
+      ],
+      "answerIndex": 2,
+      "hint": "Does `fputs()` insert a newline or space between two consecutive calls?",
+      "solution": "Unlike `puts()`, `fputs()` writes the string verbatim without appending `'\\n'` or spaces. Thus `pair.txt` contains `\"HiThere 42\\n\"`. Then `fscanf(fp, \"%s %d\", s, &n)` reads `\"HiThere\"` into `s` and `42` into `n`, printing `HiThere 42`.",
+      "formulaIds": [
+        "f-egco-ch11-04",
+        "f-egco-ch11-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-09",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "prompt": "A program writes data to `\"temp.txt\"` via `FILE *fp`, then wants to reopen it for reading (`\"r\"`) or replace `\"final.txt\"` using `rename(\"temp.txt\", \"final.txt\")`. What step MUST happen first?",
+      "choices": [
+        "Call `fclose(fp)` to flush buffered writes and close the stream",
+        "Call `feof(fp)` to clear the write stream",
+        "Call `remove(\"temp.txt\")` before calling `rename`",
+        "Reassign `fp = NULL;` without closing the stream"
+      ],
+      "answerIndex": 0,
+      "hint": "Buffered data may still sit in memory until the stream is closed.",
+      "solution": "`fclose(fp)` flushes buffered output to disk and releases the file handle. Trying to reopen the file in a new mode or `rename`/`remove` an open file before calling `fclose(fp)` risks lost buffered output or OS file-lock failure.",
+      "formulaIds": [
+        "f-egco-ch11-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-10",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "31-SecretDecoder.png",
+      "prompt": "In `31-SecretDecoder.png`, letters in `secret.txt` are read with `fgetc` and decoded backward by `key` while non-letters stay unchanged:\n```c\nif (ch >= 'a' && ch <= 'z')\n    out = 'a' + (ch - 'a' - key + 26) % 26;\nelse if (ch >= 'A' && ch <= 'Z')\n    out = 'A' + (ch - 'A' - key + 26) % 26;\nelse\n    out = ch;\n```\nIf `secret.txt` starts with `\"Hnlua R, 7!\"` and `key = 7`, what is written to `plain.txt`?",
+      "choices": [
+        "`\"Agent K, 7!\"`",
+        "`\"Agent K, 0!\"`",
+        "`\"Bhotu S, 7!\"`",
+        "`\"Agent J, 7!\"`"
+      ],
+      "answerIndex": 0,
+      "hint": "Shift each letter back 7 positions with wrap-around (`'a'` - 7 wraps to `'t'`), and leave digits/punctuation untouched.",
+      "solution": "Decode with `key = 7`:\n- `'H'` (7) -> `(7 - 7 + 26) % 26 = 0` -> `'A'`\n- `'n'` (13) -> `13 - 7 = 6` -> `'g'`\n- `'l'` (11) -> `11 - 7 = 4` -> `'e'`\n- `'u'` (20) -> `20 - 7 = 13` -> `'n'`\n- `'a'` (0) -> `(0 - 7 + 26) % 26 = 19` -> `'t'`\n- `'R'` (17) -> `17 - 7 = 10` -> `'K'`\nSpaces, `,`, `'7'`, and `!` are non-letters so they remain unchanged: `\"Agent K, 7!\"`.",
+      "formulaIds": [
+        "f-egco-ch11-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-01",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "How does a `union` differ from a `struct` when both declare `int number; float price;`?",
+      "choices": [
+        "A `struct` can only hold fields of the same data type, while a `union` holds mixed types",
+        "A `union` does not require a semicolon `;` after its closing brace",
+        "A `union` requires `.` to access members, whereas a `struct` requires `->`",
+        "In a `struct`, each member has its own storage; in a `union`, all members share the same storage so writing one member overwrites the other"
+      ],
+      "answerIndex": 3,
+      "hint": "Recall Slide 4-5 & 13-14 of `12-Structure.pdf`: `var1` vs. `var2` memory boxes and `book.number` vs. `book.price`.",
+      "solution": "Both `struct` and `union` can group different types and use `.` (or `->` via pointers) with a required `;` after `}`. The key difference is storage: `struct` gives each member independent memory, while `union` overlays all members in the same memory location.",
+      "formulaIds": [
+        "f-egco-ch12-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-02",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "What does the following C program print?\n```c\n#include <stdio.h>\nunion Pair {\n    int a;\n    int b;\n};\nint main(void) {\n    union Pair u;\n    u.a = 10;\n    u.b = 42;\n    printf(\"%d %d\\n\", u.a, u.b);\n    return 0;\n}\n```",
+      "choices": [
+        "`10 42`",
+        "`42 42`",
+        "`10 10`",
+        "Compile error because `a` and `b` have the same type inside a `union`"
+      ],
+      "answerIndex": 1,
+      "hint": "All members of a `union` occupy the exact same memory address.",
+      "solution": "In `union Pair`, `u.a` and `u.b` share the exact same `int` storage bytes. Assigning `u.b = 42` overwrites the `10` stored via `u.a`, so reading both prints `42 42`.",
+      "formulaIds": [
+        "f-egco-ch12-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-03",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "Given `typedef struct { char name[30]; float score; } Student;` and `Student st1, st2;`, which statement causes a **compile error** in C?",
+      "choices": [
+        "`st1 = st2;`",
+        "`if (st2 > st1) printf(\"Higher\");`",
+        "`if (st1.score >= 80) st1.score = 80;`",
+        "`Student arr[40];`"
+      ],
+      "answerIndex": 1,
+      "hint": "Check Slide 15 of `12-Structure.pdf` (`Operations on Structure/Union`).",
+      "solution": "C allows whole-struct assignment (`st1 = st2;`), array declarations (`Student arr[40];`), and member comparisons (`st1.score >= 80`). Relational/equality operators (`>`, `<`, `==`) cannot be applied directly to whole `struct` variables.",
+      "formulaIds": [
+        "f-egco-ch12-01",
+        "f-egco-ch12-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-04",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "What does this nested-structure program print?\n```c\n#include <stdio.h>\nstruct Time { int hour, min, sec; };\nstruct SMS  { char sender[20]; char msg[50]; struct Time t; };\nint main(void) {\n    struct SMS s = {\"Pisut\", \"Hi\", {9, 30, 5}};\n    s.t.min += 15;\n    s.sender[0] = 'B';\n    printf(\"%s %d:%d\\n\", s.sender, s.t.hour, s.t.min);\n    return 0;\n}\n```",
+      "choices": [
+        "`Pisut 9:45`",
+        "`Bisut 9:30`",
+        "`B 9:45`",
+        "`Bisut 9:45`"
+      ],
+      "answerIndex": 3,
+      "hint": "`s.sender[0]` changes only the first character of `\"Pisut\"`, and `s.t.min` accesses `min` inside nested `t`.",
+      "solution": "`s` initializes `sender` to `\"Pisut\"` and `t` to `{9, 30, 5}`. `s.t.min += 15` updates `t.min` from `30` to `45`, and `s.sender[0] = 'B'` changes `'P'` to `'B'`, yielding `\"Bisut\"`. Output: `Bisut 9:45`.",
+      "formulaIds": [
+        "f-egco-ch12-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-05",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "From the pointer-to-struct exercise on Slide 27 of `12-Structure.pdf`, what does this code print?\n```c\ntypedef struct { int x, y; } point;\nint main(void) {\n    point pointA = {1, 4};\n    point *pa = &pointA;\n    int a, b;\n    pa->y = 10;\n    a = pointA.y * 3;\n    b = pa->x - pa->y;\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n```",
+      "choices": [
+        "`12 -3`",
+        "`30 -3`",
+        "`30 -9`",
+        "`10 -9`"
+      ],
+      "answerIndex": 2,
+      "hint": "`pa->y = 10;` modifies `pointA.y` directly through the pointer `pa`.",
+      "solution": "`pa` points to `pointA` (`x = 1, y = 4`). Setting `pa->y = 10` overwrites `pointA.y` to `10`. Then `a = pointA.y * 3 = 10 * 3 = 30`, and `b = pa->x - pa->y = 1 - 10 = -9`. Output: `30 -9`.",
+      "formulaIds": [
+        "f-egco-ch12-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-06",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "What does this struct-array pointer arithmetic program output?\n```c\ntypedef struct { char name[10]; int a; } point;\nint main(void) {\n    point A[3] = {{\"aa\", 1}, {\"bb\", 2}, {\"cc\", 3}};\n    point *pa = &A[1];\n    printf(\"%s \", (*pa).name);\n    printf(\"%d \", (pa + 1)->a);\n    printf(\"%d\\n\", (--pa)->a);\n    return 0;\n}\n```",
+      "choices": [
+        "`bb 3 1`",
+        "`bb 2 1`",
+        "`aa 3 1`",
+        "`bb 3 2`"
+      ],
+      "answerIndex": 0,
+      "hint": "`(pa + 1)` temporarily looks ahead without changing `pa`, whereas `--pa` moves `pa` back one element.",
+      "solution": "`pa` begins pointing to `A[1]`: `(*pa).name` prints `bb`. Next, `(pa + 1)->a` accesses `A[2].a` (`3`) without modifying `pa`. Finally, `(--pa)->a` decrements `pa` to `&A[0]` and reads `A[0].a` (`1`). Output: `bb 3 1`.",
+      "formulaIds": [
+        "f-egco-ch12-03",
+        "f-egco-ch12-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-07",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "Given `Student *ptr = &st1;`, why does `*ptr.score = 95.0f;` fail to compile while `(*ptr).score = 95.0f;` and `ptr->score = 95.0f;` both work?",
+      "choices": [
+        "Because `.` has higher precedence than `*`, so `*ptr.score` parses as `*(ptr.score)` on a pointer",
+        "Because `*ptr` can only be used inside `scanf`, not on the left of `=`",
+        "Because `->` is required for `float` members while `.` works only for `int`",
+        "Because `*` has higher precedence than `.`, dereferencing `ptr` twice"
+      ],
+      "answerIndex": 0,
+      "hint": "Compare the operator precedence of member selection `.` versus pointer dereference `*`.",
+      "solution": "The postfix member operator `.` has higher precedence than the unary dereference operator `*`. Without parentheses, `*ptr.score` is grouped as `*(ptr.score)`, which is illegal because `ptr` is a pointer (`Student *`), not a `Student` struct. Parenthesizing `(*ptr).score` or using `ptr->score` dereferences first.",
+      "formulaIds": [
+        "f-egco-ch12-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-08",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "What does the following C program print?\n```c\n#include <stdio.h>\ntypedef struct { int r, c; } Complex;\nvoid bumpVal(Complex x)   { x.r += 5; x.c += 5; }\nvoid bumpPtr(Complex *px) { (*px).r += 3; px->c += 7; }\nint main(void) {\n    Complex z = {2, 4};\n    bumpVal(z);\n    bumpPtr(&z);\n    printf(\"%d %d\\n\", z.r, z.c);\n    return 0;\n}\n```",
+      "choices": [
+        "`10 16`",
+        "`5 11`",
+        "`7 9`",
+        "`2 4`"
+      ],
+      "answerIndex": 1,
+      "hint": "`bumpVal(z)` receives a struct copy, whereas `bumpPtr(&z)` receives the address of `z`.",
+      "solution": "Structs are passed by value by default, so `bumpVal(z)` modifies only its local copy `x`, leaving `z` at `{2, 4}`. `bumpPtr(&z)` receives `&z`, adding `3` to `z.r` (`2 + 3 = 5`) via `(*px).r` and `7` to `z.c` (`4 + 7 = 11`) via `px->c`. Output: `5 11`.",
+      "formulaIds": [
+        "f-egco-ch12-04",
+        "f-egco-ch12-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-09",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "30-SquadMVP.png",
+      "prompt": "In `30-SquadMVP.png`, `points(Score s)` computes $2 \\times \\text{kills} + \\text{assists} - \\text{deaths}$, `sortPlayers(p, 3)` sorts highest points first, and the bar prints one `#` per 5 points (`pts / 5`). Given:\n- `Rex`: `12` kills, `4` assists, `3` deaths\n- `Tony`: `25` kills, `3` assists, `10` deaths\n- `Mina`: `9` kills, `15` assists, `1` death\nAfter `sortPlayers(p, 3)`, what are `p[1].name`, `points(p[1].stats)`, and how many `#` symbols appear on `p[1]`'s bar?",
+      "choices": [
+        "`Tony`, `43` pts, `8` `#`s",
+        "`Mina`, `32` pts, `6` `#`s",
+        "`Mina`, `32` pts, `7` `#`s",
+        "`Rex`, `25` pts, `5` `#`s"
+      ],
+      "answerIndex": 1,
+      "hint": "Remember 0-based indexing: `p[0]` is rank 1, `p[1]` is rank 2, and integer division `pts / 5` truncates.",
+      "solution": "Compute each player's points:\n- Tony: $2(25) + 3 - 10 = 43$ ($43/5 = 8$ `#`s) -> `p[0]`\n- Mina: $2(9) + 15 - 1 = 32$ ($32/5 = 6$ `#`s) -> `p[1]`\n- Rex: $2(12) + 4 - 3 = 25$ ($25/5 = 5$ `#`s) -> `p[2]`\nThus `p[1]` is `Mina` with `32` pts and `6` `#`s.",
+      "formulaIds": [
+        "f-egco-ch12-02",
+        "f-egco-ch12-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-10",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "conceptual",
+      "sourceFile": "30-SquadMVP.png",
+      "prompt": "In `30-SquadMVP.png` (`Player` contains `char name[30];` and nested `Score stats;`), the challenge asks: *\"Why can the sort swap two players with just 3 assignments?\"* (`Player tmp = p[i]; p[i] = p[j]; p[j] = tmp;`). Why does this work without calling `strcpy`?",
+      "choices": [
+        "Because C's `=` assignment on structs automatically copies every member, including fixed-size arrays like `char name[30]` and nested structs",
+        "Because `Player` stores `name` as a pointer instead of an array",
+        "Because `typedef` automatically converts all struct arrays into dynamic `malloc` buffers",
+        "Because `p[i] = p[j]` only swaps the pointer addresses inside the array `p`"
+      ],
+      "answerIndex": 0,
+      "hint": "Standalone arrays cannot be assigned with `=`, but what happens when an array is a member inside a `struct`?",
+      "solution": "Although standalone C arrays cannot be assigned directly with `=`, a `struct` is a single value aggregate: `tmp = p[i]` copies all bytes/members of `Player`, including the entire `char name[30]` array and the nested `Score stats` struct, in one assignment.",
+      "formulaIds": [
+        "f-egco-ch12-02",
+        "f-egco-ch12-05"
+      ]
+    }
+  ]
+}

@@ -68,6 +68,279 @@
           "url": "./physic/SCPY130%20EP9-part2.pdf"
         }
       ]
+    },
+    {
+      "id": "EGCO",
+      "name": "Computer Programming (C) — Final",
+      "code": "EGCO",
+      "description": "Mahidol University Computer Programming in C Final Exam Scope — Chapters 08–12 (Strings, Pointers, Functions, File I/O & Structures) + Exercises 22–31",
+      "counts": {
+        "topics": 5,
+        "questions": 58,
+        "formulas": 30,
+        "flashcards": 36,
+        "graphNodes": 57
+      },
+      "files": [
+        {
+          "name": "01-Introduction to Programming.pdf",
+          "size": 1656946,
+          "ext": ".pdf",
+          "url": "./EGCO/01-Introduction%20to%20Programming.pdf"
+        },
+        {
+          "name": "02-Basic C Programming.pdf",
+          "size": 415838,
+          "ext": ".pdf",
+          "url": "./EGCO/02-Basic%20C%20Programming.pdf"
+        },
+        {
+          "name": "03-Basic C Operators.pdf",
+          "size": 431362,
+          "ext": ".pdf",
+          "url": "./EGCO/03-Basic%20C%20Operators.pdf"
+        },
+        {
+          "name": "04-Conditional Statements.pdf",
+          "size": 302059,
+          "ext": ".pdf",
+          "url": "./EGCO/04-Conditional%20Statements.pdf"
+        },
+        {
+          "name": "05-Loop Statements.pdf",
+          "size": 309054,
+          "ext": ".pdf",
+          "url": "./EGCO/05-Loop%20Statements.pdf"
+        },
+        {
+          "name": "06-Array.pdf",
+          "size": 275089,
+          "ext": ".pdf",
+          "url": "./EGCO/06-Array.pdf"
+        },
+        {
+          "name": "07-Multi-Dimensional Array.pdf",
+          "size": 237670,
+          "ext": ".pdf",
+          "url": "./EGCO/07-Multi-Dimensional%20Array.pdf"
+        },
+        {
+          "name": "08-String.pdf",
+          "size": 285757,
+          "ext": ".pdf",
+          "url": "./EGCO/08-String.pdf"
+        },
+        {
+          "name": "09-Pointer.pdf",
+          "size": 491859,
+          "ext": ".pdf",
+          "url": "./EGCO/09-Pointer.pdf"
+        },
+        {
+          "name": "10-Function.pdf",
+          "size": 952187,
+          "ext": ".pdf",
+          "url": "./EGCO/10-Function.pdf"
+        },
+        {
+          "name": "11-File.pdf",
+          "size": 1121859,
+          "ext": ".pdf",
+          "url": "./EGCO/11-File.pdf"
+        },
+        {
+          "name": "12-Structure.pdf",
+          "size": 650910,
+          "ext": ".pdf",
+          "url": "./EGCO/12-Structure.pdf"
+        },
+        {
+          "name": "22-Palindrome.png",
+          "size": 145321,
+          "ext": ".png",
+          "url": "./EGCO/22-Palindrome.png"
+        },
+        {
+          "name": "24-Dragon.png",
+          "size": 416793,
+          "ext": ".png",
+          "url": "./EGCO/24-Dragon.png"
+        },
+        {
+          "name": "24-String.png",
+          "size": 137272,
+          "ext": ".png",
+          "url": "./EGCO/24-String.png"
+        },
+        {
+          "name": "25-molloc.png",
+          "size": 183052,
+          "ext": ".png",
+          "url": "./EGCO/25-molloc.png"
+        },
+        {
+          "name": "26-CountWords.png",
+          "size": 170344,
+          "ext": ".png",
+          "url": "./EGCO/26-CountWords.png"
+        },
+        {
+          "name": "27-Triangle.png",
+          "size": 119369,
+          "ext": ".png",
+          "url": "./EGCO/27-Triangle.png"
+        },
+        {
+          "name": "28-BMI.png",
+          "size": 204716,
+          "ext": ".png",
+          "url": "./EGCO/28-BMI.png"
+        },
+        {
+          "name": "29-Gossip.png",
+          "size": 193086,
+          "ext": ".png",
+          "url": "./EGCO/29-Gossip.png"
+        },
+        {
+          "name": "30-SquadMVP.png",
+          "size": 277801,
+          "ext": ".png",
+          "url": "./EGCO/30-SquadMVP.png"
+        },
+        {
+          "name": "31-SecretDecoder.png",
+          "size": 178239,
+          "ext": ".png",
+          "url": "./EGCO/31-SecretDecoder.png"
+        },
+        {
+          "name": "Ass01.png",
+          "size": 52976,
+          "ext": ".png",
+          "url": "./EGCO/Ass01.png"
+        },
+        {
+          "name": "Ass02.png",
+          "size": 67873,
+          "ext": ".png",
+          "url": "./EGCO/Ass02.png"
+        },
+        {
+          "name": "Ass03.png",
+          "size": 40727,
+          "ext": ".png",
+          "url": "./EGCO/Ass03.png"
+        },
+        {
+          "name": "Ass04.png",
+          "size": 40413,
+          "ext": ".png",
+          "url": "./EGCO/Ass04.png"
+        },
+        {
+          "name": "Ass05.png",
+          "size": 88467,
+          "ext": ".png",
+          "url": "./EGCO/Ass05.png"
+        },
+        {
+          "name": "Ass06.png",
+          "size": 27224,
+          "ext": ".png",
+          "url": "./EGCO/Ass06.png"
+        },
+        {
+          "name": "Ass07-Average.png",
+          "size": 49112,
+          "ext": ".png",
+          "url": "./EGCO/Ass07-Average.png"
+        },
+        {
+          "name": "Ass08-Temp.png",
+          "size": 78328,
+          "ext": ".png",
+          "url": "./EGCO/Ass08-Temp.png"
+        },
+        {
+          "name": "Ass09-Circle.png",
+          "size": 63721,
+          "ext": ".png",
+          "url": "./EGCO/Ass09-Circle.png"
+        },
+        {
+          "name": "Ass10-Vault.png",
+          "size": 186866,
+          "ext": ".png",
+          "url": "./EGCO/Ass10-Vault.png"
+        },
+        {
+          "name": "Ass11-VendingMachine.png",
+          "size": 263700,
+          "ext": ".png",
+          "url": "./EGCO/Ass11-VendingMachine.png"
+        },
+        {
+          "name": "Ass12-SpaceStation.png",
+          "size": 339922,
+          "ext": ".png",
+          "url": "./EGCO/Ass12-SpaceStation.png"
+        },
+        {
+          "name": "Ass13-OddEven.png",
+          "size": 119378,
+          "ext": ".png",
+          "url": "./EGCO/Ass13-OddEven.png"
+        },
+        {
+          "name": "Ass14-Battery.png",
+          "size": 129714,
+          "ext": ".png",
+          "url": "./EGCO/Ass14-Battery.png"
+        },
+        {
+          "name": "Ass15-MultiplicationTable.png",
+          "size": 107491,
+          "ext": ".png",
+          "url": "./EGCO/Ass15-MultiplicationTable.png"
+        },
+        {
+          "name": "Ass16-Guess.png",
+          "size": 190674,
+          "ext": ".png",
+          "url": "./EGCO/Ass16-Guess.png"
+        },
+        {
+          "name": "Ass17-Triangle.png",
+          "size": 187085,
+          "ext": ".png",
+          "url": "./EGCO/Ass17-Triangle.png"
+        },
+        {
+          "name": "Ass18.png",
+          "size": 117866,
+          "ext": ".png",
+          "url": "./EGCO/Ass18.png"
+        },
+        {
+          "name": "Ass19.png",
+          "size": 151942,
+          "ext": ".png",
+          "url": "./EGCO/Ass19.png"
+        },
+        {
+          "name": "Ass20.png",
+          "size": 120043,
+          "ext": ".png",
+          "url": "./EGCO/Ass20.png"
+        },
+        {
+          "name": "Ass21.png",
+          "size": 157259,
+          "ext": ".png",
+          "url": "./EGCO/Ass21.png"
+        }
+      ]
     }
   ]
 }

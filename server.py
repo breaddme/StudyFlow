@@ -22,7 +22,7 @@ PROGRESS_PATH = ROOT / "progress.json"
 
 IGNORED_DIRS = {"app", "graphify-out", "__pycache__", "node_modules"}
 RESERVED_SLUGS = IGNORED_DIRS | {"api", "files", "static", "progress"}
-SLUG_RE = re.compile(r"^[a-z0-9_-]{1,48}$")
+SLUG_RE = re.compile(r"^[A-Za-z0-9_-]{1,48}$")
 WIN_RESERVED_NAMES = {
     "CON", "PRN", "AUX", "NUL",
     *{f"COM{i}" for i in range(1, 10)},
@@ -69,8 +69,8 @@ class ApiError(Exception):
 def validate_slug(slug: str) -> str:
     """Validate subject directory slug against strict allowlist."""
     if not isinstance(slug, str) or not SLUG_RE.fullmatch(slug):
-        raise ApiError(HTTPStatus.BAD_REQUEST, "Invalid subject id; use 1-48 chars [a-z0-9_-].")
-    if slug in RESERVED_SLUGS or slug.startswith((".", "_")):
+        raise ApiError(HTTPStatus.BAD_REQUEST, "Invalid subject id; use 1-48 chars [A-Za-z0-9_-].")
+    if slug.lower() in RESERVED_SLUGS or slug.startswith((".", "_")):
         raise ApiError(HTTPStatus.BAD_REQUEST, f"Subject id '{slug}' is reserved.")
     return slug
 
@@ -78,10 +78,10 @@ def validate_slug(slug: str) -> str:
 def slugify_name(name: str) -> str:
     """Derive a valid subject slug from a human-readable name."""
     slug = re.sub(r"[^a-z0-9_-]+", "-", name.strip().lower()).strip("-_")[:48]
-    if not slug or slug in RESERVED_SLUGS or slug.startswith((".", "_")):
+    if not slug or slug.lower() in RESERVED_SLUGS or slug.startswith((".", "_")):
         raise ApiError(
             HTTPStatus.BAD_REQUEST,
-            "Could not derive a valid ASCII subject slug; provide an explicit 'id' matching [a-z0-9_-].",
+            "Could not derive a valid ASCII subject slug; provide an explicit 'id' matching [A-Za-z0-9_-].",
         )
     return slug
 
@@ -290,9 +290,9 @@ def discover_subjects() -> list[dict[str, Any]]:
     for entry in sorted(ROOT.iterdir(), key=lambda p: p.name.lower()):
         if not entry.is_dir() or entry.is_symlink():
             continue
-        if entry.name in IGNORED_DIRS or entry.name.startswith((".", "_")):
+        if entry.name.lower() in IGNORED_DIRS or entry.name.startswith((".", "_")):
             continue
-        if not SLUG_RE.fullmatch(entry.name) or entry.name in RESERVED_SLUGS:
+        if not SLUG_RE.fullmatch(entry.name) or entry.name.lower() in RESERVED_SLUGS:
             continue
         resolved = entry.resolve()
         if not resolved.is_relative_to(root_resolved) or resolved.parent != root_resolved:
