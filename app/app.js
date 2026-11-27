@@ -1,5 +1,8 @@
 import { mountGraphViewer } from "./graph.js";
 import { generateWithGemini, generateOfflineFromNotes, getSavedApiKey, saveApiKey } from "./generator.js";
+import { initStudyTools, getTodayDateKey, getTodayPomos } from "./tools.js";
+
+let toolsHandle = null;
 
 const VALID_TABS = new Set(["dashboard", "quiz", "exam", "study", "graph", "mistakes", "materials"]);
 const LETTERS = ["A", "B", "C", "D"];
@@ -497,6 +500,9 @@ function getSubjectProgress(subjectId = state.activeSubjectId) {
   sp.mistakes ||= {};
   sp.flashcards ||= {};
   sp.examHistory ||= [];
+  sp.examDate = typeof sp.examDate === "string" ? sp.examDate : "";
+  sp.dailyGoal = Number.isFinite(Number(sp.dailyGoal)) && Number(sp.dailyGoal) > 0 ? Number(sp.dailyGoal) : 15;
+  sp.dailyActivity = sp.dailyActivity && typeof sp.dailyActivity === "object" ? sp.dailyActivity : {};
   return sp;
 }
 
@@ -518,6 +524,8 @@ function activeMistakeQuestions() {
 
 function recordQuestionAttempt(question, chosenIndex, { isDrill = false } = {}) {
   const sp = getSubjectProgress();
+  const todayKey = getTodayDateKey();
+  sp.dailyActivity[todayKey] = (sp.dailyActivity[todayKey] || 0) + 1;
   const isCorrect = Number(chosenIndex) === Number(question.answerIndex);
   const prev = sp.questionStats[question.id] || { attempts: 0, correct: 0 };
   const now = new Date().toISOString();
@@ -648,6 +656,7 @@ async function selectSubject(subjectId) {
   state.flashcards.index = 0;
   state.flashcards.flipped = false;
   state.flashcards.hintOpen = false;
+  toolsHandle?.syncSubject(subjectId, state.study.name || subjectId);
   updateHeaderAndBadges();
   populateDrawerTopicOptions();
   renderFormulaDrawerBody();
@@ -874,6 +883,45 @@ function renderDashboard(main) {
   const ringOffset = ringCircumference * (1 - stats.masteryPct / 100);
   const needsStarterBanner = state.study.questions.length === 0;
 
+  // Exam countdown, daily target & weakest topic calculations
+  let daysLeftText = "Set Date";
+  let daysLeftPillClass = "";
+  if (sp.examDate) {
+    const [ey, em, ed] = sp.examDate.split("-").map(Number);
+    const nowD = new Date();
+    const todayMid = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate()).getTime();
+    const examMid = new Date(ey, (em || 1) - 1, ed || 1).getTime();
+    const diffDays = Math.round((examMid - todayMid) / 86400000);
+    if (diffDays > 0) {
+      daysLeftText = `${diffDays} day${diffDays === 1 ? "" : "s"} left`;
+      daysLeftPillClass = diffDays <= 3 ? "pill-danger" : diffDays <= 10 ? "pill-warning" : "pill-primary";
+    } else if (diffDays === 0) {
+      daysLeftText = "Exam Today!";
+      daysLeftPillClass = "pill-danger";
+    } else {
+      daysLeftText = "Completed";
+      daysLeftPillClass = "pill-success";
+    }
+  }
+
+  const todayCount = sp.dailyActivity[getTodayDateKey()] || 0;
+  const dailyGoal = sp.dailyGoal || 15;
+  const dailyPct = Math.min(100, Math.round((todayCount / dailyGoal) * 100));
+  const pomosToday = getTodayPomos();
+
+  let weakestTopic = null;
+  if (topics.length && state.study.questions.length) {
+    const scoredTopics = topics.map((t) => {
+      const tQs = state.study.questions.filter((q) => q.topicId === t.id);
+      const tDone = tQs.filter((q) => sp.questionStats[q.id]?.lastCorrect).length;
+      const tMistakes = tQs.reduce((acc, q) => acc + (sp.mistakes[q.id]?.missCount || 0), 0);
+      const pct = tQs.length ? Math.round((tDone / tQs.length) * 100) : 100;
+      return { topic: t, qCount: tQs.length, pct, tMistakes };
+    }).filter((x) => x.qCount > 0);
+    scoredTopics.sort((a, b) => (b.tMistakes - a.tMistakes) || (a.pct - b.pct));
+    weakestTopic = scoredTopics[0] || null;
+  }
+
   main.innerHTML = `
     <section class="hero-banner" aria-label="Course study overview">
       <div>
@@ -904,6 +952,51 @@ function renderDashboard(main) {
           <div style="font-weight:700; font-size:13px;">${stats.masteredCount}/${stats.totalQ} Q</div>
           <div class="muted-xs">${topics.length} topics &middot; ${state.study.formulas.length} formulas</div>
         </div>
+      </div>
+    </section>
+
+    <section class="focus-strip" aria-label="Exam countdown and daily focus">
+      <div class="card card-compact focus-card">
+        <div class="focus-card-row">
+          <span class="stat-label">Final Exam Countdown</span>
+          <span class="pill ${daysLeftPillClass}" id="examDaysBadge">${escapeHtml(daysLeftText)}</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <label for="examDateInput" class="muted-xs" style="white-space:nowrap;">Exam Date:</label>
+          <input type="date" id="examDateInput" class="input" value="${escapeHtml(sp.examDate)}" style="padding:5px 8px; font-size:13px;">
+        </div>
+      </div>
+
+      <div class="card card-compact focus-card">
+        <div class="focus-card-row">
+          <span class="stat-label">Daily Goal</span>
+          <span class="muted-xs"><strong>${todayCount}/${dailyGoal}</strong> Q &middot; <strong>${pomosToday}</strong> Pomos</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill ${dailyPct >= 100 ? "good" : ""}" style="width:${dailyPct}%"></div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <span class="muted-xs">${dailyPct >= 100 ? "Daily target complete!" : "Questions solved today"}</span>
+          <select id="dailyGoalSel" class="input-select" aria-label="Daily question goal" style="width:auto; padding:3px 8px; font-size:12px;">
+            ${[10, 15, 25, 40].map((g) => `<option value="${g}" ${dailyGoal === g ? "selected" : ""}>${g} Q / day</option>`).join("")}
+          </select>
+        </div>
+      </div>
+
+      <div class="card card-compact focus-card">
+        <div class="focus-card-row">
+          <span class="stat-label">Weakest-Topic Spotlight</span>
+          ${weakestTopic ? `<span class="pill pill-warning">${weakestTopic.pct}% mastered</span>` : ""}
+        </div>
+        ${weakestTopic ? `
+          <div style="font-weight:700; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+            ${escapeHtml(weakestTopic.topic.code || weakestTopic.topic.id)} &mdash; ${escapeHtml(weakestTopic.topic.title)}
+          </div>
+          <div class="focus-card-row" style="margin-top:auto;">
+            <span class="muted-xs">${weakestTopic.tMistakes ? `${weakestTopic.tMistakes} mistake(s) logged` : "Lowest chapter completion"}</span>
+            <button type="button" class="btn btn-primary btn-sm" id="fixWeakSpotBtn" data-topic-id="${escapeHtml(weakestTopic.topic.id)}">Fix Weak Spot &rarr;</button>
+          </div>
+        ` : `<p class="muted-xs">Add questions to unlock topic spotlighting.</p>`}
       </div>
     </section>
 
@@ -950,6 +1043,23 @@ function renderDashboard(main) {
       ${historyHtml}
     </section>
   `;
+
+  document.getElementById("examDateInput")?.addEventListener("change", async (e) => {
+    sp.examDate = e.target.value || "";
+    renderCurrentView();
+    await persistProgress();
+  });
+  document.getElementById("dailyGoalSel")?.addEventListener("change", async (e) => {
+    sp.dailyGoal = parseInt(e.target.value, 10) || 15;
+    renderCurrentView();
+    await persistProgress();
+  });
+  document.getElementById("fixWeakSpotBtn")?.addEventListener("click", (e) => {
+    state.quiz.filters.topicId = e.currentTarget.dataset.topicId;
+    state.quiz.session = null;
+    setActiveTab("quiz");
+    startQuizSession("quiz");
+  });
 
   main.querySelectorAll("[data-action='topic-quiz']").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1598,6 +1708,7 @@ function renderExam(main) {
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button type="button" id="openDrawerBtn" class="btn btn-outline btn-sm">Formula Sheet</button>
+        <button type="button" id="examToolsBtn" class="btn btn-outline btn-sm">Calc &amp; Pad</button>
         <button type="button" id="toggleFlagBtn" class="btn btn-sm ${isFlagged ? "btn-warning" : "btn-outline"}">
           ${isFlagged ? "&#9873; Flagged" : "&#9872; Flag"}
         </button>
@@ -1655,6 +1766,7 @@ function renderExam(main) {
   `;
 
   document.getElementById("openDrawerBtn").addEventListener("click", openFormulaDrawer);
+  document.getElementById("examToolsBtn")?.addEventListener("click", () => toolsHandle?.openToolsDrawer());
   document.getElementById("toggleFlagBtn").addEventListener("click", () => {
     if (session.flagged.has(q.id)) session.flagged.delete(q.id);
     else session.flagged.add(q.id);
@@ -3019,10 +3131,12 @@ async function boot() {
     }
   });
 
-  // Global keyboard shortcuts (Flashcards + Escape for drawer)
+  // Global keyboard shortcuts (Flashcards + Escape for drawers/popovers)
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (!document.getElementById("formulaDrawer").hidden) closeFormulaDrawer();
+      toolsHandle?.closeToolsDrawer();
+      toolsHandle?.closePomoPopover();
       return;
     }
     const tag = document.activeElement?.tagName;
@@ -3047,6 +3161,13 @@ async function boot() {
       e.preventDefault();
       rateFlashcard(fc, parseInt(e.key, 10), deck.length);
     }
+  });
+
+  toolsHandle = initStudyTools({
+    onPomoComplete: () => {
+      showToast("Focus session complete! Time for a short break.", "success");
+      if (state.tab === "dashboard") renderCurrentView();
+    },
   });
 
   // Load initial data (discover subjects first so static GitHub Pages mode activates before progress read)

@@ -89,6 +89,44 @@
           <div id="topMasteryPill" class="mastery-pill" title="Overall question mastery">
             Mastery: <strong>0%</strong>
           </div>
+          <div class="pomo-anchor">
+            <button id="pomoToggleBtn" class="btn btn-sm btn-outline pomo-btn" type="button" aria-label="Open Pomodoro focus timer">
+              <span class="pomo-dot" aria-hidden="true"></span>
+              <span id="pomoTopTime" style="font-family:var(--font-mono);">25:00</span>
+            </button>
+            <div id="pomoPopover" class="card pomo-popover" hidden>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <span id="pomoPhasePill" class="pill pill-primary">Focus Session</span>
+                <span class="muted-xs"><strong id="pomoTodayCount">0</strong> today</span>
+              </div>
+              <div id="pomoBigTime" class="pomo-time-big">25:00</div>
+              <div style="display:flex; gap:8px;">
+                <button id="pomoStartBtn" class="btn btn-primary btn-sm" type="button" style="flex:1;">Start</button>
+                <button id="pomoResetBtn" class="btn btn-outline btn-sm" type="button">Reset</button>
+                <button id="pomoSkipBtn" class="btn btn-ghost btn-sm" type="button">Skip</button>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-outline" data-pomo-preset="25/5">25/5</button>
+                <button type="button" class="btn btn-sm btn-outline" data-pomo-preset="50/10">50/10</button>
+                <div style="display:flex; gap:4px; align-items:center; margin-left:auto;">
+                  <input id="pomoFocusMins" class="input" type="number" min="1" max="180" value="25" aria-label="Focus minutes" style="width:54px; padding:4px 6px; font-size:12px;">
+                  <span class="muted-xs">/</span>
+                  <input id="pomoBreakMins" class="input" type="number" min="1" max="60" value="5" aria-label="Break minutes" style="width:48px; padding:4px 6px; font-size:12px;">
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:8px; border-top:1px solid var(--border);">
+                <label style="display:flex; align-items:center; gap:6px; font-size:12.5px; cursor:pointer;">
+                  <input id="pomoNoiseToggle" type="checkbox">
+                  <span>Rain Focus Noise</span>
+                </label>
+                <input id="pomoNoiseVol" type="range" min="0.05" max="0.8" step="0.05" value="0.25" aria-label="Focus noise volume" style="width:90px;">
+              </div>
+            </div>
+          </div>
+          <button id="toolsDrawerBtn" class="btn btn-sm btn-outline" type="button" aria-label="Open Scientific Calculator and Scratchpad">
+            <span aria-hidden="true">&#9998;</span>
+            <span class="tools-btn-label">Calc &amp; Pad</span>
+          </button>
           <button id="themeToggleBtn" class="btn btn-sm btn-outline" type="button" aria-label="Toggle light or dark theme">
             <span id="themeIcon" aria-hidden="true">&#9790;</span>
             <span id="themeLabel">Dark</span>
@@ -142,6 +180,52 @@
     <div id="drawerBody" class="drawer-body"></div>
   </aside>
   <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+
+  <!-- Scientific Calculator & Scratchpad Drawer -->
+  <aside id="toolsDrawer" class="formula-drawer" aria-label="Scientific calculator and scratchpad" hidden>
+    <div class="drawer-head">
+      <div>
+        <h2 class="drawer-title">Calculator &amp; Scratchpad</h2>
+        <p id="toolsSubjectLabel" class="muted-xs">Subject Scratchpad</p>
+      </div>
+      <button id="closeToolsDrawerBtn" class="icon-btn" type="button" aria-label="Close calculator and scratchpad">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <section class="card card-compact">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+          <strong style="font-size:14px;">Scientific Calculator</strong>
+          <button id="calcAngleToggle" class="btn btn-sm btn-outline" type="button" title="Toggle Degrees / Radians">DEG</button>
+        </div>
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+          <input id="calcInput" class="input" type="text" placeholder="e.g. sqrt(2*9.8*10) or sin(30)" style="font-family:var(--font-mono); font-size:13.5px;">
+          <button id="calcEvalBtn" class="btn btn-primary btn-sm" type="button">=</button>
+        </div>
+        <div id="calcOutput" class="calc-output">= 0</div>
+        <div class="calc-keypad">
+          <button type="button" class="btn btn-sm btn-outline" data-calc-insert="sin(">sin</button>
+          <button type="button" class="btn btn-sm btn-outline" data-calc-insert="cos(">cos</button>
+          <button type="button" class="btn btn-sm btn-outline" data-calc-insert="tan(">tan</button>
+          <button type="button" class="btn btn-sm btn-outline" data-calc-insert="sqrt(">sqrt</button>
+          <button type="button" class="btn btn-sm btn-outline" data-calc-insert="ln(">ln</button>
+          <button type="button" class="btn btn-sm btn-outline" data-calc-insert="log(">log</button>
+          <button type="button" class="btn btn-sm btn-outline" data-calc-insert="pi">pi</button>
+          <button type="button" class="btn btn-sm btn-outline" data-calc-insert="^">^</button>
+          <button type="button" class="btn btn-sm btn-outline" data-calc-insert="ans">ans</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-calc-insert="CLEAR">CLR</button>
+        </div>
+        <div id="calcHistory" class="calc-history"></div>
+      </section>
+
+      <section class="card card-compact" style="display:flex; flex-direction:column; gap:8px; flex:1;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <strong style="font-size:14px;">Scratchpad (Auto-saved)</strong>
+          <button id="clearScratchBtn" class="btn btn-sm btn-ghost" type="button">Clear</button>
+        </div>
+        <textarea id="scratchpadArea" class="textarea scratchpad-area" rows="10" placeholder="Jot down variable trace tables, C pointer addresses, unit conversions, or formulas..."></textarea>
+      </section>
+    </div>
+  </aside>
+  <div id="toolsBackdrop" class="drawer-backdrop" hidden></div>
 
   <!-- Native Dialog for New Subject -->
   <dialog id="newSubjectDialog" class="modal-dialog" aria-labelledby="newSubjectHeading">

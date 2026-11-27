@@ -1546,6 +1546,149 @@ button, input, select, textarea {
   }
 }
 
+/* Pomodoro, Calculator Drawer & Dashboard Focus Strip */
+.pomo-anchor {
+  position: relative;
+}
+
+.pomo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pomo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.pomo-btn.is-running .pomo-dot {
+  background: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-soft);
+}
+
+.pomo-btn.is-running.is-break .pomo-dot {
+  background: var(--success);
+  box-shadow: 0 0 0 3px var(--success-soft);
+}
+
+.pomo-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(312px, 92vw);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-md);
+}
+
+.pomo-time-big {
+  font-family: var(--font-mono);
+  font-size: 38px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.1;
+  padding: 6px 0;
+}
+
+.calc-output {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+  word-break: break-word;
+}
+
+.calc-output.is-error {
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.calc-keypad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.calc-keypad .btn {
+  padding: 6px 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.calc-history {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.calc-hist-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.calc-hist-row:hover {
+  border-color: var(--primary);
+}
+
+.calc-hist-expr {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+
+.scratchpad-area {
+  flex: 1;
+  min-height: 210px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.focus-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.focus-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.focus-card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 @media (max-width: 768px) {
   .topbar {
     padding: 0 10px;
@@ -1559,19 +1702,18 @@ button, input, select, textarea {
     flex-shrink: 0;
   }
   .subject-name-text {
-    max-width: 110px;
+    max-width: 96px;
     font-size: 13.5px;
   }
   .subject-code-pill {
     font-size: 10.5px;
     padding: 2px 7px;
   }
-  .mastery-pill {
-    font-size: 11.5px;
-    padding: 4px 8px;
-  }
-  #themeLabel {
+  .mastery-pill, #themeLabel, .tools-btn-label {
     display: none;
+  }
+  .pomo-popover {
+    right: -44px;
   }
   .main-content {
     padding: 14px 12px 86px;
