@@ -2853,3 +2853,38 @@ button, input, select, textarea {
   flex-wrap: wrap;
   gap: 4px;
 }
+
+/* Optional SVG diagram figure plates (Quiz, Exam, Mistakes, Handbook) */
+.question-visual {
+  margin: 12px 0 14px;
+  padding: 12px;
+  background: #fdfaf3;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .question-visual {
+  background: #f7f2e7;
+  border: 1px solid var(--border-strong);
+}
+
+.question-visual img {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  max-height: 270px;
+  object-fit: contain;
+}
+
+.question-visual-caption {
+  font-size: 12px;
+  color: #575046;
+  text-align: center;
+}

@@ -90,7 +90,8 @@
               "จับอนุพันธ์เท่ากับศูนย์: $A'(x) = 300 - 3x = 0 \\implies x = 100\\text{ m}$",
               "ยืนยันว่าเป็นค่าสูงสุดด้วย $A''(x) = -3 < 0$ จะได้ $y = 300 - 150 = 150\\text{ m}$ ดังนั้น $A_{\\max} = 100 \\times 150 = 15{,}000\\text{ m}^2$"
             ],
-            "answer": "$15{,}000\\text{ m}^2$"
+            "answer": "$15{,}000\\text{ m}^2$",
+            "visual": "./SCMA/diagrams/opt-fence.svg"
           },
           {
             "title": "พื้นที่ผิวต่ำสุดของกล่องเปิดฝาฐานสี่เหลี่ยมจัตุรัส",
@@ -102,7 +103,8 @@
               "หาอนุพันธ์แล้วจับเท่ากับศูนย์: $S'(x) = 2x - \\frac{128{,}000}{x^2} = 0 \\implies 2x^3 = 128{,}000 \\implies x^3 = 64{,}000 \\implies x = 40\\text{ cm}$",
               "ตรวจสอบว่าเป็นค่าต่ำสุด: $S''(x) = 2 + \\frac{256{,}000}{x^3} > 0$ สำหรับทุก $x > 0$ แทนค่า $x = 40$ และ $h = \\frac{32{,}000}{1600} = 20$ จะได้ $S_{\\min} = 40^2 + 4(40)(20) = 1600 + 3200 = 4{,}800\\text{ cm}^2$"
             ],
-            "answer": "$4{,}800\\text{ cm}^2$"
+            "answer": "$4{,}800\\text{ cm}^2$",
+            "visual": "./SCMA/diagrams/opt-box.svg"
           },
           {
             "title": "พื้นที่รวมระหว่าง $\\sin x$ และ $\\cos x$",
@@ -114,7 +116,8 @@
               "หาปริพันธ์แต่ละช่วง: $\\int_0^{\\pi/4} (\\cos x - \\sin x)\\,dx = [\\sin x + \\cos x]_0^{\\pi/4} = (\\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{2}}{2}) - (0 + 1) = \\sqrt{2} - 1$",
               "ในทำนองเดียวกัน $\\int_{\\pi/4}^{\\pi/2} (\\sin x - \\cos x)\\,dx = [-\\cos x - \\sin x]_{\\pi/4}^{\\pi/2} = (0 - 1) - (-\\sqrt{2}) = \\sqrt{2} - 1$ รวมพื้นที่ทั้งสองส่วนได้ $A = 2\\sqrt{2} - 2$"
             ],
-            "answer": "$2\\sqrt{2} - 2$"
+            "answer": "$2\\sqrt{2} - 2$",
+            "visual": "./SCMA/diagrams/area-trig.svg"
           }
         ],
         "examTips": [
@@ -242,7 +245,8 @@
               "แทนจุด $P_0(1, 2, -1)$ และ $\\vec{n} = \\langle 2, -1, 4 \\rangle$ ลงใน $a(x-x_0) + b(y-y_0) + c(z-z_0) = 0$: $2(x - 1) - 1(y - 2) + 4(z + 1) = 0$",
               "กระจายและจัดรูป: $2x - 2 - y + 2 + 4z + 4 = 0 \\implies 2x - y + 4z = -4$"
             ],
-            "answer": "$2x - y + 4z = -4$"
+            "answer": "$2x - y + 4z = -4$",
+            "visual": "./SCMA/diagrams/plane-distance.svg"
           },
           {
             "title": "ระยะห่างระหว่างระนาบที่ขนานกันสองระนาบ",
@@ -254,7 +258,8 @@
               "จัดรูประนาบที่สองเป็น $x + 2y - 2z - 7 = 0$ แล้วใช้สูตรระยะห่างจากจุดถึงระนาบ: $D = \\frac{|1(1) + 2(0) - 2(0) - 7|}{\\sqrt{1^2 + 2^2 + (-2)^2}}$",
               "คำนวณค่า: $D = \\frac{|-6|}{\\sqrt{1 + 4 + 4}} = \\frac{6}{3} = 2$"
             ],
-            "answer": "$2$"
+            "answer": "$2$",
+            "visual": "./SCMA/diagrams/plane-distance.svg"
           }
         ],
         "examTips": [
@@ -490,7 +495,8 @@
               "ขั้นที่ 3: หาผลคูณเชิงเวกเตอร์: $\\vec{r}'(0) \\times \\vec{r}''(0) = \\langle (1)(0)-(1)(0), (1)(-1)-(0)(0), (0)(0)-(1)(-1) \\rangle = \\langle 0, -1, 1 \\rangle$",
               "ขั้นที่ 4: ทำเป็นเวกเตอร์หนึ่งหน่วยโดย $|\\langle 0, -1, 1\\rangle| = \\sqrt{2}$: $\\vec{B}(0) = \\frac{\\vec{r}'(0) \\times \\vec{r}''(0)}{|\\vec{r}'(0) \\times \\vec{r}''(0)|} = \\left\\langle 0, -\\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}} \\right\\rangle$"
             ],
-            "answer": "$\\vec{B}(0) = \\left\\langle 0, -\\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}} \\right\\rangle$"
+            "answer": "$\\vec{B}(0) = \\left\\langle 0, -\\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}} \\right\\rangle$",
+            "visual": "./SCMA/diagrams/tnb-accel.svg"
           },
           {
             "title": "ตัวอย่างที่ 4: ระนาบแนวฉากและระนาบสัมผัสแนบสนิทของเส้นโค้งกำลังสามบิด",
@@ -502,7 +508,8 @@
               "ขั้นที่ 3: ระนาบแนวฉากใช้ $\\vec{r}'(1) = \\langle 1, 2, 3 \\rangle$ เป็นเวกเตอร์แนวฉาก: $1(x-1) + 2(y-1) + 3(z-1) = 0 \\implies x + 2y + 3z = 6$",
               "ขั้นที่ 4: ระนาบสัมผัสแนบสนิทใช้ $\\vec{r}'(1) \\times \\vec{r}''(1) = \\langle 12-6, 0-6, 2-0 \\rangle = \\langle 6, -6, 2 \\rangle = 2\\langle 3, -3, 1 \\rangle$ ใช้ $\\langle 3, -3, 1 \\rangle$ ได้ $3(x-1) - 3(y-1) + 1(z-1) = 0 \\implies 3x - 3y + z = 1$"
             ],
-            "answer": "ระนาบแนวฉาก: $x + 2y + 3z = 6$; ระนาบสัมผัสแนบสนิท: $3x - 3y + z = 1$"
+            "answer": "ระนาบแนวฉาก: $x + 2y + 3z = 6$; ระนาบสัมผัสแนบสนิท: $3x - 3y + z = 1$",
+            "visual": "./SCMA/diagrams/tnb-accel.svg"
           }
         ],
         "examTips": [
@@ -598,7 +605,8 @@
               "ขั้นที่ 3: หาอัตราเร็ว $|\\vec{r}'(1)| = \\sqrt{1^2 + 2^2 + 3^2} = \\sqrt{14}$ และผลคูณเชิงสเกลาร์ $\\vec{r}'(1)\\cdot\\vec{r}''(1) = (1)(0) + (2)(2) + (3)(6) = 22$",
               "ขั้นที่ 4: คำนวณ $a_T(1) = \\frac{\\vec{r}'(1)\\cdot\\vec{r}''(1)}{|\\vec{r}'(1)|} = \\frac{22}{\\sqrt{14}}$"
             ],
-            "answer": "$a_T(1) = \\frac{22}{\\sqrt{14}}$"
+            "answer": "$a_T(1) = \\frac{22}{\\sqrt{14}}$",
+            "visual": "./SCMA/diagrams/tnb-accel.svg"
           },
           {
             "title": "ตัวอย่างที่ 3: การหาความเร็วและตำแหน่งย้อนกลับจากความเร่ง",
@@ -622,7 +630,8 @@
               "ขั้นที่ 3: ความเร่งแนวสัมผัสคือ $a_T = v'(t) = 2\\text{ m/s}^2$ ความเร่งแนวฉากคือ $a_N = \\kappa v^2 = \\frac{10^2}{50} = 2\\text{ m/s}^2$",
               "ขั้นที่ 4: ขนาดความเร่งรวมคือ $|\\vec{a}| = \\sqrt{a_T^2 + a_N^2} = \\sqrt{2^2 + 2^2} = \\sqrt{8} = 2\\sqrt{2} \\approx 2.83\\text{ m/s}^2$"
             ],
-            "answer": "$a_T = 2\\text{ m/s}^2$, $a_N = 2\\text{ m/s}^2$, $|\\vec{a}| = 2\\sqrt{2}\\text{ m/s}^2$"
+            "answer": "$a_T = 2\\text{ m/s}^2$, $a_N = 2\\text{ m/s}^2$, $|\\vec{a}| = 2\\sqrt{2}\\text{ m/s}^2$",
+            "visual": "./SCMA/diagrams/tnb-accel.svg"
           }
         ],
         "examTips": [
@@ -1615,7 +1624,8 @@
       "formulaIds": [
         "scma-f02",
         "scma-f03"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/opt-fence.svg"
     },
     {
       "id": "scma-q05",
@@ -1640,7 +1650,8 @@
       "formulaIds": [
         "scma-f02",
         "scma-f03"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/opt-box.svg"
     },
     {
       "id": "scma-q06",
@@ -1736,7 +1747,8 @@
       "solution": "จากเครื่องหมายของ $f'(x)$: ที่ $x = -3$ เปลี่ยนจาก $- \\to +$ (ต่ำสุดสัมพัทธ์), ที่ $x = 0$ เปลี่ยนจาก $+ \\to -$ (สูงสุดสัมพัทธ์), และที่ $x = 2$ เปลี่ยนจาก $- \\to +$ (ต่ำสุดสัมพัทธ์) ดังนั้น $f$ มีจุดต่ำสุดสัมพัทธ์ที่ $x = -3$ และ $x = 2$",
       "formulaIds": [
         "scma-f02"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/fprime-graph.svg"
     },
     {
       "id": "scma-q10",
@@ -1784,7 +1796,8 @@
       "solution": "จุดตัด: $x^3 = x \\implies x = -1, 0, 1$ บน $[-1, 0]$ ได้ $x^3 \\ge x$ และบน $[0, 1]$ ได้ $x \\ge x^3$ โดยความสมมาตร $A = 2\\int_0^1 (x - x^3)\\,dx = 2\\left[\\frac{x^2}{2} - \\frac{x^4}{4}\\right]_0^1 = 2\\left(\\frac{1}{4}\\right) = \\frac{1}{2}$",
       "formulaIds": [
         "scma-f06"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/area-cubic.svg"
     },
     {
       "id": "scma-q12",
@@ -1808,7 +1821,8 @@
       "solution": "จุดตัด: $x^2 = 8 - x^2 \\implies 2x^2 = 8 \\implies x = \\pm 2$ บน $[-2, 2]$ ได้ $8 - x^2 \\ge x^2$ ดังนั้น $A = \\int_{-2}^2 (8 - 2x^2)\\,dx = \\left[8x - \\frac{2x^3}{3}\\right]_{-2}^2 = \\left(16 - \\frac{16}{3}\\right) - \\left(-16 + \\frac{16}{3}\\right) = 32 - \\frac{32}{3} = \\frac{64}{3}$",
       "formulaIds": [
         "scma-f06"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/area-parabolas.svg"
     },
     {
       "id": "scma-q13",
@@ -1832,7 +1846,8 @@
       "solution": "แบ่งช่วงที่ $x = \\frac{\\pi}{4}$: $A = \\int_0^{\\pi/4} (\\cos x - \\sin x)\\,dx + \\int_{\\pi/4}^{\\pi/2} (\\sin x - \\cos x)\\,dx = (\\sqrt{2} - 1) + (\\sqrt{2} - 1) = 2\\sqrt{2} - 2$",
       "formulaIds": [
         "scma-f06"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/area-trig.svg"
     },
     {
       "id": "scma-q14",
@@ -1929,7 +1944,8 @@
       "solution": "$\\vec{a} \\cdot \\vec{b} = 2(3) + 1(4) + 2(1) = 12$ และ $|\\vec{a}| = \\sqrt{4 + 1 + 4} = 3$ ดังนั้น $\\operatorname{comp}_{\\vec{a}}\\vec{b} = \\frac{12}{3} = 4$ (สังเกตว่า $\\langle \\frac{8}{3}, \\frac{4}{3}, \\frac{8}{3} \\rangle$ คือเวกเตอร์โพรเจกชัน $\\operatorname{proj}_{\\vec{a}}\\vec{b}$)",
       "formulaIds": [
         "scma-f13"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/vec-projection.svg"
     },
     {
       "id": "scma-q18",
@@ -1977,7 +1993,8 @@
       "solution": "$\\vec{a} \\times \\vec{b} = \\begin{vmatrix} \\vec{i} & \\vec{j} & \\vec{k} \\\\ 1 & 2 & 0 \\\\ 0 & 1 & 2 \\end{vmatrix} = \\langle 4, -2, 1 \\rangle$ ดังนั้น $\\text{Area} = |\\vec{a} \\times \\vec{b}| = \\sqrt{16 + 4 + 1} = \\sqrt{21}$",
       "formulaIds": [
         "scma-f15"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/vec-cross-area.svg"
     },
     {
       "id": "scma-q20",
@@ -2049,7 +2066,8 @@
       "solution": "เส้นตรงมีเวกเตอร์ทิศทาง $\\vec{v} = \\langle 2, -1, 4 \\rangle$ ซึ่งใช้เป็น $\\vec{n}$ ของระนาบได้ทันที จึงได้ $2(x - 1) - 1(y - 2) + 4(z + 1) = 0 \\implies 2x - y + 4z + 4 = 0 \\implies 2x - y + 4z = -4$",
       "formulaIds": [
         "scma-f19"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/plane-distance.svg"
     },
     {
       "id": "scma-q23",
@@ -2073,7 +2091,8 @@
       "solution": "เลือกจุด $(1, 0, 0)$ บนระนาบ $x + 2y - 2z = 1$ แล้ววัดระยะห่างไปยังระนาบ $x + 2y - 2z - 7 = 0$: $D = \\frac{|1 + 0 - 0 - 7|}{\\sqrt{1^2 + 2^2 + (-2)^2}} = \\frac{6}{3} = 2$",
       "formulaIds": [
         "scma-f19"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/plane-distance.svg"
     },
     {
       "id": "scma-q24",
@@ -2242,7 +2261,8 @@
       "solution": "$\\vec{a} \\cdot \\vec{b} = 1(2) + 1(1) + 0(3) = 3$ และ $|\\vec{a}|^2 = 1^2 + 1^2 + 0^2 = 2$ ดังนั้น $\\operatorname{proj}_{\\vec{a}}\\vec{b} = \\frac{3}{2}\\langle 1, 1, 0 \\rangle = \\left\\langle \\frac{3}{2}, \\frac{3}{2}, 0 \\right\\rangle$",
       "formulaIds": [
         "scma-f13"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/vec-projection.svg"
     },
     {
       "id": "scma-q31",
@@ -2266,7 +2286,8 @@
       "solution": "$\\overrightarrow{PQ} = \\langle -1, 2, 0 \\rangle$ และ $\\overrightarrow{PR} = \\langle -1, 0, 3 \\rangle$ ผลคูณเชิงเวกเตอร์คือ $\\overrightarrow{PQ} \\times \\overrightarrow{PR} = \\langle 6, 3, 2 \\rangle$ ซึ่งมีขนาด $\\sqrt{36 + 9 + 4} = 7$ ดังนั้น $\\text{Area}_{\\triangle PQR} = \\frac{1}{2}(7) = \\frac{7}{2}$",
       "formulaIds": [
         "scma-f15"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/vec-cross-area.svg"
     },
     {
       "id": "scma-q32",
@@ -2440,7 +2461,8 @@
       "source": "ข้อสอบตัวอย่างปลายภาค ข้อ 31",
       "prompt": "เวกเตอร์แนวฉากรอง $\\vec{B}(0)$ ของเส้นเกลียววงกลม $\\vec{r}(t) = \\langle \\cos t, \\sin t, t \\rangle$ คือข้อใด?",
       "solution": "ที่ $t = 0$ จะได้ $\\vec{r}'(0) = \\langle 0, 1, 1 \\rangle$ และ $\\vec{r}''(0) = \\langle -1, 0, 0 \\rangle$ ผลคูณเชิงเวกเตอร์คือ $\\vec{r}'(0) \\times \\vec{r}''(0) = \\langle 0, -1, 1 \\rangle$ ซึ่งมีขนาด $\\sqrt{2}$ เมื่อทำเป็นเวกเตอร์หนึ่งหน่วยจะได้ $\\vec{B}(0) = \\left\\langle 0, -\\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}} \\right\\rangle$ (สังเกตว่า $\\langle -1,0,0\\rangle$ คือ $\\vec{N}(0)$ และ $\\langle 0, \\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}}\\rangle$ คือ $\\vec{T}(0)$)",
-      "sourceFile": "ข้อสอบตัวอย่างปลายภาค ข้อ 31"
+      "sourceFile": "ข้อสอบตัวอย่างปลายภาค ข้อ 31",
+      "visual": "./SCMA/diagrams/tnb-accel.svg"
     },
     {
       "id": "scma-q54",
@@ -2512,7 +2534,8 @@
       "source": "แบบฝึกหัด V08 ข้อ 5",
       "prompt": "สมการของระนาบสัมผัสแนบสนิท (osculating plane) ของเส้นโค้งกำลังสามบิด $\\vec{r}(t) = \\langle t, t^2, t^3 \\rangle$ ณ จุด $(1, 1, 1)$ คือข้อใด?",
       "solution": "ที่จุด $(1,1,1)$ ได้ $t = 1$ ซึ่งให้ $\\vec{r}'(1) = \\langle 1, 2, 3 \\rangle$ และ $\\vec{r}''(1) = \\langle 0, 2, 6 \\rangle$ ระนาบสัมผัสแนบสนิทมีเวกเตอร์แนวฉากขนานกับ $\\vec{r}'(1)\\times\\vec{r}''(1) = \\langle 6, -6, 2 \\rangle = 2\\langle 3, -3, 1 \\rangle$ เมื่อใช้ $\\langle 3, -3, 1 \\rangle$ ผ่าน $(1,1,1)$ จะได้ $3(x-1) - 3(y-1) + (z-1) = 0 \\implies 3x - 3y + z = 1$ (สังเกตว่า $x+2y+3z=6$ คือระนาบแนวฉาก)",
-      "sourceFile": "แบบฝึกหัด V08 ข้อ 5"
+      "sourceFile": "แบบฝึกหัด V08 ข้อ 5",
+      "visual": "./SCMA/diagrams/tnb-accel.svg"
     },
     {
       "id": "scma-q58",
@@ -2566,7 +2589,8 @@
       "source": "ข้อสอบตัวอย่างปลายภาค ข้อ 33",
       "prompt": "อนุภาคเคลื่อนที่ตาม $\\vec{r}(t) = \\langle t, t^2, t^3 \\rangle$ องค์ประกอบความเร่งในแนวสัมผัส $a_T$ ณ เวลา $t = 1$ เท่ากับเท่าใด?",
       "solution": "$\\vec{r}'(1) = \\langle 1, 2, 3 \\rangle$ มีขนาด $|\\vec{r}'(1)| = \\sqrt{14}$ และ $\\vec{r}''(1) = \\langle 0, 2, 6 \\rangle$ ดังนั้น $a_T = \\frac{\\vec{r}'(1)\\cdot\\vec{r}''(1)}{|\\vec{r}'(1)|} = \\frac{0 + 4 + 18}{\\sqrt{14}} = \\frac{22}{\\sqrt{14}}$",
-      "sourceFile": "ข้อสอบตัวอย่างปลายภาค ข้อ 33"
+      "sourceFile": "ข้อสอบตัวอย่างปลายภาค ข้อ 33",
+      "visual": "./SCMA/diagrams/tnb-accel.svg"
     },
     {
       "id": "scma-q61",
@@ -2638,7 +2662,8 @@
       "source": "แบบฝึกหัด V09 ข้อ 8 / V10",
       "prompt": "หากอนุภาคเคลื่อนที่ตามเส้นทางโค้ง 3 มิติด้วยอัตราเร็วคงที่ $v(t) = c > 0$ ข้อความใดเป็นจริงเสมอ?",
       "solution": "อัตราเร็วคงที่หมายถึง $v'(t) = 0$ ดังนั้น $a_T = 0$ และ $\\vec{a} = a_N\\vec{N} \\perp \\vec{T}$ นั่นคือ $\\vec{a}(t) \\perp \\vec{v}(t)$ ส่วนบนเส้นทางโค้ง ($\\kappa > 0$) จะมี $a_N = \\kappa c^2 > 0$ ดังนั้น $\\vec{a} \\neq \\vec{0}$",
-      "sourceFile": "แบบฝึกหัด V09 ข้อ 8 / V10"
+      "sourceFile": "แบบฝึกหัด V09 ข้อ 8 / V10",
+      "visual": "./SCMA/diagrams/tnb-accel.svg"
     },
     {
       "id": "scma-q65",
@@ -2656,7 +2681,8 @@
       "source": "แบบฝึกหัด V10 ข้อ 1",
       "prompt": "จงหาองค์ประกอบความเร่งในแนวสัมผัสและแนวฉาก $(a_T, a_N)$ ของเส้นโค้งระนาบ $\\vec{r}(t) = (3t - t^3)\\vec{i} + 3t^2\\vec{j}$",
       "solution": "$\\vec{r}' = \\langle 3-3t^2, 6t \\rangle$ มีอัตราเร็ว $|\\vec{r}'| = \\sqrt{9(1+t^2)^2} = 3(1+t^2)$ และ $\\vec{r}'' = \\langle -6t, 6 \\rangle$ จะได้ $a_T = v'(t) = \\frac{d}{dt}[3(1+t^2)] = 6t$ จาก $|\\vec{a}|^2 = 36t^2 + 36 = a_T^2 + a_N^2$ จึงได้ $a_N = \\sqrt{36t^2 + 36 - 36t^2} = 6$",
-      "sourceFile": "แบบฝึกหัด V10 ข้อ 1"
+      "sourceFile": "แบบฝึกหัด V10 ข้อ 1",
+      "visual": "./SCMA/diagrams/tnb-accel.svg"
     },
     {
       "id": "scma-q66",
@@ -2674,7 +2700,8 @@
       "source": "แบบฝึกหัด V10 ข้อ 5",
       "prompt": "รถยนต์วิ่งบนสนามวงกลมรัศมี $50\\text{ m}$ ด้วยอัตราเร็ว $v(t) = 2t\\text{ m/s}$ ขนาดของความเร่งรวม $|\\vec{a}|$ ณ เวลา $t = 5\\text{ s}$ เท่ากับเท่าใด?",
       "solution": "ที่ $t = 5\\text{ s}$ ได้ $v = 10\\text{ m/s}$ และ $\\kappa = \\frac{1}{50}\\text{ m}^{-1}$ ดังนั้น $a_T = v'(t) = 2\\text{ m/s}^2$ และ $a_N = \\kappa v^2 = \\frac{100}{50} = 2\\text{ m/s}^2$ จึงได้ $|\\vec{a}| = \\sqrt{a_T^2 + a_N^2} = \\sqrt{4 + 4} = 2\\sqrt{2}\\text{ m/s}^2$",
-      "sourceFile": "แบบฝึกหัด V10 ข้อ 5"
+      "sourceFile": "แบบฝึกหัด V10 ข้อ 5",
+      "visual": "./SCMA/diagrams/tnb-accel.svg"
     },
     {
       "id": "scma-q67",

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" width="460" height="250" role="img">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#191714"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#877d6e"/>
+    </marker>
+    <marker id="arr-pri" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+    <marker id="arr-sec" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1b5e43"/>
+    </marker>
+    <marker id="arr-ter" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1d4ed8"/>
+    </marker>
+    
+  </defs>
+  <rect width="100%" height="100%" fill="#fdfaf3" rx="6"/>
+  <rect x="0.5" y="0.5" width="459" height="249" fill="none" stroke="#e5dccb" stroke-width="1" rx="6"/>
+  <polygon points="76.00,88.00 172.00,48.00 172.00,126.00 76.00,166.00" fill="#ede4d3" stroke="none"/>
+  <polygon points="172.00,48.00 268.00,88.00 268.00,166.00 172.00,126.00" fill="#e4d8c3" stroke="none"/>
+  <line x1="76" y1="166" x2="172" y2="126" stroke="#877d6e" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="172" y1="126" x2="268" y2="166" stroke="#877d6e" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="172" y1="126" x2="172" y2="48" stroke="#877d6e" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <polygon points="76.00,88.00 172.00,128.00 172.00,206.00 76.00,166.00" fill="rgba(194,65,12,0.13)" stroke="#191714" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="172.00,128.00 268.00,88.00 268.00,166.00 172.00,206.00" fill="rgba(194,65,12,0.22)" stroke="#191714" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="172.00,128.00 268.00,88.00 172.00,48.00 76.00,88.00" fill="none" stroke="#c2410c" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="172" y="26" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#c2410c" text-anchor="middle">Open Top</text>
+  <line x1="172" y1="32" x2="172" y2="74" stroke="#c2410c" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#arr-pri)"/>
+  <text x="115" y="203" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13.5" font-weight="700" font-style="italic" fill="#1b5e43" text-anchor="middle">x</text>
+  <text x="230" y="203" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13.5" font-weight="700" font-style="italic" fill="#1b5e43" text-anchor="middle">x</text>
+  <line x1="284" y1="88" x2="284" y2="166" stroke="#1d4ed8" stroke-width="1.3" marker-start="url(#arr-ter)" marker-end="url(#arr-ter)"/>
+  <text x="296" y="131.0" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13.5" font-weight="700" font-style="italic" fill="#1d4ed8">h</text>
+  <rect x="316" y="58" width="126" height="128" fill="#f7f1e3" stroke="#e5dccb" stroke-width="1.2" rx="6"/>
+  <text x="328" y="80" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#191714">Square-Base Box</text>
+  <line x1="328" y1="88" x2="430" y2="88" stroke="#d9d0c0" stroke-width="1"/>
+  <text x="328" y="108" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#877d6e">Volume (fixed):</text>
+  <text x="328" y="125" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#c2410c">V = x²h</text>
+  <text x="328" y="140" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#191714">= 32,000 cm³</text>
+  <text x="328" y="160" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#877d6e">Surface Area:</text>
+  <text x="328" y="176" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1b5e43">S = x² + 4xh</text>
+</svg>

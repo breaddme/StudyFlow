@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 240" width="460" height="240" role="img" aria-label="C struct Student contiguous layout showing direct dot access s.gpa and pointer arrow access ptr->gpa">
+  <defs>
+    <marker id="arrow-cobalt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-terracotta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="458" height="238" rx="10" fill="#fdfaf3" stroke="#e2d9c8" stroke-width="1.5"/>
+
+  <!-- Plate header -->
+  <text x="20" y="23" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="10" font-weight="700" letter-spacing="0.08em" fill="#5c5549">FIG 5 · STRUCT ACCESS: DOT (.) vs. ARROW (-&gt;)</text>
+  <text x="440" y="23" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#191714">Student *ptr = &amp;s;</text>
+  <line x1="20" y1="34" x2="440" y2="34" stroke="#e2d9c8" stroke-width="1"/>
+
+  <!-- Pointer box: Student *ptr -->
+  <text x="82" y="72" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1d4ed8">Student *ptr</text>
+  <rect x="26" y="80" width="112" height="52" rx="7" fill="#eef3ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="82" y="112" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="16" font-weight="700" fill="#1d4ed8">0x3000</text>
+  <text x="82" y="148" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#5c5549">ptr == &amp;s</text>
+
+  <!-- Arrow from ptr to struct base -->
+  <path d="M 138 100 L 191 84" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-cobalt)"/>
+  <text x="163" y="84" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#1d4ed8">&amp;s</text>
+
+  <!-- Arrow from ptr to gpa field -->
+  <path d="M 138 118 C 160 124, 164 156, 191 156" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arrow-terracotta)"/>
+
+  <!-- Contiguous struct Student s -->
+  <text x="196" y="56" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1b5e43">struct Student s</text>
+  <text x="436" y="56" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#1b5e43">@ 0x3000</text>
+
+  <rect x="196" y="64" width="240" height="111" rx="7" fill="#ffffff" stroke="#1b5e43" stroke-width="2"/>
+  <!-- Highlighted gpa row -->
+  <path d="M 197 138 L 435 138 L 435 168 Q 435 174 429 174 L 203 174 Q 197 174 197 168 Z" fill="#fff1eb"/>
+  <line x1="196" y1="101" x2="436" y2="101" stroke="#e2d9c8" stroke-width="1.2"/>
+  <line x1="196" y1="138" x2="436" y2="138" stroke="#c2410c" stroke-width="1.2"/>
+
+  <!-- Struct fields -->
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="11.5">
+    <text x="210" y="87" fill="#5c5549">int id</text>
+    <text x="422" y="87" text-anchor="end" font-weight="700" fill="#191714">6501</text>
+
+    <text x="210" y="124" fill="#5c5549">char name[16]</text>
+    <text x="422" y="124" text-anchor="end" font-weight="700" fill="#191714">"Alice"</text>
+
+    <text x="210" y="161" font-weight="700" fill="#c2410c">float gpa</text>
+    <text x="422" y="161" text-anchor="end" font-weight="700" fill="#c2410c">3.85</text>
+  </g>
+
+  <!-- Bottom comparison pills -->
+  <rect x="26" y="190" width="188" height="34" rx="6" fill="#eaf5f0" stroke="#1b5e43" stroke-width="1.4"/>
+  <text x="120" y="211" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#1b5e43">Direct: s.gpa == 3.85</text>
+
+  <rect x="226" y="190" width="210" height="34" rx="6" fill="#fff1eb" stroke="#c2410c" stroke-width="1.4"/>
+  <text x="331" y="211" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#c2410c">ptr-&gt;gpa == (*ptr).gpa</text>
+</svg>

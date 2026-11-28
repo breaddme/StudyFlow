@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" width="460" height="250" role="img">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#191714"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#877d6e"/>
+    </marker>
+    <marker id="arr-pri" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+    <marker id="arr-sec" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1b5e43"/>
+    </marker>
+    <marker id="arr-ter" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1d4ed8"/>
+    </marker>
+    
+  </defs>
+  <rect width="100%" height="100%" fill="#fdfaf3" rx="6"/>
+  <rect x="0.5" y="0.5" width="459" height="249" fill="none" stroke="#e5dccb" stroke-width="1" rx="6"/>
+  <path d="M 109.5 179.6 A 42 42 0 0 0 100.1 159.0" fill="none" stroke="#877d6e" stroke-width="1.3"/>
+  <text x="117.2" y="167.7" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#191714" text-anchor="middle">θ</text>
+  <line x1="232.0" y1="48.0" x2="248.9" y2="158.3" stroke="#877d6e" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <polyline points="238.04,159.92 236.37,149.05 247.24,147.38" fill="none" stroke="#877d6e" stroke-width="1.3"/>
+  <line x1="68.0" y1="186.0" x2="394.0" y2="136.0" stroke="#1b5e43" stroke-width="2.5" marker-end="url(#arr-sec)"/>
+  <line x1="68.0" y1="186.0" x2="248.9" y2="158.3" stroke="#1d4ed8" stroke-width="3.6" marker-end="url(#arr-ter)"/>
+  <line x1="68.0" y1="186.0" x2="232.0" y2="48.0" stroke="#c2410c" stroke-width="2.8" marker-end="url(#arr-pri)"/>
+  <circle cx="68.0" cy="186.0" r="3.5" fill="#191714"/>
+  <line x1="68.9" y1="191.9" x2="72.4" y2="214.7" stroke="#877d6e" stroke-width="1"/>
+  <line x1="249.8" y1="164.2" x2="253.3" y2="186.9" stroke="#877d6e" stroke-width="1"/>
+  <line x1="71.6" y1="209.7" x2="252.5" y2="182.0" stroke="#1d4ed8" stroke-width="1.3" marker-start="url(#arr-ter)" marker-end="url(#arr-ter)"/>
+  <text x="142" y="102" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#c2410c">b</text>
+  <text x="394" y="124" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b5e43" text-anchor="middle">a</text>
+  <text x="168.5" y="160.1" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">proj<tspan dy="3" font-size="9">a</tspan><tspan dy="-3"> b</tspan></text>
+  <text x="170.1" y="212.8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#1d4ed8" text-anchor="middle">compₐ b = |b| cos θ = (a·b)/|a|</text>
+  <rect x="286" y="18" width="156" height="44" fill="#f7f1e3" stroke="#e5dccb" stroke-width="1.1" rx="5"/>
+  <text x="364" y="36" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">projₐ b = ((a·b)/|a|²) a</text>
+  <text x="364" y="52" font-family="JetBrains Mono, monospace" font-size="10" fill="#877d6e" text-anchor="middle">orthogonal drop onto a</text>
+</svg>

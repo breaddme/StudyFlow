@@ -500,6 +500,22 @@ class StudyRequestHandler(BaseHTTPRequestHandler):
                     self.send_json(HTTPStatus.OK, raw)
                     return
 
+            # GET /<subject>/diagrams/<filename>.svg (matches static GitHub Pages paths)
+            if len(raw_parts) == 3 and raw_parts[1] == "diagrams":
+                subject_id = urllib.parse.unquote(raw_parts[0])
+                filename = validate_filename(urllib.parse.unquote(raw_parts[2]))
+                subject_dir = resolve_subject_dir(subject_id)
+                if filename.startswith((".", "_")) or not filename.lower().endswith(".svg"):
+                    raise ApiError(HTTPStatus.FORBIDDEN, "Access denied.")
+                diagrams_dir = (subject_dir / "diagrams").resolve()
+                target = (diagrams_dir / filename).resolve()
+                if not target.is_relative_to(diagrams_dir) or target.parent != diagrams_dir:
+                    raise ApiError(HTTPStatus.BAD_REQUEST, "Path escapes diagrams directory.")
+                if not target.is_file() or target.is_symlink():
+                    raise ApiError(HTTPStatus.NOT_FOUND, "Diagram not found.")
+                self.serve_file(target, inline=True, cache_control="no-cache")
+                return
+
             # Top-level asset fallback inside app/ (e.g., /styles.css, /app.js, /graph.js)
             if len(raw_parts) >= 1 and raw_parts[0] not in {"api", "files"}:
                 segments = [urllib.parse.unquote(s) for s in raw_parts]

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 240" width="460" height="240" role="img" aria-label="C array and pointer arithmetic diagram for int a[4] = {10, 20, 30, 40}">
+  <defs>
+    <marker id="arrow-terracotta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+    </marker>
+    <marker id="arrow-cobalt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="458" height="238" rx="10" fill="#fdfaf3" stroke="#e2d9c8" stroke-width="1.5"/>
+
+  <!-- Plate header -->
+  <text x="20" y="23" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="10" font-weight="700" letter-spacing="0.08em" fill="#5c5549">FIG 3 · ARRAY &amp; POINTER ARITHMETIC</text>
+  <text x="440" y="23" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#1b5e43">sizeof(int) = 4 bytes</text>
+  <line x1="20" y1="34" x2="440" y2="34" stroke="#e2d9c8" stroke-width="1"/>
+
+  <!-- Index labels -->
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="600" text-anchor="middle" fill="#5c5549">
+    <text x="95" y="56">a[0]</text>
+    <text x="185" y="56">a[1]</text>
+    <text x="275" y="56" font-weight="700" fill="#c2410c">a[2]</text>
+    <text x="365" y="56">a[3]</text>
+  </g>
+
+  <!-- Pointer expression labels -->
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="700" text-anchor="middle">
+    <text x="95" y="75" fill="#1d4ed8">p = a</text>
+    <text x="185" y="75" fill="#7c7365" font-weight="500">p + 1</text>
+    <text x="275" y="75" fill="#c2410c">p + 2</text>
+    <text x="365" y="75" fill="#7c7365" font-weight="500">p + 3</text>
+  </g>
+
+  <!-- Contiguous int array cells -->
+  <rect x="50" y="84" width="90" height="50" fill="#eef3ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <rect x="140" y="84" width="90" height="50" fill="#ffffff" stroke="#191714" stroke-width="1.5"/>
+  <rect x="230" y="84" width="90" height="50" fill="#fff1eb" stroke="#c2410c" stroke-width="2"/>
+  <rect x="320" y="84" width="90" height="50" fill="#ffffff" stroke="#191714" stroke-width="1.5"/>
+
+  <!-- Element values -->
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#191714">
+    <text x="95" y="115">10</text>
+    <text x="185" y="115">20</text>
+    <text x="275" y="115" fill="#c2410c">30</text>
+    <text x="365" y="115">40</text>
+  </g>
+
+  <!-- Memory addresses -->
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="600" text-anchor="middle" fill="#1b5e43">
+    <text x="95" y="151">0x2000</text>
+    <text x="185" y="151">0x2004</text>
+    <text x="275" y="151" fill="#c2410c">0x2008</text>
+    <text x="365" y="151">0x200C</text>
+  </g>
+
+  <!-- Stride jump arc from p to p+2 -->
+  <path d="M 95 160 Q 185 190 272 160" fill="none" stroke="#c2410c" stroke-width="2" marker-end="url(#arrow-terracotta)"/>
+  <text x="185" y="191" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#c2410c">+2 × 4 bytes = +8 bytes</text>
+
+  <!-- Single-step annotation -->
+  <text x="320" y="176" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="600" fill="#1b5e43">+4 bytes / int</text>
+
+  <!-- Bottom equivalence bar -->
+  <rect x="50" y="202" width="360" height="26" rx="6" fill="#f5efe2" stroke="#e2d9c8" stroke-width="1"/>
+  <text x="230" y="219" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#191714">*(p + 2) == a[2] == 30   ·   p + 2 == 0x2008</text>
+</svg>

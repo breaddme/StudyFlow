@@ -99,7 +99,8 @@
               "ขั้นที่ 2: การกำหนด s[4] = '\\0' จะเขียนทับ 'd' (index 4) ด้วย null terminator แม้ไบต์ที่ 5..7 ('o','l','\\0') จะยังอยู่ในหน่วยความจำ แต่ฟังก์ชัน string จะหยุดที่ '\\0' ตัวแรก",
               "ขั้นที่ 3: printf(\"%s\", s) พิมพ์ \"Mahi\" และ strlen(s) รอบหลังคืนค่า 4"
             ],
-            "answer": "7 20 Mahi 4"
+            "answer": "7 20 Mahi 4",
+            "visual": "./EGCO/diagrams/c-string-memory.svg"
           }
         ],
         "examTips": [
@@ -184,7 +185,8 @@
               "ขั้นที่ 3: v = (*p)++ อ่านค่า *p (a[1] = 10) เก็บใน v แล้วค่อยเพิ่มค่า a[1] จาก 10 เป็น 11 โดย p ยังอยู่ที่ &a[1]",
               "ขั้นที่ 4: w = *++p เลื่อน p ไปที่ &a[2] ก่อน แล้วอ่านค่า a[2] (15) เก็บใน w สุดท้าย p - a เท่ากับ 2 - 0 = 2 สมาชิก"
             ],
-            "answer": "5 10 15 | 11 2"
+            "answer": "5 10 15 | 11 2",
+            "visual": "./EGCO/diagrams/c-pointer-boxes.svg"
           },
           {
             "title": "ตัวอย่างที่ 2: การไล่ Pointer และการหารครึ่งแบบจำนวนเต็ม (Dragon's Gold)",
@@ -196,7 +198,8 @@
               "ขั้นที่ 3: i = 2: piles[2] = 9 / 2 = 4 (total = 22), i = 3: piles[3] = 40 / 2 = 20 (total = 42)",
               "ขั้นที่ 4: พิมพ์ piles[0] (7), piles[2] (4) และ total (42)"
             ],
-            "answer": "7 4 42"
+            "answer": "7 4 42",
+            "visual": "./EGCO/diagrams/c-array-pointer.svg"
           },
           {
             "title": "ตัวอย่างที่ 3: การจองหน่วยความจำบน Heap และหาค่าเฉลี่ยคะแนน",
@@ -208,7 +211,8 @@
               "ขั้นที่ 3: sum สะสมค่าได้ 80.0 + 90.0 + 75.0 + 85.0 = 330.0 เมื่อหารด้วย n = 4 จะได้ 82.50",
               "ขั้นที่ 4: free(scores) คืนพื้นที่ heap และตั้ง scores = NULL เพื่อป้องกัน dangling pointer"
             ],
-            "answer": "82.50"
+            "answer": "82.50",
+            "visual": "./EGCO/diagrams/c-array-pointer.svg"
           }
         ],
         "examTips": [
@@ -291,7 +295,8 @@
               "ขั้นที่ 2: addVal(a) คัดลอกค่า 5 ไปใส่พารามิเตอร์ x; คำสั่ง x += 10 แก้เฉพาะสำเนา x เป็น 15 โดย a ใน main() ยังเป็น 5 เหมือนเดิม",
               "ขั้นที่ 3: addPtr(&b) ส่งแอดเดรสของ b เข้าไปใน pointer x; คำสั่ง *x += 10 dereference &b แล้วแก้ค่า b ใน main() จาก 5 เป็น 15"
             ],
-            "answer": "5 15"
+            "answer": "5 15",
+            "visual": "./EGCO/diagrams/c-call-stack.svg"
           },
           {
             "title": "ตัวอย่างที่ 2: การบดบัง Global (Shadowing) และการคงอยู่ของ static",
@@ -395,7 +400,8 @@
               "ขั้นที่ 2: fopen(\"note.txt\", \"a\") เปิดเพื่อเขียนต่อท้าย note.txt; fprintf(fp, \"CO-%d\", 101) ต่อท้าย \"CO-101\" ทำให้ไฟล์มีเนื้อหาเป็น \"EGCO-101\"",
               "ขั้นที่ 3: fopen(\"note.txt\", \"r\") เปิดอ่านจากต้นไฟล์; fgets อ่าน \"EGCO-101\" เข้า buf พร้อมเติม '\\0' จากนั้น printf พิมพ์ EGCO-101"
             ],
-            "answer": "EGCO-101"
+            "answer": "EGCO-101",
+            "visual": "./EGCO/diagrams/c-file-stream.svg"
           },
           {
             "title": "ตัวอย่างที่ 2: การหลีกเลี่ยงบั๊กอ่านซ้ำสองรอบของ feof()",
@@ -406,7 +412,8 @@
               "ขั้นที่ 2: รอบที่ 3 อ่าน 56 (คืนค่า 1) พิมพ์ 56, sum = 102",
               "ขั้นที่ 3: รอบที่ 4 ข้าม '\\n' ท้ายไฟล์แล้วชน EOF ทำให้ fscanf คืนค่า EOF (ไม่ใช่ 1) ลูปจึงจบอย่างสะอาดโดยไม่พิมพ์ 56 ซ้ำ (ถ้าใช้ while (!feof(fp)) แบบผิด ๆ จะพิมพ์ 56 สองรอบและได้ sum=158)"
             ],
-            "answer": "12 34 56 | sum=102"
+            "answer": "12 34 56 | sum=102",
+            "visual": "./EGCO/diagrams/c-file-stream.svg"
           },
           {
             "title": "ตัวอย่างที่ 3: โปรแกรมถอดรหัสไฟล์แบบ Caesar Cipher",
@@ -499,7 +506,8 @@
               "ขั้นที่ 3: (p + 1)->val มองไปข้างหน้าชั่วคราวที่ arr[2].val (30) โดยไม่เปลี่ยนตำแหน่งของ p ดังนั้น x = 30",
               "ขั้นที่ 4: (--p)->val ลดตำแหน่ง p ถอยมาที่ &arr[0] แล้วอ่าน arr[0].val (10) เก็บใน y ตอนนี้ p->tag จึงเป็น \"A1\""
             ],
-            "answer": "A1 25 30 10"
+            "answer": "A1 25 30 10",
+            "visual": "./EGCO/diagrams/c-struct-arrow.svg"
           },
           {
             "title": "ตัวอย่างที่ 2: การส่ง Struct แบบ Pass-by-Value เทียบกับ Pass-by-Pointer",
@@ -510,7 +518,8 @@
               "ขั้นที่ 2: tryVal(num) รับสำเนาของ num ไป การคูณ z.r ด้วย 2 และบวก 10 ให้ z.c แก้เฉพาะสำเนา local ทำให้ num ยังคงเป็น {3, 4}",
               "ขั้นที่ 3: editPtr(&num) รับแอดเดรสของ num; คำสั่ง z->r *= 2 แก้ num.r เป็น 6 และ (*z).c += 10 แก้ num.c เป็น 14"
             ],
-            "answer": "6 14"
+            "answer": "6 14",
+            "visual": "./EGCO/diagrams/c-call-stack.svg"
           },
           {
             "title": "ตัวอย่างที่ 3: Squad MVP — Nested Struct, การจัดอันดับ และการสลับด้วย 3 คำสั่ง =",
@@ -1109,7 +1118,8 @@
       "solution": "C string คือ `char` array 1 มิติที่ปิดท้ายด้วย null terminator `'\\0'` ดังนั้นการเก็บ string ความยาว `L = 12` ต้องใช้ `L + 1 = 13` ตัวอักษร (`index 0..11` สำหรับข้อความ และ `index 12` สำหรับ `'\\0'`)",
       "formulaIds": [
         "f-egco-ch08-01"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-string-memory.svg"
     },
     {
       "id": "q-egco-ch08-02",
@@ -1130,7 +1140,8 @@
       "solution": "มีเพียง `char s[6] = {'H', 'e', 'l', 'l', 'o', '\\0'};` เท่านั้นที่มี `'\\0'` ปิดท้าย ส่วนอีก 3 ข้อสร้าง array ขนาด 5 ไบต์ที่เก็บ `'H','e','l','l','o'` โดยไม่มีที่ว่างให้ `'\\0'` จึงเป็นแค่ character array ไม่ใช่ C string ที่ถูกต้อง",
       "formulaIds": [
         "f-egco-ch08-01"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-string-memory.svg"
     },
     {
       "id": "q-egco-ch08-03",
@@ -1174,7 +1185,8 @@
       "formulaIds": [
         "f-egco-ch08-01",
         "f-egco-ch08-03"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-string-memory.svg"
     },
     {
       "id": "q-egco-ch08-05",
@@ -1196,7 +1208,8 @@
       "formulaIds": [
         "f-egco-ch08-01",
         "f-egco-ch08-03"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-string-memory.svg"
     },
     {
       "id": "q-egco-ch08-06",
@@ -1394,7 +1407,8 @@
         "f-egco-ch08-01",
         "f-egco-ch08-02",
         "f-egco-ch08-05"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-string-memory.svg"
     },
     {
       "id": "q-egco-ch09-01",
@@ -1415,7 +1429,8 @@
       "solution": "`&a = pa;` คอมไพล์ไม่ผ่านเพราะ `&a` เป็นค่าแอดเดรสชั่วคราว (rvalue) ไม่ใช่ตัวแปรที่รับค่าได้ (lvalue) ส่วน `&*pa` และ `*&pa` ต่างก็มีค่าเท่ากับ `pa` (`&a`) และ `&pa` คือแอดเดรสของตัวแปร pointer `pa` เอง",
       "formulaIds": [
         "f-egco-ch09-01"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-pointer-boxes.svg"
     },
     {
       "id": "q-egco-ch09-02",
@@ -1436,7 +1451,8 @@
       "solution": "1. `pa = &a;` ทำให้ `pa` ชี้ไปที่ `a` (`123`)\n2. `b = *pa;` อ่านค่า `a` (`123`) ไปเก็บใน `b`\n3. `*pa = c;` เขียน `789` ลงในตัวแปรที่ `pa` ชี้ (`a`) ดังนั้น `a` กลายเป็น `789` (ส่วน `b` ยังเป็น `123`)\nผลลัพธ์คือ `789 789 123 789`",
       "formulaIds": [
         "f-egco-ch09-01"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-pointer-boxes.svg"
     },
     {
       "id": "q-egco-ch09-03",
@@ -1457,7 +1473,8 @@
       "solution": "`cp1` เก็บ `&a` และ `cp2 = cp1` คัดลอก `&a` ไปให้ `cp2` ดังนั้น `*cp2 = 'K'` จึงเปลี่ยน `a` เป็น `'K'` ต่อมา `b = *cp1` อ่านค่า `*cp1` (ซึ่งก็คือ `a` ที่เป็น `'K'`) ไปใส่ `b` ผลลัพธ์คือ `K K`",
       "formulaIds": [
         "f-egco-ch09-02"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-pointer-boxes.svg"
     },
     {
       "id": "q-egco-ch09-04",
@@ -1478,7 +1495,8 @@
       "solution": "`ip = a` ตั้ง `ip` เป็น `&a[0]` (`2345`) เนื่องจาก pointer arithmetic คูณด้วย `sizeof(int) = 4` คำสั่ง `ip += 2` จึงเลื่อน `ip` ไป `2 * 4 = 8` ไบต์ เป็น `2345 + 8 = 2353` ซึ่งชี้ที่ `a[2]` ที่มีค่า `*ip` เท่ากับ `30`",
       "formulaIds": [
         "f-egco-ch09-03"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-array-pointer.svg"
     },
     {
       "id": "q-egco-ch09-05",
@@ -1500,7 +1518,8 @@
       "formulaIds": [
         "f-egco-ch09-03",
         "f-egco-ch09-04"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-array-pointer.svg"
     },
     {
       "id": "q-egco-ch09-06",
@@ -1521,7 +1540,8 @@
       "solution": "`pa` เป็นตัวแปร pointer ดังนั้น `pa = a;` และ `pa++;` ทำได้ ส่วน `a` เป็นชื่อ array (ไม่ใช่ assignable lvalue) ดังนั้น `a = pa;` และ `a++;` เป็น compile error โดย `sizeof(a)` เท่ากับ `9 * 4 = 36` ไบต์ และ `sizeof(pa)` คือขนาด pointer `8` ไบต์",
       "formulaIds": [
         "f-egco-ch09-04"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-array-pointer.svg"
     },
     {
       "id": "q-egco-ch09-07",
@@ -1543,7 +1563,8 @@
       "formulaIds": [
         "f-egco-ch09-05",
         "f-egco-ch09-03"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-array-pointer.svg"
     },
     {
       "id": "q-egco-ch09-08",
@@ -1565,7 +1586,8 @@
       "formulaIds": [
         "f-egco-ch09-03",
         "f-egco-ch09-04"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-array-pointer.svg"
     },
     {
       "id": "q-egco-ch09-09",
@@ -1586,7 +1608,8 @@
       "solution": "`pa = a + 1` ชี้ที่ `a[1]` (`4`)\n- `pa[2]` คือ `*(pa + 2) = a[1 + 2] = a[3] = 8`\n- `*(pa + 3)` คือ `a[1 + 3] = a[4] = 10`\n- `*(a + 1)` คือ `a[1] = 4`\nผลลัพธ์คือ `8 10 4`",
       "formulaIds": [
         "f-egco-ch09-04"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-array-pointer.svg"
     },
     {
       "id": "q-egco-ch09-10",
@@ -1737,7 +1760,8 @@
       "solution": "ใน `increment(int m, float n)` ตัวแปร `i = 2` เป็น local ของ `increment` ไม่กระทบ `i` ใน `main()` การบวก `i` แก้เฉพาะสำเนา local `m` (`5 + 2 = 7`) และ `n` (`3.5 + 2 = 5.5`) พิมพ์ `7 5.5 | ` เพราะภาษา C ส่งค่าแบบ pass-by-value ตัวแปร `i` และ `x` ใน `main()` จึงยังคงเป็น `5` และ `3.5`",
       "formulaIds": [
         "f-egco-ch10-02"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-call-stack.svg"
     },
     {
       "id": "q-egco-ch10-03",
@@ -1758,7 +1782,8 @@
       "solution": "การเรียก `increment(&i, &x)` แต่ละครั้งจะบวก `2` ให้ `i` และ `x` โดยตรงผ่านการ dereference pointer: หลังรอบที่ 1 ได้ `i = 5, x = 3.5`; หลังรอบที่ 2 ได้ `i = 7, x = 5.5` จากนั้น `square(&i)` ตั้ง `i = 7 * 7 = 49` ผลลัพธ์คือ `49 5.5`",
       "formulaIds": [
         "f-egco-ch10-02"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-call-stack.svg"
     },
     {
       "id": "q-egco-ch10-04",
@@ -1821,7 +1846,8 @@
       "solution": "การส่ง `arr` ส่งแอดเดรสเริ่มต้นเข้าไป ดังนั้นการแก้ `num[i]` จะแก้ `arr` ใน `main()` โดยตรง สมาชิกเลขคู่ `arr[1] = 4` และ `arr[3] = 2` กลายเป็น `9` และ `7` ทำให้ `arr` เป็น `{3, 9, 7, 7}` และ `sum` สะสมได้ `3 + 9 + 7 + 7 = 26` ผลลัพธ์คือ `9 7 26`",
       "formulaIds": [
         "f-egco-ch10-03"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-call-stack.svg"
     },
     {
       "id": "q-egco-ch10-07",
@@ -1926,7 +1952,8 @@
       "solution": "`FILE` ใน `<stdio.h>` ต้องเป็นตัวพิมพ์ใหญ่, `fp` ต้องเป็น pointer (`FILE *fp`), โหมดอ่านคือ `\"r\"` และ `fopen` จะคืน `NULL` (ไม่ใช่ `EOF`) หากไม่สามารถเปิดไฟล์ได้",
       "formulaIds": [
         "f-egco-ch11-01"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-file-stream.svg"
     },
     {
       "id": "q-egco-ch11-02",
@@ -1947,7 +1974,8 @@
       "solution": "`\"w\"` ล้างไฟล์เดิมให้เหลือ 0 ไบต์ (เขียนทับ `\"Hello\"`), `\"a\"` เก็บ `\"Hello\"` ไว้แล้วเขียนต่อท้ายไฟล์ ส่วน `\"r+\"` บังคับว่าไฟล์ต้องมีอยู่แล้ว — ถ้าไม่มี `fopen` จะคืน `NULL`",
       "formulaIds": [
         "f-egco-ch11-02"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-file-stream.svg"
     },
     {
       "id": "q-egco-ch11-03",
@@ -1969,7 +1997,8 @@
       "formulaIds": [
         "f-egco-ch11-01",
         "f-egco-ch11-02"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-file-stream.svg"
     },
     {
       "id": "q-egco-ch11-04",
@@ -2032,7 +2061,8 @@
       "solution": "`fgets(str, num, fp)` อ่านได้ไม่เกิน `num - 1` ตัวอักษรและหยุดก่อนเมื่อเจอ `'\\n'` หรือ `EOF` ดังนั้น `fgets(b1, 6, fp)` อ่านแค่ 5 ตัวอักษร (`\"Progr\"` + `'\\0'`) แล้วทิ้งตัวชี้ไฟล์ไว้หน้า `'a'` ทำให้ `fgets(b2, 16, fp)` อ่านต่อจาก `'a'` จนถึง `'\\n'` ได้ `\"amming\\n\"`",
       "formulaIds": [
         "f-egco-ch11-04"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-file-stream.svg"
     },
     {
       "id": "q-egco-ch11-07",
@@ -2075,7 +2105,8 @@
       "formulaIds": [
         "f-egco-ch11-04",
         "f-egco-ch11-05"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-file-stream.svg"
     },
     {
       "id": "q-egco-ch11-09",
@@ -2096,7 +2127,8 @@
       "solution": "`fclose(fp)` จะ flush ข้อมูลที่ค้างใน buffer ลงดิสก์และคืน file handle หากพยายามเปิดไฟล์ใหม่ในโหมดอื่นหรือเรียก `rename`/`remove` ขณะที่ไฟล์ยังเปิดอยู่ อาจทำให้ข้อมูลหายหรือ OS ล็อกไฟล์ไม่ให้แก้ชื่อ",
       "formulaIds": [
         "f-egco-ch11-01"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-file-stream.svg"
     },
     {
       "id": "q-egco-ch11-10",
@@ -2181,7 +2213,8 @@
       "formulaIds": [
         "f-egco-ch12-01",
         "f-egco-ch12-02"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-struct-arrow.svg"
     },
     {
       "id": "q-egco-ch12-04",
@@ -2223,7 +2256,8 @@
       "solution": "`pa` ชี้ไปที่ `pointA` (`x = 1, y = 4`) การตั้ง `pa->y = 10` เปลี่ยน `pointA.y` เป็น `10` จากนั้น `a = pointA.y * 3 = 10 * 3 = 30` และ `b = pa->x - pa->y = 1 - 10 = -9` ผลลัพธ์คือ `30 -9`",
       "formulaIds": [
         "f-egco-ch12-04"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-struct-arrow.svg"
     },
     {
       "id": "q-egco-ch12-06",
@@ -2245,7 +2279,8 @@
       "formulaIds": [
         "f-egco-ch12-03",
         "f-egco-ch12-04"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-struct-arrow.svg"
     },
     {
       "id": "q-egco-ch12-07",
@@ -2266,7 +2301,8 @@
       "solution": "ตัวดำเนินการจุด `.` มีลำดับความสำคัญสูงกว่า unary `*` ถ้าไม่ใส่วงเล็บ `*ptr.score` จะถูกจัดกลุ่มเป็น `*(ptr.score)` ซึ่งผิดเพราะ `ptr` เป็น pointer (`Student *`) ไม่ใช่ตัวแปร `Student` จึงต้องใส่วงเล็บ `(*ptr).score` หรือใช้ `ptr->score` เพื่อ dereference ก่อน",
       "formulaIds": [
         "f-egco-ch12-04"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-struct-arrow.svg"
     },
     {
       "id": "q-egco-ch12-08",
@@ -2288,7 +2324,8 @@
       "formulaIds": [
         "f-egco-ch12-04",
         "f-egco-ch12-05"
-      ]
+      ],
+      "visual": "./EGCO/diagrams/c-call-stack.svg"
     },
     {
       "id": "q-egco-ch12-09",

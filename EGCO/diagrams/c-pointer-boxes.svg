@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 240" width="460" height="240" role="img" aria-label="C pointer indirection diagram showing int x = 42 at 0x1000 and int *p = &amp;x at 0x1008">
+  <defs>
+    <marker id="arrow-terracotta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="458" height="238" rx="10" fill="#fdfaf3" stroke="#e2d9c8" stroke-width="1.5"/>
+
+  <!-- Plate header -->
+  <text x="20" y="23" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="10" font-weight="700" letter-spacing="0.08em" fill="#5c5549">FIG 2 · POINTER INDIRECTION</text>
+  <text x="440" y="23" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#191714">int x = 42; int *p = &amp;x;</text>
+  <line x1="20" y1="34" x2="440" y2="34" stroke="#e2d9c8" stroke-width="1"/>
+
+  <!-- Variable labels -->
+  <text x="108" y="64" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#1b5e43">int x</text>
+  <text x="352" y="64" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#1d4ed8">int *p</text>
+
+  <!-- Memory box for x -->
+  <rect x="40" y="74" width="136" height="80" rx="7" fill="#ffffff" stroke="#1b5e43" stroke-width="2"/>
+  <path d="M 40 81 Q 40 74 47 74 L 169 74 Q 176 74 176 81 L 176 98 L 40 98 Z" fill="#eaf5f0"/>
+  <line x1="40" y1="98" x2="176" y2="98" stroke="#1b5e43" stroke-width="1"/>
+  <text x="108" y="90" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1b5e43">addr: 0x1000</text>
+  <text x="108" y="135" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="24" font-weight="700" fill="#191714">42</text>
+  <text x="108" y="172" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#5c5549">&amp;x == 0x1000</text>
+
+  <!-- Memory box for p -->
+  <rect x="284" y="74" width="136" height="80" rx="7" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M 284 81 Q 284 74 291 74 L 413 74 Q 420 74 420 81 L 420 98 L 284 98 Z" fill="#eef3ff"/>
+  <line x1="284" y1="98" x2="420" y2="98" stroke="#1d4ed8" stroke-width="1"/>
+  <text x="352" y="90" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1d4ed8">addr: 0x1008</text>
+  <text x="352" y="134" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="19" font-weight="700" fill="#c2410c">0x1000</text>
+  <text x="352" y="172" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#5c5549">p == &amp;x</text>
+
+  <!-- Curved dereference arrow from p to x -->
+  <path d="M 284 128 C 254 104, 208 104, 181 124" fill="none" stroke="#c2410c" stroke-width="2.2" marker-end="url(#arrow-terracotta)"/>
+  <rect x="191" y="76" width="78" height="22" rx="11" fill="#fff1eb" stroke="#c2410c" stroke-width="1.2"/>
+  <text x="230" y="91" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#c2410c">*p == 42</text>
+
+  <!-- Bottom summary strip -->
+  <rect x="40" y="190" width="380" height="32" rx="6" fill="#f5efe2" stroke="#e2d9c8" stroke-width="1"/>
+  <text x="230" y="210" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="600" fill="#191714">p holds 0x1000  ·  *p reads x (42)  ·  *p = 99 updates x</text>
+</svg>

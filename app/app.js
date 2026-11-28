@@ -211,6 +211,25 @@ function renderMathText(raw) {
   return out;
 }
 
+function renderVisualFigure(visual, altText = "Diagram") {
+  if (!visual) return "";
+  let src = "";
+  let caption = "";
+  if (typeof visual === "string") {
+    src = visual.trim();
+  } else if (typeof visual === "object") {
+    src = String(visual.src || "").trim();
+    caption = String(visual.caption || "").trim();
+  }
+  if (!src) return "";
+  return `
+    <figure class="question-visual notranslate" translate="no">
+      <img src="${escapeHtml(src)}" alt="${escapeHtml(altText)}" loading="lazy" decoding="async">
+      ${caption ? `<figcaption class="question-visual-caption">${renderMathText(caption)}</figcaption>` : ""}
+    </figure>
+  `;
+}
+
 function formatBytes(bytes) {
   const b = Number(bytes || 0);
   if (b < 1024) return `${b} B`;
@@ -2044,6 +2063,7 @@ function renderHandbook(main) {
                         ${ex.source ? `<span class="pill">${escapeHtml(ex.source)}</span>` : ""}
                       </div>
                       <div class="hb-example-problem">${renderHandbookProse(ex.problem || "")}</div>
+                      ${renderVisualFigure(ex.visual, ex.title || "Worked example diagram")}
                       <div class="no-print">
                         <button type="button" class="btn btn-sm ${isOpen ? "btn-outline" : "btn-primary"}" data-hb-example-toggle="${idx}" aria-expanded="${isOpen ? "true" : "false"}">
                           ${escapeHtml(isOpen ? t("hb.hideSolution") : t("hb.showSolution"))}
@@ -2387,6 +2407,7 @@ function renderQuiz(main) {
       </div>
 
       <div class="question-prompt">${renderMathText(q.prompt)}</div>
+      ${renderVisualFigure(q.visual, "Question diagram")}
 
       ${q.hint ? `
         <div>
@@ -2744,6 +2765,7 @@ function renderExam(main) {
                 <span class="pill ${correct ? "pill-success" : "pill-danger"}">${escapeHtml(correct ? t("quiz.correct") : chosen === undefined ? t("exam.unanswered") : t("exam.incorrect"))}</span>
               </div>
               <div class="question-prompt">${renderMathText(q.prompt)}</div>
+              ${renderVisualFigure(q.visual, "Question diagram")}
               <div class="choices-list">
                 ${(q.choices || []).map((c, ci) => {
                   let cls = "choice-btn";
@@ -2819,6 +2841,7 @@ function renderExam(main) {
         </div>
 
         <div class="question-prompt">${renderMathText(q.prompt)}</div>
+        ${renderVisualFigure(q.visual, "Question diagram")}
 
         <div class="choices-list">
           ${(q.choices || []).map((choice, idx) => `
@@ -3285,6 +3308,7 @@ function renderMistakeBank(main) {
                 <span class="pill pill-warning">${escapeHtml(t("quiz.streakToGraduate", { streak: info.streak || 0 }))}</span>
               </div>
               <div style="margin-bottom:10px;">${renderMathText(q.prompt)}</div>
+              ${renderVisualFigure(q.visual, "Question diagram")}
               <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
                 <button type="button" class="btn btn-sm btn-outline" data-drill-one="${escapeHtml(q.id)}">${escapeHtml(t("mistakes.drillOne"))}</button>
                 <button type="button" class="btn btn-sm btn-success" data-graduate="${escapeHtml(q.id)}">${escapeHtml(t("mistakes.markMastered"))}</button>

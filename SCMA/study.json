@@ -90,7 +90,8 @@
               "Set the derivative to zero: $A'(x) = 300 - 3x = 0 \\implies x = 100\\text{ m}$.",
               "Confirm a maximum via $A''(x) = -3 < 0$. Then $y = 300 - 150 = 150\\text{ m}$, giving $A_{\\max} = 100 \\times 150 = 15{,}000\\text{ m}^2$."
             ],
-            "answer": "$15{,}000\\text{ m}^2$"
+            "answer": "$15{,}000\\text{ m}^2$",
+            "visual": "./SCMA/diagrams/opt-fence.svg"
           },
           {
             "title": "Minimum Surface Area of an Open-Top Box",
@@ -102,7 +103,8 @@
               "Differentiate and set to zero: $S'(x) = 2x - \\frac{128{,}000}{x^2} = 0 \\implies 2x^3 = 128{,}000 \\implies x^3 = 64{,}000 \\implies x = 40\\text{ cm}$.",
               "Verify minimum: $S''(x) = 2 + \\frac{256{,}000}{x^3} > 0$ for all $x > 0$. Substitute $x = 40$ and $h = \\frac{32{,}000}{1600} = 20$: $S_{\\min} = 40^2 + 4(40)(20) = 1600 + 3200 = 4{,}800\\text{ cm}^2$."
             ],
-            "answer": "$4{,}800\\text{ cm}^2$"
+            "answer": "$4{,}800\\text{ cm}^2$",
+            "visual": "./SCMA/diagrams/opt-box.svg"
           },
           {
             "title": "Total Area Between $\\sin x$ and $\\cos x$",
@@ -114,7 +116,8 @@
               "Integrate each piece: $\\int_0^{\\pi/4} (\\cos x - \\sin x)\\,dx = [\\sin x + \\cos x]_0^{\\pi/4} = (\\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{2}}{2}) - (0 + 1) = \\sqrt{2} - 1$.",
               "Similarly, $\\int_{\\pi/4}^{\\pi/2} (\\sin x - \\cos x)\\,dx = [-\\cos x - \\sin x]_{\\pi/4}^{\\pi/2} = (0 - 1) - (-\\sqrt{2}) = \\sqrt{2} - 1$. Sum both regions: $A = 2\\sqrt{2} - 2$."
             ],
-            "answer": "$2\\sqrt{2} - 2$"
+            "answer": "$2\\sqrt{2} - 2$",
+            "visual": "./SCMA/diagrams/area-trig.svg"
           }
         ],
         "examTips": [
@@ -242,7 +245,8 @@
               "Substitute $P_0(1, 2, -1)$ and $\\vec{n} = \\langle 2, -1, 4 \\rangle$ into $a(x-x_0) + b(y-y_0) + c(z-z_0) = 0$: $2(x - 1) - 1(y - 2) + 4(z + 1) = 0$.",
               "Expand and simplify: $2x - 2 - y + 2 + 4z + 4 = 0 \\implies 2x - y + 4z = -4$."
             ],
-            "answer": "$2x - y + 4z = -4$"
+            "answer": "$2x - y + 4z = -4$",
+            "visual": "./SCMA/diagrams/plane-distance.svg"
           },
           {
             "title": "Distance Between Two Parallel Planes",
@@ -254,7 +258,8 @@
               "Rewrite the second plane as $x + 2y - 2z - 7 = 0$ and apply the point-to-plane distance formula: $D = \\frac{|1(1) + 2(0) - 2(0) - 7|}{\\sqrt{1^2 + 2^2 + (-2)^2}}$.",
               "Evaluate: $D = \\frac{|-6|}{\\sqrt{1 + 4 + 4}} = \\frac{6}{3} = 2$."
             ],
-            "answer": "$2$"
+            "answer": "$2$",
+            "visual": "./SCMA/diagrams/plane-distance.svg"
           }
         ],
         "examTips": [
@@ -490,7 +495,8 @@
               "Step 3: Take the cross product: $\\vec{r}'(0) \\times \\vec{r}''(0) = \\langle (1)(0)-(1)(0), (1)(-1)-(0)(0), (0)(0)-(1)(-1) \\rangle = \\langle 0, -1, 1 \\rangle$.",
               "Step 4: Normalize using $|\\langle 0, -1, 1\\rangle| = \\sqrt{2}$: $\\vec{B}(0) = \\frac{\\vec{r}'(0) \\times \\vec{r}''(0)}{|\\vec{r}'(0) \\times \\vec{r}''(0)|} = \\left\\langle 0, -\\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}} \\right\\rangle$."
             ],
-            "answer": "$\\vec{B}(0) = \\left\\langle 0, -\\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}} \\right\\rangle$"
+            "answer": "$\\vec{B}(0) = \\left\\langle 0, -\\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}} \\right\\rangle$",
+            "visual": "./SCMA/diagrams/tnb-accel.svg"
           },
           {
             "title": "Worked Example 4: Normal & Osculating Planes of the Twisted Cubic",
@@ -502,7 +508,8 @@
               "Step 3: Normal plane uses $\\vec{r}'(1) = \\langle 1, 2, 3 \\rangle$ as normal: $1(x-1) + 2(y-1) + 3(z-1) = 0 \\implies x + 2y + 3z = 6$.",
               "Step 4: Osculating plane uses $\\vec{r}'(1) \\times \\vec{r}''(1) = \\langle 12-6, 0-6, 2-0 \\rangle = \\langle 6, -6, 2 \\rangle = 2\\langle 3, -3, 1 \\rangle$. Using $\\langle 3, -3, 1 \\rangle$: $3(x-1) - 3(y-1) + 1(z-1) = 0 \\implies 3x - 3y + z = 1$."
             ],
-            "answer": "Normal plane: $x + 2y + 3z = 6$; Osculating plane: $3x - 3y + z = 1$"
+            "answer": "Normal plane: $x + 2y + 3z = 6$; Osculating plane: $3x - 3y + z = 1$",
+            "visual": "./SCMA/diagrams/tnb-accel.svg"
           }
         ],
         "examTips": [
@@ -598,7 +605,8 @@
               "Step 3: Find the speed $|\\vec{r}'(1)| = \\sqrt{1^2 + 2^2 + 3^2} = \\sqrt{14}$ and dot product $\\vec{r}'(1)\\cdot\\vec{r}''(1) = (1)(0) + (2)(2) + (3)(6) = 22$.",
               "Step 4: Compute $a_T(1) = \\frac{\\vec{r}'(1)\\cdot\\vec{r}''(1)}{|\\vec{r}'(1)|} = \\frac{22}{\\sqrt{14}}$."
             ],
-            "answer": "$a_T(1) = \\frac{22}{\\sqrt{14}}$"
+            "answer": "$a_T(1) = \\frac{22}{\\sqrt{14}}$",
+            "visual": "./SCMA/diagrams/tnb-accel.svg"
           },
           {
             "title": "Worked Example 3: Recovering Velocity & Position from Acceleration",
@@ -622,7 +630,8 @@
               "Step 3: Tangential acceleration is $a_T = v'(t) = 2\\text{ m/s}^2$. Normal acceleration is $a_N = \\kappa v^2 = \\frac{10^2}{50} = 2\\text{ m/s}^2$.",
               "Step 4: Total acceleration magnitude is $|\\vec{a}| = \\sqrt{a_T^2 + a_N^2} = \\sqrt{2^2 + 2^2} = \\sqrt{8} = 2\\sqrt{2} \\approx 2.83\\text{ m/s}^2$."
             ],
-            "answer": "$a_T = 2\\text{ m/s}^2$, $a_N = 2\\text{ m/s}^2$, $|\\vec{a}| = 2\\sqrt{2}\\text{ m/s}^2$"
+            "answer": "$a_T = 2\\text{ m/s}^2$, $a_N = 2\\text{ m/s}^2$, $|\\vec{a}| = 2\\sqrt{2}\\text{ m/s}^2$",
+            "visual": "./SCMA/diagrams/tnb-accel.svg"
           }
         ],
         "examTips": [
@@ -1615,7 +1624,8 @@
       "formulaIds": [
         "scma-f02",
         "scma-f03"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/opt-fence.svg"
     },
     {
       "id": "scma-q05",
@@ -1640,7 +1650,8 @@
       "formulaIds": [
         "scma-f02",
         "scma-f03"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/opt-box.svg"
     },
     {
       "id": "scma-q06",
@@ -1736,7 +1747,8 @@
       "solution": "From the sign of $f'(x)$: at $x = -3$, $f'$ switches $- \\to +$ (local min); at $x = 0$, $f'$ switches $+ \\to -$ (local max); at $x = 2$, $f'$ switches $- \\to +$ (local min). Thus $f$ has local minima at $x = -3$ and $x = 2$.",
       "formulaIds": [
         "scma-f02"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/fprime-graph.svg"
     },
     {
       "id": "scma-q10",
@@ -1784,7 +1796,8 @@
       "solution": "Intersections: $x^3 = x \\implies x = -1, 0, 1$. On $[-1, 0]$, $x^3 \\ge x$; on $[0, 1]$, $x \\ge x^3$. By symmetry, $A = 2\\int_0^1 (x - x^3)\\,dx = 2\\left[\\frac{x^2}{2} - \\frac{x^4}{4}\\right]_0^1 = 2\\left(\\frac{1}{4}\\right) = \\frac{1}{2}$.",
       "formulaIds": [
         "scma-f06"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/area-cubic.svg"
     },
     {
       "id": "scma-q12",
@@ -1808,7 +1821,8 @@
       "solution": "Intersections: $x^2 = 8 - x^2 \\implies 2x^2 = 8 \\implies x = \\pm 2$. On $[-2, 2]$, $8 - x^2 \\ge x^2$, so $A = \\int_{-2}^2 (8 - 2x^2)\\,dx = \\left[8x - \\frac{2x^3}{3}\\right]_{-2}^2 = \\left(16 - \\frac{16}{3}\\right) - \\left(-16 + \\frac{16}{3}\\right) = 32 - \\frac{32}{3} = \\frac{64}{3}$.",
       "formulaIds": [
         "scma-f06"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/area-parabolas.svg"
     },
     {
       "id": "scma-q13",
@@ -1832,7 +1846,8 @@
       "solution": "Splitting at $x = \\frac{\\pi}{4}$: $A = \\int_0^{\\pi/4} (\\cos x - \\sin x)\\,dx + \\int_{\\pi/4}^{\\pi/2} (\\sin x - \\cos x)\\,dx = (\\sqrt{2} - 1) + (\\sqrt{2} - 1) = 2\\sqrt{2} - 2$.",
       "formulaIds": [
         "scma-f06"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/area-trig.svg"
     },
     {
       "id": "scma-q14",
@@ -1929,7 +1944,8 @@
       "solution": "$\\vec{a} \\cdot \\vec{b} = 2(3) + 1(4) + 2(1) = 12$ and $|\\vec{a}| = \\sqrt{4 + 1 + 4} = 3$. Therefore $\\operatorname{comp}_{\\vec{a}}\\vec{b} = \\frac{12}{3} = 4$. (Note that $\\langle \\frac{8}{3}, \\frac{4}{3}, \\frac{8}{3} \\rangle$ is the vector projection $\\operatorname{proj}_{\\vec{a}}\\vec{b}$.)",
       "formulaIds": [
         "scma-f13"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/vec-projection.svg"
     },
     {
       "id": "scma-q18",
@@ -1977,7 +1993,8 @@
       "solution": "$\\vec{a} \\times \\vec{b} = \\begin{vmatrix} \\vec{i} & \\vec{j} & \\vec{k} \\\\ 1 & 2 & 0 \\\\ 0 & 1 & 2 \\end{vmatrix} = \\langle 4, -2, 1 \\rangle$. Hence $\\text{Area} = |\\vec{a} \\times \\vec{b}| = \\sqrt{16 + 4 + 1} = \\sqrt{21}$.",
       "formulaIds": [
         "scma-f15"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/vec-cross-area.svg"
     },
     {
       "id": "scma-q20",
@@ -2049,7 +2066,8 @@
       "solution": "The line has direction $\\vec{v} = \\langle 2, -1, 4 \\rangle$, which serves as $\\vec{n}$ for the plane. Thus $2(x - 1) - 1(y - 2) + 4(z + 1) = 0 \\implies 2x - y + 4z + 4 = 0 \\implies 2x - y + 4z = -4$.",
       "formulaIds": [
         "scma-f19"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/plane-distance.svg"
     },
     {
       "id": "scma-q23",
@@ -2073,7 +2091,8 @@
       "solution": "Choosing $(1, 0, 0)$ on $x + 2y - 2z = 1$ and measuring distance to $x + 2y - 2z - 7 = 0$: $D = \\frac{|1 + 0 - 0 - 7|}{\\sqrt{1^2 + 2^2 + (-2)^2}} = \\frac{6}{3} = 2$.",
       "formulaIds": [
         "scma-f19"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/plane-distance.svg"
     },
     {
       "id": "scma-q24",
@@ -2242,7 +2261,8 @@
       "solution": "$\\vec{a} \\cdot \\vec{b} = 1(2) + 1(1) + 0(3) = 3$ and $|\\vec{a}|^2 = 1^2 + 1^2 + 0^2 = 2$. Therefore $\\operatorname{proj}_{\\vec{a}}\\vec{b} = \\frac{3}{2}\\langle 1, 1, 0 \\rangle = \\left\\langle \\frac{3}{2}, \\frac{3}{2}, 0 \\right\\rangle$.",
       "formulaIds": [
         "scma-f13"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/vec-projection.svg"
     },
     {
       "id": "scma-q31",
@@ -2266,7 +2286,8 @@
       "solution": "$\\overrightarrow{PQ} = \\langle -1, 2, 0 \\rangle$ and $\\overrightarrow{PR} = \\langle -1, 0, 3 \\rangle$. Their cross product is $\\overrightarrow{PQ} \\times \\overrightarrow{PR} = \\langle 6, 3, 2 \\rangle$, which has magnitude $\\sqrt{36 + 9 + 4} = 7$. Thus $\\text{Area}_{\\triangle PQR} = \\frac{1}{2}(7) = \\frac{7}{2}$.",
       "formulaIds": [
         "scma-f15"
-      ]
+      ],
+      "visual": "./SCMA/diagrams/vec-cross-area.svg"
     },
     {
       "id": "scma-q32",
@@ -2440,7 +2461,8 @@
       "source": "Sample Final #31",
       "prompt": "What is the binormal vector $\\vec{B}(0)$ of the circular helix $\\vec{r}(t) = \\langle \\cos t, \\sin t, t \\rangle$?",
       "solution": "At $t = 0$, $\\vec{r}'(0) = \\langle 0, 1, 1 \\rangle$ and $\\vec{r}''(0) = \\langle -1, 0, 0 \\rangle$. Their cross product is $\\vec{r}'(0) \\times \\vec{r}''(0) = \\langle 0, -1, 1 \\rangle$ of length $\\sqrt{2}$. Normalizing gives $\\vec{B}(0) = \\left\\langle 0, -\\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}} \\right\\rangle$. (Note that $\\langle -1,0,0\\rangle$ is $\\vec{N}(0)$ and $\\langle 0, \\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}}\\rangle$ is $\\vec{T}(0)$.)",
-      "sourceFile": "Sample Final #31"
+      "sourceFile": "Sample Final #31",
+      "visual": "./SCMA/diagrams/tnb-accel.svg"
     },
     {
       "id": "scma-q54",
@@ -2512,7 +2534,8 @@
       "source": "V08 Exercise #5",
       "prompt": "What is the equation of the osculating plane of the twisted cubic $\\vec{r}(t) = \\langle t, t^2, t^3 \\rangle$ at the point $(1, 1, 1)$?",
       "solution": "At $(1,1,1)$, $t = 1$, giving $\\vec{r}'(1) = \\langle 1, 2, 3 \\rangle$ and $\\vec{r}''(1) = \\langle 0, 2, 6 \\rangle$. The osculating plane has normal vector parallel to $\\vec{r}'(1)\\times\\vec{r}''(1) = \\langle 6, -6, 2 \\rangle = 2\\langle 3, -3, 1 \\rangle$. Using $\\langle 3, -3, 1 \\rangle$ through $(1,1,1)$ gives $3(x-1) - 3(y-1) + (z-1) = 0 \\implies 3x - 3y + z = 1$. (Note that $x+2y+3z=6$ is the normal plane.)",
-      "sourceFile": "V08 Exercise #5"
+      "sourceFile": "V08 Exercise #5",
+      "visual": "./SCMA/diagrams/tnb-accel.svg"
     },
     {
       "id": "scma-q58",
@@ -2566,7 +2589,8 @@
       "source": "Sample Final #33",
       "prompt": "A particle moves along $\\vec{r}(t) = \\langle t, t^2, t^3 \\rangle$. What is the tangential component of acceleration $a_T$ at $t = 1$?",
       "solution": "$\\vec{r}'(1) = \\langle 1, 2, 3 \\rangle$ with $|\\vec{r}'(1)| = \\sqrt{14}$, and $\\vec{r}''(1) = \\langle 0, 2, 6 \\rangle$. Thus $a_T = \\frac{\\vec{r}'(1)\\cdot\\vec{r}''(1)}{|\\vec{r}'(1)|} = \\frac{0 + 4 + 18}{\\sqrt{14}} = \\frac{22}{\\sqrt{14}}$.",
-      "sourceFile": "Sample Final #33"
+      "sourceFile": "Sample Final #33",
+      "visual": "./SCMA/diagrams/tnb-accel.svg"
     },
     {
       "id": "scma-q61",
@@ -2638,7 +2662,8 @@
       "source": "V09 Exercise #8 / V10",
       "prompt": "If a particle moves along a curved 3D path at constant speed $v(t) = c > 0$, which statement is ALWAYS true?",
       "solution": "Constant speed means $v'(t) = 0$, so $a_T = 0$ and $\\vec{a} = a_N\\vec{N} \\perp \\vec{T}$, meaning $\\vec{a}(t) \\perp \\vec{v}(t)$. On a curved path ($\\kappa > 0$), $a_N = \\kappa c^2 > 0$, so $\\vec{a} \\neq \\vec{0}$.",
-      "sourceFile": "V09 Exercise #8 / V10"
+      "sourceFile": "V09 Exercise #8 / V10",
+      "visual": "./SCMA/diagrams/tnb-accel.svg"
     },
     {
       "id": "scma-q65",
@@ -2656,7 +2681,8 @@
       "source": "V10 Exercise #1",
       "prompt": "Find the tangential and normal components of acceleration $(a_T, a_N)$ for the plane curve $\\vec{r}(t) = (3t - t^3)\\vec{i} + 3t^2\\vec{j}$.",
       "solution": "$\\vec{r}' = \\langle 3-3t^2, 6t \\rangle$ has speed $|\\vec{r}'| = \\sqrt{9(1+t^2)^2} = 3(1+t^2)$, and $\\vec{r}'' = \\langle -6t, 6 \\rangle$. Then $a_T = v'(t) = \\frac{d}{dt}[3(1+t^2)] = 6t$. Using $|\\vec{a}|^2 = 36t^2 + 36 = a_T^2 + a_N^2$ gives $a_N = \\sqrt{36t^2 + 36 - 36t^2} = 6$.",
-      "sourceFile": "V10 Exercise #1"
+      "sourceFile": "V10 Exercise #1",
+      "visual": "./SCMA/diagrams/tnb-accel.svg"
     },
     {
       "id": "scma-q66",
@@ -2674,7 +2700,8 @@
       "source": "V10 Exercise #5",
       "prompt": "A car drives on a circular track of radius $50\\text{ m}$ with speed $v(t) = 2t\\text{ m/s}$. What is the magnitude of its total acceleration $|\\vec{a}|$ at $t = 5\\text{ s}$?",
       "solution": "At $t = 5\\text{ s}$, $v = 10\\text{ m/s}$ and $\\kappa = \\frac{1}{50}\\text{ m}^{-1}$. Thus $a_T = v'(t) = 2\\text{ m/s}^2$ and $a_N = \\kappa v^2 = \\frac{100}{50} = 2\\text{ m/s}^2$. Hence $|\\vec{a}| = \\sqrt{a_T^2 + a_N^2} = \\sqrt{4 + 4} = 2\\sqrt{2}\\text{ m/s}^2$.",
-      "sourceFile": "V10 Exercise #5"
+      "sourceFile": "V10 Exercise #5",
+      "visual": "./SCMA/diagrams/tnb-accel.svg"
     },
     {
       "id": "scma-q67",

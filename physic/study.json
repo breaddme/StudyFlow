@@ -78,7 +78,8 @@
               "Step 4: Compute total mechanical energy: $E_{\\text{Total}} = \\frac{1}{2}kA^2 = \\frac{1}{2}(200)(0.100)^2 = 1.00\\text{ J}$. (Cross-check: $\\frac{1}{2}mv_{\\max}^2 = \\frac{1}{2}(0.50)(2.00)^2 = 1.00\\text{ J}$.)",
               "Step 5: Find speed at $x = 0.080\\text{ m}$ using $v = \\pm\\omega\\sqrt{A^2 - x^2}$: $|v| = 20.0\\sqrt{(0.100)^2 - (0.080)^2} = 20.0\\sqrt{0.0036} = 20.0(0.060) = 1.20\\text{ m/s}$."
             ],
-            "answer": "(a) $\\omega = 20.0\\text{ rad/s}$, $T = 0.314\\text{ s}$; (b) $A = 0.100\\text{ m}$, $v_{\\max} = 2.00\\text{ m/s}$, $a_{\\max} = 40.0\\text{ m/s}^2$; (c) $E_{\\text{Total}} = 1.00\\text{ J}$; (d) $|v| = 1.20\\text{ m/s}$."
+            "answer": "(a) $\\omega = 20.0\\text{ rad/s}$, $T = 0.314\\text{ s}$; (b) $A = 0.100\\text{ m}$, $v_{\\max} = 2.00\\text{ m/s}$, $a_{\\max} = 40.0\\text{ m/s}^2$; (c) $E_{\\text{Total}} = 1.00\\text{ J}$; (d) $|v| = 1.20\\text{ m/s}$.",
+            "visual": "./physic/diagrams/shm-spring.svg"
           },
           {
             "title": "Worked Example 2: Physical Pendulum with an Off-Center Pivot",
@@ -90,7 +91,8 @@
               "Step 3: Compute the physical pendulum angular frequency and period: $\\omega = \\sqrt{\\frac{mgL}{I}} = \\sqrt{\\frac{(2.0)(9.80)(0.30)}{0.420}} = \\sqrt{\\frac{5.88}{0.420}} = \\sqrt{14.0} \\approx 3.742\\text{ rad/s}$, giving $T = \\frac{2\\pi}{3.742} \\approx 1.68\\text{ s}$.",
               "Step 4: Compare with pivoting at the end ($L_{\\text{end}} = \\ell/2 = 0.60\\text{ m}$, $I_{\\text{end}} = \\frac{1}{3}m\\ell^2$): $T_{\\text{end}} = 2\\pi\\sqrt{\\frac{2\\ell}{3g}} = 2\\pi\\sqrt{\\frac{2(1.20)}{3(9.80)}} = 2\\pi\\sqrt{0.08163} \\approx 1.80\\text{ s}$. Thus the off-center pivot at $L = 0.30\\text{ m}$ swings slightly faster ($1.68\\text{ s}$ vs. $1.80\\text{ s}$)."
             ],
-            "answer": "(a) $I = 0.420\\text{ kg}\\cdot\\text{m}^2$; (b) $T = 1.68\\text{ s}$; (c) Faster than the end-pivoted period of $1.80\\text{ s}$."
+            "answer": "(a) $I = 0.420\\text{ kg}\\cdot\\text{m}^2$; (b) $T = 1.68\\text{ s}$; (c) Faster than the end-pivoted period of $1.80\\text{ s}$.",
+            "visual": "./physic/diagrams/pendulum-fbd.svg"
           },
           {
             "title": "Worked Example 3: Underdamped Decay, Critical Damping, and Driven Resonance",
@@ -103,7 +105,8 @@
               "Step 4: Compute critical damping: $b_{\\text{crit}} = 2\\sqrt{mk} = 2\\sqrt{(0.40)(160)} = 2\\sqrt{64} = 16.0\\text{ kg/s}$.",
               "Step 5: At resonance ($\\omega = \\omega_0$), the term $m^2(\\omega^2 - \\omega_0^2)^2 = 0$, so the steady-state amplitude simplifies to $A = \\frac{F_0}{b\\omega_0} = \\frac{6.4}{(1.60)(20.0)} = \\frac{6.4}{32.0} = 0.200\\text{ m}$."
             ],
-            "answer": "(a) $\\omega_0 = 20.0\\text{ rad/s}$, $\\omega = 19.90\\text{ rad/s}$; (b) $t_{1/2} = 0.347\\text{ s}$; (c) $b_{\\text{crit}} = 16.0\\text{ kg/s}$; (d) $A = 0.200\\text{ m}$."
+            "answer": "(a) $\\omega_0 = 20.0\\text{ rad/s}$, $\\omega = 19.90\\text{ rad/s}$; (b) $t_{1/2} = 0.347\\text{ s}$; (c) $b_{\\text{crit}} = 16.0\\text{ kg/s}$; (d) $A = 0.200\\text{ m}$.",
+            "visual": "./physic/diagrams/shm-spring.svg"
           },
           {
             "title": "Worked Example 4: Determining Spring Constant and Unloaded Length from Two Hanging Masses",
@@ -116,7 +119,8 @@
               "Step 4: Substitute $k = 29.4\\text{ N/m}$ back into the first equilibrium condition to find $L_0$: $L_0 = L_1 - \\frac{m_1 g}{k} = 0.200 - \\frac{(0.300)(9.80)}{29.4} = 0.200 - 0.100 = 0.100\\text{ m}$.",
               "Step 5: Cross-check with the second mass: $L_0 + \\frac{m_2 g}{k} = 0.100 + \\frac{(1.95)(9.80)}{29.4} = 0.100 + 0.650 = 0.750\\text{ m}$, which matches the given length exactly."
             ],
-            "answer": "(a) $k = 29.4\\text{ N/m}$; (b) $L_0 = 0.100\\text{ m}$."
+            "answer": "(a) $k = 29.4\\text{ N/m}$; (b) $L_0 = 0.100\\text{ m}$.",
+            "visual": "./physic/diagrams/shm-spring.svg"
           },
           {
             "title": "Worked Example 5: Equations of Motion and State at $t = 3.00\\text{ s}$ for a Horizontal Mass-Spring System",
@@ -129,7 +133,8 @@
               "Step 4: Evaluate the phase angle at $t = 3.00\\text{ s}$ (in radians!): $\\omega t = \\sqrt{20.0}\\times 3.00 = 13.4164\\text{ rad}$, giving $\\cos(13.4164) = +0.6600$ and $\\sin(13.4164) = +0.7513$.",
               "Step 5: Compute $x$, $v$, and $a$ at $t = 3.00\\text{ s}$: $x(3.00) = (0.0400)(0.6600) = +0.0264\\text{ m}$ ($+2.64\\text{ cm}$), $v(3.00) = -(0.1789)(0.7513) = -0.134\\text{ m/s}$, and $a(3.00) = -\\omega^2 x = -(20.0)(0.02640) = -0.528\\text{ m/s}^2$."
             ],
-            "answer": "(a) $x(t) = (0.0400\\text{ m})\\cos(4.47\\,t)$, $v(t) = -(0.179\\text{ m/s})\\sin(4.47\\,t)$, $a(t) = -(0.800\\text{ m/s}^2)\\cos(4.47\\,t)$; (b) $x = +0.0264\\text{ m}$, $v = -0.134\\text{ m/s}$, $a = -0.528\\text{ m/s}^2$."
+            "answer": "(a) $x(t) = (0.0400\\text{ m})\\cos(4.47\\,t)$, $v(t) = -(0.179\\text{ m/s})\\sin(4.47\\,t)$, $a(t) = -(0.800\\text{ m/s}^2)\\cos(4.47\\,t)$; (b) $x = +0.0264\\text{ m}$, $v = -0.134\\text{ m/s}$, $a = -0.528\\text{ m/s}^2$.",
+            "visual": "./physic/diagrams/shm-spring.svg"
           }
         ],
         "examTips": [
@@ -216,7 +221,8 @@
               "Step 4: Find string tension from $v = \\sqrt{F_T/\\mu}$: $F_T = \\mu v^2 = (0.020)(30.0)^2 = 18.0\\text{ N}$.",
               "Step 5: Compute average transmitted power: $P_{\\text{ave}} = \\frac{1}{2}\\mu A^2 \\omega^2 v = \\frac{1}{2}(0.020)(0.025)^2(120)^2(30.0) = 2.70\\text{ W}$."
             ],
-            "answer": "(a) $+x$-direction, $\\lambda = 1.57\\text{ m}$, $f = 19.1\\text{ Hz}$, $v = 30.0\\text{ m/s}$; (b) $v_{y,\\max} = 3.00\\text{ m/s}$; (c) $F_T = 18.0\\text{ N}$; (d) $P_{\\text{ave}} = 2.70\\text{ W}$."
+            "answer": "(a) $+x$-direction, $\\lambda = 1.57\\text{ m}$, $f = 19.1\\text{ Hz}$, $v = 30.0\\text{ m/s}$; (b) $v_{y,\\max} = 3.00\\text{ m/s}$; (c) $F_T = 18.0\\text{ N}$; (d) $P_{\\text{ave}} = 2.70\\text{ W}$.",
+            "visual": "./physic/diagrams/traveling-wave.svg"
           },
           {
             "title": "Worked Example 2: Normal Modes and Tension on a Guitar String",
@@ -229,7 +235,8 @@
               "Step 4: For the third harmonic ($n = 3$): $f_3 = 3f_1 = 3(200) = 600\\text{ Hz}$, and $\\lambda_3 = \\frac{2L}{3} = \\frac{2(0.650)}{3} \\approx 0.433\\text{ m}$.",
               "Step 5: Adjacent nodes are separated by $\\frac{\\lambda_3}{2} = \\frac{0.433}{2} \\approx 0.217\\text{ m}$, and the third harmonic has $n + 1 = 4$ total nodes (the two fixed ends plus two interior nodes)."
             ],
-            "answer": "(a) $v = 260\\text{ m/s}$, $F_T = 338\\text{ N}$; (b) $f_3 = 600\\text{ Hz}$, $\\lambda_3 = 0.433\\text{ m}$, node spacing $= 0.217\\text{ m}$, $4$ nodes total."
+            "answer": "(a) $v = 260\\text{ m/s}$, $F_T = 338\\text{ N}$; (b) $f_3 = 600\\text{ Hz}$, $\\lambda_3 = 0.433\\text{ m}$, node spacing $= 0.217\\text{ m}$, $4$ nodes total.",
+            "visual": "./physic/diagrams/standing-waves.svg"
           },
           {
             "title": "Worked Example 3: Two-Way Doppler Shift and Supersonic Mach Cone",
@@ -240,7 +247,8 @@
               "Step 2: Receding case (after passing)—both speeds decrease the observed frequency, so use $-v_o$ in the numerator and $+v_s$ in the denominator: $f_{\\text{rec}} = f_s\\frac{v - v_o}{v + v_s} = 500\\left(\\frac{340 - 15.0}{340 + 25.0}\\right) = 500\\left(\\frac{325}{365}\\right) \\approx 445.2\\text{ Hz}$.",
               "Step 3: For the Mach $2.0$ jet, $M = v_s/v = 2.0$, so $\\sin\\theta = \\frac{1}{M} = \\frac{1}{2.0} = 0.500$, giving $\\theta = \\arcsin(0.500) = 30.0^\\circ$."
             ],
-            "answer": "(a) $563.5\\text{ Hz}$ approaching, $445.2\\text{ Hz}$ receding; (b) $\\theta = 30.0^\\circ$."
+            "answer": "(a) $563.5\\text{ Hz}$ approaching, $445.2\\text{ Hz}$ receding; (b) $\\theta = 30.0^\\circ$.",
+            "visual": "./physic/diagrams/doppler-wavefronts.svg"
           },
           {
             "title": "Worked Example 4: Standing Wave Resonance on a Weighted String and Emitted Sound Wavelength",
@@ -253,7 +261,8 @@
               "Step 4: Find the oscillation frequency of the $n = 6$ mode: $f_6 = \\frac{v}{\\lambda_6} = \\frac{57.15\\text{ m/s}}{0.400\\text{ m}} = 142.9\\text{ Hz}$ ($\\approx 143\\text{ Hz}$).",
               "Step 5: The frequency of the sound wave in air equals the driving frequency of the string ($f_6 = 142.9\\text{ Hz}$), while its speed changes to $v_s = 343.00\\text{ m/s}$. Therefore, $\\lambda_{\\text{sound}} = \\frac{v_s}{f_6} = \\frac{343.00}{142.89} = 2.40\\text{ m}$."
             ],
-            "answer": "(a) $\\lambda_6 = 0.400\\text{ m}$, $f_6 = 143\\text{ Hz}$; (b) $\\lambda_{\\text{sound}} = 2.40\\text{ m}$."
+            "answer": "(a) $\\lambda_6 = 0.400\\text{ m}$, $f_6 = 143\\text{ Hz}$; (b) $\\lambda_{\\text{sound}} = 2.40\\text{ m}$.",
+            "visual": "./physic/diagrams/standing-waves.svg"
           },
           {
             "title": "Worked Example 5: Double Doppler Shift and Beat Frequency from a Reflecting Wall",
@@ -266,7 +275,8 @@
               "Step 4: Student $A$ is at rest relative to the tuning fork in their hand, so they hear the direct sound at $f_{\\text{direct}} = 1024.00\\text{ Hz}$ simultaneously with the reflected echo at $f_{\\text{refl}} = 1054.30\\text{ Hz}$.",
               "Step 5: Compute the beat frequency: $f_{\\text{beat}} = |f_{\\text{refl}} - f_{\\text{direct}}| = |1054.30 - 1024.00| = 30.30\\text{ Hz}$."
             ],
-            "answer": "(a) $f_B = 1039.15\\text{ Hz}$; (b) $f_{\\text{beat}} = 30.30\\text{ Hz}$."
+            "answer": "(a) $f_B = 1039.15\\text{ Hz}$; (b) $f_{\\text{beat}} = 30.30\\text{ Hz}$.",
+            "visual": "./physic/diagrams/doppler-wavefronts.svg"
           }
         ],
         "examTips": [
@@ -351,7 +361,8 @@
               "Step 4: Apply Pascal's principle using the area ratio $(r_1/r_2)^2 = (4.0/20.0)^2 = (0.20)^2 = 1/25$: $F_1 = F_2\\left(\\frac{r_1}{r_2}\\right)^2 = \\frac{14\\,700}{25} = 588\\text{ N}$.",
               "Step 5: By volume conservation ($A_1 d_1 = A_2 d_2$), the input piston stroke is $d_1 = d_2\\left(\\frac{r_2}{r_1}\\right)^2 = (0.25)(25) = 6.25\\text{ m}$. (Work check: $F_1 d_1 = 588 \\times 6.25 = 3675\\text{ J} = 14\\,700 \\times 0.25 = F_2 d_2$.)"
             ],
-            "answer": "(a) $p_{\\text{g}} = 1.47 \\times 10^5\\text{ Pa}$, $p_{\\text{abs}} = 2.48 \\times 10^5\\text{ Pa}$ ($2.45\\text{ atm}$); (b) $F_1 = 588\\text{ N}$, $d_1 = 6.25\\text{ m}$."
+            "answer": "(a) $p_{\\text{g}} = 1.47 \\times 10^5\\text{ Pa}$, $p_{\\text{abs}} = 2.48 \\times 10^5\\text{ Pa}$ ($2.45\\text{ atm}$); (b) $F_1 = 588\\text{ N}$, $d_1 = 6.25\\text{ m}$.",
+            "visual": "./physic/diagrams/utube-manometer.svg"
           },
           {
             "title": "Worked Example 2: Archimedes' Principle — Apparent Weight and Floating Ice",
@@ -363,7 +374,8 @@
               "Step 3: Find mass $m = w_{\\text{air}}/g = 78.4 / 9.80 = 8.00\\text{ kg}$, so the metal's density is $\\rho_{\\text{obj}} = \\frac{m}{V_{\\text{obj}}} = \\frac{8.00}{1.00 \\times 10^{-3}} = 8000\\text{ kg/m}^3$. (Quick ratio check: $\\rho_{\\text{obj}} = \\rho_{\\text{w}}(w_{\\text{air}}/F_{\\text{B}}) = 1000(78.4/9.80) = 8000\\text{ kg/m}^3$.)",
               "Step 4: For the floating iceberg, balance $F_{\\text{B}} = w_{\\text{ice}}$: $\\frac{V_{\\text{sub}}}{V_{\\text{obj}}} = \\frac{\\rho_{\\text{ice}}}{\\rho_{\\text{sw}}} = \\frac{917}{1025} \\approx 0.8946 = 89.5\\%$."
             ],
-            "answer": "(a) $F_{\\text{B}} = 9.80\\text{ N}$, $V_{\\text{obj}} = 1.00 \\times 10^{-3}\\text{ m}^3$, $\\rho_{\\text{obj}} = 8000\\text{ kg/m}^3$; (b) $89.5\\%$ submerged."
+            "answer": "(a) $F_{\\text{B}} = 9.80\\text{ N}$, $V_{\\text{obj}} = 1.00 \\times 10^{-3}\\text{ m}^3$, $\\rho_{\\text{obj}} = 8000\\text{ kg/m}^3$; (b) $89.5\\%$ submerged.",
+            "visual": "./physic/diagrams/buoyancy-block.svg"
           },
           {
             "title": "Worked Example 3: Venturi Pipe (Continuity + Bernoulli) and Poiseuille Resistance",
@@ -375,7 +387,8 @@
               "Step 3: Apply horizontal Bernoulli's equation ($y_1 = y_2$): $p_2 = p_1 + \\frac{1}{2}\\rho(v_1^2 - v_2^2) = 2.50 \\times 10^5 + \\frac{1}{2}(1000)(2.0^2 - 8.0^2) = 2.50 \\times 10^5 + 500(4 - 64) = 2.50 \\times 10^5 - 3.00 \\times 10^4 = 2.20 \\times 10^5\\text{ Pa}$.",
               "Step 4: For Poiseuille laminar flow at fixed $\\Delta p$, $\\eta$, and $l$, $Q \\propto r^4$: $\\frac{Q_{\\text{new}}}{Q_{\\text{old}}} = \\left(\\frac{0.80r}{r}\\right)^4 = (0.80)^4 = 0.4096 \\approx 41.0\\%$ (flow drops by $59\\%$, and resistance $R$ rises by $1/0.4096 = 2.44\\times$)."
             ],
-            "answer": "(a) $Q = 0.0226\\text{ m}^3/\\text{s}$ ($22.6\\text{ L/s}$), $v_2 = 8.0\\text{ m/s}$, $p_2 = 2.20 \\times 10^5\\text{ Pa}$; (b) Flow rate drops to $41.0\\%$ of original ($R$ increases by $2.44\\times$)."
+            "answer": "(a) $Q = 0.0226\\text{ m}^3/\\text{s}$ ($22.6\\text{ L/s}$), $v_2 = 8.0\\text{ m/s}$, $p_2 = 2.20 \\times 10^5\\text{ Pa}$; (b) Flow rate drops to $41.0\\%$ of original ($R$ increases by $2.44\\times$).",
+            "visual": "./physic/diagrams/venturi-bernoulli.svg"
           },
           {
             "title": "Worked Example 4: Determining Rock Volume and Density Using Archimedes' Principle",
@@ -387,7 +400,8 @@
               "Step 3: Compute the average density of the rock using its true mass in air and its volume: $\\rho_{\\text{rock}} = \\frac{m_{\\text{air}}}{V_{\\text{rock}}} = \\frac{540\\text{ g}}{198\\text{ cm}^3} = 2.73\\text{ g/cm}^3$ (or $2.73 \\times 10^3\\text{ kg/m}^3$).",
               "Step 4: Compare with the standard density of granite ($2.65\\text{–}2.75\\text{ g/cm}^3$, typically $\\approx 2.7\\text{ g/cm}^3$). The measured value of $2.73\\text{ g/cm}^3$ is indeed consistent with granite."
             ],
-            "answer": "(a) $m_w = 198\\text{ g}$; (b) $V = 198\\text{ cm}^3$; (c) $\\rho = 2.73\\text{ g/cm}^3$, consistent with granite."
+            "answer": "(a) $m_w = 198\\text{ g}$; (b) $V = 198\\text{ cm}^3$; (c) $\\rho = 2.73\\text{ g/cm}^3$, consistent with granite.",
+            "visual": "./physic/diagrams/buoyancy-block.svg"
           },
           {
             "title": "Worked Example 5: Pressure Change Across a Horizontal Pipe Reduction (Venturi Effect)",
@@ -400,7 +414,8 @@
               "Step 4: Substitute $v_2 = (A_1/A_2)v_1$ and factor out $\\frac{1}{2}\\rho v_1^2$: $\\Delta p = \\frac{1}{2}\\rho v_1^2 \\left[1 - \\left(\\frac{A_1}{A_2}\\right)^2\\right]$.",
               "Step 5: Check physical sign: because the pipe narrows ($A_1 > A_2$), $(A_1/A_2)^2 > 1$, so $\\Delta p = p_2 - p_1 < 0$. The fluid speeds up and the pressure drops in the constriction (the Venturi effect)."
             ],
-            "answer": "$\\Delta p = p_2 - p_1 = \\frac{1}{2}\\rho v_1^2 \\left[1 - \\left(\\frac{A_1}{A_2}\\right)^2\\right]$ (a pressure drop of $p_1 - p_2 = \\frac{1}{2}\\rho v_1^2\\left[\\left(\\frac{A_1}{A_2}\\right)^2 - 1\\right]$)."
+            "answer": "$\\Delta p = p_2 - p_1 = \\frac{1}{2}\\rho v_1^2 \\left[1 - \\left(\\frac{A_1}{A_2}\\right)^2\\right]$ (a pressure drop of $p_1 - p_2 = \\frac{1}{2}\\rho v_1^2\\left[\\left(\\frac{A_1}{A_2}\\right)^2 - 1\\right]$).",
+            "visual": "./physic/diagrams/venturi-bernoulli.svg"
           }
         ],
         "examTips": [
@@ -484,7 +499,8 @@
               "Step 4: Find single-atom mass $m = M/N_A = \\frac{4.00 \\times 10^{-3}}{6.022 \\times 10^{23}} = 6.642 \\times 10^{-27}\\text{ kg}$, then compute $v_{\\mathrm{rms}} = \\sqrt{\\frac{3k_{\\mathrm{B}}T}{m}} = \\sqrt{\\frac{3(1.38 \\times 10^{-23})(300)}{6.642 \\times 10^{-27}}} \\approx 1367\\text{ m/s}$.",
               "Step 5: For a monatomic ideal gas, compute total internal energy: $E_{\\mathrm{int}} = \\frac{3}{2}nRT = 1.5(2.00)(8.31)(300) = 7479\\text{ J} \\approx 7.48\\text{ kJ}$."
             ],
-            "answer": "(a) $p = 1.99 \\times 10^5\\text{ Pa}$; (b) $\\bar{K} = 6.21 \\times 10^{-21}\\text{ J}$; (c) $v_{\\mathrm{rms}} = 1367\\text{ m/s}$; (d) $E_{\\mathrm{int}} = 7.48\\text{ kJ}$."
+            "answer": "(a) $p = 1.99 \\times 10^5\\text{ Pa}$; (b) $\\bar{K} = 6.21 \\times 10^{-21}\\text{ J}$; (c) $v_{\\mathrm{rms}} = 1367\\text{ m/s}$; (d) $E_{\\mathrm{int}} = 7.48\\text{ kJ}$.",
+            "visual": "./physic/diagrams/pv-processes.svg"
           },
           {
             "title": "Worked Example 2: Two-Step Isobaric and Adiabatic Expansion",
@@ -497,7 +513,8 @@
               "Step 4: For the adiabatic expansion B $\\to$ C ($Q_{BC} = 0$, $\\gamma = 5/3$), apply $p_C = p_B(V_B/V_C)^\\gamma$ and $T_C = T_B(V_B/V_C)^{\\gamma - 1}$ with $V_B/V_C = 0.500$: $p_C = (2.00 \\times 10^5)(0.500)^{5/3} \\approx 6.30 \\times 10^4\\text{ Pa}$, and $T_C = (481.3)(0.500)^{2/3} \\approx 303.2\\text{ K}$.",
               "Step 5: Since $Q_{BC} = 0$, the First Law gives $W_{BC} = -\\Delta U_{BC} = -\\frac{3}{2}nR(T_C - T_B) = -1.5(2.00)(8.31)(303.23 - 481.35) \\approx +4440\\text{ J}$."
             ],
-            "answer": "(a) $W_{AB} = 4000\\text{ J}$, $\\Delta U_{AB} = 6000\\text{ J}$, $Q_{AB} = 10\\,000\\text{ J}$; (b) $p_C = 6.30 \\times 10^4\\text{ Pa}$, $T_C = 303\\text{ K}$, $W_{BC} = 4440\\text{ J}$."
+            "answer": "(a) $W_{AB} = 4000\\text{ J}$, $\\Delta U_{AB} = 6000\\text{ J}$, $Q_{AB} = 10\\,000\\text{ J}$; (b) $p_C = 6.30 \\times 10^4\\text{ Pa}$, $T_C = 303\\text{ K}$, $W_{BC} = 4440\\text{ J}$.",
+            "visual": "./physic/diagrams/pv-processes.svg"
           },
           {
             "title": "Worked Example 3: Real Heat Engine vs. Carnot Efficiency Limit",
@@ -509,7 +526,8 @@
               "Step 3: Compute the Carnot efficiency limit: $e_{\\mathrm{Carnot}} = 1 - \\frac{T_{\\mathrm{c}}}{T_{\\mathrm{h}}} = 1 - \\frac{300}{600} = 0.500 = 50.0\\%$. (Since $35.0\\% < 50.0\\%$, the actual engine is physically allowed.)",
               "Step 4: For a Carnot engine absorbing $Q_{\\mathrm{h}} = 1200\\text{ J}$: $W_{\\max} = e_{\\mathrm{Carnot}} Q_{\\mathrm{h}} = (0.500)(1200) = 600\\text{ J}$, and $Q_{\\mathrm{c,min}} = Q_{\\mathrm{h}} - W_{\\max} = 1200 - 600 = 600\\text{ J}$."
             ],
-            "answer": "(a) $W = 420\\text{ J}$, $Q_{\\mathrm{c}} = 780\\text{ J}$; (b) $e_{\\mathrm{Carnot}} = 50.0\\%$; (c) $W_{\\max} = 600\\text{ J}$, $Q_{\\mathrm{c,min}} = 600\\text{ J}$."
+            "answer": "(a) $W = 420\\text{ J}$, $Q_{\\mathrm{c}} = 780\\text{ J}$; (b) $e_{\\mathrm{Carnot}} = 50.0\\%$; (c) $W_{\\max} = 600\\text{ J}$, $Q_{\\mathrm{c,min}} = 600\\text{ J}$.",
+            "visual": "./physic/diagrams/carnot-cycle.svg"
           },
           {
             "title": "Worked Example 4: Isobaric Doubling of a Monatomic Ideal Gas",
@@ -522,7 +540,8 @@
               "Step 4: Apply the First Law of Thermodynamics to find the heat transferred to the gas: $Q = \\Delta E_{\\text{int}} + W = 14.97\\text{ kJ} + 9.98\\text{ kJ} = 24.9\\text{ kJ}$.",
               "Step 5: Cross-check using $Q = nC_P\\Delta T$ with $C_P = \\frac{5}{2}R$: $Q = \\frac{5}{2}(4.0)(8.314)(300) = 24.94\\text{ kJ}$, matching perfectly."
             ],
-            "answer": "(a) $\\Delta E_{\\text{int}} = 15.0\\text{ kJ}$; (b) $W = 9.98\\text{ kJ}$; (c) $Q = 24.9\\text{ kJ}$."
+            "answer": "(a) $\\Delta E_{\\text{int}} = 15.0\\text{ kJ}$; (b) $W = 9.98\\text{ kJ}$; (c) $Q = 24.9\\text{ kJ}$.",
+            "visual": "./physic/diagrams/pv-processes.svg"
           },
           {
             "title": "Worked Example 5: Energy Accounting Around a Three-Step Closed Cycle",
@@ -535,7 +554,8 @@
               "Step 4: Compute $Q_{\\text{net}}$: since the gas exhausts $100\\text{ J}$ along $CA$, $Q_{CA} = -100\\text{ J}$. Thus $Q_{\\text{net}} = Q_{AB} + Q_{BC} + Q_{CA} = 700 + 0 - 100 = +600\\text{ J}$.",
               "Step 5: Solve for the work along $CA$: $W_{\\text{net}} = W_{AB} + W_{BC} + W_{CA} = 600\\text{ J} \\implies 700 + 400 + W_{CA} = 600 \\implies W_{CA} = -500\\text{ J}$ (work done by the gas). Therefore, the work done ON the gas along $CA$ is $W_{\\text{on},CA} = -W_{CA} = +500\\text{ J}$."
             ],
-            "answer": "(a) $Q_{AB} = +700\\text{ J}$ (absorbed); (b) $W_{\\text{on},CA} = +500\\text{ J}$ (work done on the gas)."
+            "answer": "(a) $Q_{AB} = +700\\text{ J}$ (absorbed); (b) $W_{\\text{on},CA} = +500\\text{ J}$ (work done on the gas).",
+            "visual": "./physic/diagrams/pv-processes.svg"
           }
         ],
         "examTips": [
@@ -1462,7 +1482,8 @@
       "formulaIds": [
         "f-ep7-02",
         "f-ep7-04"
-      ]
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
     },
     {
       "id": "q-ep7-02",
@@ -1483,7 +1504,8 @@
       "solution": "The linear frequency is $f = \\frac{25\\text{ cycles}}{5.0\\text{ s}} = 5.0\\text{ Hz}$. The period is $T = \\frac{1}{f} = \\frac{1}{5.0\\text{ Hz}} = 0.20\\text{ s}$, and the angular frequency is $\\omega = 2\\pi f = 2\\pi(5.0\\text{ Hz}) = 10\\pi \\approx 31.4\\text{ rad/s}$.",
       "formulaIds": [
         "f-ep7-01"
-      ]
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
     },
     {
       "id": "q-ep7-03",
@@ -1505,7 +1527,8 @@
       "formulaIds": [
         "f-ep7-03",
         "f-ep7-05"
-      ]
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
     },
     {
       "id": "q-ep7-04",
@@ -1526,7 +1549,8 @@
       "solution": "Differentiating $x(t)$ gives $v(t) = -A\\omega\\sin(\\omega t + \\phi) = -(0.080\\text{ m})(5.0\\text{ rad/s})\\sin\\left(5.0t + \\frac{\\pi}{3}\\right) = -(0.40\\text{ m/s})\\sin\\left(5.0t + \\frac{\\pi}{3}\\right)$. At $t = 0$, $v(0) = -0.40\\sin\\left(\\frac{\\pi}{3}\\right) = -0.40\\left(\\frac{\\sqrt{3}}{2}\\right) = -0.20\\sqrt{3} \\approx -0.346\\text{ m/s}$.",
       "formulaIds": [
         "f-ep7-03"
-      ]
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
     },
     {
       "id": "q-ep7-05",
@@ -1547,7 +1571,8 @@
       "solution": "The period scales as $T = 2\\pi\\sqrt{\\frac{m}{k}}$. Replacing $m \\to 2m$ and $k \\to 8k$ gives $T' = 2\\pi\\sqrt{\\frac{2m}{8k}} = 2\\pi\\sqrt{\\frac{1}{4}\\frac{m}{k}} = \\frac{1}{2}T = \\frac{1}{2}(1.20\\text{ s}) = 0.60\\text{ s}$.",
       "formulaIds": [
         "f-ep7-05"
-      ]
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
     },
     {
       "id": "q-ep7-06",
@@ -1570,7 +1595,8 @@
         "f-ep7-02",
         "f-ep7-03",
         "f-ep7-04"
-      ]
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
     },
     {
       "id": "q-ep7-07",
@@ -1592,7 +1618,8 @@
       "formulaIds": [
         "f-ep7-06",
         "f-ep7-07"
-      ]
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
     },
     {
       "id": "q-ep7-08",
@@ -1613,7 +1640,8 @@
       "solution": "Since $E_{\\text{Total}} = U + K$ and $K = 3U$, we have $E_{\\text{Total}} = 4U$, so $U = \\frac{1}{4}E_{\\text{Total}}$. Setting $\\frac{1}{2}kx^2 = \\frac{1}{4}\\left(\\frac{1}{2}kA^2\\right)$ gives $x^2 = \\frac{A^2}{4}$, hence $x = \\pm\\frac{A}{2}$.",
       "formulaIds": [
         "f-ep7-06"
-      ]
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
     },
     {
       "id": "q-ep7-09",
@@ -1635,7 +1663,8 @@
       "formulaIds": [
         "f-ep7-06",
         "f-ep7-07"
-      ]
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
     },
     {
       "id": "q-ep7-10",
@@ -1656,7 +1685,8 @@
       "solution": "Converting length to SI units gives $L = 0.75000\\text{ m}$. From $T = 2\\pi\\sqrt{L/g}$, squaring both sides yields $g = \\frac{4\\pi^2 L}{T^2} = \\frac{4\\pi^2(0.75000\\text{ m})}{(1.7357\\text{ s})^2} = \\frac{29.6088}{3.01265} \\approx 9.8281\\text{ m/s}^2 \\approx 9.828\\text{ m/s}^2$.",
       "formulaIds": [
         "f-ep7-08"
-      ]
+      ],
+      "visual": "./physic/diagrams/pendulum-fbd.svg"
     },
     {
       "id": "q-ep7-11",
@@ -1677,7 +1707,8 @@
       "solution": "For small oscillations of a simple pendulum, $\\omega = \\sqrt{g/L}$ and $T = 2\\pi\\sqrt{L/g}$ are completely independent of bob mass $m$. Quadrupling $L \\to 4L$ yields $\\omega' = \\sqrt{g/(4L)} = \\omega/2$ and $T' = 2\\pi\\sqrt{4L/g} = 2T$.",
       "formulaIds": [
         "f-ep7-08"
-      ]
+      ],
+      "visual": "./physic/diagrams/pendulum-fbd.svg"
     },
     {
       "id": "q-ep7-12",
@@ -1699,7 +1730,8 @@
       "formulaIds": [
         "f-ep7-01",
         "f-ep7-09"
-      ]
+      ],
+      "visual": "./physic/diagrams/pendulum-fbd.svg"
     },
     {
       "id": "q-ep7-13",
@@ -1720,7 +1752,8 @@
       "solution": "With $I = \\frac{1}{3}m\\ell^2$ and pivot-to-CM distance $L_{\\text{CM}} = \\ell/2$, the physical pendulum period is $T = 2\\pi\\sqrt{\\frac{\\frac{1}{3}m\\ell^2}{mg(\\ell/2)}} = 2\\pi\\sqrt{\\frac{2\\ell}{3g}}$. Substituting $\\ell = 1.20\\text{ m}$ and $g = 9.80\\text{ m/s}^2$ gives $T = 2\\pi\\sqrt{\\frac{2(1.20)}{3(9.80)}} = 2\\pi\\sqrt{\\frac{0.80}{9.80}} \\approx 1.795\\text{ s} \\approx 1.80\\text{ s}$.",
       "formulaIds": [
         "f-ep7-09"
-      ]
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
     },
     {
       "id": "q-ep7-14",
@@ -1741,7 +1774,8 @@
       "solution": "The decay constant is $\\frac{b}{2m} = \\frac{0.10\\text{ kg/s}}{2(0.50\\text{ kg})} = 0.10\\text{ s}^{-1}$. At $t = 10.0\\text{ s}$, the exponent is $-0.10(10.0) = -1.0$, so $A(10.0\\text{ s}) = 0.20 e^{-1.0} \\approx 0.20(0.36788) \\approx 0.0736\\text{ m}$.",
       "formulaIds": [
         "f-ep7-10"
-      ]
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
     },
     {
       "id": "q-ep7-15",
@@ -1762,7 +1796,8 @@
       "solution": "First, $\\frac{k}{m} = \\frac{50}{2.0} = 25\\text{ s}^{-2}$ and $\\frac{b}{2m} = \\frac{12}{2(2.0)} = 3.0\\text{ s}^{-1}$. Thus $\\omega = \\sqrt{25 - (3.0)^2} = \\sqrt{16} = 4.0\\text{ rad/s}$. Critical damping occurs when $b_{\\text{crit}}^2 = 4mk = 4(2.0)(50) = 400$, giving $b_{\\text{crit}} = 20\\text{ kg/s}$.",
       "formulaIds": [
         "f-ep7-11"
-      ]
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
     },
     {
       "id": "q-ep7-16",
@@ -1783,7 +1818,8 @@
       "solution": "When $b^2 < 4mk$, the system is underdamped and oscillates across $x = 0$. When $b^2 > 4mk$, it is overdamped and returns sluggishly without oscillating. At the boundary $b^2 = 4mk$ (critically damped), the system returns to equilibrium in the shortest possible time without overshooting or oscillating.",
       "formulaIds": [
         "f-ep7-11"
-      ]
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
     },
     {
       "id": "q-ep7-17",
@@ -1804,7 +1840,8 @@
       "solution": "At $\\omega = \\omega_0$, the steady-state amplitude is $A = F_0/(b\\omega_0)$, which is inversely proportional to $b$. Increasing damping $b$ lowers the peak amplitude, broadens the response curve, and for heavy damping eliminates the resonance peak altogether.",
       "formulaIds": [
         "f-ep7-13"
-      ]
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
     },
     {
       "id": "q-ep7-18",
@@ -1827,7 +1864,8 @@
         "f-ep7-05",
         "f-ep7-12",
         "f-ep7-13"
-      ]
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
     },
     {
       "id": "q-ep8-01",
@@ -1848,7 +1886,8 @@
       "solution": "In a transverse wave, the disturbance of the medium is perpendicular to the direction of wave propagation. While the wave pattern and energy travel along $+x$ at speed $v$, each mass element on the string (such as the painted dot at $x_0$) oscillates vertically in simple harmonic motion between $+A$ and $-A$.",
       "formulaIds": [
         "f-ep8-03"
-      ]
+      ],
+      "visual": "./physic/diagrams/traveling-wave.svg"
     },
     {
       "id": "q-ep8-02",
@@ -1869,7 +1908,8 @@
       "solution": "1. The vertical distance from crest ($+A$) to trough ($-A$) is $2A=1.80$ m, so $A = 0.90$ m.\n2. Moving from a crest to the very next trough takes half a period: $T/2 = 2.50$ s, which gives $T = 5.00$ s.\n3. With wavelength $\\lambda = 12.0$ m, the wave speed is $v = \\frac{\\lambda}{T} = \\frac{12.0}{5.00} = 2.40$ m/s.",
       "formulaIds": [
         "f-ep8-01"
-      ]
+      ],
+      "visual": "./physic/diagrams/traveling-wave.svg"
     },
     {
       "id": "q-ep8-03",
@@ -1891,7 +1931,8 @@
       "formulaIds": [
         "f-ep8-02",
         "f-ep8-03"
-      ]
+      ],
+      "visual": "./physic/diagrams/traveling-wave.svg"
     },
     {
       "id": "q-ep8-04",
@@ -1913,7 +1954,8 @@
       "formulaIds": [
         "f-ep8-02",
         "f-ep8-03"
-      ]
+      ],
+      "visual": "./physic/diagrams/traveling-wave.svg"
     },
     {
       "id": "q-ep8-05",
@@ -1936,7 +1978,8 @@
         "f-ep8-01",
         "f-ep8-04",
         "f-ep8-05"
-      ]
+      ],
+      "visual": "./physic/diagrams/traveling-wave.svg"
     },
     {
       "id": "q-ep8-06",
@@ -1958,7 +2001,8 @@
       "formulaIds": [
         "f-ep8-01",
         "f-ep8-05"
-      ]
+      ],
+      "visual": "./physic/diagrams/traveling-wave.svg"
     },
     {
       "id": "q-ep8-07",
@@ -1980,7 +2024,8 @@
       "formulaIds": [
         "f-ep8-01",
         "f-ep8-06"
-      ]
+      ],
+      "visual": "./physic/diagrams/traveling-wave.svg"
     },
     {
       "id": "q-ep8-08",
@@ -2002,7 +2047,8 @@
       "formulaIds": [
         "f-ep8-07",
         "f-ep8-08"
-      ]
+      ],
+      "visual": "./physic/diagrams/traveling-wave.svg"
     },
     {
       "id": "q-ep8-09",
@@ -2045,7 +2091,8 @@
       "solution": "From $I = \\frac{P}{4\\pi r^2}$ with constant source power $P$, we have $I_1 r_1^2 = I_2 r_2^2$.\nThus $I_2 = I_1 \\left(\\frac{r_1}{r_2}\\right)^2 = 18 \\times \\left(\\frac{2.0}{6.0}\\right)^2 = 18 \\times \\frac{1}{9} = 2.0\\,\\text{W/m}^2$.",
       "formulaIds": [
         "f-ep8-09"
-      ]
+      ],
+      "visual": "./physic/diagrams/traveling-wave.svg"
     },
     {
       "id": "q-ep8-11",
@@ -2066,7 +2113,8 @@
       "solution": "Superposing the two waves yields $y_R(x,t) = \\left[2A\\cos\\left(\\frac{\\phi}{2}\\right)\\right]\\sin\\left(kx - \\omega t + \\frac{\\phi}{2}\\right)$.\nSubstituting $A = 10$ m and $\\phi = \\frac{\\pi}{2}$ gives resultant amplitude:\n$$A_R = 2(10)\\cos\\left(\\frac{\\pi}{4}\\right) = 20\\left(\\frac{\\sqrt{2}}{2}\\right) = 10\\sqrt{2}\\,\\text{m} \\approx 14.1\\,\\text{m}.$$",
       "formulaIds": [
         "f-ep8-10"
-      ]
+      ],
+      "visual": "./physic/diagrams/traveling-wave.svg"
     },
     {
       "id": "q-ep8-12",
@@ -2087,7 +2135,8 @@
       "solution": "Nodes satisfy $\\sin(kx) = 0$, giving $kx = m\\pi$ or $x = m\\frac{\\lambda}{2}$, so adjacent nodes are spaced by $\\frac{\\lambda}{2}$. Midway between any two nodes, $|\\sin(kx)| = 1$, giving antinodes with amplitude $2A$. Because $\\sin(kx)$ does not change sign within a single loop between adjacent nodes, every point in that segment moves upward and downward together (in phase), governed by $\\cos(\\omega t)$.",
       "formulaIds": [
         "f-ep8-11"
-      ]
+      ],
+      "visual": "./physic/diagrams/standing-waves.svg"
     },
     {
       "id": "q-ep8-13",
@@ -2110,7 +2159,8 @@
         "f-ep8-01",
         "f-ep8-11",
         "f-ep8-12"
-      ]
+      ],
+      "visual": "./physic/diagrams/standing-waves.svg"
     },
     {
       "id": "q-ep8-14",
@@ -2133,7 +2183,8 @@
         "f-ep8-04",
         "f-ep8-05",
         "f-ep8-12"
-      ]
+      ],
+      "visual": "./physic/diagrams/standing-waves.svg"
     },
     {
       "id": "q-ep8-15",
@@ -2177,7 +2228,8 @@
       "solution": "1. The interval between consecutive constructive peaks is the beat period $T_{\\text{beat}} = 0.050$ s, giving a beat frequency of $f_{\\text{beat}} = \\frac{1}{0.050} = 20$ Hz.\n2. Therefore $|f_2 - f_1| = 20$ Hz while the average frequency is $\\frac{f_1 + f_2}{2} = 250$ Hz, so $f_1 + f_2 = 500$ Hz.\n3. Solving simultaneously yields $f_1 = 240$ Hz and $f_2 = 260$ Hz.",
       "formulaIds": [
         "f-ep8-13"
-      ]
+      ],
+      "visual": "./physic/diagrams/traveling-wave.svg"
     },
     {
       "id": "q-ep8-17",
@@ -2240,7 +2292,8 @@
       "solution": "Whenever an emitter travels faster than the local wave propagation speed in the medium ($v_s > v$, or $M > 1$), successive spherical wavefronts overlap constructively along a conical envelope (Mach cone) with $\\sin\\theta = v/v_s$. A supersonic aircraft exceeds the speed of sound in air, a fast boat exceeds water surface wave speed, and in Cerenkov radiation, high-energy subatomic particles travel faster than the speed of light in water, creating an electromagnetic blue shock-wave glow.",
       "formulaIds": [
         "f-ep8-15"
-      ]
+      ],
+      "visual": "./physic/diagrams/traveling-wave.svg"
     },
     {
       "id": "q-ep8-20",
@@ -2261,7 +2314,8 @@
       "solution": "1. Shock cone half-angle: $\\sin\\theta = \\frac{1}{M} = \\frac{1}{1.25} = 0.80 = \\frac{4}{5}$, so $\\theta = \\arcsin(0.80) \\approx 53.1^\\circ$.\n2. From a $3$-$4$-$5$ right triangle, $\\cos\\theta = 0.60 = \\frac{3}{5}$ and $\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} = \\frac{4}{3}$.\n3. Since the conical shock front passes through the ground observer at angle $\\theta$ below the horizontal flight path, $\\tan\\theta = \\frac{h}{x}$, so $x = \\frac{h}{\\tan\\theta} = \\frac{4.0}{4/3} = 3.0$ km (equivalently $x = h\\sqrt{M^2 - 1} = 4.0\\sqrt{1.5625 - 1} = 3.0$ km).",
       "formulaIds": [
         "f-ep8-15"
-      ]
+      ],
+      "visual": "./physic/diagrams/traveling-wave.svg"
     },
     {
       "id": "q-ep9-01",
@@ -2303,7 +2357,8 @@
       "solution": "Using hydrostatic pressure at depth $h$: $p = p_0 + \\rho g h$. Substituting $\\rho g h = (1000\\text{ kg/m}^3)(9.80\\text{ m/s}^2)(15.0\\text{ m}) = 1.47 \\times 10^5\\text{ Pa}$, we get $p = 1.013 \\times 10^5\\text{ Pa} + 1.47 \\times 10^5\\text{ Pa} = 2.483 \\times 10^5\\text{ Pa} \\approx 2.48 \\times 10^5\\text{ Pa}$.",
       "formulaIds": [
         "f-ep9-04"
-      ]
+      ],
+      "visual": "./physic/diagrams/utube-manometer.svg"
     },
     {
       "id": "q-ep9-03",
@@ -2325,7 +2380,8 @@
       "formulaIds": [
         "f-ep9-03",
         "f-ep9-04"
-      ]
+      ],
+      "visual": "./physic/diagrams/venturi-bernoulli.svg"
     },
     {
       "id": "q-ep9-04",
@@ -2346,7 +2402,8 @@
       "solution": "First convert both pressures to kilopascals: $p_{\\text{g}} = 2.50\\text{ bar} = 2.50 \\times 10^5\\text{ Pa} = 250.0\\text{ kPa}$, and $p_{\\text{atm}} = 1.013 \\times 10^5\\text{ Pa} = 101.3\\text{ kPa}$. Then $p_{\\text{abs}} = p_{\\text{g}} + p_{\\text{atm}} = 250.0\\text{ kPa} + 101.3\\text{ kPa} = 351.3\\text{ kPa}$.",
       "formulaIds": [
         "f-ep9-05"
-      ]
+      ],
+      "visual": "./physic/diagrams/utube-manometer.svg"
     },
     {
       "id": "q-ep9-05",
@@ -2367,7 +2424,8 @@
       "solution": "At the depth of the oil–water interface, both arms are at the same static pressure: $p_{\\text{atm}} + \\rho_1 g h_1 = p_{\\text{atm}} + \\rho_2 g h_2$. Canceling $p_{\\text{atm}}$ and $g$ gives $\\rho_1 h_1 = \\rho_2 h_2$, so $\\rho_2 = \\rho_1 \\frac{h_1}{h_2} = (1000\\text{ kg/m}^3)\\left(\\frac{16.0\\text{ cm}}{20.0\\text{ cm}}\\right) = 800\\text{ kg/m}^3$.",
       "formulaIds": [
         "f-ep9-04"
-      ]
+      ],
+      "visual": "./physic/diagrams/utube-manometer.svg"
     },
     {
       "id": "q-ep9-06",
@@ -2388,7 +2446,8 @@
       "solution": "With a vacuum at the top of the closed tube ($p_0 = 0$), hydrostatic balance at the open reservoir level gives $p_{\\text{atm}} = \\rho g h$. Solving for $h$: $h = \\frac{p_{\\text{atm}}}{\\rho g} = \\frac{1.013 \\times 10^5\\text{ Pa}}{(1000\\text{ kg/m}^3)(9.80\\text{ m/s}^2)} \\approx 10.34\\text{ m} \\approx 10.3\\text{ m}$.",
       "formulaIds": [
         "f-ep9-04"
-      ]
+      ],
+      "visual": "./physic/diagrams/utube-manometer.svg"
     },
     {
       "id": "q-ep9-07",
@@ -2452,7 +2511,8 @@
       "formulaIds": [
         "f-ep9-02",
         "f-ep9-04"
-      ]
+      ],
+      "visual": "./physic/diagrams/utube-manometer.svg"
     },
     {
       "id": "q-ep9-10",
@@ -2473,7 +2533,8 @@
       "solution": "For a floating vessel at rest, vertical force balance requires $F_{\\text{B}} = w_{\\text{total}}$. Adding cargo increases $w_{\\text{total}}$, so $F_{\\text{B}}$ must increase equally. By Archimedes' principle ($F_{\\text{B}} = \\rho_{\\text{fl}} V_{\\text{sub}} g$), the ship must sink deeper to displace a greater volume $V_{\\text{sub}}$ of water.",
       "formulaIds": [
         "f-ep9-07"
-      ]
+      ],
+      "visual": "./physic/diagrams/buoyancy-block.svg"
     },
     {
       "id": "q-ep9-11",
@@ -2494,7 +2555,8 @@
       "solution": "Floating equilibrium gives $F_{\\text{B}} = w_{\\text{obj}} \\implies \\rho_{\\text{w}} V_{\\text{sub}} g = \\rho_{\\text{wood}} V_{\\text{obj}} g$, so the submerged fraction is $\\frac{V_{\\text{sub}}}{V_{\\text{obj}}} = \\frac{750}{1000} = 0.750 = 75.0\\%$. Therefore, the fraction remaining **above** the surface is $1 - 0.750 = 0.250 = 25.0\\%$.",
       "formulaIds": [
         "f-ep9-07"
-      ]
+      ],
+      "visual": "./physic/diagrams/buoyancy-block.svg"
     },
     {
       "id": "q-ep9-12",
@@ -2516,7 +2578,8 @@
       "formulaIds": [
         "f-ep9-01",
         "f-ep9-07"
-      ]
+      ],
+      "visual": "./physic/diagrams/buoyancy-block.svg"
     },
     {
       "id": "q-ep9-13",
@@ -2537,7 +2600,8 @@
       "solution": "In laminar flow, fluid layers move in smooth parallel paths without mixing (turbulent eddies occur in turbulent flow). When $\\eta = 0$ (ideal nonviscous fluid), there is no internal or wall shear friction, so the velocity profile is uniform. When $\\eta > 0$, friction with the stationary pipe wall and between layers produces a parabolic velocity profile that is slowest (zero) at the wall and fastest at the center.",
       "formulaIds": [
         "f-ep9-12"
-      ]
+      ],
+      "visual": "./physic/diagrams/venturi-bernoulli.svg"
     },
     {
       "id": "q-ep9-14",
@@ -2559,7 +2623,8 @@
       "formulaIds": [
         "f-ep9-08",
         "f-ep9-09"
-      ]
+      ],
+      "visual": "./physic/diagrams/venturi-bernoulli.svg"
     },
     {
       "id": "q-ep9-15",
@@ -2580,7 +2645,8 @@
       "solution": "Applying Bernoulli's equation along a horizontal streamline ($y_1 = y_2$) between the stagnation point ($v_1 = 0$) and the side port (speed $v_2$) gives $p_1 + 0 = p_2 + \\frac{1}{2}\\rho v_2^2$. Therefore $p_1 - p_2 = \\frac{1}{2}\\rho v_2^2 > 0$, which drives the U-tube manometer height difference $h \\propto \\frac{1}{2}\\rho v_2^2$.",
       "formulaIds": [
         "f-ep9-11"
-      ]
+      ],
+      "visual": "./physic/diagrams/venturi-bernoulli.svg"
     },
     {
       "id": "q-ep9-16",
@@ -2602,7 +2668,8 @@
       "formulaIds": [
         "f-ep9-09",
         "f-ep9-11"
-      ]
+      ],
+      "visual": "./physic/diagrams/venturi-bernoulli.svg"
     },
     {
       "id": "q-ep9-17",
@@ -2645,7 +2712,8 @@
       "formulaIds": [
         "f-ep9-13",
         "f-ep9-14"
-      ]
+      ],
+      "visual": "./physic/diagrams/venturi-bernoulli.svg"
     },
     {
       "id": "q-ep10-01",
@@ -2687,7 +2755,8 @@
       "solution": "From $pV = N k_{\\mathrm{B}} T$: $$N = \\frac{pV}{k_{\\mathrm{B}} T} = \\frac{(1.38 \\times 10^5\\text{ Pa})(2.0 \\times 10^{-3}\\text{ m}^3)}{(1.38 \\times 10^{-23}\\text{ J/K})(300\\text{ K})} = \\frac{2.0 \\times 10^2}{3.0 \\times 10^{-21}} = 6.67 \\times 10^{22}\\text{ molecules}.$$",
       "formulaIds": [
         "f-ep10-01"
-      ]
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
     },
     {
       "id": "q-ep10-03",
@@ -2708,7 +2777,8 @@
       "solution": "First convert to Kelvin: $T_1 = 27 + 273 = 300\\text{ K}$ and $T_2 = 327 + 273 = 600\\text{ K}$. Using the combined gas law: $$p_2 = p_1 \\left(\\frac{V_1}{V_2}\\right)\\left(\\frac{T_2}{T_1}\\right) = (1.5\\text{ atm})\\left(\\frac{4.0\\text{ L}}{2.0\\text{ L}}\\right)\\left(\\frac{600\\text{ K}}{300\\text{ K}}\\right) = 1.5 \\times 2 \\times 2 = 6.0\\text{ atm}.$$",
       "formulaIds": [
         "f-ep10-02"
-      ]
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
     },
     {
       "id": "q-ep10-04",
@@ -2794,7 +2864,8 @@
         "f-ep10-04",
         "f-ep10-05",
         "f-ep10-06"
-      ]
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
     },
     {
       "id": "q-ep10-08",
@@ -2815,7 +2886,8 @@
       "solution": "Using the First Law $\\Delta E_{\\mathrm{int}} = Q - W$: heat leaves the system so $Q = -450\\text{ J}$; $620\\text{ J}$ of work done ON the gas means the work done BY the gas is $W = -620\\text{ J}$. Therefore, $$\\Delta E_{\\mathrm{int}} = (-450\\text{ J}) - (-620\\text{ J}) = +170\\text{ J}.$$",
       "formulaIds": [
         "f-ep10-06"
-      ]
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
     },
     {
       "id": "q-ep10-09",
@@ -2838,7 +2910,8 @@
         "f-ep10-05",
         "f-ep10-07",
         "f-ep10-08"
-      ]
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
     },
     {
       "id": "q-ep10-10",
@@ -2860,7 +2933,8 @@
       "formulaIds": [
         "f-ep10-06",
         "f-ep10-07"
-      ]
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
     },
     {
       "id": "q-ep10-11",
@@ -2882,7 +2956,8 @@
       "formulaIds": [
         "f-ep10-08",
         "f-ep10-09"
-      ]
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
     },
     {
       "id": "q-ep10-12",
@@ -2903,7 +2978,8 @@
       "solution": "Because temperature is constant for an ideal gas, $\\Delta U = 0$ and the First Law yields $Q = W$: $$Q = nRT\\ln\\left(\\frac{V_2}{V_1}\\right) = (2.0\\text{ mol})(8.31\\text{ J/(mol}\\cdot\\text{K)})(300\\text{ K})\\ln(2) = 4986 \\times 0.693 \\approx 3455\\text{ J} \\approx 3.46\\text{ kJ}.$$",
       "formulaIds": [
         "f-ep10-10"
-      ]
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
     },
     {
       "id": "q-ep10-13",
@@ -2926,7 +3002,8 @@
         "f-ep10-10",
         "f-ep10-11",
         "f-ep10-12"
-      ]
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
     },
     {
       "id": "q-ep10-14",
@@ -2948,7 +3025,8 @@
       "formulaIds": [
         "f-ep10-11",
         "f-ep10-12"
-      ]
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
     },
     {
       "id": "q-ep10-15",
@@ -2971,7 +3049,8 @@
         "f-ep10-02",
         "f-ep10-08",
         "f-ep10-09"
-      ]
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
     },
     {
       "id": "q-ep10-16",
@@ -2992,7 +3071,8 @@
       "solution": "Net work per cycle: $$W = Q_{\\mathrm{h}} - Q_{\\mathrm{c}} = 2500\\text{ J} - 1600\\text{ J} = 900\\text{ J}.$$ Thermal efficiency: $$e = \\frac{W}{Q_{\\mathrm{h}}} = \\frac{900\\text{ J}}{2500\\text{ J}} = 0.36 = 36\\%.$$",
       "formulaIds": [
         "f-ep10-13"
-      ]
+      ],
+      "visual": "./physic/diagrams/carnot-cycle.svg"
     },
     {
       "id": "q-ep10-17",
@@ -3014,7 +3094,8 @@
       "formulaIds": [
         "f-ep10-13",
         "f-ep10-14"
-      ]
+      ],
+      "visual": "./physic/diagrams/carnot-cycle.svg"
     },
     {
       "id": "q-ep10-18",
@@ -3035,7 +3116,8 @@
       "solution": "**Carnot's Principle** states that no heat engine working between two reservoirs at constant temperatures can have a greater efficiency than a reversible (Carnot) engine, whose cycle consists of two isothermal and two adiabatic steps and achieves $e = 1 - T_{\\mathrm{c}}/T_{\\mathrm{h}}$. Increasing $T_{\\mathrm{c}}$ lowers efficiency.",
       "formulaIds": [
         "f-ep10-14"
-      ]
+      ],
+      "visual": "./physic/diagrams/carnot-cycle.svg"
     },
     {
       "id": "ep7-ex01",
@@ -3056,7 +3138,8 @@
       "solution": "Because the spring constant $k$ is unchanged, $T \\propto \\sqrt{m}$, so $\\frac{m + \\Delta m}{m} = \\left(\\frac{T_2}{T_1}\\right)^2 = \\left(\\frac{2.00}{1.50}\\right)^2 = \\frac{16}{9}$. Thus $m + \\Delta m = 0.500 \\times \\frac{16}{9} = 0.889\\text{ kg}$, and the added mass is $\\Delta m = 0.889 - 0.500 = 0.389\\text{ kg}$.",
       "formulaIds": [
         "f-ep7-05"
-      ]
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
     },
     {
       "id": "ep7-ex02",
@@ -3077,7 +3160,8 @@
       "solution": "For a simple pendulum, $T \\propto \\sqrt{L}$. Decreasing the length by $5.00\\%$ gives $L_2 = 0.950\\,L_1$, so $\\frac{T_2}{T_1} = \\sqrt{0.950} = 0.9747$. The percentage change is $(0.9747 - 1) \\times 100\\% = -2.53\\%$, meaning the period decreases by $2.53\\%$.",
       "formulaIds": [
         "f-ep7-08"
-      ]
+      ],
+      "visual": "./physic/diagrams/pendulum-fbd.svg"
     },
     {
       "id": "ep7-ex03",
@@ -3098,7 +3182,8 @@
       "solution": "Because $f = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}$ and the board's stiffness $k$ is constant, $f_2 = f_1\\sqrt{\\frac{m_1}{m_1 + m_{\\text{diver}}}} = (4.00\\text{ Hz})\\sqrt{\\frac{10.0}{10.0 + 75.0}} = 4.00\\sqrt{\\frac{10.0}{85.0}} = 1.37\\text{ Hz}$.",
       "formulaIds": [
         "f-ep7-05"
-      ]
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
     },
     {
       "id": "ep7-ex04",
@@ -3120,7 +3205,8 @@
       "formulaIds": [
         "f-ep7-05",
         "f-ep7-06"
-      ]
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
     },
     {
       "id": "ep8-ex01",
@@ -3142,7 +3228,8 @@
       "formulaIds": [
         "f-ep8-02",
         "f-ep8-03"
-      ]
+      ],
+      "visual": "./physic/diagrams/traveling-wave.svg"
     },
     {
       "id": "ep8-ex02",
@@ -3186,7 +3273,8 @@
         "f-ep8-01",
         "f-ep8-04",
         "f-ep8-05"
-      ]
+      ],
+      "visual": "./physic/diagrams/standing-waves.svg"
     },
     {
       "id": "ep8-ex04",
@@ -3250,7 +3338,8 @@
       "formulaIds": [
         "f-ep9-08",
         "f-ep9-09"
-      ]
+      ],
+      "visual": "./physic/diagrams/venturi-bernoulli.svg"
     },
     {
       "id": "ep9-ex03",
@@ -3271,7 +3360,8 @@
       "solution": "From Poiseuille's law, $Q = \\frac{\\pi \\Delta p\\, r^4}{8\\eta L} \\propto r^4$. Setting $\\frac{Q_2}{Q_1} = 0.0100 = \\left(\\frac{r_2}{r_1}\\right)^4$ gives $\\frac{r_2}{r_1} = (0.0100)^{1/4} = \\frac{1}{\\sqrt{10}} = 0.316$ (about $31.6\\%$ of the original radius).",
       "formulaIds": [
         "f-ep9-13"
-      ]
+      ],
+      "visual": "./physic/diagrams/venturi-bernoulli.svg"
     },
     {
       "id": "ep9-ex04",
@@ -3292,7 +3382,8 @@
       "solution": "Converting units gives $Q_1 = 3.80 \\times 10^{-9}\\text{ cm}^3/\\text{s} = 3.80 \\times 10^{-15}\\text{ m}^3/\\text{s}$. The cross-sectional area is $A = \\pi (2.00 \\times 10^{-6}\\text{ m})^2 = 1.257 \\times 10^{-11}\\text{ m}^2$, so $v = \\frac{Q_1}{A} = \\frac{3.80 \\times 10^{-15}}{1.257 \\times 10^{-11}} = 3.02 \\times 10^{-4}\\text{ m/s}$ ($0.302\\text{ mm/s}$). The number of capillaries required is $N = \\frac{90.0\\text{ cm}^3/\\text{s}}{3.80 \\times 10^{-9}\\text{ cm}^3/\\text{s}} = 2.37 \\times 10^{10}$.",
       "formulaIds": [
         "f-ep9-08"
-      ]
+      ],
+      "visual": "./physic/diagrams/venturi-bernoulli.svg"
     },
     {
       "id": "ep10-ex01",
@@ -3314,7 +3405,8 @@
       "formulaIds": [
         "f-ep10-05",
         "f-ep10-08"
-      ]
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
     },
     {
       "id": "ep10-ex02",
@@ -3335,7 +3427,8 @@
       "solution": "Since $500\\text{ J}$ of work is done ON the gas, the work done BY the gas is $W = -500\\text{ J}$. Using $W = nRT\\ln(V_f/V_i)$ with $V_f/V_i = 1/5$: $-500 = (0.50)(8.314)T\\ln(1/5) = -(0.50)(8.314)T\\ln 5$. Solving gives $T = \\frac{500}{(0.50)(8.314)(1.6094)} = 74.7\\text{ K}$.",
       "formulaIds": [
         "f-ep10-10"
-      ]
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
     },
     {
       "id": "ep10-ex03",
@@ -3357,7 +3450,8 @@
       "formulaIds": [
         "f-ep10-06",
         "f-ep10-07"
-      ]
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
     },
     {
       "id": "ep10-ex04",
@@ -3379,7 +3473,8 @@
       "formulaIds": [
         "f-ep10-06",
         "f-ep10-10"
-      ]
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
     }
   ]
 }
