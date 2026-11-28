@@ -26,11 +26,11 @@
       "id": "SCMA",
       "name": "SCMA115 Calculus (Final & Vector Calculus)",
       "code": "SCMA115",
-      "description": "Final Exam prep covering Calculus Applications (Extrema, Curve Sketching, Area), Vector Calculus (V01–V12), Double Integrals (V13), and all 35 Sample Final Exam problems.",
-      "topicCount": 7,
-      "questionCount": 68,
-      "formulaCount": 54,
-      "flashcardCount": 48,
+      "description": "Final Exam prep covering Calculus Applications (Extrema, Curve Sketching, Area), Vector Calculus (V01–V12), and all 35 Sample Final Exam problems.",
+      "topicCount": 6,
+      "questionCount": 60,
+      "formulaCount": 47,
+      "flashcardCount": 42,
       "hasGraph": true
     }
   ]
