@@ -2425,7 +2425,12 @@
       "source": "ข้อสอบตัวอย่างปลายภาค ข้อ 29",
       "prompt": "ความยาวส่วนโค้งของเส้นโค้งในปริภูมิ $\\vec{r}(t) = \\langle 12t, 8t^{3/2}, 3t^2 \\rangle$ สำหรับ $0 \\le t \\le 1$ เท่ากับเท่าใด?",
       "solution": "หาอนุพันธ์ได้ $\\vec{r}'(t) = \\langle 12, 12t^{1/2}, 6t \\rangle$ ดังนั้น $|\\vec{r}'(t)| = \\sqrt{144 + 144t + 36t^2} = \\sqrt{(6t + 12)^2} = 6t + 12$ เมื่อหาปริพันธ์บน $[0,1]$ จะได้ $L = \\int_0^1 (6t + 12)\\,dt = [3t^2 + 12t]_0^1 = 15$",
-      "sourceFile": "ข้อสอบตัวอย่างปลายภาค ข้อ 29"
+      "sourceFile": "ข้อสอบตัวอย่างปลายภาค ข้อ 29",
+      "category": "Arc Length",
+      "formulaIds": [
+        "scma-f51"
+      ],
+      "hint": "หา $\\vec{r}'(t)$ ก่อน แล้วสังเกตว่า $|\\vec{r}'(t)| = \\sqrt{(x')^2 + (y')^2 + (z')^2}$ จัดรูปเป็นกำลังสองสมบูรณ์ได้ ก่อนอินทิเกรตตั้งแต่ $0$ ถึง $1$"
     },
     {
       "id": "scma-q52",
@@ -2443,7 +2448,12 @@
       "source": "ข้อสอบตัวอย่างปลายภาค ข้อ 30",
       "prompt": "ความโค้ง $\\kappa$ ของเส้นโค้งระนาบ $y = x^3$ ณ จุด $(1, 1)$ เท่ากับเท่าใด?",
       "solution": "จะได้ $y' = 3x^2$ และ $y'' = 6x$ ดังนั้นที่ $x = 1$ จะได้ $y'(1) = 3$ และ $y''(1) = 6$ แทนในสูตร $\\kappa(1) = \\frac{|y''|}{(1 + (y')^2)^{3/2}} = \\frac{6}{(1 + 9)^{3/2}} = \\frac{6}{10\\sqrt{10}} = \\frac{3}{5\\sqrt{10}}$",
-      "sourceFile": "ข้อสอบตัวอย่างปลายภาค ข้อ 30"
+      "sourceFile": "ข้อสอบตัวอย่างปลายภาค ข้อ 30",
+      "category": "Curvature",
+      "formulaIds": [
+        "scma-f55"
+      ],
+      "hint": "สำหรับเส้นโค้งในระนาบ $y = f(x)$ ใช้สูตร $\\kappa(x) = \\frac{|f''(x)|}{(1 + [f'(x)]^2)^{3/2}}$ แล้วแทนค่า $y'$ และ $y''$ ที่ $x = 1$"
     },
     {
       "id": "scma-q53",
@@ -2462,7 +2472,12 @@
       "prompt": "เวกเตอร์แนวฉากรอง $\\vec{B}(0)$ ของเส้นเกลียววงกลม $\\vec{r}(t) = \\langle \\cos t, \\sin t, t \\rangle$ คือข้อใด?",
       "solution": "ที่ $t = 0$ จะได้ $\\vec{r}'(0) = \\langle 0, 1, 1 \\rangle$ และ $\\vec{r}''(0) = \\langle -1, 0, 0 \\rangle$ ผลคูณเชิงเวกเตอร์คือ $\\vec{r}'(0) \\times \\vec{r}''(0) = \\langle 0, -1, 1 \\rangle$ ซึ่งมีขนาด $\\sqrt{2}$ เมื่อทำเป็นเวกเตอร์หนึ่งหน่วยจะได้ $\\vec{B}(0) = \\left\\langle 0, -\\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}} \\right\\rangle$ (สังเกตว่า $\\langle -1,0,0\\rangle$ คือ $\\vec{N}(0)$ และ $\\langle 0, \\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}}\\rangle$ คือ $\\vec{T}(0)$)",
       "sourceFile": "ข้อสอบตัวอย่างปลายภาค ข้อ 31",
-      "visual": "./SCMA/diagrams/tnb-accel.svg"
+      "visual": "./SCMA/diagrams/tnb-accel.svg",
+      "category": "TNB Frame",
+      "formulaIds": [
+        "scma-f56"
+      ],
+      "hint": "ไม่ต้องดิฟ $\\vec{T}(t)$ ให้ยุ่งยาก! หา $\\vec{r}'(0)$ และ $\\vec{r}''(0)$ แล้วนำมาครอสกันเป็น $\\vec{r}'(0) \\times \\vec{r}''(0)$ จากนั้นหารด้วยขนาดเพื่อหา $\\vec{B}(0)$"
     },
     {
       "id": "scma-q54",
@@ -2480,7 +2495,12 @@
       "source": "แบบฝึกหัด V07 ข้อ 1",
       "prompt": "จงหาความยาวส่วนโค้งของเส้นโค้ง $\\vec{r}(t) = \\langle \\sqrt{2}\\,t, e^t, e^{-t} \\rangle$ สำหรับ $0 \\le t \\le 1$",
       "solution": "$\\vec{r}'(t) = \\langle \\sqrt{2}, e^t, -e^{-t} \\rangle$ ดังนั้น $|\\vec{r}'(t)| = \\sqrt{2 + e^{2t} + e^{-2t}} = \\sqrt{(e^t + e^{-t})^2} = e^t + e^{-t}$ จึงได้ $L = \\int_0^1 (e^t + e^{-t})\\,dt = [e^t - e^{-t}]_0^1 = (e - e^{-1}) - (1 - 1) = e - e^{-1}$",
-      "sourceFile": "แบบฝึกหัด V07 ข้อ 1"
+      "sourceFile": "แบบฝึกหัด V07 ข้อ 1",
+      "category": "Arc Length",
+      "formulaIds": [
+        "scma-f51"
+      ],
+      "hint": "หา $|\\vec{r}'(t)| = \\sqrt{2 + e^{2t} + e^{-2t}}$ แล้วสังเกตรูปกำลังสองสมบูรณ์ $(e^t + e^{-t})^2 = e^{2t} + 2 + e^{-2t}$"
     },
     {
       "id": "scma-q55",
@@ -2498,7 +2518,12 @@
       "source": "แบบฝึกหัด V07 ข้อ 2",
       "prompt": "จงเปลี่ยนตัวแปรเสริมของเส้นเกลียว $\\vec{r}(t) = \\langle 3\\sin t, 4t, 3\\cos t \\rangle$ ด้วยความยาวส่วนโค้ง $s$ ที่วัดจาก $t = 0$ ในทิศทางที่ $t$ เพิ่มขึ้น",
       "solution": "$\\vec{r}'(t) = \\langle 3\\cos t, 4, -3\\sin t \\rangle$ มีขนาดคงที่ $|\\vec{r}'(t)| = \\sqrt{9\\cos^2 t + 16 + 9\\sin^2 t} = \\sqrt{25} = 5$ ดังนั้น $s(t) = \\int_0^t 5\\,du = 5t \\implies t = \\frac{s}{5}$ เมื่อแทนลงใน $\\vec{r}(t)$ จะได้ $\\left\\langle 3\\sin\\frac{s}{5}, \\frac{4s}{5}, 3\\cos\\frac{s}{5} \\right\\rangle$",
-      "sourceFile": "แบบฝึกหัด V07 ข้อ 2"
+      "sourceFile": "แบบฝึกหัด V07 ข้อ 2",
+      "category": "Arc-Length Reparametrization",
+      "formulaIds": [
+        "scma-f52"
+      ],
+      "hint": "หาอัตราเร็วคงที่ $|\\vec{r}'(t)|$ อินทิเกรตหา $s(t) = \\int_0^t |\\vec{r}'(u)|\\,du$ แล้วแก้สมการหา $t$ ในรูปของ $s$ ไปแทนกลับใน $\\vec{r}(t)$"
     },
     {
       "id": "scma-q56",
@@ -2516,7 +2541,12 @@
       "source": "แบบฝึกหัด V07 ข้อ 9",
       "prompt": "จงหาความโค้ง $\\kappa$ ของวงรี $\\vec{r}(t) = \\langle 3\\cos t, 2\\sin t \\rangle$ ณ จุด $(3, 0)$",
       "solution": "ที่จุด $(3,0)$ ได้ $t = 0$ เติมพิกัดเป็น 3 มิติ: $\\vec{r}'(t) = \\langle -3\\sin t, 2\\cos t, 0 \\rangle \\implies \\vec{r}'(0) = \\langle 0, 2, 0 \\rangle$ และ $\\vec{r}''(t) = \\langle -3\\cos t, -2\\sin t, 0 \\rangle \\implies \\vec{r}''(0) = \\langle -3, 0, 0 \\rangle$ จะได้ $\\vec{r}'(0)\\times\\vec{r}''(0) = \\langle 0, 0, 6 \\rangle$ ดังนั้น $\\kappa(0) = \\frac{6}{2^3} = \\frac{6}{8} = \\frac{3}{4}$",
-      "sourceFile": "แบบฝึกหัด V07 ข้อ 9"
+      "sourceFile": "แบบฝึกหัด V07 ข้อ 9",
+      "category": "Curvature",
+      "formulaIds": [
+        "scma-f54"
+      ],
+      "hint": "หาค่าพารามิเตอร์ $t_0$ ที่ตรงกับจุด $(3, 0)$ (คือ $t_0 = 0$) แล้วเติมแกน $z = 0$ ให้ $\\vec{r}'(0)$ และ $\\vec{r}''(0)$ เพื่อใช้สูตร $\\kappa = \\frac{|\\vec{r}' \\times \\vec{r}''|}{|\\vec{r}'|^3}$"
     },
     {
       "id": "scma-q57",
@@ -2535,7 +2565,13 @@
       "prompt": "สมการของระนาบสัมผัสแนบสนิท (osculating plane) ของเส้นโค้งกำลังสามบิด $\\vec{r}(t) = \\langle t, t^2, t^3 \\rangle$ ณ จุด $(1, 1, 1)$ คือข้อใด?",
       "solution": "ที่จุด $(1,1,1)$ ได้ $t = 1$ ซึ่งให้ $\\vec{r}'(1) = \\langle 1, 2, 3 \\rangle$ และ $\\vec{r}''(1) = \\langle 0, 2, 6 \\rangle$ ระนาบสัมผัสแนบสนิทมีเวกเตอร์แนวฉากขนานกับ $\\vec{r}'(1)\\times\\vec{r}''(1) = \\langle 6, -6, 2 \\rangle = 2\\langle 3, -3, 1 \\rangle$ เมื่อใช้ $\\langle 3, -3, 1 \\rangle$ ผ่าน $(1,1,1)$ จะได้ $3(x-1) - 3(y-1) + (z-1) = 0 \\implies 3x - 3y + z = 1$ (สังเกตว่า $x+2y+3z=6$ คือระนาบแนวฉาก)",
       "sourceFile": "แบบฝึกหัด V08 ข้อ 5",
-      "visual": "./SCMA/diagrams/tnb-accel.svg"
+      "visual": "./SCMA/diagrams/tnb-accel.svg",
+      "category": "Osculating Plane",
+      "formulaIds": [
+        "scma-f57",
+        "scma-f56"
+      ],
+      "hint": "ระนาบสัมผัสประชิดผ่านจุด $(1, 1, 1)$ (ที่ $t = 1$) และมีเวกเตอร์แนวฉากขนานกับ $\\vec{r}'(1) \\times \\vec{r}''(1)$"
     },
     {
       "id": "scma-q58",
@@ -2553,7 +2589,13 @@
       "source": "แบบฝึกหัด V08 ข้อ 6",
       "prompt": "จงหาสมการของวงกลมสัมผัสแนบสนิท (osculating circle) ของพาราโบลา $y = x^2 - 4x + 5$ ณ จุดยอด $(2, 1)$",
       "solution": "$y' = 2x - 4$ และ $y'' = 2$ ที่ $x = 2$ จะได้ $y'(2) = 0$ และ $y''(2) = 2$ ดังนั้น $\\kappa(2) = \\frac{2}{(1+0)^{3/2}} = 2$ และ $\\rho = \\frac{1}{\\kappa} = \\frac{1}{2}$ เนื่องจากพาราโบลาหงายขึ้น จุดศูนย์กลางจึงอยู่เหนือ $(2,1)$ ขึ้นไป $\\frac{1}{2}$ หน่วยที่ $\\left(2, \\frac{3}{2}\\right)$ ได้สมการ $(x - 2)^2 + \\left(y - \\frac{3}{2}\\right)^2 = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$",
-      "sourceFile": "แบบฝึกหัด V08 ข้อ 6"
+      "sourceFile": "แบบฝึกหัด V08 ข้อ 6",
+      "category": "Osculating Circle",
+      "formulaIds": [
+        "scma-f55",
+        "scma-f57"
+      ],
+      "hint": "หาความโค้ง $\\kappa$ ที่จุดยอด $(2, 1)$ เพื่อหารัศมี $\\rho = 1/\\kappa$ แล้วเลื่อนขึ้นไปตามทิศเวกเตอร์แนวฉาก $\\vec{N} = \\langle 0, 1 \\rangle$ เป็นระยะ $\\rho$ เพื่อหาจุดศูนย์กลาง"
     },
     {
       "id": "scma-q59",
@@ -2571,7 +2613,12 @@
       "source": "ข้อสอบตัวอย่างปลายภาค ข้อ 32",
       "prompt": "อนุภาคเคลื่อนที่ตามเส้นโค้งตำแหน่ง $\\vec{r}(t) = \\langle t^2, 2t, \\ln t \\rangle$ อัตราเร็วของอนุภาค ณ เวลา $t = 1$ เท่ากับเท่าใด?",
       "solution": "ความเร็วคือ $\\vec{v}(t) = \\vec{r}'(t) = \\left\\langle 2t, 2, \\frac{1}{t} \\right\\rangle$ ที่ $t = 1$ จะได้ $\\vec{v}(1) = \\langle 2, 2, 1 \\rangle$ ดังนั้นอัตราเร็วคือ $|\\vec{v}(1)| = \\sqrt{2^2 + 2^2 + 1^2} = \\sqrt{9} = 3$",
-      "sourceFile": "ข้อสอบตัวอย่างปลายภาค ข้อ 32"
+      "sourceFile": "ข้อสอบตัวอย่างปลายภาค ข้อ 32",
+      "category": "Velocity & Speed",
+      "formulaIds": [
+        "scma-f58"
+      ],
+      "hint": "หาอนุพันธ์ของ $\\vec{r}(t)$ ทีละส่วนประกอบเพื่อได้ $\\vec{v}(t)$ แทน $t = 1$ แล้วหาขนาด $|\\vec{v}(1)|$"
     },
     {
       "id": "scma-q60",
@@ -2590,7 +2637,12 @@
       "prompt": "อนุภาคเคลื่อนที่ตาม $\\vec{r}(t) = \\langle t, t^2, t^3 \\rangle$ องค์ประกอบความเร่งในแนวสัมผัส $a_T$ ณ เวลา $t = 1$ เท่ากับเท่าใด?",
       "solution": "$\\vec{r}'(1) = \\langle 1, 2, 3 \\rangle$ มีขนาด $|\\vec{r}'(1)| = \\sqrt{14}$ และ $\\vec{r}''(1) = \\langle 0, 2, 6 \\rangle$ ดังนั้น $a_T = \\frac{\\vec{r}'(1)\\cdot\\vec{r}''(1)}{|\\vec{r}'(1)|} = \\frac{0 + 4 + 18}{\\sqrt{14}} = \\frac{22}{\\sqrt{14}}$",
       "sourceFile": "ข้อสอบตัวอย่างปลายภาค ข้อ 33",
-      "visual": "./SCMA/diagrams/tnb-accel.svg"
+      "visual": "./SCMA/diagrams/tnb-accel.svg",
+      "category": "Acceleration Components",
+      "formulaIds": [
+        "scma-f62"
+      ],
+      "hint": "หา $\\vec{r}'(1)$ และ $\\vec{r}''(1)$ ก่อน แล้วแทนลงในสูตร $a_T = \\frac{\\vec{r}'(1) \\cdot \\vec{r}''(1)}{|\\vec{r}'(1)|}$ ได้ทันที"
     },
     {
       "id": "scma-q61",
@@ -2608,7 +2660,12 @@
       "source": "แบบฝึกหัด V09 ข้อ 5",
       "prompt": "อนุภาคมีความเร่ง $\\vec{a}(t) = 2\\vec{i} + 6t\\vec{j} + 12t^2\\vec{k}$ ความเร็วต้น $\\vec{v}(0) = \\vec{i}$ และตำแหน่งเริ่มต้น $\\vec{r}(0) = \\vec{j} - \\vec{k}$ จงหา $\\vec{r}(1)$",
       "solution": "หาปริพันธ์ $\\vec{a}(t)$ โดยใช้ $\\vec{v}(0) = \\langle 1,0,0\\rangle$ จะได้ $\\vec{v}(t) = \\langle 2t+1, 3t^2, 4t^3 \\rangle$ หาปริพันธ์อีกครั้งโดยใช้ $\\vec{r}(0) = \\langle 0, 1, -1\\rangle$ จะได้ $\\vec{r}(t) = \\langle t^2+t, t^3+1, t^4-1 \\rangle$ ที่ $t = 1$ จะได้ $\\vec{r}(1) = \\langle 2, 2, 0 \\rangle$",
-      "sourceFile": "แบบฝึกหัด V09 ข้อ 5"
+      "sourceFile": "แบบฝึกหัด V09 ข้อ 5",
+      "category": "Motion Integration",
+      "formulaIds": [
+        "scma-f59"
+      ],
+      "hint": "อินทิเกรต $\\vec{a}(t)$ หนึ่งครั้งแล้วใช้ $\\vec{v}(0) = \\vec{i}$ หาค่าคงที่ $\\vec{C}_1$ จากนั้นอินทิเกรต $\\vec{v}(t)$ และใช้เงื่อนไข $\\vec{r}(0)$ หาค่าคงที่ $\\vec{C}_2$"
     },
     {
       "id": "scma-q62",
@@ -2626,7 +2683,12 @@
       "source": "แบบฝึกหัด V09 ข้อ 6",
       "prompt": "ขว้างลูกบอลจากระดับพื้นดินด้วยอัตราเร็ว $20\\text{ m/s}$ ทำมุม $45^\\circ$ เหนือแนวระดับ (ใช้ $g = 9.8\\text{ m/s}^2$ ไม่คิดแรงต้านอากาศ) ระยะทางแนวราบของลูกบอลเท่ากับเท่าใด?",
       "solution": "จาก $v_0\\cos 45^\\circ = v_0\\sin 45^\\circ = 10\\sqrt{2}\\text{ m/s}$ จะได้ $\\vec{r}(t) = 10\\sqrt{2}\\,t\\,\\vec{i} + (10\\sqrt{2}\\,t - 4.9t^2)\\vec{j}$ ลูกบอลตกพื้นเมื่อ $10\\sqrt{2}\\,t - 4.9t^2 = 0 \\implies t = \\frac{10\\sqrt{2}}{4.9}\\text{ s}$ ระยะทางแนวราบคือ $x = 10\\sqrt{2}\\cdot\\frac{10\\sqrt{2}}{4.9} = \\frac{200}{4.9} \\approx 40.8\\text{ m}$",
-      "sourceFile": "แบบฝึกหัด V09 ข้อ 6"
+      "sourceFile": "แบบฝึกหัด V09 ข้อ 6",
+      "category": "Projectile Motion",
+      "formulaIds": [
+        "scma-f60"
+      ],
+      "hint": "สำหรับการเคลื่อนที่โพรเจกไทล์บนพื้นราบ ใช้สูตรระยะตก $R = \\frac{v_0^2 \\sin(2\\alpha)}{g}$ (หรือแก้ $y(t) = 0$ หาเวลาลอยตัว $T$ แล้วแทนใน $x(T)$)"
     },
     {
       "id": "scma-q63",
@@ -2644,7 +2706,12 @@
       "source": "แบบฝึกหัด V09 ข้อ 7",
       "prompt": "สำหรับอนุภาคที่มีตำแหน่ง $\\vec{r}(t) = \\langle t, t^2, t^3 \\rangle$ ณ เวลา $t$ ใดที่เวกเตอร์ความเร็วตั้งฉากกับเวกเตอร์ความเร่ง?",
       "solution": "$\\vec{v}(t) = \\langle 1, 2t, 3t^2 \\rangle$ และ $\\vec{a}(t) = \\langle 0, 2, 6t \\rangle$ ผลคูณเชิงสเกลาร์คือ $\\vec{v}\\cdot\\vec{a} = 4t + 18t^3 = 2t(2 + 9t^2) = 0$ เนื่องจาก $2 + 9t^2 > 0$ สำหรับทุกจำนวนจริง $t$ คำตอบเดียวจึงคือ $t = 0$",
-      "sourceFile": "แบบฝึกหัด V09 ข้อ 7"
+      "sourceFile": "แบบฝึกหัด V09 ข้อ 7",
+      "category": "Velocity & Acceleration",
+      "formulaIds": [
+        "scma-f58"
+      ],
+      "hint": "เวกเตอร์ตั้งฉากกันเมื่อผลคูณเชิงสเกลาร์เป็นศูนย์: ตั้งสมการ $\\vec{v}(t) \\cdot \\vec{a}(t) = \\vec{r}'(t) \\cdot \\vec{r}''(t) = 0$ แล้วแก้หาค่า $t$"
     },
     {
       "id": "scma-q64",
@@ -2663,7 +2730,13 @@
       "prompt": "หากอนุภาคเคลื่อนที่ตามเส้นทางโค้ง 3 มิติด้วยอัตราเร็วคงที่ $v(t) = c > 0$ ข้อความใดเป็นจริงเสมอ?",
       "solution": "อัตราเร็วคงที่หมายถึง $v'(t) = 0$ ดังนั้น $a_T = 0$ และ $\\vec{a} = a_N\\vec{N} \\perp \\vec{T}$ นั่นคือ $\\vec{a}(t) \\perp \\vec{v}(t)$ ส่วนบนเส้นทางโค้ง ($\\kappa > 0$) จะมี $a_N = \\kappa c^2 > 0$ ดังนั้น $\\vec{a} \\neq \\vec{0}$",
       "sourceFile": "แบบฝึกหัด V09 ข้อ 8 / V10",
-      "visual": "./SCMA/diagrams/tnb-accel.svg"
+      "visual": "./SCMA/diagrams/tnb-accel.svg",
+      "category": "Constant-Speed Motion",
+      "formulaIds": [
+        "scma-f61",
+        "scma-f62"
+      ],
+      "hint": "ถ้าอัตราเร็ว $v(t)$ คงที่ จะได้ว่า $a_T = v'(t) = 0$ นั่นคือ $\\vec{a} = a_N \\vec{N}$ ซึ่งตั้งฉากกับความเร็ว $\\vec{v}$ เสมอ"
     },
     {
       "id": "scma-q65",
@@ -2682,7 +2755,13 @@
       "prompt": "จงหาองค์ประกอบความเร่งในแนวสัมผัสและแนวฉาก $(a_T, a_N)$ ของเส้นโค้งระนาบ $\\vec{r}(t) = (3t - t^3)\\vec{i} + 3t^2\\vec{j}$",
       "solution": "$\\vec{r}' = \\langle 3-3t^2, 6t \\rangle$ มีอัตราเร็ว $|\\vec{r}'| = \\sqrt{9(1+t^2)^2} = 3(1+t^2)$ และ $\\vec{r}'' = \\langle -6t, 6 \\rangle$ จะได้ $a_T = v'(t) = \\frac{d}{dt}[3(1+t^2)] = 6t$ จาก $|\\vec{a}|^2 = 36t^2 + 36 = a_T^2 + a_N^2$ จึงได้ $a_N = \\sqrt{36t^2 + 36 - 36t^2} = 6$",
       "sourceFile": "แบบฝึกหัด V10 ข้อ 1",
-      "visual": "./SCMA/diagrams/tnb-accel.svg"
+      "visual": "./SCMA/diagrams/tnb-accel.svg",
+      "category": "Acceleration Components",
+      "formulaIds": [
+        "scma-f62",
+        "scma-f63"
+      ],
+      "hint": "ลองหา $|\\vec{r}'(t)|$ ก่อน จะลดรูปลงตัวเป็น $3(1 + t^2)$ จากนั้นหา $a_T = v'(t)$ และ $a_N = \\sqrt{|\\vec{a}|^2 - a_T^2}$ (หรือใช้ผลคูณเวกเตอร์)"
     },
     {
       "id": "scma-q66",
@@ -2701,7 +2780,13 @@
       "prompt": "รถยนต์วิ่งบนสนามวงกลมรัศมี $50\\text{ m}$ ด้วยอัตราเร็ว $v(t) = 2t\\text{ m/s}$ ขนาดของความเร่งรวม $|\\vec{a}|$ ณ เวลา $t = 5\\text{ s}$ เท่ากับเท่าใด?",
       "solution": "ที่ $t = 5\\text{ s}$ ได้ $v = 10\\text{ m/s}$ และ $\\kappa = \\frac{1}{50}\\text{ m}^{-1}$ ดังนั้น $a_T = v'(t) = 2\\text{ m/s}^2$ และ $a_N = \\kappa v^2 = \\frac{100}{50} = 2\\text{ m/s}^2$ จึงได้ $|\\vec{a}| = \\sqrt{a_T^2 + a_N^2} = \\sqrt{4 + 4} = 2\\sqrt{2}\\text{ m/s}^2$",
       "sourceFile": "แบบฝึกหัด V10 ข้อ 5",
-      "visual": "./SCMA/diagrams/tnb-accel.svg"
+      "visual": "./SCMA/diagrams/tnb-accel.svg",
+      "category": "Circular Motion Acceleration",
+      "formulaIds": [
+        "scma-f63",
+        "scma-f64"
+      ],
+      "hint": "หา $a_T = v'(t)$ และ $a_N = \\frac{v^2}{R}$ ณ เวลาที่โจทย์กำหนด แล้วรวมด้วยทฤษฎีบทพีทาโกรัส $|\\vec{a}| = \\sqrt{a_T^2 + a_N^2}$"
     },
     {
       "id": "scma-q67",
@@ -2719,7 +2804,13 @@
       "source": "ข้อสอบตัวอย่างปลายภาค ข้อ 34",
       "prompt": "อัตราการเปลี่ยนแปลงสูงสุดของ $f(x, y, z) = xe^y + z^2$ ณ จุด $(1, 0, 2)$ เท่ากับเท่าใด?",
       "solution": "$\\nabla f = \\langle e^y, xe^y, 2z \\rangle$ ดังนั้น $\\nabla f(1, 0, 2) = \\langle 1, 1, 4 \\rangle$ อัตราการเปลี่ยนแปลงสูงสุดคือ $|\\nabla f(1, 0, 2)| = \\sqrt{1^2 + 1^2 + 4^2} = \\sqrt{18} = 3\\sqrt{2}$",
-      "sourceFile": "ข้อสอบตัวอย่างปลายภาค ข้อ 34"
+      "sourceFile": "ข้อสอบตัวอย่างปลายภาค ข้อ 34",
+      "category": "Gradient & Max Rate",
+      "formulaIds": [
+        "scma-f65",
+        "scma-f67"
+      ],
+      "hint": "อัตราการเปลี่ยนแปลงสูงสุดเท่ากับขนาดของเกรเดียนต์ $|\\nabla f|$ ที่จุดนั้น หา $\\nabla f = \\langle f_x, f_y, f_z \\rangle$ ที่ $(1, 0, 2)$ แล้วหาขนาด"
     },
     {
       "id": "scma-q68",
@@ -2737,7 +2828,13 @@
       "source": "ข้อสอบตัวอย่างปลายภาค ข้อ 35",
       "prompt": "กำหนด $\\vec{F}(x, y, z) = x^2y\\,\\vec{i} + yz^2\\,\\vec{j} + xz\\,\\vec{k}$ ค่าของ $\\text{div}\\,\\vec{F}$ และ $\\text{curl}\\,\\vec{F}$ ณ จุด $(1, 1, 2)$ ข้อใดถูกต้อง?",
       "solution": "จาก $P = x^2y, Q = yz^2, R = xz$: จะได้ $\\text{div}\\,\\vec{F} = 2xy + z^2 + x = 2 + 4 + 1 = 7$ ที่ $(1,1,2)$ และ $\\text{curl}\\,\\vec{F} = \\langle R_y - Q_z, P_z - R_x, Q_x - P_y \\rangle = \\langle -2yz, -z, -x^2 \\rangle = \\langle -4, -2, -1 \\rangle$ ที่ $(1,1,2)$",
-      "sourceFile": "ข้อสอบตัวอย่างปลายภาค ข้อ 35"
+      "sourceFile": "ข้อสอบตัวอย่างปลายภาค ข้อ 35",
+      "category": "Divergence & Curl",
+      "formulaIds": [
+        "scma-f68",
+        "scma-f69"
+      ],
+      "hint": "คำนวณ $\\text{div}\\,\\vec{F} = P_x + Q_y + R_z$ (ได้สเกลาร์) และ $\\text{curl}\\,\\vec{F} = \\langle R_y - Q_z, P_z - R_x, Q_x - P_y \\rangle$ (ได้เวกเตอร์) แล้วแทนจุด $(1, 1, 2)$"
     },
     {
       "id": "scma-q69",
@@ -2755,7 +2852,13 @@
       "source": "แบบฝึกหัด V11 ข้อ 2",
       "prompt": "จงหาอนุพันธ์ระบุทิศทางของ $f(x, y) = x^3 - 3xy + 4y^2$ ณ จุด $(1, 2)$ ในทิศทางของเวกเตอร์หนึ่งหน่วยที่ทำมุม $\\theta = \\frac{\\pi}{6}$ กับแกน $+x$",
       "solution": "$\\nabla f = \\langle 3x^2 - 3y, -3x + 8y \\rangle$ ดังนั้น $\\nabla f(1,2) = \\langle -3, 13 \\rangle$ เวกเตอร์หนึ่งหน่วยคือ $\\vec{u} = \\left\\langle \\cos\\frac{\\pi}{6}, \\sin\\frac{\\pi}{6} \\right\\rangle = \\left\\langle \\frac{\\sqrt{3}}{2}, \\frac{1}{2} \\right\\rangle$ จึงได้ $D_{\\vec{u}}f(1,2) = -3\\cdot\\frac{\\sqrt{3}}{2} + 13\\cdot\\frac{1}{2} = \\frac{13 - 3\\sqrt{3}}{2}$",
-      "sourceFile": "แบบฝึกหัด V11 ข้อ 2"
+      "sourceFile": "แบบฝึกหัด V11 ข้อ 2",
+      "category": "Directional Derivative",
+      "formulaIds": [
+        "scma-f65",
+        "scma-f66"
+      ],
+      "hint": "สร้างเวกเตอร์หนึ่งหน่วย $\\vec{u} = \\langle \\cos\\theta, \\sin\\theta \\rangle$ หา $\\nabla f(1, 2)$ แล้วคำนวณผลคูณจุด $D_{\\vec{u}}f = \\nabla f \\cdot \\vec{u}$"
     },
     {
       "id": "scma-q70",
@@ -2773,7 +2876,13 @@
       "source": "แบบฝึกหัด V11 ข้อ 3",
       "prompt": "จงหาอนุพันธ์ระบุทิศทางของ $f(x, y, z) = xyz$ ณ จุด $(1, -1, 2)$ ในทิศทางของ $\\vec{v} = \\langle 1, 2, 2 \\rangle$",
       "solution": "$\\nabla f = \\langle yz, xz, xy \\rangle \\implies \\nabla f(1,-1,2) = \\langle -2, 2, -1 \\rangle$ และ $\\vec{u} = \\frac{1}{3}\\langle 1, 2, 2 \\rangle$ ดังนั้น $D_{\\vec{u}}f(1,-1,2) = \\frac{-2(1) + 2(2) + (-1)(2)}{3} = \\frac{0}{3} = 0$ ($\\vec{v}$ ตั้งฉากกับ $\\nabla f$)",
-      "sourceFile": "แบบฝึกหัด V11 ข้อ 3"
+      "sourceFile": "แบบฝึกหัด V11 ข้อ 3",
+      "category": "Directional Derivative",
+      "formulaIds": [
+        "scma-f65",
+        "scma-f66"
+      ],
+      "hint": "อย่าลืมแปลง $\\vec{v}$ เป็นเวกเตอร์หนึ่งหน่วย $\\vec{u} = \\vec{v}/|\\vec{v}|$ ก่อนนำไปดอตกับ $\\nabla f(1, -1, 2)$"
     },
     {
       "id": "scma-q71",
@@ -2791,7 +2900,13 @@
       "source": "แบบฝึกหัด V11 ข้อ 5.2",
       "prompt": "สำหรับ $f(x, y) = 4 - x^2 - 2y^2$ ณ จุด $(1, 1)$ เวกเตอร์หนึ่งหน่วย $\\vec{u}$ ใดที่ทำให้อนุพันธ์ระบุทิศทางเป็นศูนย์ ($D_{\\vec{u}}f(1, 1) = 0$)?",
       "solution": "$\\nabla f(x,y) = \\langle -2x, -4y \\rangle \\implies \\nabla f(1,1) = \\langle -2, -4 \\rangle$ เราต้องการ $\\vec{u} = \\langle a, b \\rangle$ ที่ $-2a - 4b = 0 \\implies a = -2b$ และ $a^2 + b^2 = 1 \\implies 5b^2 = 1$ จึงได้ $\\vec{u} = \\pm\\frac{1}{\\sqrt{5}}\\langle 2, -1 \\rangle$",
-      "sourceFile": "แบบฝึกหัด V11 ข้อ 5.2"
+      "sourceFile": "แบบฝึกหัด V11 ข้อ 5.2",
+      "category": "Level Curves & Gradient",
+      "formulaIds": [
+        "scma-f65",
+        "scma-f66"
+      ],
+      "hint": "$D_{\\vec{u}}f = \\nabla f \\cdot \\vec{u} = 0$ เมื่อ $\\vec{u}$ ตั้งฉากกับ $\\nabla f(1, 1)$ (สัมผัสเส้นระดับ) สลับส่วนประกอบของ $\\nabla f$ ใส่ลบหนึ่งตัว แล้วหารด้วยขนาด"
     },
     {
       "id": "scma-q72",
@@ -2809,7 +2924,13 @@
       "source": "แบบฝึกหัด V12 ข้อ 5",
       "prompt": "ฟังก์ชันศักย์สเกลาร์ $f(x, y, z)$ ใดที่สอดคล้องกับ $\\nabla f = \\vec{F}$ สำหรับสนามอนุรักษ์ $\\vec{F}(x, y, z) = yz\\,\\vec{i} + xz\\,\\vec{j} + xy\\,\\vec{k}$?",
       "solution": "เมื่อตรวจสอบ $\\nabla(xyz + C) = \\langle yz, xz, xy \\rangle = \\vec{F}$ จะตรงกับทั้งสามองค์ประกอบพอดี (และได้ $\\text{curl}\\,\\vec{F} = \\vec{0}$ จริง)",
-      "sourceFile": "แบบฝึกหัด V12 ข้อ 5"
+      "sourceFile": "แบบฝึกหัด V12 ข้อ 5",
+      "category": "Conservative Fields",
+      "formulaIds": [
+        "scma-f65",
+        "scma-f70"
+      ],
+      "hint": "อินทิเกรต $f_x = P$ เทียบ $x$ แล้วดิฟเทียบ $y$ และ $z$ เพื่อเทียบกับ $Q$ และ $R$ (หรือเช็ก $\\nabla f$ จากตัวเลือกทีละข้อ)"
     },
     {
       "id": "scma-q73",
@@ -2827,7 +2948,13 @@
       "source": "แบบฝึกหัด V12 ข้อ 6",
       "prompt": "มีสนามเวกเตอร์เรียบ $\\vec{G}$ ที่ทำให้ $\\text{curl}\\,\\vec{G} = x\\vec{i} + y\\vec{j} + z\\vec{k}$ หรือไม่ เพราะเหตุใด?",
       "solution": "หาก $\\text{curl}\\,\\vec{G} = \\langle x, y, z \\rangle$ ตามเอกลักษณ์ $\\text{div}(\\text{curl}\\,\\vec{G}) = 0$ จะต้องได้ $\\text{div}\\langle x, y, z \\rangle = 0$ แต่แท้จริงแล้ว $\\text{div}\\langle x, y, z \\rangle = 1 + 1 + 1 = 3 \\neq 0$ จึงเกิดข้อขัดแย้ง",
-      "sourceFile": "แบบฝึกหัด V12 ข้อ 6"
+      "sourceFile": "แบบฝึกหัด V12 ข้อ 6",
+      "category": "Vector Calculus Identities",
+      "formulaIds": [
+        "scma-f69",
+        "scma-f70"
+      ],
+      "hint": "ใช้เอกลักษณ์ $\\text{div}(\\text{curl}\\,\\vec{G}) = 0$ สำหรับทุกสนามเวกเตอร์เรียบ $\\vec{G}$ ลองคำนวณ $\\text{div}\\,\\vec{F}$ เพื่อดูว่า $\\vec{F}$ เป็นเคิร์ลได้หรือไม่"
     },
     {
       "id": "scma-q74",
@@ -2845,7 +2972,12 @@
       "source": "แบบฝึกหัด V12 ข้อ 7",
       "prompt": "ฟังก์ชันใดต่อไปนี้ **ไม่เป็น** ฟังก์ชันฮาร์มอนิก (ไม่สอดคล้องกับสมการลาปลาซ $\\nabla^2 f = 0$)?",
       "solution": "สำหรับ $f = x^2 + y^2 + z^2$ จะได้ $\\nabla^2 f = f_{xx} + f_{yy} + f_{zz} = 2 + 2 + 2 = 6 \\neq 0$ จึงไม่เป็นฟังก์ชันฮาร์มอนิก ส่วนอีกสามข้อสอดคล้องกับ $\\nabla^2 f = 2 - 2 + 0 = 0$, $e^x\\sin y - e^x\\sin y + 0 = 0$, และ $0 + 0 + 0 = 0$",
-      "sourceFile": "แบบฝึกหัด V12 ข้อ 7"
+      "sourceFile": "แบบฝึกหัด V12 ข้อ 7",
+      "category": "Laplacian & Harmonic Functions",
+      "formulaIds": [
+        "scma-f71"
+      ],
+      "hint": "ฟังก์ชันฮาร์มอนิกต้องมีลาปลาเซียนเป็นศูนย์: $\\nabla^2 f = f_{xx} + f_{yy} + f_{zz} = 0$ ลองหาอนุพันธ์ย่อยอันดับสองเทียบตัวแปรเดียวกันของแต่ละตัวเลือก"
     }
   ]
 }

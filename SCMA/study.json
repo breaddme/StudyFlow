@@ -2425,7 +2425,12 @@
       "source": "Sample Final #29",
       "prompt": "What is the arc length of the space curve $\\vec{r}(t) = \\langle 12t, 8t^{3/2}, 3t^2 \\rangle$ for $0 \\le t \\le 1$?",
       "solution": "Differentiating gives $\\vec{r}'(t) = \\langle 12, 12t^{1/2}, 6t \\rangle$, so $|\\vec{r}'(t)| = \\sqrt{144 + 144t + 36t^2} = \\sqrt{(6t + 12)^2} = 6t + 12$. Integrating on $[0,1]$ yields $L = \\int_0^1 (6t + 12)\\,dt = [3t^2 + 12t]_0^1 = 15$.",
-      "sourceFile": "Sample Final #29"
+      "sourceFile": "Sample Final #29",
+      "category": "Arc Length",
+      "formulaIds": [
+        "scma-f51"
+      ],
+      "hint": "Compute $\\vec{r}'(t)$ first, then look for a perfect square inside $|\\vec{r}'(t)| = \\sqrt{(x')^2 + (y')^2 + (z')^2}$ before integrating from $0$ to $1$."
     },
     {
       "id": "scma-q52",
@@ -2443,7 +2448,12 @@
       "source": "Sample Final #30",
       "prompt": "What is the curvature $\\kappa$ of the plane curve $y = x^3$ at the point $(1, 1)$?",
       "solution": "We have $y' = 3x^2$ and $y'' = 6x$, so at $x = 1$, $y'(1) = 3$ and $y''(1) = 6$. Therefore $\\kappa(1) = \\frac{|y''|}{(1 + (y')^2)^{3/2}} = \\frac{6}{(1 + 9)^{3/2}} = \\frac{6}{10\\sqrt{10}} = \\frac{3}{5\\sqrt{10}}$.",
-      "sourceFile": "Sample Final #30"
+      "sourceFile": "Sample Final #30",
+      "category": "Curvature",
+      "formulaIds": [
+        "scma-f55"
+      ],
+      "hint": "For a plane curve $y = f(x)$, use $\\kappa(x) = \\frac{|f''(x)|}{(1 + [f'(x)]^2)^{3/2}}$ and evaluate $y'$ and $y''$ at $x = 1$."
     },
     {
       "id": "scma-q53",
@@ -2462,7 +2472,12 @@
       "prompt": "What is the binormal vector $\\vec{B}(0)$ of the circular helix $\\vec{r}(t) = \\langle \\cos t, \\sin t, t \\rangle$?",
       "solution": "At $t = 0$, $\\vec{r}'(0) = \\langle 0, 1, 1 \\rangle$ and $\\vec{r}''(0) = \\langle -1, 0, 0 \\rangle$. Their cross product is $\\vec{r}'(0) \\times \\vec{r}''(0) = \\langle 0, -1, 1 \\rangle$ of length $\\sqrt{2}$. Normalizing gives $\\vec{B}(0) = \\left\\langle 0, -\\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}} \\right\\rangle$. (Note that $\\langle -1,0,0\\rangle$ is $\\vec{N}(0)$ and $\\langle 0, \\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}}\\rangle$ is $\\vec{T}(0)$.)",
       "sourceFile": "Sample Final #31",
-      "visual": "./SCMA/diagrams/tnb-accel.svg"
+      "visual": "./SCMA/diagrams/tnb-accel.svg",
+      "category": "TNB Frame",
+      "formulaIds": [
+        "scma-f56"
+      ],
+      "hint": "Skip differentiating $\\vec{T}(t)$! Evaluate $\\vec{r}'(0)$ and $\\vec{r}''(0)$, take their cross product $\\vec{r}'(0) \\times \\vec{r}''(0)$, and normalize it to get $\\vec{B}(0)$."
     },
     {
       "id": "scma-q54",
@@ -2480,7 +2495,12 @@
       "source": "V07 Exercise #1",
       "prompt": "Find the arc length of the curve $\\vec{r}(t) = \\langle \\sqrt{2}\\,t, e^t, e^{-t} \\rangle$ for $0 \\le t \\le 1$.",
       "solution": "$\\vec{r}'(t) = \\langle \\sqrt{2}, e^t, -e^{-t} \\rangle$, so $|\\vec{r}'(t)| = \\sqrt{2 + e^{2t} + e^{-2t}} = \\sqrt{(e^t + e^{-t})^2} = e^t + e^{-t}$. Thus $L = \\int_0^1 (e^t + e^{-t})\\,dt = [e^t - e^{-t}]_0^1 = (e - e^{-1}) - (1 - 1) = e - e^{-1}$.",
-      "sourceFile": "V07 Exercise #1"
+      "sourceFile": "V07 Exercise #1",
+      "category": "Arc Length",
+      "formulaIds": [
+        "scma-f51"
+      ],
+      "hint": "Find $|\\vec{r}'(t)| = \\sqrt{2 + e^{2t} + e^{-2t}}$ and recognize the perfect square $(e^t + e^{-t})^2 = e^{2t} + 2 + e^{-2t}$."
     },
     {
       "id": "scma-q55",
@@ -2498,7 +2518,12 @@
       "source": "V07 Exercise #2",
       "prompt": "Reparametrize the helix $\\vec{r}(t) = \\langle 3\\sin t, 4t, 3\\cos t \\rangle$ with respect to arc length $s$ measured from $t = 0$ in the direction of increasing $t$.",
       "solution": "$\\vec{r}'(t) = \\langle 3\\cos t, 4, -3\\sin t \\rangle$ has constant magnitude $|\\vec{r}'(t)| = \\sqrt{9\\cos^2 t + 16 + 9\\sin^2 t} = \\sqrt{25} = 5$. Hence $s(t) = \\int_0^t 5\\,du = 5t \\implies t = \\frac{s}{5}$. Substituting into $\\vec{r}(t)$ gives $\\left\\langle 3\\sin\\frac{s}{5}, \\frac{4s}{5}, 3\\cos\\frac{s}{5} \\right\\rangle$.",
-      "sourceFile": "V07 Exercise #2"
+      "sourceFile": "V07 Exercise #2",
+      "category": "Arc-Length Reparametrization",
+      "formulaIds": [
+        "scma-f52"
+      ],
+      "hint": "Compute the constant speed $|\\vec{r}'(t)|$, integrate $s(t) = \\int_0^t |\\vec{r}'(u)|\\,du$, solve for $t$ in terms of $s$, and substitute back into $\\vec{r}(t)$."
     },
     {
       "id": "scma-q56",
@@ -2516,7 +2541,12 @@
       "source": "V07 Exercise #9",
       "prompt": "Find the curvature $\\kappa$ of the ellipse $\\vec{r}(t) = \\langle 3\\cos t, 2\\sin t \\rangle$ at the point $(3, 0)$.",
       "solution": "At $(3,0)$, $t = 0$. Pad to 3D: $\\vec{r}'(t) = \\langle -3\\sin t, 2\\cos t, 0 \\rangle \\implies \\vec{r}'(0) = \\langle 0, 2, 0 \\rangle$ and $\\vec{r}''(t) = \\langle -3\\cos t, -2\\sin t, 0 \\rangle \\implies \\vec{r}''(0) = \\langle -3, 0, 0 \\rangle$. Then $\\vec{r}'(0)\\times\\vec{r}''(0) = \\langle 0, 0, 6 \\rangle$, so $\\kappa(0) = \\frac{6}{2^3} = \\frac{6}{8} = \\frac{3}{4}$.",
-      "sourceFile": "V07 Exercise #9"
+      "sourceFile": "V07 Exercise #9",
+      "category": "Curvature",
+      "formulaIds": [
+        "scma-f54"
+      ],
+      "hint": "First identify the parameter $t_0$ that gives $(3, 0)$ (here $t_0 = 0$), then pad $\\vec{r}'(0)$ and $\\vec{r}''(0)$ with $z = 0$ and apply $\\kappa = \\frac{|\\vec{r}' \\times \\vec{r}''|}{|\\vec{r}'|^3}$."
     },
     {
       "id": "scma-q57",
@@ -2535,7 +2565,13 @@
       "prompt": "What is the equation of the osculating plane of the twisted cubic $\\vec{r}(t) = \\langle t, t^2, t^3 \\rangle$ at the point $(1, 1, 1)$?",
       "solution": "At $(1,1,1)$, $t = 1$, giving $\\vec{r}'(1) = \\langle 1, 2, 3 \\rangle$ and $\\vec{r}''(1) = \\langle 0, 2, 6 \\rangle$. The osculating plane has normal vector parallel to $\\vec{r}'(1)\\times\\vec{r}''(1) = \\langle 6, -6, 2 \\rangle = 2\\langle 3, -3, 1 \\rangle$. Using $\\langle 3, -3, 1 \\rangle$ through $(1,1,1)$ gives $3(x-1) - 3(y-1) + (z-1) = 0 \\implies 3x - 3y + z = 1$. (Note that $x+2y+3z=6$ is the normal plane.)",
       "sourceFile": "V08 Exercise #5",
-      "visual": "./SCMA/diagrams/tnb-accel.svg"
+      "visual": "./SCMA/diagrams/tnb-accel.svg",
+      "category": "Osculating Plane",
+      "formulaIds": [
+        "scma-f57",
+        "scma-f56"
+      ],
+      "hint": "The osculating plane passes through $(1, 1, 1)$ (where $t = 1$) and its normal vector is parallel to $\\vec{r}'(1) \\times \\vec{r}''(1)$."
     },
     {
       "id": "scma-q58",
@@ -2553,7 +2589,13 @@
       "source": "V08 Exercise #6",
       "prompt": "Find the equation of the osculating circle of the parabola $y = x^2 - 4x + 5$ at its vertex $(2, 1)$.",
       "solution": "$y' = 2x - 4$ and $y'' = 2$. At $x = 2$, $y'(2) = 0$ and $y''(2) = 2$, so $\\kappa(2) = \\frac{2}{(1+0)^{3/2}} = 2$ and $\\rho = \\frac{1}{\\kappa} = \\frac{1}{2}$. Because the parabola opens upward, the center lies $\\frac{1}{2}$ unit above $(2,1)$ at $\\left(2, \\frac{3}{2}\\right)$, giving $(x - 2)^2 + \\left(y - \\frac{3}{2}\\right)^2 = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$.",
-      "sourceFile": "V08 Exercise #6"
+      "sourceFile": "V08 Exercise #6",
+      "category": "Osculating Circle",
+      "formulaIds": [
+        "scma-f55",
+        "scma-f57"
+      ],
+      "hint": "Find the curvature $\\kappa$ at the vertex $(2, 1)$ to get radius $\\rho = 1/\\kappa$, then move $\\rho$ units upward along the inward normal $\\vec{N} = \\langle 0, 1 \\rangle$ to find the center."
     },
     {
       "id": "scma-q59",
@@ -2571,7 +2613,12 @@
       "source": "Sample Final #32",
       "prompt": "A particle moves along the position curve $\\vec{r}(t) = \\langle t^2, 2t, \\ln t \\rangle$. What is the speed of the particle at $t = 1$?",
       "solution": "Velocity is $\\vec{v}(t) = \\vec{r}'(t) = \\left\\langle 2t, 2, \\frac{1}{t} \\right\\rangle$. At $t = 1$, $\\vec{v}(1) = \\langle 2, 2, 1 \\rangle$, so the speed is $|\\vec{v}(1)| = \\sqrt{2^2 + 2^2 + 1^2} = \\sqrt{9} = 3$.",
-      "sourceFile": "Sample Final #32"
+      "sourceFile": "Sample Final #32",
+      "category": "Velocity & Speed",
+      "formulaIds": [
+        "scma-f58"
+      ],
+      "hint": "Differentiate $\\vec{r}(t)$ component-by-component to get $\\vec{v}(t)$, plug in $t = 1$, and compute the magnitude $|\\vec{v}(1)|$."
     },
     {
       "id": "scma-q60",
@@ -2590,7 +2637,12 @@
       "prompt": "A particle moves along $\\vec{r}(t) = \\langle t, t^2, t^3 \\rangle$. What is the tangential component of acceleration $a_T$ at $t = 1$?",
       "solution": "$\\vec{r}'(1) = \\langle 1, 2, 3 \\rangle$ with $|\\vec{r}'(1)| = \\sqrt{14}$, and $\\vec{r}''(1) = \\langle 0, 2, 6 \\rangle$. Thus $a_T = \\frac{\\vec{r}'(1)\\cdot\\vec{r}''(1)}{|\\vec{r}'(1)|} = \\frac{0 + 4 + 18}{\\sqrt{14}} = \\frac{22}{\\sqrt{14}}$.",
       "sourceFile": "Sample Final #33",
-      "visual": "./SCMA/diagrams/tnb-accel.svg"
+      "visual": "./SCMA/diagrams/tnb-accel.svg",
+      "category": "Acceleration Components",
+      "formulaIds": [
+        "scma-f62"
+      ],
+      "hint": "Evaluate $\\vec{r}'(1)$ and $\\vec{r}''(1)$ first, then plug them directly into $a_T = \\frac{\\vec{r}'(1) \\cdot \\vec{r}''(1)}{|\\vec{r}'(1)|}$."
     },
     {
       "id": "scma-q61",
@@ -2608,7 +2660,12 @@
       "source": "V09 Exercise #5",
       "prompt": "A particle has acceleration $\\vec{a}(t) = 2\\vec{i} + 6t\\vec{j} + 12t^2\\vec{k}$, initial velocity $\\vec{v}(0) = \\vec{i}$, and initial position $\\vec{r}(0) = \\vec{j} - \\vec{k}$. What is $\\vec{r}(1)$?",
       "solution": "Integrating $\\vec{a}(t)$ with $\\vec{v}(0) = \\langle 1,0,0\\rangle$ gives $\\vec{v}(t) = \\langle 2t+1, 3t^2, 4t^3 \\rangle$. Integrating again with $\\vec{r}(0) = \\langle 0, 1, -1\\rangle$ gives $\\vec{r}(t) = \\langle t^2+t, t^3+1, t^4-1 \\rangle$. At $t = 1$, $\\vec{r}(1) = \\langle 2, 2, 0 \\rangle$.",
-      "sourceFile": "V09 Exercise #5"
+      "sourceFile": "V09 Exercise #5",
+      "category": "Motion Integration",
+      "formulaIds": [
+        "scma-f59"
+      ],
+      "hint": "Integrate $\\vec{a}(t)$ once and apply $\\vec{v}(0) = \\vec{i}$ to fix $\\vec{C}_1$, then integrate $\\vec{v}(t)$ and apply $\\vec{r}(0)$ to fix $\\vec{C}_2$."
     },
     {
       "id": "scma-q62",
@@ -2626,7 +2683,12 @@
       "source": "V09 Exercise #6",
       "prompt": "A ball is thrown from ground level at $20\\text{ m/s}$ at an angle of $45^\\circ$ above the horizontal (use $g = 9.8\\text{ m/s}^2$, no air drag). What is the horizontal range of the ball?",
       "solution": "With $v_0\\cos 45^\\circ = v_0\\sin 45^\\circ = 10\\sqrt{2}\\text{ m/s}$, $\\vec{r}(t) = 10\\sqrt{2}\\,t\\,\\vec{i} + (10\\sqrt{2}\\,t - 4.9t^2)\\vec{j}$. The ball lands when $10\\sqrt{2}\\,t - 4.9t^2 = 0 \\implies t = \\frac{10\\sqrt{2}}{4.9}\\text{ s}$. Horizontal range is $x = 10\\sqrt{2}\\cdot\\frac{10\\sqrt{2}}{4.9} = \\frac{200}{4.9} \\approx 40.8\\text{ m}$.",
-      "sourceFile": "V09 Exercise #6"
+      "sourceFile": "V09 Exercise #6",
+      "category": "Projectile Motion",
+      "formulaIds": [
+        "scma-f60"
+      ],
+      "hint": "For level-ground projectile motion, use the horizontal range formula $R = \\frac{v_0^2 \\sin(2\\alpha)}{g}$ (or solve $y(t) = 0$ for flight time $T$ and plug into $x(T)$)."
     },
     {
       "id": "scma-q63",
@@ -2644,7 +2706,12 @@
       "source": "V09 Exercise #7",
       "prompt": "For a particle with position $\\vec{r}(t) = \\langle t, t^2, t^3 \\rangle$, at which time $t$ is the velocity vector orthogonal to the acceleration vector?",
       "solution": "$\\vec{v}(t) = \\langle 1, 2t, 3t^2 \\rangle$ and $\\vec{a}(t) = \\langle 0, 2, 6t \\rangle$. Their dot product is $\\vec{v}\\cdot\\vec{a} = 4t + 18t^3 = 2t(2 + 9t^2) = 0$. Since $2 + 9t^2 > 0$ for all real $t$, the only solution is $t = 0$.",
-      "sourceFile": "V09 Exercise #7"
+      "sourceFile": "V09 Exercise #7",
+      "category": "Velocity & Acceleration",
+      "formulaIds": [
+        "scma-f58"
+      ],
+      "hint": "Two vectors are orthogonal when their dot product is zero: set $\\vec{v}(t) \\cdot \\vec{a}(t) = \\vec{r}'(t) \\cdot \\vec{r}''(t) = 0$ and solve for $t$."
     },
     {
       "id": "scma-q64",
@@ -2663,7 +2730,13 @@
       "prompt": "If a particle moves along a curved 3D path at constant speed $v(t) = c > 0$, which statement is ALWAYS true?",
       "solution": "Constant speed means $v'(t) = 0$, so $a_T = 0$ and $\\vec{a} = a_N\\vec{N} \\perp \\vec{T}$, meaning $\\vec{a}(t) \\perp \\vec{v}(t)$. On a curved path ($\\kappa > 0$), $a_N = \\kappa c^2 > 0$, so $\\vec{a} \\neq \\vec{0}$.",
       "sourceFile": "V09 Exercise #8 / V10",
-      "visual": "./SCMA/diagrams/tnb-accel.svg"
+      "visual": "./SCMA/diagrams/tnb-accel.svg",
+      "category": "Constant-Speed Motion",
+      "formulaIds": [
+        "scma-f61",
+        "scma-f62"
+      ],
+      "hint": "If speed $v(t)$ is constant, then $a_T = v'(t) = 0$, which means $\\vec{a} = a_N \\vec{N}$ is purely perpendicular to $\\vec{v}$."
     },
     {
       "id": "scma-q65",
@@ -2682,7 +2755,13 @@
       "prompt": "Find the tangential and normal components of acceleration $(a_T, a_N)$ for the plane curve $\\vec{r}(t) = (3t - t^3)\\vec{i} + 3t^2\\vec{j}$.",
       "solution": "$\\vec{r}' = \\langle 3-3t^2, 6t \\rangle$ has speed $|\\vec{r}'| = \\sqrt{9(1+t^2)^2} = 3(1+t^2)$, and $\\vec{r}'' = \\langle -6t, 6 \\rangle$. Then $a_T = v'(t) = \\frac{d}{dt}[3(1+t^2)] = 6t$. Using $|\\vec{a}|^2 = 36t^2 + 36 = a_T^2 + a_N^2$ gives $a_N = \\sqrt{36t^2 + 36 - 36t^2} = 6$.",
       "sourceFile": "V10 Exercise #1",
-      "visual": "./SCMA/diagrams/tnb-accel.svg"
+      "visual": "./SCMA/diagrams/tnb-accel.svg",
+      "category": "Acceleration Components",
+      "formulaIds": [
+        "scma-f62",
+        "scma-f63"
+      ],
+      "hint": "Compute $|\\vec{r}'(t)|$ first — it simplifies cleanly to $3(1 + t^2)$! Then $a_T = v'(t)$ and $a_N = \\sqrt{|\\vec{a}|^2 - a_T^2}$ (or use the cross product)."
     },
     {
       "id": "scma-q66",
@@ -2701,7 +2780,13 @@
       "prompt": "A car drives on a circular track of radius $50\\text{ m}$ with speed $v(t) = 2t\\text{ m/s}$. What is the magnitude of its total acceleration $|\\vec{a}|$ at $t = 5\\text{ s}$?",
       "solution": "At $t = 5\\text{ s}$, $v = 10\\text{ m/s}$ and $\\kappa = \\frac{1}{50}\\text{ m}^{-1}$. Thus $a_T = v'(t) = 2\\text{ m/s}^2$ and $a_N = \\kappa v^2 = \\frac{100}{50} = 2\\text{ m/s}^2$. Hence $|\\vec{a}| = \\sqrt{a_T^2 + a_N^2} = \\sqrt{4 + 4} = 2\\sqrt{2}\\text{ m/s}^2$.",
       "sourceFile": "V10 Exercise #5",
-      "visual": "./SCMA/diagrams/tnb-accel.svg"
+      "visual": "./SCMA/diagrams/tnb-accel.svg",
+      "category": "Circular Motion Acceleration",
+      "formulaIds": [
+        "scma-f63",
+        "scma-f64"
+      ],
+      "hint": "Find $a_T = v'(t)$ and $a_N = \\frac{v^2}{R}$ at the given time, then combine them using $|\\vec{a}| = \\sqrt{a_T^2 + a_N^2}$."
     },
     {
       "id": "scma-q67",
@@ -2719,7 +2804,13 @@
       "source": "Sample Final #34",
       "prompt": "What is the maximum rate of change of $f(x, y, z) = xe^y + z^2$ at the point $(1, 0, 2)$?",
       "solution": "$\\nabla f = \\langle e^y, xe^y, 2z \\rangle$, so $\\nabla f(1, 0, 2) = \\langle 1, 1, 4 \\rangle$. The maximum rate of change is $|\\nabla f(1, 0, 2)| = \\sqrt{1^2 + 1^2 + 4^2} = \\sqrt{18} = 3\\sqrt{2}$.",
-      "sourceFile": "Sample Final #34"
+      "sourceFile": "Sample Final #34",
+      "category": "Gradient & Max Rate",
+      "formulaIds": [
+        "scma-f65",
+        "scma-f67"
+      ],
+      "hint": "The maximum rate of change equals $|\\nabla f|$ at the given point. Compute $\\nabla f = \\langle f_x, f_y, f_z \\rangle$ at $(1, 0, 2)$ and take its magnitude."
     },
     {
       "id": "scma-q68",
@@ -2737,7 +2828,13 @@
       "source": "Sample Final #35",
       "prompt": "Let $\\vec{F}(x, y, z) = x^2y\\,\\vec{i} + yz^2\\,\\vec{j} + xz\\,\\vec{k}$. Which values of $\\text{div}\\,\\vec{F}$ and $\\text{curl}\\,\\vec{F}$ are correct at the point $(1, 1, 2)$?",
       "solution": "With $P = x^2y, Q = yz^2, R = xz$: $\\text{div}\\,\\vec{F} = 2xy + z^2 + x = 2 + 4 + 1 = 7$ at $(1,1,2)$. And $\\text{curl}\\,\\vec{F} = \\langle R_y - Q_z, P_z - R_x, Q_x - P_y \\rangle = \\langle -2yz, -z, -x^2 \\rangle = \\langle -4, -2, -1 \\rangle$ at $(1,1,2)$.",
-      "sourceFile": "Sample Final #35"
+      "sourceFile": "Sample Final #35",
+      "category": "Divergence & Curl",
+      "formulaIds": [
+        "scma-f68",
+        "scma-f69"
+      ],
+      "hint": "Compute $\\text{div}\\,\\vec{F} = P_x + Q_y + R_z$ (a scalar) and $\\text{curl}\\,\\vec{F} = \\langle R_y - Q_z, P_z - R_x, Q_x - P_y \\rangle$ (a vector), then plug in $(1, 1, 2)$."
     },
     {
       "id": "scma-q69",
@@ -2755,7 +2852,13 @@
       "source": "V11 Exercise #2",
       "prompt": "Find the directional derivative of $f(x, y) = x^3 - 3xy + 4y^2$ at $(1, 2)$ in the direction of the unit vector making angle $\\theta = \\frac{\\pi}{6}$ with the positive $x$-axis.",
       "solution": "$\\nabla f = \\langle 3x^2 - 3y, -3x + 8y \\rangle$, so $\\nabla f(1,2) = \\langle -3, 13 \\rangle$. The unit vector is $\\vec{u} = \\left\\langle \\cos\\frac{\\pi}{6}, \\sin\\frac{\\pi}{6} \\right\\rangle = \\left\\langle \\frac{\\sqrt{3}}{2}, \\frac{1}{2} \\right\\rangle$. Thus $D_{\\vec{u}}f(1,2) = -3\\cdot\\frac{\\sqrt{3}}{2} + 13\\cdot\\frac{1}{2} = \\frac{13 - 3\\sqrt{3}}{2}$.",
-      "sourceFile": "V11 Exercise #2"
+      "sourceFile": "V11 Exercise #2",
+      "category": "Directional Derivative",
+      "formulaIds": [
+        "scma-f65",
+        "scma-f66"
+      ],
+      "hint": "Build the unit direction vector $\\vec{u} = \\langle \\cos\\theta, \\sin\\theta \\rangle$, compute $\\nabla f(1, 2)$, and take the dot product $D_{\\vec{u}}f = \\nabla f \\cdot \\vec{u}$."
     },
     {
       "id": "scma-q70",
@@ -2773,7 +2876,13 @@
       "source": "V11 Exercise #3",
       "prompt": "Find the directional derivative of $f(x, y, z) = xyz$ at $(1, -1, 2)$ in the direction of $\\vec{v} = \\langle 1, 2, 2 \\rangle$.",
       "solution": "$\\nabla f = \\langle yz, xz, xy \\rangle \\implies \\nabla f(1,-1,2) = \\langle -2, 2, -1 \\rangle$, and $\\vec{u} = \\frac{1}{3}\\langle 1, 2, 2 \\rangle$. Therefore $D_{\\vec{u}}f(1,-1,2) = \\frac{-2(1) + 2(2) + (-1)(2)}{3} = \\frac{0}{3} = 0$ ($\\vec{v}$ is orthogonal to $\\nabla f$).",
-      "sourceFile": "V11 Exercise #3"
+      "sourceFile": "V11 Exercise #3",
+      "category": "Directional Derivative",
+      "formulaIds": [
+        "scma-f65",
+        "scma-f66"
+      ],
+      "hint": "Do not forget to normalize $\\vec{v}$ into a unit vector $\\vec{u} = \\vec{v}/|\\vec{v}|$ before taking the dot product $\\nabla f(1, -1, 2) \\cdot \\vec{u}$."
     },
     {
       "id": "scma-q71",
@@ -2791,7 +2900,13 @@
       "source": "V11 Exercise #5.2",
       "prompt": "For $f(x, y) = 4 - x^2 - 2y^2$ at the point $(1, 1)$, which unit vectors $\\vec{u}$ give a zero directional derivative ($D_{\\vec{u}}f(1, 1) = 0$)?",
       "solution": "$\\nabla f(x,y) = \\langle -2x, -4y \\rangle \\implies \\nabla f(1,1) = \\langle -2, -4 \\rangle$. We need $\\vec{u} = \\langle a, b \\rangle$ with $-2a - 4b = 0 \\implies a = -2b$ and $a^2 + b^2 = 1 \\implies 5b^2 = 1$, yielding $\\vec{u} = \\pm\\frac{1}{\\sqrt{5}}\\langle 2, -1 \\rangle$.",
-      "sourceFile": "V11 Exercise #5.2"
+      "sourceFile": "V11 Exercise #5.2",
+      "category": "Level Curves & Gradient",
+      "formulaIds": [
+        "scma-f65",
+        "scma-f66"
+      ],
+      "hint": "$D_{\\vec{u}}f = \\nabla f \\cdot \\vec{u} = 0$ when $\\vec{u}$ is perpendicular to $\\nabla f(1, 1)$ (tangent to the level curve). Swap the components of $\\nabla f$, negate one, and normalize."
     },
     {
       "id": "scma-q72",
@@ -2809,7 +2924,13 @@
       "source": "V12 Exercise #5",
       "prompt": "Which scalar potential function $f(x, y, z)$ satisfies $\\nabla f = \\vec{F}$ for the conservative field $\\vec{F}(x, y, z) = yz\\,\\vec{i} + xz\\,\\vec{j} + xy\\,\\vec{k}$?",
       "solution": "Checking $\\nabla(xyz + C) = \\langle yz, xz, xy \\rangle = \\vec{F}$, which matches all three components exactly (and indeed $\\text{curl}\\,\\vec{F} = \\vec{0}$).",
-      "sourceFile": "V12 Exercise #5"
+      "sourceFile": "V12 Exercise #5",
+      "category": "Conservative Fields",
+      "formulaIds": [
+        "scma-f65",
+        "scma-f70"
+      ],
+      "hint": "Integrate $f_x = P$ with respect to $x$, then differentiate with respect to $y$ and $z$ to match $Q$ and $R$ (or check $\\nabla f$ for each choice)."
     },
     {
       "id": "scma-q73",
@@ -2827,7 +2948,13 @@
       "source": "V12 Exercise #6",
       "prompt": "Does there exist a smooth vector field $\\vec{G}$ such that $\\text{curl}\\,\\vec{G} = x\\vec{i} + y\\vec{j} + z\\vec{k}$? Why?",
       "solution": "If $\\text{curl}\\,\\vec{G} = \\langle x, y, z \\rangle$, then by the identity $\\text{div}(\\text{curl}\\,\\vec{G}) = 0$ we would need $\\text{div}\\langle x, y, z \\rangle = 0$. However, $\\text{div}\\langle x, y, z \\rangle = 1 + 1 + 1 = 3 \\neq 0$, a contradiction.",
-      "sourceFile": "V12 Exercise #6"
+      "sourceFile": "V12 Exercise #6",
+      "category": "Vector Calculus Identities",
+      "formulaIds": [
+        "scma-f69",
+        "scma-f70"
+      ],
+      "hint": "Recall the identity $\\text{div}(\\text{curl}\\,\\vec{G}) = 0$ for every smooth vector field $\\vec{G}$. Compute $\\text{div}\\,\\vec{F}$ to test whether $\\vec{F}$ can be a curl."
     },
     {
       "id": "scma-q74",
@@ -2845,7 +2972,12 @@
       "source": "V12 Exercise #7",
       "prompt": "Which of the following functions is NOT harmonic (i.e., does NOT satisfy Laplace's equation $\\nabla^2 f = 0$)?",
       "solution": "For $f = x^2 + y^2 + z^2$, $\\nabla^2 f = f_{xx} + f_{yy} + f_{zz} = 2 + 2 + 2 = 6 \\neq 0$, so it is NOT harmonic. The other three satisfy $\\nabla^2 f = 2 - 2 + 0 = 0$, $e^x\\sin y - e^x\\sin y + 0 = 0$, and $0 + 0 + 0 = 0$.",
-      "sourceFile": "V12 Exercise #7"
+      "sourceFile": "V12 Exercise #7",
+      "category": "Laplacian & Harmonic Functions",
+      "formulaIds": [
+        "scma-f71"
+      ],
+      "hint": "A function is harmonic when its Laplacian vanishes: $\\nabla^2 f = f_{xx} + f_{yy} + f_{zz} = 0$. Compute the pure second partial derivatives for each choice."
     }
   ]
 }
