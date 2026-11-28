@@ -201,29 +201,125 @@
       <button id="closeToolsDrawerBtn" class="icon-btn" type="button" aria-label="Close calculator and scratchpad">&times;</button>
     </div>
     <div class="drawer-body">
-      <section class="card card-compact">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
-          <strong style="font-size:14px;" data-i18n="drawer.sciCalc">Scientific Calculator</strong>
-          <button id="calcAngleToggle" class="btn btn-sm btn-outline notranslate" translate="no" type="button" title="Toggle Degrees / Radians">DEG</button>
+      <section class="card card-compact calc-shell">
+        <div class="calc-mode-bar">
+          <div class="calc-mode-tabs" role="tablist" aria-label="Calculator mode">
+            <button id="calcModeSciBtn" class="calc-mode-tab active" type="button" role="tab" aria-selected="true" data-i18n="drawer.sciCalc">Scientific</button>
+            <button id="calcModeGraphBtn" class="calc-mode-tab" type="button" role="tab" aria-selected="false">Graph f(x)</button>
+          </div>
+          <div class="calc-status-pills notranslate" translate="no">
+            <span id="calcMemBadge" class="calc-mini-badge" hidden>M</span>
+            <span id="calcShiftBadge" class="calc-mini-badge is-shift" hidden>2nd</span>
+            <button id="calcAngleToggle" class="btn btn-sm btn-outline" type="button" title="Toggle Degrees / Radians">DEG</button>
+          </div>
         </div>
-        <div style="display:flex; gap:6px; margin-bottom:8px;">
-          <input id="calcInput" class="input notranslate" translate="no" type="text" placeholder="e.g. sqrt(2*9.8*10) or sin(30)" style="font-family:var(--font-mono); font-size:13.5px;">
-          <button id="calcEvalBtn" class="btn btn-primary btn-sm notranslate" translate="no" type="button">=</button>
+
+        <!-- Panel A: Real Scientific Calculator -->
+        <div id="calcSciPanel" class="calc-panel">
+          <div class="calc-lcd notranslate" translate="no">
+            <input id="calcInput" class="calc-lcd-input" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. 2sin(30) + sqrt(16) or 5!">
+            <div id="calcOutput" class="calc-output">= 0</div>
+          </div>
+
+          <div class="calc-keypad calc-keypad-sci notranslate" translate="no">
+            <!-- Row 1: Shift, Memory, Trig/Log helpers -->
+            <button type="button" class="calc-key is-shift-key" id="calcShiftBtn" title="Toggle 2nd functions">2nd</button>
+            <button type="button" class="calc-key is-fn" data-calc-action="MC" title="Memory Clear">MC</button>
+            <button type="button" class="calc-key is-fn" data-calc-action="MR" title="Memory Recall">MR</button>
+            <button type="button" class="calc-key is-fn" data-calc-action="M+" title="Memory Add">M+</button>
+            <button type="button" class="calc-key is-fn" data-calc-action="M-" title="Memory Subtract">M−</button>
+
+            <!-- Row 2: Trig & Log (2nd flips to inverse / exp) -->
+            <button type="button" class="calc-key is-fn" data-calc-insert="sin(" data-shift-insert="asin(" data-label="sin" data-shift-label="sin⁻¹">sin</button>
+            <button type="button" class="calc-key is-fn" data-calc-insert="cos(" data-shift-insert="acos(" data-label="cos" data-shift-label="cos⁻¹">cos</button>
+            <button type="button" class="calc-key is-fn" data-calc-insert="tan(" data-shift-insert="atan(" data-label="tan" data-shift-label="tan⁻¹">tan</button>
+            <button type="button" class="calc-key is-fn" data-calc-insert="ln(" data-shift-insert="exp(" data-label="ln" data-shift-label="eˣ">ln</button>
+            <button type="button" class="calc-key is-fn" data-calc-insert="log(" data-shift-insert="10^(" data-label="log" data-shift-label="10ˣ">log</button>
+
+            <!-- Row 3: Powers, Roots, Constants, Factorial -->
+            <button type="button" class="calc-key is-fn" data-calc-insert="^2" data-shift-insert="^3" data-label="x²" data-shift-label="x³">x²</button>
+            <button type="button" class="calc-key is-fn" data-calc-insert="sqrt(" data-shift-insert="cbrt(" data-label="√" data-shift-label="∛">√</button>
+            <button type="button" class="calc-key is-fn" data-calc-insert="^" data-shift-insert="abs(" data-label="xʸ" data-shift-label="|x|">xʸ</button>
+            <button type="button" class="calc-key is-fn" data-calc-insert="pi" data-shift-insert="e" data-label="π" data-shift-label="e">π</button>
+            <button type="button" class="calc-key is-fn" data-calc-insert="!" data-shift-insert="sinh(" data-label="n!" data-shift-label="sinh">n!</button>
+
+            <!-- Row 4: Brackets, Reciprocal, Backspace, Clear -->
+            <button type="button" class="calc-key is-fn" data-calc-insert="(">(</button>
+            <button type="button" class="calc-key is-fn" data-calc-insert=")">)</button>
+            <button type="button" class="calc-key is-fn" data-calc-insert="1/(" data-shift-insert="cosh(" data-label="1/x" data-shift-label="cosh">1/x</button>
+            <button type="button" class="calc-key is-warn" data-calc-action="BACKSPACE" title="Delete last character">⌫</button>
+            <button type="button" class="calc-key is-danger" data-calc-action="CLEAR" title="All Clear">AC</button>
+
+            <!-- Row 5 -->
+            <button type="button" class="calc-key is-num" data-calc-insert="7">7</button>
+            <button type="button" class="calc-key is-num" data-calc-insert="8">8</button>
+            <button type="button" class="calc-key is-num" data-calc-insert="9">9</button>
+            <button type="button" class="calc-key is-op" data-calc-insert="/">÷</button>
+            <button type="button" class="calc-key is-fn" data-calc-insert="e" data-shift-insert="tanh(" data-label="×10ˣ" data-shift-label="tanh" title="Scientific notation (e.g. 1.5e3)">×10ˣ</button>
+
+            <!-- Row 6 -->
+            <button type="button" class="calc-key is-num" data-calc-insert="4">4</button>
+            <button type="button" class="calc-key is-num" data-calc-insert="5">5</button>
+            <button type="button" class="calc-key is-num" data-calc-insert="6">6</button>
+            <button type="button" class="calc-key is-op" data-calc-insert="*">×</button>
+            <button type="button" class="calc-key is-fn" data-calc-insert="%">%</button>
+
+            <!-- Row 7 -->
+            <button type="button" class="calc-key is-num" data-calc-insert="1">1</button>
+            <button type="button" class="calc-key is-num" data-calc-insert="2">2</button>
+            <button type="button" class="calc-key is-num" data-calc-insert="3">3</button>
+            <button type="button" class="calc-key is-op" data-calc-insert="-">−</button>
+            <button type="button" class="calc-key is-fn" data-calc-insert="ans">Ans</button>
+
+            <!-- Row 8 -->
+            <button type="button" class="calc-key is-num" data-calc-insert="0">0</button>
+            <button type="button" class="calc-key is-num" data-calc-insert=".">.</button>
+            <button type="button" class="calc-key is-fn" data-calc-action="NEGATE" title="Toggle sign">±</button>
+            <button type="button" class="calc-key is-op" data-calc-insert="+">+</button>
+            <button type="button" class="calc-key is-eq" id="calcEvalBtn">=</button>
+          </div>
+
+          <div id="calcHistory" class="calc-history notranslate" translate="no"></div>
         </div>
-        <div id="calcOutput" class="calc-output notranslate" translate="no">= 0</div>
-        <div class="calc-keypad notranslate" translate="no">
-          <button type="button" class="btn btn-sm btn-outline" data-calc-insert="sin(">sin</button>
-          <button type="button" class="btn btn-sm btn-outline" data-calc-insert="cos(">cos</button>
-          <button type="button" class="btn btn-sm btn-outline" data-calc-insert="tan(">tan</button>
-          <button type="button" class="btn btn-sm btn-outline" data-calc-insert="sqrt(">sqrt</button>
-          <button type="button" class="btn btn-sm btn-outline" data-calc-insert="ln(">ln</button>
-          <button type="button" class="btn btn-sm btn-outline" data-calc-insert="log(">log</button>
-          <button type="button" class="btn btn-sm btn-outline" data-calc-insert="pi">pi</button>
-          <button type="button" class="btn btn-sm btn-outline" data-calc-insert="^">^</button>
-          <button type="button" class="btn btn-sm btn-outline" data-calc-insert="ans">ans</button>
-          <button type="button" class="btn btn-sm btn-ghost" data-calc-insert="CLEAR">CLR</button>
+
+        <!-- Panel B: Interactive Function Graph Maker -->
+        <div id="calcGraphPanel" class="calc-panel" hidden>
+          <div class="graph-inputs notranslate" translate="no">
+            <div class="graph-fn-row">
+              <span class="graph-swatch" style="background:#c2410c;">f₁</span>
+              <input id="graphFn1" class="input graph-fn-input" type="text" value="sin(x)" placeholder="e.g. x^3 - 3*x" aria-label="Function 1">
+            </div>
+            <div class="graph-fn-row">
+              <span class="graph-swatch" style="background:#1b5e43;">f₂</span>
+              <input id="graphFn2" class="input graph-fn-input" type="text" value="cos(x)" placeholder="optional, e.g. 8 - x^2" aria-label="Function 2">
+            </div>
+            <div class="graph-fn-row">
+              <span class="graph-swatch" style="background:#1d4ed8;">f₃</span>
+              <input id="graphFn3" class="input graph-fn-input" type="text" value="" placeholder="optional, e.g. 1/(x-1)" aria-label="Function 3">
+            </div>
+          </div>
+
+          <div class="graph-toolbar notranslate" translate="no">
+            <button id="graphPlotBtn" class="btn btn-primary btn-sm" type="button">Plot</button>
+            <button id="graphZoomInBtn" class="btn btn-outline btn-sm" type="button" title="Zoom in">+</button>
+            <button id="graphZoomOutBtn" class="btn btn-outline btn-sm" type="button" title="Zoom out">−</button>
+            <button id="graphResetBtn" class="btn btn-outline btn-sm" type="button" title="Reset view">Reset</button>
+            <span id="graphAngleNote" class="muted-xs" style="margin-left:auto; font-family:var(--font-mono);">RAD</span>
+          </div>
+
+          <div class="graph-canvas-wrap notranslate" translate="no">
+            <canvas id="calcGraphCanvas" width="380" height="250" aria-label="Interactive function graph"></canvas>
+            <div id="graphReadout" class="graph-readout">Hover or drag to inspect</div>
+          </div>
+          <div id="graphError" class="calc-output is-error" hidden></div>
+
+          <div class="graph-presets notranslate" translate="no">
+            <button type="button" class="btn btn-sm btn-ghost" data-graph-preset="x^2|8-x^2|">x², 8−x²</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-graph-preset="sin(x)|cos(x)|">sin, cos</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-graph-preset="x^3-3*x|3*x^2-3|">x³−3x &amp; f′</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-graph-preset="(2*x^2-3*x+1)/(x+1)|2*x-5|">Asymptote</button>
+          </div>
         </div>
-        <div id="calcHistory" class="calc-history notranslate" translate="no"></div>
       </section>
 
       <section class="card card-compact" style="display:flex; flex-direction:column; gap:8px; flex:1;">

@@ -52,63 +52,131 @@ function formatClock(totalSec) {
 }
 
 /**
- * Strict token-validated scientific expression evaluator (no raw eval).
+ * Strict token-validated scientific expression compiler & evaluator (no raw eval).
+ * Supports implicit multiplication (2pi, 3sin(30), 2x), factorials (5!),
+ * hyperbolic/inverse trig, cbrt, abs, ln, log, exp, mod %, constants pi/e/ans, and variable x.
  */
-export function evaluateMathExpr(rawExpr, angleMode = "deg", lastAns = 0) {
-  const input = String(rawExpr ?? "").trim();
-  if (!input) throw new Error("Enter a math expression (e.g. sqrt(2*9.8*10)).");
+function factorial(n) {
+  if (!Number.isFinite(n) || n < 0 || Math.floor(n) !== n || n > 170) return NaN;
+  let res = 1;
+  for (let i = 2; i <= n; i += 1) res *= i;
+  return res;
+}
 
-  // Validate allowed characters
-  if (/[^0-9A-Za-z_+\-*/^().,\s]/.test(input)) {
+const ALLOWED_MATH_IDS = new Set([
+  "sin", "cos", "tan", "asin", "acos", "atan",
+  "sinh", "cosh", "tanh",
+  "sqrt", "cbrt", "abs", "ln", "log", "exp", "fact",
+  "pi", "e", "ans", "x",
+]);
+
+function normalizeMathSource(rawExpr, allowX = false) {
+  let input = String(rawExpr ?? "").trim();
+  if (!input) throw new Error("Enter a math expression (e.g. 2sin(30) + sqrt(16)).");
+
+  // Normalize unicode operators if pasted
+  input = input
+    .replace(/×/g, "*")
+    .replace(/÷/g, "/")
+    .replace(/[−–]/g, "-")
+    .replace(/π/g, "pi");
+
+  if (/[^0-9A-Za-z_+\-*/^%().,!\s]/.test(input)) {
     throw new Error("Unsupported character in expression.");
   }
 
-  // Validate every identifier against strict math allowlist
-  const allowedIds = new Set([
-    "sin", "cos", "tan", "asin", "acos", "atan",
-    "sqrt", "abs", "ln", "log", "exp", "pi", "e", "ans",
-  ]);
-  // Strip numeric scientific notation (e.g. 1.013e5, 1e-3, .5E+2) before validating identifiers
+  // Strip numeric scientific notation (e.g. 1.5e3, 1e-4) before identifier checks
   const strippedSci = input.replace(/(?:\d+(?:\.\d*)?|\.\d+)[eE][+-]?\d+/g, " ");
   const tokens = strippedSci.match(/[A-Za-z_][A-Za-z0-9_]*/g) || [];
   for (const tok of tokens) {
-    if (!allowedIds.has(tok.toLowerCase())) {
-      throw new Error(`Unknown symbol '${tok}'. Allowed: sin, cos, tan, asin, acos, atan, sqrt, abs, ln, log, exp, pi, e, ans.`);
+    const low = tok.toLowerCase();
+    if (!ALLOWED_MATH_IDS.has(low) || (!allowX && low === "x")) {
+      throw new Error(`Unknown symbol '${tok}'.`);
     }
   }
 
-  // Normalize power ^ -> ** and lowercase function names (keep scientific E inside numbers untouched)
-  let expr = input.replace(/\^/g, "**");
-  expr = expr.replace(/\b[A-Za-z_][A-Za-z0-9_]*\b/g, (id) => id.toLowerCase());
+  // Protect scientific notation literals before implicit-multiplication transforms
+  const sciTokens = [];
+  let expr = input.replace(/(?:\d+(?:\.\d*)?|\.\d+)[eE][+-]?\d+/g, (m) => {
+    const idx = sciTokens.length;
+    sciTokens.push(m);
+    return `__SCI${idx}__`;
+  });
 
-  const toRad = angleMode === "deg" ? (x) => (x * Math.PI) / 180 : (x) => x;
-  const fromRad = angleMode === "deg" ? (x) => (x * 180) / Math.PI : (x) => x;
+  // Lowercase identifiers (skipping __SCI#__ placeholders)
+  expr = expr.replace(/\b[A-Za-z_][A-Za-z0-9_]*\b/g, (id) => (id.startsWith("__SCI") ? id : id.toLowerCase()));
+
+  // Convert postfix factorials: (expr)! or number! or x! -> fact(...)
+  for (let pass = 0; pass < 4 && expr.includes("!"); pass += 1) {
+    expr = expr.replace(/(\d+(?:\.\d+)?|pi|e|x|ans|__SCI\d+__)\s*!/g, "fact($1)");
+    expr = expr.replace(/(\([^()]+\))\s*!/g, "fact$1");
+  }
+  if (expr.includes("!")) {
+    throw new Error("Invalid factorial syntax.");
+  }
+
+  // Implicit multiplication: 2x, 2pi, 2sin(x), 2(3+4), (2)(3), pi(2), x(x+1), )x
+  expr = expr
+    .replace(/(\d|\)|__SCI\d+__)\s*(\()/g, "$1*$2")
+    .replace(/(\d|\)|__SCI\d+__)\s*(?=[a-z])/g, "$1*")
+    .replace(/\b(pi|e|x|ans)\s*(\()/g, "$1*$2")
+    .replace(/\b(pi|e|x|ans)\s*(?=\d)/g, "$1*");
+
+  // Restore scientific notation literals
+  expr = expr.replace(/__SCI(\d+)__/g, (_, i) => sciTokens[Number(i)]);
+
+  // Power operator ^ -> ** (wrap unary minus outside the full power: -x^2 -> -(x**2))
+  expr = expr.replace(/(^|[+\-*/(,\s])-\s*([A-Za-z_][A-Za-z0-9_]*|\d+(?:\.\d+)?|\([^()]+\))\s*\^\s*([+-]?(?:[A-Za-z_][A-Za-z0-9_]*|\d+(?:\.\d+)?|\([^()]+\)))/g, "$1-($2**$3)");
+  expr = expr.replace(/\^/g, "**");
+  return expr;
+}
+
+export function compileMathFn(rawExpr, angleMode = "rad", lastAns = 0) {
+  const expr = normalizeMathSource(rawExpr, true);
+  const toRad = angleMode === "deg" ? (v) => (v * Math.PI) / 180 : (v) => v;
+  const fromRad = angleMode === "deg" ? (v) => (v * 180) / Math.PI : (v) => v;
 
   const scope = {
-    sin: (x) => Math.sin(toRad(x)),
-    cos: (x) => Math.cos(toRad(x)),
-    tan: (x) => Math.tan(toRad(x)),
-    asin: (x) => fromRad(Math.asin(x)),
-    acos: (x) => fromRad(Math.acos(x)),
-    atan: (x) => fromRad(Math.atan(x)),
-    sqrt: (x) => Math.sqrt(x),
-    abs: (x) => Math.abs(x),
-    ln: (x) => Math.log(x),
-    log: (x) => Math.log10(x),
-    exp: (x) => Math.exp(x),
+    sin: (v) => Math.sin(toRad(v)),
+    cos: (v) => Math.cos(toRad(v)),
+    tan: (v) => Math.tan(toRad(v)),
+    asin: (v) => fromRad(Math.asin(v)),
+    acos: (v) => fromRad(Math.acos(v)),
+    atan: (v) => fromRad(Math.atan(v)),
+    sinh: (v) => Math.sinh(v),
+    cosh: (v) => Math.cosh(v),
+    tanh: (v) => Math.tanh(v),
+    sqrt: (v) => Math.sqrt(v),
+    cbrt: (v) => Math.cbrt(v),
+    abs: (v) => Math.abs(v),
+    ln: (v) => Math.log(v),
+    log: (v) => Math.log10(v),
+    exp: (v) => Math.exp(v),
+    fact: factorial,
     pi: Math.PI,
     e: Math.E,
     ans: Number.isFinite(Number(lastAns)) ? Number(lastAns) : 0,
   };
 
-  let val;
+  let compiled;
   try {
-    const fn = new Function(...Object.keys(scope), `"use strict"; return (${expr});`);
-    val = fn(...Object.values(scope));
+    compiled = new Function(...Object.keys(scope), "x", `"use strict"; return (${expr});`);
   } catch {
     throw new Error("Invalid syntax — check parentheses or operators.");
   }
+  const baseArgs = Object.values(scope);
+  return (xVal) => compiled(...baseArgs, xVal);
+}
 
+export function evaluateMathExpr(rawExpr, angleMode = "deg", lastAns = 0) {
+  const expr = normalizeMathSource(rawExpr, false);
+  const fn = compileMathFn(expr, angleMode, lastAns);
+  let val;
+  try {
+    val = fn(0);
+  } catch {
+    throw new Error("Invalid syntax — check parentheses or operators.");
+  }
   if (typeof val !== "number" || !Number.isFinite(val)) {
     throw new Error("Result is undefined or infinite.");
   }
@@ -404,14 +472,280 @@ export function initStudyTools({ onPomoComplete } = {}) {
 
   let angleMode = "deg";
   let lastAns = 0;
+  let calcMemory = 0;
+  let hasMemory = false;
+  let shiftMode = false;
+  let calcMode = "sci"; // "sci" | "graph"
   let calcHistory = [];
   let currentSubjectId = "";
+
+  const calcModeSciBtn = document.getElementById("calcModeSciBtn");
+  const calcModeGraphBtn = document.getElementById("calcModeGraphBtn");
+  const calcSciPanel = document.getElementById("calcSciPanel");
+  const calcGraphPanel = document.getElementById("calcGraphPanel");
+  const calcShiftBtn = document.getElementById("calcShiftBtn");
+  const calcShiftBadge = document.getElementById("calcShiftBadge");
+  const calcMemBadge = document.getElementById("calcMemBadge");
+
+  // Graph Maker elements
+  const graphFnInputs = [
+    document.getElementById("graphFn1"),
+    document.getElementById("graphFn2"),
+    document.getElementById("graphFn3"),
+  ];
+  const graphCanvas = document.getElementById("calcGraphCanvas");
+  const graphReadout = document.getElementById("graphReadout");
+  const graphError = document.getElementById("graphError");
+  const graphAngleNote = document.getElementById("graphAngleNote");
+  const graphPlotBtn = document.getElementById("graphPlotBtn");
+  const graphZoomInBtn = document.getElementById("graphZoomInBtn");
+  const graphZoomOutBtn = document.getElementById("graphZoomOutBtn");
+  const graphResetBtn = document.getElementById("graphResetBtn");
+
+  const GRAPH_COLORS = ["#c2410c", "#1b5e43", "#1d4ed8"];
+  let graphView = { cx: 0, cy: 0, spanX: 12 };
+  let graphFns = [];
+  let graphHoverPx = null;
+  let graphDragging = false;
+  let graphDragStart = null;
+
+  function setShiftMode(next) {
+    shiftMode = Boolean(next);
+    calcShiftBtn?.classList.toggle("active", shiftMode);
+    if (calcShiftBadge) calcShiftBadge.hidden = !shiftMode;
+    document.querySelectorAll("[data-shift-label]").forEach((btn) => {
+      btn.textContent = shiftMode ? btn.dataset.shiftLabel : btn.dataset.label;
+    });
+  }
+
+  function syncMemBadge() {
+    if (calcMemBadge) calcMemBadge.hidden = !hasMemory;
+  }
+
+  function setCalcMode(mode) {
+    calcMode = mode === "graph" ? "graph" : "sci";
+    const isGraph = calcMode === "graph";
+    calcModeSciBtn?.classList.toggle("active", !isGraph);
+    calcModeSciBtn?.setAttribute("aria-selected", String(!isGraph));
+    calcModeGraphBtn?.classList.toggle("active", isGraph);
+    calcModeGraphBtn?.setAttribute("aria-selected", String(isGraph));
+    if (calcSciPanel) calcSciPanel.hidden = isGraph;
+    if (calcGraphPanel) calcGraphPanel.hidden = !isGraph;
+    if (isGraph) {
+      compileAndDrawGraph();
+    } else {
+      calcInput?.focus();
+    }
+  }
+
+  function niceGridStep(span) {
+    const raw = span / 6;
+    const pow = Math.pow(10, Math.floor(Math.log10(raw)));
+    const norm = raw / pow;
+    if (norm < 1.5) return pow;
+    if (norm < 3.5) return 2 * pow;
+    if (norm < 7.5) return 5 * pow;
+    return 10 * pow;
+  }
+
+  function compileGraphFunctions() {
+    const compiled = [];
+    const errs = [];
+    // Grapher uses RAD by default unless user explicitly switched, show current mode
+    const gAngle = angleMode;
+    if (graphAngleNote) graphAngleNote.textContent = gAngle.toUpperCase();
+    graphFnInputs.forEach((inp, idx) => {
+      const txt = inp?.value.trim() || "";
+      if (!txt) return;
+      try {
+        compiled.push({ fn: compileMathFn(txt, gAngle, lastAns), color: GRAPH_COLORS[idx], label: `f${idx + 1}`, expr: txt });
+      } catch (err) {
+        errs.push(`f${idx + 1}: ${err.message}`);
+      }
+    });
+    if (graphError) {
+      if (errs.length) {
+        graphError.textContent = errs.join(" | ");
+        graphError.hidden = false;
+      } else {
+        graphError.hidden = true;
+      }
+    }
+    graphFns = compiled;
+  }
+
+  function drawGraph() {
+    if (!graphCanvas) return;
+    const ctx = graphCanvas.getContext("2d");
+    if (!ctx) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = graphCanvas.getBoundingClientRect();
+    const cssW = Math.max(240, Math.round(rect.width || 380));
+    const cssH = Math.max(200, Math.round(rect.height || 250));
+    if (graphCanvas.width !== Math.round(cssW * dpr) || graphCanvas.height !== Math.round(cssH * dpr)) {
+      graphCanvas.width = Math.round(cssW * dpr);
+      graphCanvas.height = Math.round(cssH * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const cs = getComputedStyle(document.documentElement);
+    const bg = cs.getPropertyValue("--bg").trim() || "#f4efe6";
+    const gridCol = cs.getPropertyValue("--border").trim() || "#ddd4c3";
+    const axisCol = cs.getPropertyValue("--text-muted").trim() || "#575046";
+    const textCol = cs.getPropertyValue("--text-faint").trim() || "#877d6e";
+
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, cssW, cssH);
+
+    const spanX = graphView.spanX;
+    const spanY = spanX * (cssH / cssW);
+    const xMin = graphView.cx - spanX / 2;
+    const xMax = graphView.cx + spanX / 2;
+    const yMin = graphView.cy - spanY / 2;
+    const yMax = graphView.cy + spanY / 2;
+
+    const toPxX = (x) => ((x - xMin) / spanX) * cssW;
+    const toPxY = (y) => cssH - ((y - yMin) / spanY) * cssH;
+    const toMathX = (px) => xMin + (px / cssW) * spanX;
+
+    // Grid lines
+    const step = niceGridStep(spanX);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = gridCol;
+    ctx.beginPath();
+    const startX = Math.floor(xMin / step) * step;
+    for (let x = startX; x <= xMax + step * 0.5; x += step) {
+      const px = Math.round(toPxX(x)) + 0.5;
+      ctx.moveTo(px, 0);
+      ctx.lineTo(px, cssH);
+    }
+    const startY = Math.floor(yMin / step) * step;
+    for (let y = startY; y <= yMax + step * 0.5; y += step) {
+      const py = Math.round(toPxY(y)) + 0.5;
+      ctx.moveTo(0, py);
+      ctx.lineTo(cssW, py);
+    }
+    ctx.stroke();
+
+    // Axes
+    ctx.strokeStyle = axisCol;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    if (yMin <= 0 && yMax >= 0) {
+      const y0 = Math.round(toPxY(0)) + 0.5;
+      ctx.moveTo(0, y0);
+      ctx.lineTo(cssW, y0);
+    }
+    if (xMin <= 0 && xMax >= 0) {
+      const x0 = Math.round(toPxX(0)) + 0.5;
+      ctx.moveTo(x0, 0);
+      ctx.lineTo(x0, cssH);
+    }
+    ctx.stroke();
+
+    // Tick labels
+    ctx.fillStyle = textCol;
+    ctx.font = "10.5px 'JetBrains Mono', monospace";
+    const axisY = Math.min(cssH - 14, Math.max(12, toPxY(0) + 12));
+    const axisX = Math.min(cssW - 28, Math.max(4, toPxX(0) + 4));
+    for (let x = startX; x <= xMax; x += step) {
+      if (Math.abs(x) < step * 1e-6) continue;
+      const px = toPxX(x);
+      if (px > 14 && px < cssW - 14) {
+        ctx.fillText(String(Number(x.toPrecision(4))), px - 8, axisY);
+      }
+    }
+    for (let y = startY; y <= yMax; y += step) {
+      if (Math.abs(y) < step * 1e-6) continue;
+      const py = toPxY(y);
+      if (py > 12 && py < cssH - 8) {
+        ctx.fillText(String(Number(y.toPrecision(4))), axisX, py + 3);
+      }
+    }
+
+    // Plot curves with discontinuity clipping
+    const samples = cssW * 2;
+    for (const item of graphFns) {
+      ctx.strokeStyle = item.color;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      let penDown = false;
+      let prevPy = 0;
+      for (let i = 0; i <= samples; i += 1) {
+        const px = (i / samples) * cssW;
+        const x = toMathX(px);
+        let y;
+        try {
+          y = item.fn(x);
+        } catch {
+          y = NaN;
+        }
+        if (typeof y !== "number" || !Number.isFinite(y) || Math.abs(y - graphView.cy) > spanY * 12) {
+          penDown = false;
+          continue;
+        }
+        const py = toPxY(y);
+        if (penDown && Math.abs(py - prevPy) > cssH * 0.9) {
+          penDown = false;
+        }
+        if (!penDown) {
+          ctx.moveTo(px, py);
+          penDown = true;
+        } else {
+          ctx.lineTo(px, py);
+        }
+        prevPy = py;
+      }
+      ctx.stroke();
+    }
+
+    // Hover crosshair & coordinate readout
+    if (graphHoverPx !== null && graphHoverPx >= 0 && graphHoverPx <= cssW) {
+      const x = toMathX(graphHoverPx);
+      ctx.save();
+      ctx.strokeStyle = axisCol;
+      ctx.setLineDash([3, 3]);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(graphHoverPx, 0);
+      ctx.lineTo(graphHoverPx, cssH);
+      ctx.stroke();
+      ctx.restore();
+
+      const parts = [`x = ${x.toFixed(2)}`];
+      for (const item of graphFns) {
+        let y = NaN;
+        try { y = item.fn(x); } catch { y = NaN; }
+        if (Number.isFinite(y)) {
+          const py = toPxY(y);
+          if (py >= -6 && py <= cssH + 6) {
+            ctx.fillStyle = item.color;
+            ctx.beginPath();
+            ctx.arc(graphHoverPx, py, 4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          parts.push(`${item.label} = ${formatMathResult(Number(y.toPrecision(5)))}`);
+        }
+      }
+      if (graphReadout) graphReadout.textContent = parts.join("   |   ");
+    }
+  }
+
+  function compileAndDrawGraph() {
+    compileGraphFunctions();
+    drawGraph();
+  }
 
   function openToolsDrawer() {
     closePomoPopover();
     if (toolsDrawer) toolsDrawer.hidden = false;
     if (toolsBackdrop) toolsBackdrop.hidden = false;
-    calcInput?.focus();
+    if (calcMode === "graph") {
+      requestAnimationFrame(compileAndDrawGraph);
+    } else {
+      calcInput?.focus();
+    }
   }
 
   function closeToolsDrawer() {
@@ -456,6 +790,17 @@ export function initStudyTools({ onPomoComplete } = {}) {
   closeToolsBtn?.addEventListener("click", closeToolsDrawer);
   toolsBackdrop?.addEventListener("click", closeToolsDrawer);
 
+  calcModeSciBtn?.addEventListener("click", () => setCalcMode("sci"));
+  calcModeGraphBtn?.addEventListener("click", () => {
+    if (angleMode === "deg") {
+      angleMode = "rad";
+      if (calcAngleBtn) calcAngleBtn.textContent = "RAD";
+    }
+    setCalcMode("graph");
+  });
+
+  calcShiftBtn?.addEventListener("click", () => setShiftMode(!shiftMode));
+
   calcEvalBtn?.addEventListener("click", runCalc);
   calcInput?.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
@@ -467,14 +812,36 @@ export function initStudyTools({ onPomoComplete } = {}) {
   calcAngleBtn?.addEventListener("click", () => {
     angleMode = angleMode === "deg" ? "rad" : "deg";
     calcAngleBtn.textContent = angleMode.toUpperCase();
-    if (calcInput?.value.trim()) runCalc();
+    if (calcMode === "graph") {
+      compileAndDrawGraph();
+    } else if (calcInput?.value.trim()) {
+      runCalc();
+    }
   });
+
+  function insertAtCursor(token) {
+    if (!calcInput) return;
+    const start = calcInput.selectionStart ?? calcInput.value.length;
+    const end = calcInput.selectionEnd ?? calcInput.value.length;
+    calcInput.value = calcInput.value.slice(0, start) + token + calcInput.value.slice(end);
+    const pos = start + token.length;
+    calcInput.setSelectionRange(pos, pos);
+    calcInput.focus();
+  }
 
   document.querySelectorAll("[data-calc-insert]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      const token = (shiftMode && btn.dataset.shiftInsert) ? btn.dataset.shiftInsert : btn.dataset.calcInsert;
+      insertAtCursor(token);
+      if (shiftMode) setShiftMode(false);
+    });
+  });
+
+  document.querySelectorAll("[data-calc-action]").forEach((btn) => {
+    btn.addEventListener("click", () => {
       if (!calcInput) return;
-      const token = btn.dataset.calcInsert;
-      if (token === "CLEAR") {
+      const act = btn.dataset.calcAction;
+      if (act === "CLEAR") {
         calcInput.value = "";
         if (calcOutput) {
           calcOutput.textContent = "= 0";
@@ -483,14 +850,121 @@ export function initStudyTools({ onPomoComplete } = {}) {
         calcInput.focus();
         return;
       }
-      const start = calcInput.selectionStart ?? calcInput.value.length;
-      const end = calcInput.selectionEnd ?? calcInput.value.length;
-      calcInput.value = calcInput.value.slice(0, start) + token + calcInput.value.slice(end);
-      const pos = start + token.length;
-      calcInput.setSelectionRange(pos, pos);
-      calcInput.focus();
+      if (act === "BACKSPACE") {
+        const start = calcInput.selectionStart ?? calcInput.value.length;
+        const end = calcInput.selectionEnd ?? calcInput.value.length;
+        if (start !== end) {
+          calcInput.value = calcInput.value.slice(0, start) + calcInput.value.slice(end);
+          calcInput.setSelectionRange(start, start);
+        } else if (start > 0) {
+          calcInput.value = calcInput.value.slice(0, start - 1) + calcInput.value.slice(start);
+          calcInput.setSelectionRange(start - 1, start - 1);
+        }
+        calcInput.focus();
+        return;
+      }
+      if (act === "NEGATE") {
+        const val = calcInput.value.trim();
+        if (!val) {
+          insertAtCursor("-");
+        } else if (val.startsWith("-(") && val.endsWith(")")) {
+          calcInput.value = val.slice(2, -1);
+        } else if (val.startsWith("-")) {
+          calcInput.value = val.slice(1);
+        } else {
+          calcInput.value = `-(${val})`;
+        }
+        calcInput.focus();
+        return;
+      }
+      if (act === "MC") {
+        calcMemory = 0;
+        hasMemory = false;
+        syncMemBadge();
+        return;
+      }
+      if (act === "MR") {
+        insertAtCursor(formatMathResult(calcMemory));
+        return;
+      }
+      if (act === "M+" || act === "M-") {
+        if (calcInput.value.trim()) runCalc();
+        calcMemory += act === "M+" ? lastAns : -lastAns;
+        hasMemory = true;
+        syncMemBadge();
+      }
     });
   });
+
+  // Graph Maker events
+  graphPlotBtn?.addEventListener("click", compileAndDrawGraph);
+  graphFnInputs.forEach((inp) => {
+    inp?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        compileAndDrawGraph();
+      }
+    });
+  });
+
+  graphZoomInBtn?.addEventListener("click", () => {
+    graphView.spanX = Math.max(0.5, graphView.spanX * 0.65);
+    drawGraph();
+  });
+  graphZoomOutBtn?.addEventListener("click", () => {
+    graphView.spanX = Math.min(200, graphView.spanX * 1.5);
+    drawGraph();
+  });
+  graphResetBtn?.addEventListener("click", () => {
+    graphView = { cx: 0, cy: 0, spanX: 12 };
+    drawGraph();
+  });
+
+  document.querySelectorAll("[data-graph-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const parts = btn.dataset.graphPreset.split("|");
+      graphFnInputs.forEach((inp, i) => {
+        if (inp) inp.value = parts[i] || "";
+      });
+      graphView = { cx: 0, cy: 0, spanX: 12 };
+      compileAndDrawGraph();
+    });
+  });
+
+  graphCanvas?.addEventListener("pointerdown", (e) => {
+    graphDragging = true;
+    graphDragStart = { x: e.clientX, y: e.clientY, cx: graphView.cx, cy: graphView.cy };
+    graphCanvas.setPointerCapture?.(e.pointerId);
+  });
+  graphCanvas?.addEventListener("pointermove", (e) => {
+    const rect = graphCanvas.getBoundingClientRect();
+    graphHoverPx = e.clientX - rect.left;
+    if (graphDragging && graphDragStart) {
+      const dxPx = e.clientX - graphDragStart.x;
+      const dyPx = e.clientY - graphDragStart.y;
+      const unitsPerPx = graphView.spanX / Math.max(1, rect.width);
+      graphView.cx = graphDragStart.cx - dxPx * unitsPerPx;
+      graphView.cy = graphDragStart.cy + dyPx * unitsPerPx;
+    }
+    drawGraph();
+  });
+  graphCanvas?.addEventListener("pointerup", () => {
+    graphDragging = false;
+    graphDragStart = null;
+  });
+  graphCanvas?.addEventListener("pointerleave", () => {
+    graphDragging = false;
+    graphDragStart = null;
+    graphHoverPx = null;
+    if (graphReadout) graphReadout.textContent = "Hover or drag to inspect";
+    drawGraph();
+  });
+  graphCanvas?.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const factor = e.deltaY > 0 ? 1.18 : 0.85;
+    graphView.spanX = Math.max(0.5, Math.min(200, graphView.spanX * factor));
+    drawGraph();
+  }, { passive: false });
 
   calcHistoryEl?.addEventListener("click", (e) => {
     const row = e.target.closest("[data-hist-idx]");

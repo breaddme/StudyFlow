@@ -2572,3 +2572,284 @@ button, input, select, textarea {
     display: none;
   }
 }
+
+/* Upgraded Real Scientific Calculator & Interactive Graph Maker */
+#toolsDrawer {
+  width: min(460px, 100vw);
+}
+
+.calc-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calc-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.calc-mode-tabs {
+  display: inline-flex;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 2px;
+}
+
+.calc-mode-tab {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+
+.calc-mode-tab.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 0 var(--ink-line);
+}
+
+.calc-status-pills {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.calc-mini-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+.calc-mini-badge.is-shift {
+  background: var(--accent-amber-soft);
+  border-color: var(--accent-amber);
+  color: var(--warning-text);
+}
+
+.calc-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.calc-lcd {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  box-shadow: inset 0 2px 4px rgba(25, 23, 20, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.calc-lcd-input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  outline: none;
+  padding: 2px 0;
+}
+
+.calc-lcd .calc-output {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.calc-lcd .calc-output.is-error {
+  font-size: 12.5px;
+  color: var(--danger);
+  text-align: left;
+}
+
+.calc-keypad-sci {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.calc-key {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 4px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--ink-line);
+  transition: background 0.1s, transform 0.06s, box-shadow 0.06s;
+  text-align: center;
+  user-select: none;
+}
+
+.calc-key:hover {
+  background: var(--surface-2);
+}
+
+.calc-key:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--ink-line);
+}
+
+.calc-key.is-fn {
+  background: var(--surface-2);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.calc-key.is-fn:hover {
+  color: var(--text);
+}
+
+.calc-key.is-num {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.calc-key.is-op {
+  background: var(--primary-soft);
+  border-color: rgba(194, 65, 12, 0.28);
+  color: var(--primary-text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.calc-key.is-shift-key {
+  background: var(--accent-amber-soft);
+  border-color: rgba(180, 83, 9, 0.35);
+  color: var(--warning-text);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.calc-key.is-shift-key.active {
+  background: var(--accent-amber);
+  border-color: var(--warning-text);
+  color: #fffdf9;
+}
+
+.calc-key.is-warn {
+  background: var(--warning-soft);
+  color: var(--warning-text);
+}
+
+.calc-key.is-danger {
+  background: var(--danger-soft);
+  border-color: rgba(185, 28, 28, 0.28);
+  color: var(--danger-text);
+  font-weight: 700;
+}
+
+.calc-key.is-eq {
+  background: var(--primary);
+  border-color: var(--primary-deep);
+  color: #fffdf9;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 2px 0 var(--primary-deep);
+}
+
+.calc-key.is-eq:hover {
+  background: var(--primary-hover);
+}
+
+/* Interactive Function Graph Maker */
+.graph-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.graph-fn-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.graph-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  color: #fffdf9;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.graph-fn-input {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 5px 9px;
+}
+
+.graph-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.graph-canvas-wrap {
+  position: relative;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg);
+}
+
+#calcGraphCanvas {
+  display: block;
+  width: 100%;
+  height: 250px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.graph-readout {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 4px 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.graph-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
