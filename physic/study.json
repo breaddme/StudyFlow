@@ -22,7 +22,97 @@
         "For small angles ($\\sin\\theta \\approx \\theta$), a simple pendulum has $\\omega = \\sqrt{g/L}$ (independent of mass), while a physical pendulum has $\\omega = \\sqrt{mgL/I}$ where $L$ is the distance from the pivot to the center of mass.",
         "Linear viscous damping $F_D = -bv$ yields $x(t) = A_0 e^{-(b/2m)t}\\cos(\\omega t + \\phi)$ with reduced frequency $\\omega = \\sqrt{k/m - (b/2m)^2}$ and three regimes: underdamped ($b^2 < 4mk$), critically damped ($b^2 = 4mk$), and overdamped ($b^2 > 4mk$).",
         "Driven damped oscillators oscillate at the driving frequency $\\omega$ with steady-state amplitude peaking near $\\omega \\approx \\omega_0$ (resonance); heavier damping lowers and broadens the resonance peak."
-      ]
+      ],
+      "handbook": {
+        "subtitle": "Restoring forces, simple harmonic motion, pendulums, damping, and driven resonance",
+        "readTime": "10 min read",
+        "bigPicture": "Oscillations occur whenever a system is displaced from a stable equilibrium and pulled back by a restoring force. When that restoring force is strictly proportional to displacement ($F_x = -kx$), the system executes Simple Harmonic Motion (SHM)—a universal sinusoidal rhythm whose frequency depends only on inertia and stiffness, never on amplitude. Extending this core model from an ideal mass-spring oscillator to pendulums, viscous damping, and periodic driving forces explains everything from mechanical clocks and skyscraper tuned mass dampers to catastrophic structural resonance.",
+        "sections": [
+          {
+            "heading": "1. Simple Harmonic Motion: Kinematics, Phase, and the Mass-Spring Oscillator",
+            "body": "Periodic motion repeats at regular time intervals defined by the period $T$ (seconds per cycle) and linear frequency $f = 1/T$ (cycles per second, where $1\\text{ Hz} = 1\\text{ s}^{-1}$). Because sinusoidal functions operate naturally in radians, we convert to angular frequency $\\omega = 2\\pi f = 2\\pi/T$ (in $\\text{rad/s}$), which measures how many radians of phase elapse per second.\n\nA system undergoes Simple Harmonic Motion (SHM) whenever the net restoring force obeys Hooke's law, $F_x = -kx$, where $x$ is measured strictly from the equilibrium position and the minus sign guarantees the force always opposes the displacement. Substituting into Newton's Second Law yields the defining differential equation of SHM:\n\n$$m\\frac{d^2x}{dt^2} = -kx \\implies \\frac{d^2x}{dt^2} = -\\frac{k}{m}x = -\\omega^2 x$$\n\nAny physical system whose equation of motion reduces to $d^2x/dt^2 = -\\omega^2 x$ automatically oscillates sinusoidally with natural angular frequency $\\omega = \\sqrt{k/m}$ and period $T = 2\\pi\\sqrt{m/k}$. Crucially, $T$ and $f$ are completely independent of the oscillation amplitude $A$ (isochronism): pulling a spring farther increases the restoring force proportionally, so the mass moves faster and finishes each cycle in the exact same time.\n\nThe general solution for displacement, velocity, and acceleration as functions of time is:\n\n$$x(t) = A\\cos(\\omega t + \\phi), \\qquad v(t) = -A\\omega\\sin(\\omega t + \\phi), \\qquad a(t) = -A\\omega^2\\cos(\\omega t + \\phi) = -\\omega^2 x(t)$$\n\nHere $A$ is the maximum displacement (amplitude) and $\\phi$ is the phase constant fixed by initial conditions $(x_0, v_0)$ at $t = 0$. Comparing the three curves reveals their phase offsets: velocity leads position by $\\pi/2$ rad ($90^\\circ$), while acceleration is $\\pi$ rad ($180^\\circ$) out of phase with position. Consequently, speed peaks at equilibrium ($x = 0$, where $a = 0$ and $|v_{\\max}| = A\\omega$), whereas acceleration peaks at the turning points ($x = \\pm A$, where $v = 0$ and $|a_{\\max}| = A\\omega^2$).",
+            "callout": {
+              "type": "rule",
+              "title": "Extracting Angular Frequency Directly from the Equation of Motion",
+              "text": "Whenever you derive $\\frac{d^2x}{dt^2} = -(\\text{positive constant})\\,x$ (or the angular analog $\\frac{d^2\\theta}{dt^2} = -(\\text{positive constant})\\,\\theta$), you do not need to re-solve the differential equation: that positive constant is immediately $\\omega^2$, and $T = 2\\pi/\\omega$."
+            }
+          },
+          {
+            "heading": "2. Energy Conservation in SHM",
+            "body": "In an undamped mass-spring system, only the conservative spring force does work, so total mechanical energy $E_{\\text{Total}} = U + K$ remains constant throughout every cycle. At any instant with displacement $x$ and velocity $v$, the energy is split between elastic potential energy $U = \\frac{1}{2}kx^2$ and kinetic energy $K = \\frac{1}{2}mv^2$:\n\n$$E_{\\text{Total}} = \\frac{1}{2}kx^2 + \\frac{1}{2}mv^2 = \\frac{1}{2}kA^2 = \\frac{1}{2}mv_{\\max}^2$$\n\nEvaluating $E_{\\text{Total}}$ at a turning point ($x = \\pm A$, $v = 0$) gives $\\frac{1}{2}kA^2$, while evaluating it at equilibrium ($x = 0$, $|v| = v_{\\max}$) gives $\\frac{1}{2}mv_{\\max}^2$. Notice the quadratic scaling: doubling the amplitude $A$ quadruples the total mechanical energy ($E_{\\text{Total}} \\propto A^2$).\n\nEnergy conservation gives a powerful time-independent link between position and speed. Solving $\\frac{1}{2}kx^2 + \\frac{1}{2}mv^2 = \\frac{1}{2}kA^2$ for $v$ and substituting $k/m = \\omega^2$ yields:\n\n$$v = \\pm\\omega\\sqrt{A^2 - x^2}$$\n\nRearranging the same identity gives $A = \\sqrt{x_0^2 + (v_0/\\omega)^2}$, which lets you determine the amplitude directly from any initial state $(x_0, v_0)$ without ever computing the phase constant $\\phi$. Graphically, $U(x)$ is an upward parabola and $K(x) = E_{\\text{Total}} - U(x)$ is an inverted parabola; the two energies are equal ($U = K = \\frac{1}{2}E_{\\text{Total}}$) at $x = \\pm A/\\sqrt{2} \\approx \\pm 0.707A$.",
+            "callout": {
+              "type": "intuition",
+              "title": "Why Energy Sloshes Back and Forth Twice per Cycle",
+              "text": "During one full period $T$, the oscillator passes through equilibrium twice ($+v_{\\max}$ and $-v_{\\max}$) and hits both turning points ($+A$ and $-A$). Therefore, $K(t)$ and $U(t)$ each complete two full oscillations per period of $x(t)$—oscillating at frequency $2f$ while their sum $K + U$ stays flat."
+            }
+          },
+          {
+            "heading": "3. Simple and Physical Pendulums",
+            "body": "A simple pendulum consists of a point mass $m$ suspended from a massless string or rod of length $L$. When displaced by an angle $\\theta$ from the vertical, gravity exerts a restoring torque $\\tau = -L(mg\\sin\\theta)$ about the pivot. Applying rotational Newton's Second Law ($\\tau = I\\alpha$ with $I = mL^2$) gives:\n\n$$mL^2\\frac{d^2\\theta}{dt^2} = -mgL\\sin\\theta \\implies \\frac{d^2\\theta}{dt^2} = -\\frac{g}{L}\\sin\\theta$$\n\nBecause $\\sin\\theta$ is nonlinear, a large-angle pendulum is not strictly SHM. However, for small angular displacements (typically $\\theta \\lesssim 15^\\circ$, with $\\theta$ in radians), the small-angle approximation $\\sin\\theta \\approx \\theta$ linearizes the equation to $d^2\\theta/dt^2 = -(g/L)\\theta$. Reading off $\\omega^2$ directly gives:\n\n$$\\omega = \\sqrt{\\frac{g}{L}}, \\qquad T = 2\\pi\\sqrt{\\frac{L}{g}}$$\n\nRemarkably, the bob mass $m$ cancels completely: a heavy pendulum and a light pendulum of the same length swing in unison (just as all objects fall with the same acceleration $g$).\n\nReal swinging objects—such as a swinging metal rod, a clock pendulum, or a human leg—have distributed mass and must be treated as a **physical pendulum**. If the rigid body has total mass $m$, moment of inertia $I$ about the pivot $O$, and center of mass located a distance $L$ from the pivot, the small-angle torque equation $I\\frac{d^2\\theta}{dt^2} = -mgL\\theta$ gives:\n\n$$\\omega = \\sqrt{\\frac{mgL}{I}}, \\qquad T = 2\\pi\\sqrt{\\frac{I}{mgL}}$$\n\nAlways compute $I$ about the actual pivot using the parallel-axis theorem, $I = I_{\\text{CM}} + mL^2$. For example, a uniform slender rod of total length $\\ell$ pivoted at one end has $L = \\ell/2$ and $I = \\frac{1}{12}m\\ell^2 + m(\\ell/2)^2 = \\frac{1}{3}m\\ell^2$, giving $T = 2\\pi\\sqrt{2\\ell/(3g)}$—shorter than a simple pendulum of length $\\ell$.",
+            "callout": {
+              "type": "warning",
+              "title": "The Two Classic Physical Pendulum Traps",
+              "text": "In $T = 2\\pi\\sqrt{I/(mgL)}$, $L$ is the distance from the pivot to the center of mass (NOT the total length of the rod), and $I$ is the moment of inertia about the pivot (NOT $I_{\\text{CM}}$). Forgetting the parallel-axis shift $+mL^2$ is the most frequent error on SCPY130 pendulum problems."
+            }
+          },
+          {
+            "heading": "4. Damped Oscillations, Forced Oscillations, and Resonance",
+            "body": "Real oscillators lose mechanical energy to friction or fluid drag. Modeling viscous drag as a linear opposing force $F_D = -bv = -b\\frac{dx}{dt}$ (where $b$ is the damping constant in $\\text{kg/s}$ or $\\text{N}\\cdot\\text{s/m}$) adds a velocity term to Newton's Second Law:\n\n$$m\\frac{d^2x}{dt^2} + b\\frac{dx}{dt} + kx = 0$$\n\nWhen damping is light ($b^2 < 4mk$, the **underdamped** regime), the oscillator still swings back and forth, but its amplitude decays exponentially inside an envelope $\\pm A_0 e^{-(b/2m)t}$:\n\n$$x(t) = A_0 e^{-\\frac{b}{2m}t}\\cos(\\omega t + \\phi), \\qquad \\omega = \\sqrt{\\frac{k}{m} - \\left(\\frac{b}{2m}\\right)^2} = \\sqrt{\\omega_0^2 - \\left(\\frac{b}{2m}\\right)^2}$$\n\nNotice two physical effects: damping shrinks the amplitude exponentially with decay constant $b/(2m)$, and it slightly lowers the angular frequency $\\omega < \\omega_0$ (stretching the period $T$). Comparing $b$ against the critical threshold $b_{\\text{crit}} = 2\\sqrt{mk}$ classifies all three regimes: **underdamped** ($b^2 < 4mk$, decaying oscillations), **critically damped** ($b^2 = 4mk$, fastest possible return to equilibrium without overshooting—ideal for car shock absorbers and door closers), and **overdamped** ($b^2 > 4mk$, sluggish exponential return without oscillation).\n\nTo sustain oscillations against damping, an external periodic driving force $F(t) = F_0\\sin(\\omega t)$ must continuously inject energy, giving $-kx - b\\frac{dx}{dt} + F_0\\sin(\\omega t) = m\\frac{d^2x}{dt^2}$. After initial transients die out, the system settles into steady-state oscillation at the **driving** angular frequency $\\omega$ (not $\\omega_0$) with steady-state amplitude:\n\n$$A = \\frac{F_0}{\\sqrt{m^2(\\omega^2 - \\omega_0^2)^2 + b^2\\omega^2}}$$\n\nWhen the driving frequency approaches the natural frequency ($\\omega \\approx \\omega_0$), the inertial-stiffness term $m^2(\\omega^2 - \\omega_0^2)^2$ vanishes and the amplitude surges to a peak limited only by damping ($A_{\\text{res}} = F_0/(b\\omega_0)$ at $\\omega = \\omega_0$). This phenomenon is **resonance**. Light damping produces a tall, razor-sharp resonance peak, whereas heavy damping lowers and broadens the curve—the exact principle behind tuned mass dampers in skyscrapers like Taipei 101.",
+            "callout": {
+              "type": "warning",
+              "title": "Don't Drop the Factor of 2 in Damping Decay",
+              "text": "The amplitude envelope is $A(t) = A_0 e^{-(b/2m)t}$, NOT $A_0 e^{-(b/m)t}$. Because energy scales as $A^2$, the mechanical energy decays twice as fast as amplitude: $E(t) \\propto e^{-(b/m)t}$."
+            }
+          }
+        ],
+        "workedExamples": [
+          {
+            "title": "Worked Example 1: Mass-Spring Kinematics and Energy from Initial Conditions",
+            "source": "EP7",
+            "problem": "A $0.50\\text{ kg}$ block attached to a horizontal ideal spring ($k = 200\\text{ N/m}$) slides on a frictionless surface. At $t = 0$, the block is at $x_0 = +0.060\\text{ m}$ moving with velocity $v_0 = +1.60\\text{ m/s}$. Find (a) the angular frequency $\\omega$ and period $T$, (b) the amplitude $A$, maximum speed $v_{\\max}$, and maximum acceleration $a_{\\max}$, (c) the total mechanical energy $E_{\\text{Total}}$, and (d) the speed of the block when it passes $x = 0.080\\text{ m}$.",
+            "steps": [
+              "Step 1: Compute angular frequency and period from $k$ and $m$: $\\omega = \\sqrt{k/m} = \\sqrt{200 / 0.50} = \\sqrt{400} = 20.0\\text{ rad/s}$, and $T = 2\\pi / \\omega = 2\\pi / 20.0 = 0.314\\text{ s}$.",
+              "Step 2: Use the energy-derived amplitude relation $A = \\sqrt{x_0^2 + (v_0/\\omega)^2}$ so we don't need $\\phi$: $v_0/\\omega = 1.60 / 20.0 = 0.080\\text{ m}$, so $A = \\sqrt{(0.060)^2 + (0.080)^2} = \\sqrt{0.0036 + 0.0064} = \\sqrt{0.0100} = 0.100\\text{ m}$.",
+              "Step 3: Compute kinematic maxima: $|v_{\\max}| = A\\omega = (0.100)(20.0) = 2.00\\text{ m/s}$, and $|a_{\\max}| = A\\omega^2 = (0.100)(20.0)^2 = 40.0\\text{ m/s}^2$.",
+              "Step 4: Compute total mechanical energy: $E_{\\text{Total}} = \\frac{1}{2}kA^2 = \\frac{1}{2}(200)(0.100)^2 = 1.00\\text{ J}$. (Cross-check: $\\frac{1}{2}mv_{\\max}^2 = \\frac{1}{2}(0.50)(2.00)^2 = 1.00\\text{ J}$.)",
+              "Step 5: Find speed at $x = 0.080\\text{ m}$ using $v = \\pm\\omega\\sqrt{A^2 - x^2}$: $|v| = 20.0\\sqrt{(0.100)^2 - (0.080)^2} = 20.0\\sqrt{0.0036} = 20.0(0.060) = 1.20\\text{ m/s}$."
+            ],
+            "answer": "(a) $\\omega = 20.0\\text{ rad/s}$, $T = 0.314\\text{ s}$; (b) $A = 0.100\\text{ m}$, $v_{\\max} = 2.00\\text{ m/s}$, $a_{\\max} = 40.0\\text{ m/s}^2$; (c) $E_{\\text{Total}} = 1.00\\text{ J}$; (d) $|v| = 1.20\\text{ m/s}$."
+          },
+          {
+            "title": "Worked Example 2: Physical Pendulum with an Off-Center Pivot",
+            "source": "EP7",
+            "problem": "A uniform rigid rod of mass $m = 2.0\\text{ kg}$ and total length $\\ell = 1.20\\text{ m}$ is pivoted smoothly about a horizontal pin located $0.30\\text{ m}$ above its center of mass (i.e., at $\\ell/4$ from one end). For small-angle oscillations ($g = 9.80\\text{ m/s}^2$), find (a) the moment of inertia $I$ about the pivot, (b) the small-angle oscillation period $T$, and (c) how this compares to pivoting the same rod at its very end.",
+            "steps": [
+              "Step 1: Identify the pivot-to-CM distance: $L = 0.30\\text{ m}$. Recall that for a uniform rod about its center of mass, $I_{\\text{CM}} = \\frac{1}{12}m\\ell^2 = \\frac{1}{12}(2.0)(1.20)^2 = 0.240\\text{ kg}\\cdot\\text{m}^2$.",
+              "Step 2: Apply the parallel-axis theorem to shift the inertia to the pivot: $I = I_{\\text{CM}} + mL^2 = 0.240 + (2.0)(0.30)^2 = 0.240 + 0.180 = 0.420\\text{ kg}\\cdot\\text{m}^2$.",
+              "Step 3: Compute the physical pendulum angular frequency and period: $\\omega = \\sqrt{\\frac{mgL}{I}} = \\sqrt{\\frac{(2.0)(9.80)(0.30)}{0.420}} = \\sqrt{\\frac{5.88}{0.420}} = \\sqrt{14.0} \\approx 3.742\\text{ rad/s}$, giving $T = \\frac{2\\pi}{3.742} \\approx 1.68\\text{ s}$.",
+              "Step 4: Compare with pivoting at the end ($L_{\\text{end}} = \\ell/2 = 0.60\\text{ m}$, $I_{\\text{end}} = \\frac{1}{3}m\\ell^2$): $T_{\\text{end}} = 2\\pi\\sqrt{\\frac{2\\ell}{3g}} = 2\\pi\\sqrt{\\frac{2(1.20)}{3(9.80)}} = 2\\pi\\sqrt{0.08163} \\approx 1.80\\text{ s}$. Thus the off-center pivot at $L = 0.30\\text{ m}$ swings slightly faster ($1.68\\text{ s}$ vs. $1.80\\text{ s}$)."
+            ],
+            "answer": "(a) $I = 0.420\\text{ kg}\\cdot\\text{m}^2$; (b) $T = 1.68\\text{ s}$; (c) Faster than the end-pivoted period of $1.80\\text{ s}$."
+          },
+          {
+            "title": "Worked Example 3: Underdamped Decay, Critical Damping, and Driven Resonance",
+            "source": "EP7",
+            "problem": "A $0.40\\text{ kg}$ mass on a spring ($k = 160\\text{ N/m}$) experiences linear viscous damping with $b = 1.60\\text{ kg/s}$. Find (a) the undamped natural angular frequency $\\omega_0$ and damped angular frequency $\\omega$, (b) the time $t_{1/2}$ for the oscillation amplitude to decay to half its initial value, (c) the critical damping constant $b_{\\text{crit}}$, and (d) the steady-state amplitude if an external driving force $F(t) = (6.4\\text{ N})\\sin(\\omega_0 t)$ is applied at resonance.",
+            "steps": [
+              "Step 1: Find $\\omega_0$ and the decay parameter $b/(2m)$: $\\omega_0 = \\sqrt{k/m} = \\sqrt{160 / 0.40} = 20.0\\text{ rad/s}$, and $\\frac{b}{2m} = \\frac{1.60}{2(0.40)} = 2.00\\text{ s}^{-1}$.",
+              "Step 2: Compute the damped angular frequency: $\\omega = \\sqrt{\\omega_0^2 - (b/2m)^2} = \\sqrt{20.0^2 - 2.00^2} = \\sqrt{396} \\approx 19.90\\text{ rad/s}$. Because $b^2 = 2.56 < 4mk = 256$, the system is lightly underdamped.",
+              "Step 3: Set the amplitude envelope equal to $\\frac{1}{2}A_0$: $A_0 e^{-(b/2m)t_{1/2}} = \\frac{1}{2}A_0 \\implies (b/2m)t_{1/2} = \\ln 2 \\implies t_{1/2} = \\frac{\\ln 2}{2.00} \\approx 0.347\\text{ s}$.",
+              "Step 4: Compute critical damping: $b_{\\text{crit}} = 2\\sqrt{mk} = 2\\sqrt{(0.40)(160)} = 2\\sqrt{64} = 16.0\\text{ kg/s}$.",
+              "Step 5: At resonance ($\\omega = \\omega_0$), the term $m^2(\\omega^2 - \\omega_0^2)^2 = 0$, so the steady-state amplitude simplifies to $A = \\frac{F_0}{b\\omega_0} = \\frac{6.4}{(1.60)(20.0)} = \\frac{6.4}{32.0} = 0.200\\text{ m}$."
+            ],
+            "answer": "(a) $\\omega_0 = 20.0\\text{ rad/s}$, $\\omega = 19.90\\text{ rad/s}$; (b) $t_{1/2} = 0.347\\text{ s}$; (c) $b_{\\text{crit}} = 16.0\\text{ kg/s}$; (d) $A = 0.200\\text{ m}$."
+          }
+        ],
+        "examTips": [
+          "Set your calculator to RADIANS whenever evaluating $\\cos(\\omega t + \\phi)$ or $\\sin(\\omega t + \\phi)$, and never plug linear frequency $f$ (Hz) into a formula expecting $\\omega = 2\\pi f$.",
+          "For quick checks on SHM kinematics: speed is maximum ($A\\omega$) at $x = 0$ where $a = 0$; acceleration is maximum ($A\\omega^2$) at $x = \\pm A$ where $v = 0$. You can also recover $\\omega = |a_{\\max}|/|v_{\\max}|$ and $A = v_{\\max}^2 / |a_{\\max}|$.",
+          "For any physical pendulum, always double-check that $L$ is the distance from the pivot to the center of mass (not total length) and that $I$ includes the parallel-axis term $+mL^2$.",
+          "Remember that damping ALWAYS decreases the oscillation frequency ($\\omega < \\omega_0$) and increases the period, while the amplitude decays as $e^{-(b/2m)t}$ (not $e^{-(b/m)t}$).",
+          "In forced oscillations, the steady-state system oscillates at the external driving frequency $\\omega$, NOT $\\omega_0$; at resonance ($\\omega = \\omega_0$), the amplitude is finite and equals $F_0/(b\\omega_0)$."
+        ]
+      }
     },
     {
       "id": "ep8",
@@ -43,7 +133,96 @@
         "Opposing identical waves form a standing wave $y(x, t) = [2A\\sin(kx)]\\cos(\\omega t)$ with adjacent nodes spaced by $\\lambda/2$; symmetric fixed-end boundary conditions yield normal modes $\\lambda_n = 2L/n$ and $f_n = n(v/2L) = nf_1$.",
         "Beats arise from two close frequencies superimposing to produce an amplitude envelope varying at $f_{\\text{beat}} = |f_2 - f_1|$ around carrier frequency $f_{\\text{avg}} = (f_1 + f_2)/2$.",
         "Doppler shift $f_o = f_s\\frac{v \\pm v_o}{v \\mp v_s}$ uses top signs ($+v_o, -v_s$) for approach and bottom signs ($-v_o, +v_s$) for separation; supersonic motion ($v_s > v$) creates a shock cone with $\\sin\\theta = v/v_s = 1/M$."
-      ]
+      ],
+      "handbook": {
+        "subtitle": "Traveling waves, energy and intensity, superposition, standing waves, beats, and the Doppler effect",
+        "readTime": "11 min read",
+        "bigPicture": "A mechanical wave transports energy and momentum through a medium without transporting the medium itself—each particle merely oscillates locally while the disturbance travels forward. The medium's elasticity and inertia fix the wave speed ($v = \\sqrt{F_T/\\mu}$ on a string, $v = \\sqrt{B/\\rho}$ in a fluid), while the source fixes the frequency $f$. Because wave equations are linear, overlapping waves simply add (superposition), giving rise to constructive/destructive interference, quantized standing-wave harmonics on strings, acoustic beats, and—when sources or observers move—the Doppler shift and supersonic shock cones.",
+        "sections": [
+          {
+            "heading": "1. Traveling Waves: Sinusoidal Equations and Wave Speed",
+            "body": "Mechanical waves fall into two geometric families: **transverse waves** (such as waves on a taut string), where particles oscillate perpendicular to the propagation direction, and **longitudinal waves** (such as sound in air or water), where particles oscillate parallel to the propagation direction to form alternating compressions and rarefactions. Both obey the fundamental kinematic relation linking wave speed $v$, wavelength $\\lambda$, period $T$, and frequency $f$:\n\n$$v = \\frac{\\lambda}{T} = \\lambda f = \\frac{\\omega}{k}, \\qquad k = \\frac{2\\pi}{\\lambda}, \\qquad \\omega = 2\\pi f$$\n\nHere $k$ is the angular wave number (in $\\text{rad/m}$), which plays the spatial role of $\\omega$ (radians of phase per meter instead of per second). A sinusoidal traveling wave with amplitude $A$ and phase constant $\\phi$ is written:\n\n$$y(x, t) = A\\sin(kx \\mp \\omega t + \\phi)$$\n\nTo determine which way the wave travels, track a point of constant phase ($kx \\mp \\omega t + \\phi = \\text{const}$): differentiating gives $dx/dt = \\pm \\omega/k$. Thus **$kx - \\omega t$ (opposite signs) travels in the $+x$-direction**, whereas **$kx + \\omega t$ (same sign) travels in the $-x$-direction**. Be careful never to confuse the constant horizontal wave speed $v = \\omega/k$ with the oscillating transverse velocity of a string particle, $v_y(x,t) = \\frac{\\partial y}{\\partial t} = \\mp A\\omega\\cos(kx \\mp \\omega t + \\phi)$, whose maximum speed is $v_{y,\\max} = A\\omega$.\n\nCrucially, **the medium determines wave speed $v$, while the source determines frequency $f$**:\n\n$$v_{\\text{string}} = \\sqrt{\\frac{F_T}{\\mu}} \\quad \\left(\\mu = \\frac{m}{L}\\right), \\qquad v_{\\text{fluid}} = \\sqrt{\\frac{B}{\\rho}}$$\n\nEvery mechanical wave speed has the structural form $\\sqrt{\\text{stiffness}/\\text{inertia}}$—tension $F_T$ or bulk modulus $B$ in the numerator, and linear density $\\mu$ or volume density $\\rho$ in the denominator. If a wave crosses from a light string into a heavier string at the same tension, $f$ stays unchanged, $v$ drops, and $\\lambda = v/f$ shrinks proportionally.",
+            "callout": {
+              "type": "rule",
+              "title": "Source Sets $f$, Medium Sets $v$, and $\\lambda = v/f$ Adjusts",
+              "text": "You cannot speed up a wave on a string by shaking it faster or harder. Increasing frequency $f$ simply shortens the wavelength $\\lambda$; to change $v$, you must change tension $F_T$ or linear mass density $\\mu$."
+            }
+          },
+          {
+            "heading": "2. Energy, Power, and Spherical Wave Intensity",
+            "body": "Each infinitesimal string segment $dm = \\mu\\,dx$ oscillates in SHM with angular frequency $\\omega$ and amplitude $A$. Integrating kinetic energy $dK = \\frac{1}{2}(\\mu\\,dx)v_y^2$ and elastic stretching potential energy $dU$ over one full wavelength $\\lambda$ shows that energy is divided equally between kinetic and potential forms ($K_\\lambda = U_\\lambda = \\frac{1}{4}\\mu A^2 \\omega^2 \\lambda$), giving a total mechanical energy per wavelength of:\n\n$$E_\\lambda = K_\\lambda + U_\\lambda = \\frac{1}{2}\\mu A^2 \\omega^2 \\lambda$$\n\nBecause one full wavelength passes any fixed point in one period $T$, dividing $E_\\lambda$ by $T$ (and using $\\lambda/T = v$) gives the time-averaged power transmitted along the string:\n\n$$P_{\\text{ave}} = \\frac{E_\\lambda}{T} = \\frac{1}{2}\\mu A^2 \\omega^2 v$$\n\nNotice the strong quadratic scaling: $P_{\\text{ave}} \\propto A^2$ and $P_{\\text{ave}} \\propto \\omega^2 \\propto f^2$. Doubling the amplitude quadruples the power; doubling both amplitude and frequency multiplies the transmitted power by $16$.\n\nFor waves spreading into three-dimensional space—such as sound from a small speaker or seismic waves from a point source—we measure energy flux using **intensity** $I$, the average power per unit area perpendicular to wave propagation. If an isotropic point source radiates total power $P$ uniformly in all directions with no absorption, that power spreads over a spherical shell of surface area $4\\pi r^2$:\n\n$$I = \\frac{P}{A} = \\frac{P}{4\\pi r^2} \\implies \\frac{I_2}{I_1} = \\left(\\frac{r_1}{r_2}\\right)^2$$\n\nBecause intensity scales with the square of wave amplitude ($I \\propto A^2$), the inverse-square law for intensity ($I \\propto 1/r^2$) implies that the amplitude of a spherical wave decays inversely with distance ($A \\propto 1/r$).",
+            "callout": {
+              "type": "intuition",
+              "title": "Why Intensity Falls as $1/r^2$ While Amplitude Falls as $1/r$",
+              "text": "Energy conservation forces the same total power $P$ to stretch across a sphere whose area grows as $4\\pi r^2$, so energy per square meter drops as $1/r^2$. Since energy density is proportional to $A^2$, taking the square root shows that wave amplitude only drops as $1/r$."
+            }
+          },
+          {
+            "heading": "3. Superposition, Standing Waves, and Normal Modes",
+            "body": "When two or more waves occupy the same region of a medium simultaneously, the **Principle of Superposition** states that the net displacement is simply the algebraic sum of the individual displacements: $y_R(x,t) = y_1(x,t) + y_2(x,t)$. For two identical traveling waves moving in the same direction with a relative phase shift $\\phi$, applying the trigonometric sum-to-product identity gives:\n\n$$y_R(x,t) = A\\sin(kx - \\omega t) + A\\sin(kx - \\omega t + \\phi) = \\left[2A\\cos\\left(\\frac{\\phi}{2}\\right)\\right]\\sin\\left(kx - \\omega t + \\frac{\\phi}{2}\\right)$$\n\nThe resultant wave has the same $k$ and $\\omega$, but its amplitude is $|2A\\cos(\\phi/2)|$. When $\\phi = 0, 2\\pi, 4\\pi, \\dots$ ($2m\\pi$), the waves reinforce in **pure constructive interference** ($A_R = 2A$). When $\\phi = \\pi, 3\\pi, 5\\pi, \\dots$ ($(2m+1)\\pi$), $\\cos(\\phi/2) = 0$ and the waves cancel in **pure destructive interference** ($A_R = 0$).\n\nWhen two identical waves travel in **opposite** directions—most commonly an incident wave interfering with its own reflection—they create a **standing wave**:\n\n$$y(x,t) = A\\sin(kx - \\omega t) + A\\sin(kx + \\omega t) = [2A\\sin(kx)]\\cos(\\omega t)$$\n\nHere space and time are completely separated. The profile does not travel along $x$; instead, every point oscillates in place with a position-dependent amplitude $|2A\\sin(kx)|$. Points where $\\sin(kx) = 0$ ($x = 0, \\lambda/2, \\lambda, \\dots$) never move and are called **nodes**, whereas points halfway between nodes ($|\\sin(kx)| = 1$) oscillate with maximum amplitude $2A$ and are called **antinodes**. Adjacent nodes are always spaced by $\\lambda/2$.\n\nOn a string of length $L$ fixed at both ends ($x = 0$ and $x = L$), both endpoints must be nodes, so $L$ must fit an exact integer number $n$ of half-wavelength loops ($L = n\\lambda_n/2$). This boundary condition quantizes the allowed **normal modes** (harmonics):\n\n$$\\lambda_n = \\frac{2L}{n}, \\qquad f_n = \\frac{v}{\\lambda_n} = n\\frac{v}{2L} = nf_1 \\qquad (n = 1, 2, 3, \\dots)$$\n\nThe $n = 1$ mode is the **fundamental frequency** $f_1 = v/(2L)$ (1 antinode, 2 endpoint nodes), and the $n$-th harmonic has $n$ antinodes and $n + 1$ total nodes. Because no wave profile travels past the fixed nodes, a pure standing wave transfers zero net energy along the string.",
+            "callout": {
+              "type": "warning",
+              "title": "Count Loops (Antinodes), Not Total Nodes",
+              "text": "A common exam error is counting $4$ nodes on a string and calling it the $4\\text{th}$ harmonic. Because both ends are fixed nodes, $n$ loops always produce $n + 1$ nodes—so $4$ nodes corresponds to $n = 3$ (the third harmonic, $\\lambda_3 = 2L/3$)."
+            }
+          },
+          {
+            "heading": "4. Beats, the Doppler Effect, and Shock Waves",
+            "body": "When two waves of equal amplitude and nearly equal frequencies $f_1$ and $f_2$ overlap at a listener's ear, their superposition factors into a fast carrier wave at the average frequency $f_{\\text{avg}} = (f_1 + f_2)/2$ multiplied by a slowly varying amplitude envelope:\n\n$$y(t) = \\left[2A\\cos\\left(2\\pi\\frac{|f_2 - f_1|}{2}t\\right)\\right]\\cos(2\\pi f_{\\text{avg}} t)$$\n\nBecause loudness depends on the magnitude of the envelope—which peaks twice per cosine cycle (at both $+2A$ and $-2A$)—the audible pulsing rate is the **beat frequency**:\n\n$$f_{\\text{beat}} = |f_2 - f_1|$$\n\nMusicians tune instruments by listening for beats to slow down and vanish as $f_2 \\to f_1$. Note that $f_{\\text{beat}}$ alone only tells you $|f_2 - f_1|$, leaving two candidates ($f_1 \\pm f_{\\text{beat}}$) unless you test how a small adjustment shifts the beat rate.\n\nWhen a sound source or observer moves through the medium (where sound travels at speed $v$), the observed frequency $f_o$ differs from the emitted source frequency $f_s$ via the **Doppler effect**:\n\n$$f_o = f_s\\left(\\frac{v \\pm v_o}{v \\mp v_s}\\right)$$\n\nPhysically, the numerator and denominator reflect two distinct mechanisms: an observer moving toward the source intercepts wavefronts more rapidly ($+v_o$), whereas a source moving toward the observer physically bunches the wavefronts closer together, shortening the wavelength in the medium ($-v_s$). Always use the **top signs** ($+v_o$ in numerator, $-v_s$ in denominator) for motion **toward** each other (higher pitch) and the **bottom signs** ($-v_o$, $+v_s$) for motion **away** from each other (lower pitch).\n\nIf a source exceeds the wave speed in the medium ($v_s > v$, Mach number $M = v_s/v > 1$), the source outruns its own wavefronts. The spherical crests pile up constructively along a conical **shock wave** (producing a sonic boom in air, or blue **Cerenkov radiation** when charged particles outrun light in water) whose half-angle $\\theta$ satisfies:\n\n$$\\sin\\theta = \\frac{v}{v_s} = \\frac{1}{M}$$",
+            "callout": {
+              "type": "rule",
+              "title": "Foolproof Sign Check for the Doppler Equation",
+              "text": "Never memorize top/bottom signs blindly—ask physically: does THIS motion bring source and observer closer together? If yes, it MUST raise $f_o$, so pick $+$ in the numerator (observer approaching) or $-$ in the denominator (source approaching). If it separates them, pick the opposite sign to lower $f_o$."
+            }
+          }
+        ],
+        "workedExamples": [
+          {
+            "title": "Worked Example 1: Reading a Sinusoidal Wave Function, String Tension, and Power",
+            "source": "EP8",
+            "problem": "A transverse sinusoidal wave travels along a taut string of linear mass density $\\mu = 0.020\\text{ kg/m}$ according to $y(x,t) = (0.025\\text{ m})\\sin(4.0x - 120t)$, where $x$ is in meters and $t$ is in seconds. Find (a) the propagation direction, wavelength $\\lambda$, frequency $f$, and wave speed $v$, (b) the maximum transverse speed $v_{y,\\max}$ of a string particle, (c) the tension $F_T$ in the string, and (d) the average power $P_{\\text{ave}}$ transmitted by the wave.",
+            "steps": [
+              "Step 1: Match against $y(x,t) = A\\sin(kx - \\omega t)$ to extract $A = 0.025\\text{ m}$, $k = 4.0\\text{ rad/m}$, and $\\omega = 120\\text{ rad/s}$. Because $kx$ and $\\omega t$ have opposite signs ($kx - \\omega t$), the wave travels in the $+x$-direction.",
+              "Step 2: Compute $\\lambda$, $f$, and $v$: $\\lambda = \\frac{2\\pi}{k} = \\frac{2\\pi}{4.0} \\approx 1.57\\text{ m}$, $f = \\frac{\\omega}{2\\pi} = \\frac{120}{2\\pi} \\approx 19.1\\text{ Hz}$, and $v = \\frac{\\omega}{k} = \\frac{120}{4.0} = 30.0\\text{ m/s}$.",
+              "Step 3: Compute maximum transverse particle speed: $v_{y,\\max} = A\\omega = (0.025)(120) = 3.00\\text{ m/s}$ (distinct from the $30.0\\text{ m/s}$ horizontal wave speed).",
+              "Step 4: Find string tension from $v = \\sqrt{F_T/\\mu}$: $F_T = \\mu v^2 = (0.020)(30.0)^2 = 18.0\\text{ N}$.",
+              "Step 5: Compute average transmitted power: $P_{\\text{ave}} = \\frac{1}{2}\\mu A^2 \\omega^2 v = \\frac{1}{2}(0.020)(0.025)^2(120)^2(30.0) = 2.70\\text{ W}$."
+            ],
+            "answer": "(a) $+x$-direction, $\\lambda = 1.57\\text{ m}$, $f = 19.1\\text{ Hz}$, $v = 30.0\\text{ m/s}$; (b) $v_{y,\\max} = 3.00\\text{ m/s}$; (c) $F_T = 18.0\\text{ N}$; (d) $P_{\\text{ave}} = 2.70\\text{ W}$."
+          },
+          {
+            "title": "Worked Example 2: Normal Modes and Tension on a Guitar String",
+            "source": "EP8",
+            "problem": "A guitar string of length $L = 0.650\\text{ m}$ and total mass $m = 3.25\\text{ g}$ is fixed at both ends and tuned to a fundamental frequency of $f_1 = 200\\text{ Hz}$. Find (a) the wave speed $v$ and string tension $F_T$, and (b) the frequency $f_3$, wavelength $\\lambda_3$, distance between adjacent nodes, and total number of nodes for the third harmonic.",
+            "steps": [
+              "Step 1: Convert mass to SI units and compute linear mass density: $m = 3.25 \\times 10^{-3}\\text{ kg}$, so $\\mu = \\frac{m}{L} = \\frac{3.25 \\times 10^{-3}}{0.650} = 5.00 \\times 10^{-3}\\text{ kg/m}$.",
+              "Step 2: Use the fundamental mode relation $f_1 = \\frac{v}{2L}$ to find wave speed: $v = 2Lf_1 = 2(0.650)(200) = 260\\text{ m/s}$.",
+              "Step 3: Solve for string tension: $F_T = \\mu v^2 = (5.00 \\times 10^{-3})(260)^2 = 338\\text{ N}$.",
+              "Step 4: For the third harmonic ($n = 3$): $f_3 = 3f_1 = 3(200) = 600\\text{ Hz}$, and $\\lambda_3 = \\frac{2L}{3} = \\frac{2(0.650)}{3} \\approx 0.433\\text{ m}$.",
+              "Step 5: Adjacent nodes are separated by $\\frac{\\lambda_3}{2} = \\frac{0.433}{2} \\approx 0.217\\text{ m}$, and the third harmonic has $n + 1 = 4$ total nodes (the two fixed ends plus two interior nodes)."
+            ],
+            "answer": "(a) $v = 260\\text{ m/s}$, $F_T = 338\\text{ N}$; (b) $f_3 = 600\\text{ Hz}$, $\\lambda_3 = 0.433\\text{ m}$, node spacing $= 0.217\\text{ m}$, $4$ nodes total."
+          },
+          {
+            "title": "Worked Example 3: Two-Way Doppler Shift and Supersonic Mach Cone",
+            "source": "EP8",
+            "problem": "Take the speed of sound in air to be $v = 340\\text{ m/s}$. (a) An ambulance emitting a $500\\text{ Hz}$ siren drives at $v_s = 25.0\\text{ m/s}$ toward a car driving at $v_o = 15.0\\text{ m/s}$ toward the ambulance. What frequency does the car driver hear as they approach, and what frequency after they pass each other and move apart? (b) A supersonic jet flies at Mach $2.0$. What is the half-angle $\\theta$ of its shock-wave cone?",
+            "steps": [
+              "Step 1: Approaching case—both speeds increase the observed frequency, so use $+v_o$ in the numerator and $-v_s$ in the denominator: $f_{\\text{app}} = f_s\\frac{v + v_o}{v - v_s} = 500\\left(\\frac{340 + 15.0}{340 - 25.0}\\right) = 500\\left(\\frac{355}{315}\\right) \\approx 563.5\\text{ Hz}$.",
+              "Step 2: Receding case (after passing)—both speeds decrease the observed frequency, so use $-v_o$ in the numerator and $+v_s$ in the denominator: $f_{\\text{rec}} = f_s\\frac{v - v_o}{v + v_s} = 500\\left(\\frac{340 - 15.0}{340 + 25.0}\\right) = 500\\left(\\frac{325}{365}\\right) \\approx 445.2\\text{ Hz}$.",
+              "Step 3: For the Mach $2.0$ jet, $M = v_s/v = 2.0$, so $\\sin\\theta = \\frac{1}{M} = \\frac{1}{2.0} = 0.500$, giving $\\theta = \\arcsin(0.500) = 30.0^\\circ$."
+            ],
+            "answer": "(a) $563.5\\text{ Hz}$ approaching, $445.2\\text{ Hz}$ receding; (b) $\\theta = 30.0^\\circ$."
+          }
+        ],
+        "examTips": [
+          "Always distinguish wave propagation speed ($v = \\omega/k = \\sqrt{F_T/\\mu}$) from maximum transverse particle speed ($v_{y,\\max} = A\\omega$). They are completely different quantities!",
+          "In $y(x,t) = A\\sin(kx \\mp \\omega t)$, opposite signs ($kx - \\omega t$) travel in $+x$, same signs ($kx + \\omega t$) travel in $-x$. Also check whether the problem gives peak-to-trough height ($2A$) instead of amplitude ($A$).",
+          "For interference of two identical phase-shifted waves, the resultant amplitude is $|2A\\cos(\\phi/2)|$—do not forget to divide $\\phi$ by $2$ before taking the cosine.",
+          "For Doppler echo problems (e.g., a bat or radar bouncing off a moving target), always solve in two steps: first find the frequency arriving at the target (target = observer), then treat the target as a moving source re-emitting that exact frequency back to the original sender.",
+          "For shock waves, use $\\sin\\theta = v/v_s = 1/M$ (NOT $\\tan\\theta = 1/M$), because the shock front is tangent to the circular wavefront of radius $vt$ at distance $v_s t$."
+        ]
+      }
     },
     {
       "id": "ep9",
@@ -62,7 +241,95 @@
         "Archimedes' principle states that the upward buoyant force equals the weight of the displaced fluid: $F_{\\text{B}} = w_{\\text{fl}} = \\rho_{\\text{fl}} V_{\\text{sub}} g$; a floating object satisfies $F_{\\text{B}} = w_{\\text{obj}}$.",
         "For incompressible steady flow, volume flow rate is constant ($Q = A_1 v_1 = A_2 v_2$), so fluid speeds up in narrower sections; Bernoulli's equation ($p + \\frac{1}{2}\\rho v^2 + \\rho g y = \\text{const}$) shows faster flow at constant height lowers static pressure.",
         "Real viscous fluids exhibit shear drag ($F = \\eta v A / L$), a parabolic velocity profile in pipes, and Poiseuille laminar flow $Q = (p_2 - p_1)\\pi r^4 / (8\\eta l)$, making flow rate proportional to $r^4$ and flow resistance $R = 8\\eta l / (\\pi r^4)$."
-      ]
+      ],
+      "handbook": {
+        "subtitle": "Hydrostatic pressure, Pascal's principle, buoyancy, Bernoulli's equation, and viscous Poiseuille flow",
+        "readTime": "11 min read",
+        "bigPicture": "Fluids—liquids and gases—cannot resist static shear stress, so forces inside a resting fluid act purely perpendicular to surfaces as scalar pressure $p$. In static equilibrium, pressure rises linearly with vertical depth ($p = p_0 + \\rho gh$), generating both Pascal's hydraulic force multiplication and Archimedes' upward buoyant force. When fluids flow, conservation of mass (Continuity) and conservation of mechanical energy per unit volume (Bernoulli's equation) trade pressure against kinetic and gravitational energy—while in real narrow tubes like blood vessels, internal viscosity dominates through Poiseuille's dramatic $r^4$ law.",
+        "sections": [
+          {
+            "heading": "1. Hydrostatic Pressure, Gauge vs. Absolute Pressure, and Pascal's Principle",
+            "body": "A fluid is characterized by its mass density $\\rho = m/V$ (SI unit $\\text{kg/m}^3$; fresh water has $\\rho = 1000\\text{ kg/m}^3 = 1.00\\text{ g/cm}^3$) and its pressure $p = F/A$ (SI unit $1\\text{ Pa} = 1\\text{ N/m}^2$). Standard sea-level atmospheric pressure is $1\\text{ atm} = 1.013 \\times 10^5\\text{ Pa} = 760\\text{ mmHg} = 1.013\\text{ bar} = 14.7\\text{ psi}$.\n\nConsider a thin horizontal slab of static fluid of thickness $dy$ and area $A$. Balancing the upward pressure force $pA$ on the bottom against the downward pressure force $(p + dp)A$ on the top plus the slab's weight $\\rho g A\\,dy$ gives the fundamental hydrostatic equation:\n\n$$\\frac{dp}{dy} = -\\rho g$$\n\nFor an incompressible fluid (constant $\\rho$), integrating downward from a surface at pressure $p_0$ to a vertical depth $h$ yields:\n\n$$p = p_0 + \\rho g h$$\n\nRemarkably, hydrostatic pressure depends **only on vertical depth $h$ and fluid density $\\rho$**, never on the container's shape, tilt, or total liquid volume (the hydrostatic paradox). Because most pressure gauges measure pressure relative to the surrounding atmosphere, we distinguish **gauge pressure** ($p_{\\text{g}} = \\rho g h$) from **absolute (total) pressure**: $p_{\\text{abs}} = p_{\\text{g}} + p_{\\text{atm}}$.\n\nIf you apply an external pressure increase $\\Delta p$ to an enclosed incompressible fluid, **Pascal's Principle** states that $\\Delta p$ is transmitted undiminished to every point in the fluid and the container walls. In a hydraulic lift with input piston area $A_1$ and output piston area $A_2$ at the same level:\n\n$$\\frac{F_1}{A_1} = \\frac{F_2}{A_2} \\implies F_2 = \\left(\\frac{A_2}{A_1}\\right)F_1 = \\left(\\frac{r_2}{r_1}\\right)^2 F_1$$\n\nHydraulics multiply force by the **area ratio** $(r_2/r_1)^2$, not energy: by volume conservation ($A_1 d_1 = A_2 d_2$), the input piston must travel a proportionally larger distance $d_1 = (A_2/A_1)d_2$, so work is conserved ($F_1 d_1 = F_2 d_2$).",
+            "callout": {
+              "type": "warning",
+              "title": "Vertical Depth Only—and Watch Gauge vs. Absolute Pressure",
+              "text": "Always use perpendicular vertical depth $h$ in $p = p_0 + \\rho gh$, never slant length along a sloped wall or tilted tube. Check carefully whether the question asks for gauge pressure ($\\rho gh$) or absolute pressure ($p_{\\text{atm}} + \\rho gh$)."
+            }
+          },
+          {
+            "heading": "2. Buoyancy and Archimedes' Principle",
+            "body": "Because fluid pressure increases with depth ($p = p_0 + \\rho_{\\text{fl}} g h$), the upward pressure on the bottom of any submerged object is strictly greater than the downward pressure on its top. The net upward resultant of all fluid pressure forces on the object is the **buoyant force** $F_{\\text{B}}$.\n\nImagine replacing the submerged volume $V_{\\text{sub}}$ of the object with an identical volume of the surrounding fluid itself. That phantom parcel of fluid would sit in perfect static equilibrium, meaning the surrounding fluid must push upward on it with a force equal to its weight. Because the external fluid pressure distribution depends only on the shape of the boundary, **Archimedes' Principle** holds for any submerged body:\n\n$$F_{\\text{B}} = w_{\\text{fl}} = \\rho_{\\text{fl}} V_{\\text{sub}} g$$\n\nTwo exam scenarios appear constantly:\n\n1. **Fully submerged object (hanging from a scale or resting on the bottom):** Here $V_{\\text{sub}} = V_{\\text{obj}}$. The apparent weight measured by a spring scale is $T = w_{\\text{obj}} - F_{\\text{B}}$, so the loss of weight in fluid equals $F_{\\text{B}}$ directly. Taking the ratio gives a fast density formula: $\\frac{w_{\\text{obj}}}{F_{\\text{B}}} = \\frac{\\rho_{\\text{obj}}}{\\rho_{\\text{fl}}}$.\n\n2. **Floating object in equilibrium:** Here the object only sinks until the upward buoyant force balances its full weight ($F_{\\text{B}} = w_{\\text{obj}}$). Setting $\\rho_{\\text{fl}} V_{\\text{sub}} g = \\rho_{\\text{obj}} V_{\\text{obj}} g$ gives the submerged volume fraction:\n\n$$\\frac{V_{\\text{sub}}}{V_{\\text{obj}}} = \\frac{\\rho_{\\text{obj}}}{\\rho_{\\text{fl}}}$$",
+            "callout": {
+              "type": "rule",
+              "title": "Fluid Density in $F_{\\text{B}}$, Object Density in $w_{\\text{obj}}$",
+              "text": "In $F_{\\text{B}} = \\rho_{\\text{fl}} V_{\\text{sub}} g$, ALWAYS plug in the **fluid's** density $\\rho_{\\text{fl}}$ and the **submerged** volume $V_{\\text{sub}}$. A floating wooden block and a floating ice cube of equal mass displace the exact same weight of water even though their densities differ."
+            }
+          },
+          {
+            "heading": "3. Ideal Fluid Dynamics: Continuity and Bernoulli's Equation",
+            "body": "To analyze moving fluids cleanly, we start with an **ideal fluid**: steady (laminar) flow, incompressible (constant $\\rho$), nonviscous (no internal friction), and irrotational. Conservation of mass along a stream tube requires the mass flow rate $\\dot{m} = \\rho A v$ to remain constant ($\\rho_1 A_1 v_1 = \\rho_2 A_2 v_2$). For an incompressible fluid ($\\rho_1 = \\rho_2$), the **volume flow rate** $Q = dV/dt = Av$ (in $\\text{m}^3/\\text{s}$, where $1\\text{ L/s} = 10^{-3}\\text{ m}^3/\\text{s}$) is conserved, giving the **Continuity Equation**:\n\n$$Q = A_1 v_1 = A_2 v_2 \\implies v_2 = v_1\\left(\\frac{A_1}{A_2}\\right) = v_1\\left(\\frac{r_1}{r_2}\\right)^2$$\n\nThus fluid automatically accelerates when forced through a narrower constriction—and if the pipe radius halves, the fluid speed quadruples.\n\nApplying the Work-Energy Theorem to a fluid element traveling along a streamline relates pressure work to changes in kinetic and gravitational potential energy per unit volume, yielding **Bernoulli's Equation**:\n\n$$p_1 + \\frac{1}{2}\\rho v_1^2 + \\rho g y_1 = p_2 + \\frac{1}{2}\\rho v_2^2 + \\rho g y_2$$\n\nBernoulli's equation unifies three famous phenomena: (1) **Hydrostatics** ($v_1 = v_2 = 0$) recovers $p_1 - p_2 = \\rho g(y_2 - y_1)$; (2) **Venturi effect** (horizontal pipe, $y_1 = y_2$) shows that where the pipe narrows and $v$ increases, static pressure $p$ must **drop**—because a pressure gradient is what accelerates the fluid forward; and (3) **Prandtl/Pitot tubes** bring the fluid to rest at a stagnation point ($v_1 = 0$), measuring airspeed directly from $p_{\\text{stag}} - p_{\\text{static}} = \\frac{1}{2}\\rho v^2$.",
+            "callout": {
+              "type": "intuition",
+              "title": "Why Faster Flow Has Lower Static Pressure",
+              "text": "Don't think of fast speed as magically 'sucking' pressure down—reverse the cause and effect! For a fluid parcel entering a narrow throat to accelerate from $v_1$ to a larger $v_2$, Newton's Second Law requires a net forward force, meaning the pressure behind it ($p_1$) MUST be higher than the pressure ahead of it ($p_2$)."
+            }
+          },
+          {
+            "heading": "4. Real Viscous Fluids: Shear Drag and Poiseuille's Law",
+            "body": "Real fluids possess internal friction called **viscosity** $\\eta$ (SI unit $\\text{Pa}\\cdot\\text{s}$). If a thin layer of fluid of thickness $L$ is sheared between a stationary bottom plate and a top plate of area $A$ moving at steady speed $v$, fluid molecules stick to each solid boundary (no-slip condition), creating a linear velocity gradient $v/L$ and requiring a tangential force:\n\n$$F = \\eta\\frac{vA}{L}$$\n\nInside a cylindrical pipe of inner radius $r$ and length $l$, this no-slip boundary condition forces fluid velocity to be zero at the pipe walls and maximum along the central axis, forming a **parabolic velocity profile** rather than the flat profile of an ideal fluid. Because viscous friction continuously dissipates mechanical energy into heat, maintaining steady laminar flow requires a constant driving pressure drop $\\Delta p = p_2 - p_1$ along the pipe—even when the pipe is horizontal and uniform in diameter (where Bernoulli would falsely predict $\\Delta p = 0$).\n\nIntegrating the parabolic velocity profile across the pipe's circular cross-section yields **Poiseuille's Law**:\n\n$$Q = \\frac{(p_2 - p_1)\\pi r^4}{8\\eta l} = \\frac{p_2 - p_1}{R}, \\qquad R = \\frac{8\\eta l}{\\pi r^4}$$\n\nNotice the exact analogy to Ohm's law ($I = \\Delta V / R$), where flow resistance $R$ scales inversely with the **fourth power of the radius** ($R \\propto 1/r^4$). This extreme sensitivity is vital in physiology and engineering: if arterial plaque reduces a blood vessel's inner radius by just $20\\%$ (to $0.80r$), its flow rate at the same pressure drop plunges to $(0.80)^4 = 41\\%$ of normal—or the heart must pump $2.44\\times$ harder to maintain blood flow!",
+            "callout": {
+              "type": "warning",
+              "title": "Radius vs. Diameter in Poiseuille's $r^4$ Law",
+              "text": "Plugging pipe diameter $d$ instead of radius $r = d/2$ into $r^4$ creates a massive $2^4 = 16\\times$ error! Also check viscosity tables carefully for factors like $\\times 10^{-3}\\text{ Pa}\\cdot\\text{s}$ in column headers."
+            }
+          }
+        ],
+        "workedExamples": [
+          {
+            "title": "Worked Example 1: Hydrostatic Depth Pressure and Hydraulic Lift",
+            "source": "EP9",
+            "problem": "(a) A scuba diver descends to a depth of $h = 15.0\\text{ m}$ in a freshwater lake ($\\rho = 1000\\text{ kg/m}^3$, $p_{\\text{atm}} = 1.013 \\times 10^5\\text{ Pa}$, $g = 9.80\\text{ m/s}^2$). Find the gauge pressure and absolute pressure on the diver. (b) A hydraulic car lift has an input piston of radius $r_1 = 4.0\\text{ cm}$ and an output piston of radius $r_2 = 20.0\\text{ cm}$ at the same height. What force $F_1$ must be applied to lift a $1500\\text{ kg}$ car, and how far must the input piston be pushed to raise the car by $d_2 = 0.25\\text{ m}$?",
+            "steps": [
+              "Step 1: Compute gauge pressure at $h = 15.0\\text{ m}$: $p_{\\text{g}} = \\rho g h = (1000)(9.80)(15.0) = 1.47 \\times 10^5\\text{ Pa} = 147\\text{ kPa}$.",
+              "Step 2: Add atmospheric pressure to get absolute pressure: $p_{\\text{abs}} = p_{\\text{atm}} + p_{\\text{g}} = 1.013 \\times 10^5 + 1.47 \\times 10^5 = 2.483 \\times 10^5\\text{ Pa} \\approx 2.45\\text{ atm}$.",
+              "Step 3: For the hydraulic lift, the output force equals the car's weight: $F_2 = mg = (1500)(9.80) = 14\\,700\\text{ N}$.",
+              "Step 4: Apply Pascal's principle using the area ratio $(r_1/r_2)^2 = (4.0/20.0)^2 = (0.20)^2 = 1/25$: $F_1 = F_2\\left(\\frac{r_1}{r_2}\\right)^2 = \\frac{14\\,700}{25} = 588\\text{ N}$.",
+              "Step 5: By volume conservation ($A_1 d_1 = A_2 d_2$), the input piston stroke is $d_1 = d_2\\left(\\frac{r_2}{r_1}\\right)^2 = (0.25)(25) = 6.25\\text{ m}$. (Work check: $F_1 d_1 = 588 \\times 6.25 = 3675\\text{ J} = 14\\,700 \\times 0.25 = F_2 d_2$.)"
+            ],
+            "answer": "(a) $p_{\\text{g}} = 1.47 \\times 10^5\\text{ Pa}$, $p_{\\text{abs}} = 2.48 \\times 10^5\\text{ Pa}$ ($2.45\\text{ atm}$); (b) $F_1 = 588\\text{ N}$, $d_1 = 6.25\\text{ m}$."
+          },
+          {
+            "title": "Worked Example 2: Archimedes' Principle — Apparent Weight and Floating Ice",
+            "source": "EP9",
+            "problem": "(a) A solid metal statue weighs $w_{\\text{air}} = 78.4\\text{ N}$ in air. When completely submerged in fresh water ($\\rho_{\\text{w}} = 1000\\text{ kg/m}^3$, $g = 9.80\\text{ m/s}^2$), a spring scale reads an apparent weight of $w_{\\text{app}} = 68.6\\text{ N}$. Find the buoyant force $F_{\\text{B}}$, the statue's volume $V_{\\text{obj}}$, and its density $\\rho_{\\text{obj}}$. (b) What percentage of an iceberg's volume ($\\rho_{\\text{ice}} = 917\\text{ kg/m}^3$) lies below the surface of seawater ($\\rho_{\\text{sw}} = 1025\\text{ kg/m}^3$)?",
+            "steps": [
+              "Step 1: Find the upward buoyant force from the apparent weight reduction: $F_{\\text{B}} = w_{\\text{air}} - w_{\\text{app}} = 78.4 - 68.6 = 9.80\\text{ N}$.",
+              "Step 2: Because the statue is fully submerged ($V_{\\text{sub}} = V_{\\text{obj}}$), use $F_{\\text{B}} = \\rho_{\\text{w}} V_{\\text{obj}} g$ to find volume: $V_{\\text{obj}} = \\frac{F_{\\text{B}}}{\\rho_{\\text{w}} g} = \\frac{9.80}{(1000)(9.80)} = 1.00 \\times 10^{-3}\\text{ m}^3$ ($1.00\\text{ L}$).",
+              "Step 3: Find mass $m = w_{\\text{air}}/g = 78.4 / 9.80 = 8.00\\text{ kg}$, so the metal's density is $\\rho_{\\text{obj}} = \\frac{m}{V_{\\text{obj}}} = \\frac{8.00}{1.00 \\times 10^{-3}} = 8000\\text{ kg/m}^3$. (Quick ratio check: $\\rho_{\\text{obj}} = \\rho_{\\text{w}}(w_{\\text{air}}/F_{\\text{B}}) = 1000(78.4/9.80) = 8000\\text{ kg/m}^3$.)",
+              "Step 4: For the floating iceberg, balance $F_{\\text{B}} = w_{\\text{ice}}$: $\\frac{V_{\\text{sub}}}{V_{\\text{obj}}} = \\frac{\\rho_{\\text{ice}}}{\\rho_{\\text{sw}}} = \\frac{917}{1025} \\approx 0.8946 = 89.5\\%$."
+            ],
+            "answer": "(a) $F_{\\text{B}} = 9.80\\text{ N}$, $V_{\\text{obj}} = 1.00 \\times 10^{-3}\\text{ m}^3$, $\\rho_{\\text{obj}} = 8000\\text{ kg/m}^3$; (b) $89.5\\%$ submerged."
+          },
+          {
+            "title": "Worked Example 3: Venturi Pipe (Continuity + Bernoulli) and Poiseuille Resistance",
+            "source": "EP9",
+            "problem": "(a) Water ($\\rho = 1000\\text{ kg/m}^3$) flows steadily through a horizontal pipe that narrows from radius $r_1 = 6.0\\text{ cm}$ to $r_2 = 3.0\\text{ cm}$. In the wide section, the water speed is $v_1 = 2.0\\text{ m/s}$ and static pressure is $p_1 = 2.50 \\times 10^5\\text{ Pa}$. Treating the water as an ideal fluid, find the volume flow rate $Q$, the speed $v_2$, and the pressure $p_2$ in the narrow section. (b) In a real viscous blood vessel obeying Poiseuille's law, by what factor does laminar flow rate $Q$ drop if plaque narrows the inner radius to $80\\%$ of its original value at constant pressure drop?",
+            "steps": [
+              "Step 1: Compute the cross-sectional area $A_1 = \\pi r_1^2 = \\pi (0.060)^2 \\approx 0.01131\\text{ m}^2$ and volume flow rate $Q = A_1 v_1 = (0.01131)(2.0) \\approx 0.0226\\text{ m}^3/\\text{s}$ ($22.6\\text{ L/s}$).",
+              "Step 2: Apply Continuity ($A_1 v_1 = A_2 v_2$): $v_2 = v_1\\left(\\frac{r_1}{r_2}\\right)^2 = (2.0)\\left(\\frac{6.0}{3.0}\\right)^2 = 2.0(4) = 8.0\\text{ m/s}$.",
+              "Step 3: Apply horizontal Bernoulli's equation ($y_1 = y_2$): $p_2 = p_1 + \\frac{1}{2}\\rho(v_1^2 - v_2^2) = 2.50 \\times 10^5 + \\frac{1}{2}(1000)(2.0^2 - 8.0^2) = 2.50 \\times 10^5 + 500(4 - 64) = 2.50 \\times 10^5 - 3.00 \\times 10^4 = 2.20 \\times 10^5\\text{ Pa}$.",
+              "Step 4: For Poiseuille laminar flow at fixed $\\Delta p$, $\\eta$, and $l$, $Q \\propto r^4$: $\\frac{Q_{\\text{new}}}{Q_{\\text{old}}} = \\left(\\frac{0.80r}{r}\\right)^4 = (0.80)^4 = 0.4096 \\approx 41.0\\%$ (flow drops by $59\\%$, and resistance $R$ rises by $1/0.4096 = 2.44\\times$)."
+            ],
+            "answer": "(a) $Q = 0.0226\\text{ m}^3/\\text{s}$ ($22.6\\text{ L/s}$), $v_2 = 8.0\\text{ m/s}$, $p_2 = 2.20 \\times 10^5\\text{ Pa}$; (b) Flow rate drops to $41.0\\%$ of original ($R$ increases by $2.44\\times$)."
+          }
+        ],
+        "examTips": [
+          "Master the core fluid unit conversions: $1\\text{ g/cm}^3 = 1000\\text{ kg/m}^3$, $1\\text{ L} = 10^{-3}\\text{ m}^3$, $1\\text{ atm} = 1.013 \\times 10^5\\text{ Pa} = 760\\text{ mmHg}$, and $1\\text{ cm}^2 = 10^{-4}\\text{ m}^2$.",
+          "For Pascal's hydraulics and Continuity, forces and velocities scale with the **square** of the radius/diameter ratio: $F_2/F_1 = (r_2/r_1)^2$ and $v_2/v_1 = (r_1/r_2)^2$. For Poiseuille's law, flow rate scales as the **fourth power**: $Q \\propto r^4$.",
+          "In Bernoulli's equation, keep pressures consistent (both absolute or both gauge), remember the sign of $\\frac{1}{2}\\rho(v_1^2 - v_2^2)$ (faster speed means lower pressure at equal height), and never apply Bernoulli to viscous pipe losses.",
+          "For Archimedes problems, write $\\sum F_y = 0$ explicitly with a free-body diagram: $F_{\\text{B}}$ always points upward and uses $\\rho_{\\text{fl}}$ and $V_{\\text{sub}}$—never $\\rho_{\\text{obj}}$."
+        ]
+      }
     },
     {
       "id": "ep10",
@@ -81,7 +348,97 @@
         "Isochoric ($\\Delta V = 0$): $W = 0$ and $\\Delta U = Q = n C_V \\Delta T$. Isobaric ($\\Delta p = 0$): $W = p\\Delta V = nR\\Delta T$, $Q = n C_P \\Delta T$, with Mayer's relation $C_P - C_V = R$.",
         "Isothermal ($\\Delta T = 0$, ideal gas): $\\Delta U = 0$ so $Q = W = nRT\\ln(V_2/V_1)$. Adiabatic ($Q = 0$): $\\Delta U = -W$, $pV^\\gamma = \\text{const}$, and $TV^{\\gamma-1} = \\text{const}$ with $\\gamma = C_P/C_V = 5/3 \\approx 1.67$ (monatomic).",
         "Heat engine: $W = Q_{\\mathrm{h}} - Q_{\\mathrm{c}}$ and efficiency $e = W/Q_{\\mathrm{h}} = 1 - Q_{\\mathrm{c}}/Q_{\\mathrm{h}}$. By Carnot's Principle, no engine between reservoirs $T_{\\mathrm{h}}$ and $T_{\\mathrm{c}}$ can exceed $e_{\\mathrm{Carnot}} = 1 - T_{\\mathrm{c}}/T_{\\mathrm{h}}$ (with $T$ in Kelvin)."
-      ]
+      ],
+      "handbook": {
+        "subtitle": "Ideal gases, kinetic theory, the First Law, thermodynamic processes, and Carnot heat engines",
+        "readTime": "11 min read",
+        "bigPicture": "Thermodynamics bridges the microscopic chaos of moving gas molecules with macroscopic energy conservation. Temperature is literally a measure of average molecular translational kinetic energy ($\\bar{K} = \\frac{3}{2}k_{\\mathrm{B}}T$), so for an ideal gas, internal energy $U$ depends solely on $T$. The First Law ($\\Delta E_{\\mathrm{int}} = Q - W$) tracks how heat $Q$ and mechanical $p\\text{-}V$ work $W$ alter that internal energy across four benchmark processes—culminating in cyclic heat engines whose maximum efficiency is strictly capped by the Carnot limit $e_{\\mathrm{Carnot}} = 1 - T_{\\mathrm{c}}/T_{\\mathrm{h}}$.",
+        "sections": [
+          {
+            "heading": "1. Ideal Gas Law and Kinetic Molecular Theory",
+            "body": "The macroscopic state of an ideal gas (point-like molecules undergoing elastic collisions with no intermolecular attractions) is governed by the **Ideal Gas Law**, written in either molecular or molar form:\n\n$$pV = N k_{\\mathrm{B}} T = n R T$$\n\nHere $p$ is **absolute** pressure (in $\\text{Pa}$), $V$ is volume (in $\\text{m}^3$, with $1\\text{ L} = 10^{-3}\\text{ m}^3$), $N = n N_A$ is the number of molecules, $k_{\\mathrm{B}} = 1.38 \\times 10^{-23}\\text{ J/K}$ is Boltzmann's constant, $R = N_A k_{\\mathrm{B}} = 8.31\\text{ J/(mol}\\cdot\\text{K)}$ is the universal gas constant, and $T$ **must always be absolute temperature in Kelvin** ($T(\\text{K}) = t(^\\circ\\text{C}) + 273$). For a closed sample of gas (fixed $n$), comparing two equilibrium states gives the combined gas law $\\frac{p_1 V_1}{T_1} = \\frac{p_2 V_2}{T_2}$.\n\nKinetic Molecular Theory derives pressure directly from molecules rebounding off container walls, revealing the microscopic meaning of temperature: the average translational kinetic energy per molecule depends **only** on absolute temperature $T$, regardless of molecular mass:\n\n$$\\bar{K} = \\frac{1}{2}m\\overline{v^2} = \\frac{3}{2}k_{\\mathrm{B}}T \\implies v_{\\mathrm{rms}} = \\sqrt{\\frac{3 k_{\\mathrm{B}} T}{m}} = \\sqrt{\\frac{3 R T}{M}}$$\n\nHere $m$ is the mass of a **single molecule** in $\\text{kg}$ (and $M$ is molar mass in $\\text{kg/mol}$). At the same temperature, lighter molecules (like $\\text{He}$ or $\\text{H}_2$) move dramatically faster than heavier molecules (like $\\text{N}_2$ or $\\text{O}_2$), and doubling $v_{\\mathrm{rms}}$ requires quadrupling $T$ in Kelvin.\n\nFor an ideal **monatomic** gas (such as $\\text{He}$, $\\text{Ne}$, or $\\text{Ar}$), molecules have only $3$ translational degrees of freedom and no rotational or vibrational energy, so the total internal energy is simply $N\\bar{K}$:\n\n$$E_{\\mathrm{int}} = \\frac{3}{2} N k_{\\mathrm{B}} T = \\frac{3}{2} n R T$$\n\nThis proves a vital fact: the internal energy of any ideal gas is a **state function** that depends exclusively on temperature $T$.",
+            "callout": {
+              "type": "warning",
+              "title": "Kelvin Is Mandatory—Even in Ratios!",
+              "text": "Never plug Celsius into $pV = nRT$, $p_1V_1/T_1 = p_2V_2/T_2$, $v_{\\mathrm{rms}}$, or $e_{\\mathrm{Carnot}}$. A gas heated from $20^\\circ\\text{C}$ to $40^\\circ\\text{C}$ has NOT doubled its temperature—it rose from $293\\text{ K}$ to $313\\text{ K}$ (only a $6.8\\%$ increase)!"
+            }
+          },
+          {
+            "heading": "2. Work on $p\\text{-}V$ Diagrams and the First Law of Thermodynamics",
+            "body": "When a gas in a cylinder pushes a piston outward by $dx$, it exerts force $F = pA$ and performs infinitesimal mechanical work $dW = pA\\,dx = p\\,dV$. Integrating between initial volume $V_1$ and final volume $V_2$ gives the work done **by** the gas:\n\n$$W = \\int_{V_1}^{V_2} p\\,dV$$\n\nGeometrically, $W$ is the **signed area under the process curve on a $p\\text{-}V$ diagram**. During expansion ($V_2 > V_1$), the gas pushes outward and $W > 0$; during compression ($V_2 < V_1$), the surroundings push the gas inward and $W < 0$. Because different paths between the same two states $(p_1, V_1)$ and $(p_2, V_2)$ enclose different areas, **work $W$ and heat $Q$ are path-dependent**, whereas internal energy change $\\Delta E_{\\mathrm{int}}$ (also written $\\Delta U$) depends only on the endpoints.\n\nEnergy conservation for any thermodynamic system is expressed by the **First Law of Thermodynamics** (using the SCPY130 physics sign convention):\n\n$$\\Delta E_{\\mathrm{int}} = Q - W$$\n\nHere $Q > 0$ means heat flows **into** the system, $Q < 0$ means heat leaves the system, $W > 0$ means work is done **by** the system (expansion), and $W < 0$ means work is done **on** the system (compression). Notice the minus sign before $W$: if you compress a gas ($W < 0$), then $-W > 0$, meaning compression injects energy into the gas and raises its internal energy. Over any **closed cycle** that returns to its starting state, $\\Delta E_{\\mathrm{int}} = 0$, so $Q_{\\mathrm{net}} = W_{\\mathrm{net}}$, which equals the area enclosed inside the loop (positive for clockwise cycles, negative for counterclockwise cycles).",
+            "callout": {
+              "type": "rule",
+              "title": "Universal Ideal-Gas Shortcut for $\\Delta U$",
+              "text": "Even though $Q = n C_V \\Delta T$ applies ONLY to an isochoric (constant-volume) process, the internal energy formula $\\Delta U = n C_V \\Delta T$ (with $C_V = \\frac{3}{2}R$ for a monatomic ideal gas) holds for **EVERY** ideal-gas process—isochoric, isobaric, isothermal, adiabatic, or arbitrary—because $U$ depends solely on $T$!"
+            }
+          },
+          {
+            "heading": "3. The Four Fundamental Processes: Isochoric, Isobaric, Isothermal, and Adiabatic",
+            "body": "Every complex thermodynamic cycle is built from four canonical processes, each imposing one clean constraint on the First Law $\\Delta U = Q - W$:\n\n1. **Isochoric (constant volume, $\\Delta V = 0$):** Vertical line on a $p\\text{-}V$ diagram. Because the piston cannot move, $W = 0$, and all added heat raises internal energy: $Q = \\Delta U = n C_V \\Delta T$, where $C_V$ is the molar heat capacity at constant volume ($C_V = \\frac{3}{2}R$ for monatomic gases).\n\n2. **Isobaric (constant pressure, $\\Delta p = 0$):** Horizontal line on a $p\\text{-}V$ diagram. Work is simply the rectangular area $W = p\\Delta V = nR\\Delta T$, while heat added is $Q = n C_P \\Delta T$. Substituting into $\\Delta U = Q - W$ gives $n C_V \\Delta T = n C_P \\Delta T - nR\\Delta T$, proving **Mayer's Relation**:\n\n$$C_P - C_V = R \\quad \\left(C_P = \\frac{5}{2}R\\text{ for monatomic}\\right)$$\n\n$C_P$ is always larger than $C_V$ by $R$ because heating at constant pressure requires extra heat to supply the expansion work $p\\Delta V$.\n\n3. **Isothermal (constant temperature, $\\Delta T = 0$):** Hyperbolic curve $pV = nRT = \\text{const}$. For an ideal gas, $\\Delta T = 0$ forces $\\Delta U = 0$, so every joule of absorbed heat converts directly into expansion work:\n\n$$\\Delta U = 0, \\qquad Q = W = nRT\\ln\\left(\\frac{V_2}{V_1}\\right)$$\n\n4. **Adiabatic (no heat transfer, $Q = 0$):** Occurs in thermally insulated cylinders or very rapid expansions/compressions (like sound waves or engine power strokes). With $Q = 0$, the First Law gives $\\Delta U = -W$: an adiabatic expansion does work at the expense of its own internal energy, causing the gas to **cool down**. Defining the adiabatic index $\\gamma = C_P / C_V$ ($\\gamma = 5/3 \\approx 1.67$ for monatomic gases), an adiabatic path is strictly steeper than an isotherm on a $p\\text{-}V$ diagram and obeys:\n\n$$p_i V_i^\\gamma = p_f V_f^\\gamma, \\qquad T_i V_i^{\\gamma - 1} = T_f V_f^{\\gamma - 1}$$",
+            "callout": {
+              "type": "intuition",
+              "title": "Why Adiabats Are Steeper Than Isotherms",
+              "text": "During an isothermal expansion, heat flows in to keep $T$ constant so $p \\propto 1/V$. During an adiabatic expansion, no heat enters, so $T$ drops as the gas does work—causing pressure to fall even faster ($p \\propto 1/V^\\gamma$ with $\\gamma > 1$)."
+            }
+          },
+          {
+            "heading": "4. Heat Engines, Cyclic Processes, and the Carnot Efficiency Limit",
+            "body": "A **heat engine** is a device operating in a repeating closed cycle that absorbs heat $Q_{\\mathrm{h}} > 0$ from a high-temperature reservoir at $T_{\\mathrm{h}}$, converts part of it into net mechanical work $W > 0$, and rejects the remaining waste heat $Q_{\\mathrm{c}} > 0$ (magnitude) to a low-temperature reservoir at $T_{\\mathrm{c}}$. Because the working gas returns to its initial state after each cycle, $\\Delta E_{\\mathrm{int}} = 0$, so the First Law gives:\n\n$$W = Q_{\\mathrm{h}} - Q_{\\mathrm{c}}$$\n\nWe measure performance by **thermal efficiency** $e$, defined as the ratio of useful work output to the heat energy we paid for ($Q_{\\mathrm{h}}$):\n\n$$e = \\frac{W}{Q_{\\mathrm{h}}} = \\frac{Q_{\\mathrm{h}} - Q_{\\mathrm{c}}}{Q_{\\mathrm{h}}} = 1 - \\frac{Q_{\\mathrm{c}}}{Q_{\\mathrm{h}}}$$\n\nBy the Second Law of Thermodynamics, no cyclic heat engine can convert $100\\%$ of absorbed heat into work ($Q_{\\mathrm{c}}$ can never be zero, so $e < 1$). What is the highest efficiency nature permits between two reservoirs at temperatures $T_{\\mathrm{h}}$ and $T_{\\mathrm{c}}$? **Carnot's Principle** proves that no engine can outperform an ideal, completely reversible **Carnot engine** (composed of two isothermal and two adiabatic legs), whose efficiency depends solely on the reservoir Kelvin temperatures:\n\n$$e_{\\mathrm{Carnot}} = 1 - \\frac{T_{\\mathrm{c}}}{T_{\\mathrm{h}}}$$\n\nAny real (irreversible) engine operating between the same two reservoirs must satisfy $e < e_{\\mathrm{Carnot}}$. Raising $T_{\\mathrm{h}}$ or lowering $T_{\\mathrm{c}}$ widens the temperature ratio and increases the theoretical efficiency ceiling—which is why modern power plants and jet turbines strive for the highest hot-reservoir temperatures materials can withstand.",
+            "callout": {
+              "type": "warning",
+              "title": "Common Heat Engine Exam Pitfalls",
+              "text": "Always divide $W$ by $Q_{\\mathrm{h}}$ (heat IN), never by $Q_{\\mathrm{c}}$ (heat OUT). And when an exam claims an engine between $T_{\\mathrm{h}}$ and $T_{\\mathrm{c}}$ achieves some efficiency $e$, convert both temperatures to Kelvin and check $e \\le 1 - T_{\\mathrm{c}}/T_{\\mathrm{h}}$—if $e > e_{\\mathrm{Carnot}}$, the claim violates the Second Law and is impossible!"
+            }
+          }
+        ],
+        "workedExamples": [
+          {
+            "title": "Worked Example 1: Ideal Gas Law and Kinetic Theory of Helium",
+            "source": "EP10",
+            "problem": "A rigid $25.0\\text{ L}$ tank holds $n = 2.00\\text{ mol}$ of monatomic helium gas (molar mass $M = 4.00\\text{ g/mol}$) at temperature $t = 27.0^\\circ\\text{C}$. Using $R = 8.31\\text{ J/(mol}\\cdot\\text{K)}$, $k_{\\mathrm{B}} = 1.38 \\times 10^{-23}\\text{ J/K}$, and $N_A = 6.022 \\times 10^{23}\\text{ mol}^{-1}$, find (a) the absolute pressure $p$ inside the tank, (b) the average translational kinetic energy $\\bar{K}$ per helium atom, (c) the root-mean-square speed $v_{\\mathrm{rms}}$, and (d) the total internal energy $E_{\\mathrm{int}}$ of the gas.",
+            "steps": [
+              "Step 1: Convert all given data to SI units: $T = 27.0 + 273 = 300\\text{ K}$, $V = 25.0\\text{ L} = 0.0250\\text{ m}^3$, and $M = 4.00 \\times 10^{-3}\\text{ kg/mol}$.",
+              "Step 2: Apply $pV = nRT$ to find pressure: $p = \\frac{nRT}{V} = \\frac{(2.00)(8.31)(300)}{0.0250} = 1.994 \\times 10^5\\text{ Pa} \\approx 199\\text{ kPa}$.",
+              "Step 3: Compute average translational kinetic energy per molecule: $\\bar{K} = \\frac{3}{2}k_{\\mathrm{B}}T = 1.5(1.38 \\times 10^{-23})(300) = 6.21 \\times 10^{-21}\\text{ J}$.",
+              "Step 4: Find single-atom mass $m = M/N_A = \\frac{4.00 \\times 10^{-3}}{6.022 \\times 10^{23}} = 6.642 \\times 10^{-27}\\text{ kg}$, then compute $v_{\\mathrm{rms}} = \\sqrt{\\frac{3k_{\\mathrm{B}}T}{m}} = \\sqrt{\\frac{3(1.38 \\times 10^{-23})(300)}{6.642 \\times 10^{-27}}} \\approx 1367\\text{ m/s}$.",
+              "Step 5: For a monatomic ideal gas, compute total internal energy: $E_{\\mathrm{int}} = \\frac{3}{2}nRT = 1.5(2.00)(8.31)(300) = 7479\\text{ J} \\approx 7.48\\text{ kJ}$."
+            ],
+            "answer": "(a) $p = 1.99 \\times 10^5\\text{ Pa}$; (b) $\\bar{K} = 6.21 \\times 10^{-21}\\text{ J}$; (c) $v_{\\mathrm{rms}} = 1367\\text{ m/s}$; (d) $E_{\\mathrm{int}} = 7.48\\text{ kJ}$."
+          },
+          {
+            "title": "Worked Example 2: Two-Step Isobaric and Adiabatic Expansion",
+            "source": "EP10",
+            "problem": "A sample of $n = 2.00\\text{ mol}$ of a monatomic ideal gas ($C_V = \\frac{3}{2}R$, $C_P = \\frac{5}{2}R$, $\\gamma = 5/3$) starts at State A with $p_A = 2.00 \\times 10^5\\text{ Pa}$ and $V_A = 0.0200\\text{ m}^3$. First, it expands **isobarically** to State B ($V_B = 0.0400\\text{ m}^3$). Next, it expands **adiabatically** from State B to State C ($V_C = 0.0800\\text{ m}^3$). Find (a) $W_{AB}$, $\\Delta U_{AB}$, and $Q_{AB}$ for the isobaric step, and (b) the final pressure $p_C$, final temperature $T_C$, and work $W_{BC}$ for the adiabatic step.",
+            "steps": [
+              "Step 1: Find the temperatures at A and B using $T = pV/(nR)$: $T_A = \\frac{(2.00 \\times 10^5)(0.0200)}{(2.00)(8.31)} = 240.7\\text{ K}$, and since $V_B = 2V_A$ at constant pressure, $T_B = 2T_A = 481.3\\text{ K}$.",
+              "Step 2: For the isobaric expansion A $\\to$ B: $W_{AB} = p_A(V_B - V_A) = (2.00 \\times 10^5)(0.0400 - 0.0200) = 4000\\text{ J}$.",
+              "Step 3: Compute $\\Delta U_{AB}$ and $Q_{AB}$: $\\Delta U_{AB} = \\frac{3}{2}nR(T_B - T_A) = \\frac{3}{2}p_A(V_B - V_A) = 1.5(4000) = 6000\\text{ J}$, and by the First Law $Q_{AB} = \\Delta U_{AB} + W_{AB} = 6000 + 4000 = 10\\,000\\text{ J}$ (confirming $Q_{AB} = nC_P\\Delta T = \\frac{5}{2}p_A\\Delta V$).",
+              "Step 4: For the adiabatic expansion B $\\to$ C ($Q_{BC} = 0$, $\\gamma = 5/3$), apply $p_C = p_B(V_B/V_C)^\\gamma$ and $T_C = T_B(V_B/V_C)^{\\gamma - 1}$ with $V_B/V_C = 0.500$: $p_C = (2.00 \\times 10^5)(0.500)^{5/3} \\approx 6.30 \\times 10^4\\text{ Pa}$, and $T_C = (481.3)(0.500)^{2/3} \\approx 303.2\\text{ K}$.",
+              "Step 5: Since $Q_{BC} = 0$, the First Law gives $W_{BC} = -\\Delta U_{BC} = -\\frac{3}{2}nR(T_C - T_B) = -1.5(2.00)(8.31)(303.23 - 481.35) \\approx +4440\\text{ J}$."
+            ],
+            "answer": "(a) $W_{AB} = 4000\\text{ J}$, $\\Delta U_{AB} = 6000\\text{ J}$, $Q_{AB} = 10\\,000\\text{ J}$; (b) $p_C = 6.30 \\times 10^4\\text{ Pa}$, $T_C = 303\\text{ K}$, $W_{BC} = 4440\\text{ J}$."
+          },
+          {
+            "title": "Worked Example 3: Real Heat Engine vs. Carnot Efficiency Limit",
+            "source": "EP10",
+            "problem": "A heat engine operates between a hot reservoir at $t_{\\mathrm{h}} = 327^\\circ\\text{C}$ and a cold reservoir at $t_{\\mathrm{c}} = 27^\\circ\\text{C}$. In each cycle, it absorbs $Q_{\\mathrm{h}} = 1200\\text{ J}$ from the hot reservoir and runs at an actual thermal efficiency of $e = 35.0\\%$. Find (a) the net work output $W$ and rejected heat $Q_{\\mathrm{c}}$ per cycle, (b) the maximum possible (Carnot) efficiency $e_{\\mathrm{Carnot}}$ between these reservoirs, and (c) the maximum work $W_{\\max}$ and minimum waste heat $Q_{\\mathrm{c,min}}$ per cycle if the engine were replaced by a Carnot engine absorbing the same $1200\\text{ J}$.",
+            "steps": [
+              "Step 1: Convert both reservoir temperatures to Kelvin: $T_{\\mathrm{h}} = 327 + 273 = 600\\text{ K}$ and $T_{\\mathrm{c}} = 27 + 273 = 300\\text{ K}$.",
+              "Step 2: For the actual engine ($e = 0.350$), compute work output: $W = e Q_{\\mathrm{h}} = (0.350)(1200) = 420\\text{ J}$, and rejected heat: $Q_{\\mathrm{c}} = Q_{\\mathrm{h}} - W = 1200 - 420 = 780\\text{ J}$.",
+              "Step 3: Compute the Carnot efficiency limit: $e_{\\mathrm{Carnot}} = 1 - \\frac{T_{\\mathrm{c}}}{T_{\\mathrm{h}}} = 1 - \\frac{300}{600} = 0.500 = 50.0\\%$. (Since $35.0\\% < 50.0\\%$, the actual engine is physically allowed.)",
+              "Step 4: For a Carnot engine absorbing $Q_{\\mathrm{h}} = 1200\\text{ J}$: $W_{\\max} = e_{\\mathrm{Carnot}} Q_{\\mathrm{h}} = (0.500)(1200) = 600\\text{ J}$, and $Q_{\\mathrm{c,min}} = Q_{\\mathrm{h}} - W_{\\max} = 1200 - 600 = 600\\text{ J}$."
+            ],
+            "answer": "(a) $W = 420\\text{ J}$, $Q_{\\mathrm{c}} = 780\\text{ J}$; (b) $e_{\\mathrm{Carnot}} = 50.0\\%$; (c) $W_{\\max} = 600\\text{ J}$, $Q_{\\mathrm{c,min}} = 600\\text{ J}$."
+          }
+        ],
+        "examTips": [
+          "First step on EVERY thermodynamics problem: convert Celsius to Kelvin ($T = t + 273$), liters to $\\text{m}^3$ ($1\\text{ L} = 10^{-3}\\text{ m}^3$), and gauge pressure to absolute pressure.",
+          "Double-check the First Law sign convention: $\\Delta E_{\\mathrm{int}} = Q - W$, where $W > 0$ for expansion and $W < 0$ for compression. Over a full cycle, $\\Delta E_{\\mathrm{int}} = 0$ so $Q_{\\mathrm{net}} = W_{\\mathrm{net}}$ (enclosed $p\\text{-}V$ loop area).",
+          "Keep isothermal and adiabatic straight: isothermal means $\\Delta T = 0 \\implies \\Delta U = 0 \\implies Q = W = nRT\\ln(V_2/V_1)$ (heat is NOT zero!). Adiabatic means $Q = 0 \\implies \\Delta U = -W$, and uses $pV^\\gamma = \\text{const}$ and $TV^{\\gamma-1} = \\text{const}$.",
+          "Remember that $\\Delta U = n C_V \\Delta T$ holds for ALL ideal-gas processes (not just isochoric ones), while $Q = n C_P \\Delta T$ applies ONLY to isobaric processes and $Q = n C_V \\Delta T$ applies ONLY to isochoric processes.",
+          "For Carnot efficiency $e_{\\mathrm{Carnot}} = 1 - T_{\\mathrm{c}}/T_{\\mathrm{h}}$, always put the colder Kelvin temperature in the numerator and the hotter Kelvin temperature in the denominator."
+        ]
+      }
     }
   ],
   "formulas": [

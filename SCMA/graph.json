@@ -1,0 +1,1988 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "Critical Numbers (f'=0 or DNE)",
+      "file_type": "concept",
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "source_location": "Q1-Q3",
+      "community_hint": "calc-apps",
+      "community": 5,
+      "id": "scma_critical_numbers"
+    },
+    {
+      "label": "Closed Interval Method (Absolute Extrema)",
+      "file_type": "concept",
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "source_location": "Q1-Q2",
+      "community_hint": "calc-apps",
+      "community": 5,
+      "id": "scma_closed_interval_method"
+    },
+    {
+      "label": "First Derivative Test (Local Extrema)",
+      "file_type": "concept",
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "source_location": "Q3, Q6, Q9",
+      "community_hint": "calc-apps",
+      "community": 5,
+      "id": "scma_first_derivative_test"
+    },
+    {
+      "label": "Second Derivative Test & Concavity",
+      "file_type": "concept",
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "source_location": "Q4-Q5, Q7",
+      "community_hint": "calc-apps",
+      "community": 5,
+      "id": "scma_second_derivative_test"
+    },
+    {
+      "label": "Fencing Area Optimization",
+      "file_type": "concept",
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "source_location": "Q4",
+      "community_hint": "calc-apps",
+      "community": 5,
+      "id": "scma_optimization_fencing"
+    },
+    {
+      "label": "Open-Top Box Surface Area Optimization",
+      "file_type": "concept",
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "source_location": "Q5",
+      "community_hint": "calc-apps",
+      "community": 5,
+      "id": "scma_optimization_open_box"
+    },
+    {
+      "label": "Inflection Points (Concavity Sign Change)",
+      "file_type": "concept",
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "source_location": "Q7",
+      "community_hint": "calc-apps",
+      "community": 5,
+      "id": "scma_inflection_points"
+    },
+    {
+      "label": "Vertical & Horizontal Asymptotes",
+      "file_type": "concept",
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "source_location": "Q8",
+      "community_hint": "calc-apps",
+      "community": 6,
+      "id": "scma_vertical_horizontal_asymptotes"
+    },
+    {
+      "label": "Slant (Oblique) Asymptote",
+      "file_type": "concept",
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "source_location": "Q10",
+      "community_hint": "calc-apps",
+      "community": 6,
+      "id": "scma_slant_asymptote"
+    },
+    {
+      "label": "Reading y = f'(x) Graphs",
+      "file_type": "concept",
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "source_location": "Q9",
+      "community_hint": "calc-apps",
+      "community": 5,
+      "id": "scma_reading_fprime_graph"
+    },
+    {
+      "label": "Area Between Two Curves",
+      "file_type": "concept",
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "source_location": "Q11-Q13",
+      "community_hint": "calc-apps",
+      "community": 2,
+      "id": "scma_area_between_curves"
+    },
+    {
+      "label": "Splitting Integrals at Crossing Points",
+      "file_type": "concept",
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "source_location": "Q11, Q13",
+      "community_hint": "calc-apps",
+      "community": 2,
+      "id": "scma_splitting_intersections"
+    },
+    {
+      "label": "3D Cartesian Coordinates & Distance",
+      "file_type": "concept",
+      "source_file": "SCMA/V01_Intro_handout.pdf",
+      "source_location": "Section 1, p.1-3",
+      "community_hint": "v01-04",
+      "community": 0,
+      "id": "scma_3d_coordinates_distance"
+    },
+    {
+      "label": "Vector Components, Addition & Scalar Multiplication",
+      "file_type": "concept",
+      "source_file": "SCMA/V01_Intro_handout.pdf",
+      "source_location": "Sections 2-4, p.3-6",
+      "community_hint": "v01-04",
+      "community": 0,
+      "id": "scma_vector_algebra"
+    },
+    {
+      "label": "Parallel Vectors (a = c b)",
+      "file_type": "concept",
+      "source_file": "SCMA/V01_Intro_handout.pdf",
+      "source_location": "Section 3, p.4",
+      "community_hint": "v01-04",
+      "community": 0,
+      "id": "scma_parallel_vectors"
+    },
+    {
+      "label": "Unit Vector & Standard Basis (i, j, k)",
+      "file_type": "concept",
+      "source_file": "SCMA/V02_UnitVectorAndDotProduct_handout.pdf",
+      "source_location": "Section 1, p.1-2",
+      "community_hint": "v01-04",
+      "community": 0,
+      "id": "scma_unit_vector"
+    },
+    {
+      "label": "Dot Product (Inner Product)",
+      "file_type": "concept",
+      "source_file": "SCMA/V02_UnitVectorAndDotProduct_handout.pdf",
+      "source_location": "Section 2, p.3-4",
+      "community_hint": "v01-04",
+      "community": 0,
+      "id": "scma_dot_product"
+    },
+    {
+      "label": "Angle Between Vectors & Orthogonality",
+      "file_type": "concept",
+      "source_file": "SCMA/V02_UnitVectorAndDotProduct_handout.pdf",
+      "source_location": "Section 2, p.4",
+      "community_hint": "v01-04",
+      "community": 0,
+      "id": "scma_angle_orthogonality"
+    },
+    {
+      "label": "Direction Angles & Direction Cosines",
+      "file_type": "concept",
+      "source_file": "SCMA/V02_UnitVectorAndDotProduct_handout.pdf",
+      "source_location": "Section 2, p.5-6",
+      "community_hint": "v01-04",
+      "community": 0,
+      "id": "scma_direction_cosines"
+    },
+    {
+      "label": "Scalar & Vector Projections (comp & proj)",
+      "file_type": "concept",
+      "source_file": "SCMA/V03_ProjectionAndCrossProduct_handout.pdf",
+      "source_location": "Section 1, p.1",
+      "community_hint": "v01-04",
+      "community": 0,
+      "id": "scma_scalar_vector_projection"
+    },
+    {
+      "label": "Mechanical Work (W = F · D)",
+      "file_type": "concept",
+      "source_file": "SCMA/V03_ProjectionAndCrossProduct_handout.pdf",
+      "source_location": "Section 1, p.2",
+      "community_hint": "v01-04",
+      "community": 0,
+      "id": "scma_mechanical_work"
+    },
+    {
+      "label": "Cross Product (3x3 Determinant)",
+      "file_type": "concept",
+      "source_file": "SCMA/V03_ProjectionAndCrossProduct_handout.pdf",
+      "source_location": "Section 2, p.4-6",
+      "community_hint": "v01-04",
+      "community": 0,
+      "id": "scma_cross_product"
+    },
+    {
+      "label": "Area of Parallelogram & Triangle",
+      "file_type": "concept",
+      "source_file": "SCMA/V03_ProjectionAndCrossProduct_handout.pdf",
+      "source_location": "Section 2, p.5-6",
+      "community_hint": "v01-04",
+      "community": 0,
+      "id": "scma_parallelogram_triangle_area"
+    },
+    {
+      "label": "Scalar Triple Product, Volume & Coplanarity",
+      "file_type": "concept",
+      "source_file": "SCMA/V03_ProjectionAndCrossProduct_handout.pdf",
+      "source_location": "Section 2, p.7",
+      "community_hint": "v01-04",
+      "community": 0,
+      "id": "scma_scalar_triple_product"
+    },
+    {
+      "label": "Torque (tau = r x F)",
+      "file_type": "concept",
+      "source_file": "SCMA/V03_ProjectionAndCrossProduct_handout.pdf",
+      "source_location": "Section 2, p.7-8",
+      "community_hint": "v01-04",
+      "community": 0,
+      "id": "scma_torque"
+    },
+    {
+      "label": "Vector, Parametric & Symmetric Line Equations",
+      "file_type": "concept",
+      "source_file": "SCMA/V04_EqOfLineAndPlane_handout.pdf",
+      "source_location": "Section 1, p.1-3",
+      "community_hint": "v01-04",
+      "community": 0,
+      "id": "scma_line_equations"
+    },
+    {
+      "label": "Parallel, Intersecting & Skew Lines",
+      "file_type": "concept",
+      "source_file": "SCMA/V04_EqOfLineAndPlane_handout.pdf",
+      "source_location": "Exercise #7, p.7-8",
+      "community_hint": "v01-04",
+      "community": 0,
+      "id": "scma_skew_lines"
+    },
+    {
+      "label": "Vector & Scalar Plane Equations",
+      "file_type": "concept",
+      "source_file": "SCMA/V04_EqOfLineAndPlane_handout.pdf",
+      "source_location": "Section 2, p.3-5",
+      "community_hint": "v01-04",
+      "community": 0,
+      "id": "scma_plane_equations"
+    },
+    {
+      "label": "Angle & Line of Intersection of Two Planes",
+      "file_type": "concept",
+      "source_file": "SCMA/V04_EqOfLineAndPlane_handout.pdf",
+      "source_location": "Section 2, p.5, Ex #11",
+      "community_hint": "v01-04",
+      "community": 0,
+      "id": "scma_angle_between_planes"
+    },
+    {
+      "label": "Point-to-Plane & Parallel-Plane Distance",
+      "file_type": "concept",
+      "source_file": "SCMA/V04_EqOfLineAndPlane_handout.pdf",
+      "source_location": "Section 2, p.6",
+      "community_hint": "v01-04",
+      "community": 0,
+      "id": "scma_point_to_plane_distance"
+    },
+    {
+      "label": "Vector-Valued Functions & Component Domain",
+      "file_type": "concept",
+      "source_file": "SCMA/V05_FunctionVec_handout.pdf",
+      "source_location": "p.1",
+      "community_hint": "v05-06",
+      "community": 2,
+      "id": "scma_vector_function_domain"
+    },
+    {
+      "label": "Component-Wise Limits & Continuity",
+      "file_type": "concept",
+      "source_file": "SCMA/V05_FunctionVec_handout.pdf",
+      "source_location": "p.1",
+      "community_hint": "v05-06",
+      "community": 2,
+      "id": "scma_vector_limits_continuity"
+    },
+    {
+      "label": "Space Curves, Helix & Surface Intersections",
+      "file_type": "concept",
+      "source_file": "SCMA/V05_FunctionVec_handout.pdf",
+      "source_location": "p.2-4",
+      "community_hint": "v05-06",
+      "community": 2,
+      "id": "scma_space_curves_helix"
+    },
+    {
+      "label": "Line Segment Parametrization",
+      "file_type": "concept",
+      "source_file": "SCMA/V05_FunctionVec_handout.pdf",
+      "source_location": "Example 5, p.3",
+      "community_hint": "v05-06",
+      "community": 2,
+      "id": "scma_line_segment_param"
+    },
+    {
+      "label": "Derivative of a Vector Function r'(t)",
+      "file_type": "concept",
+      "source_file": "SCMA/V06_IntDiffVec_handout.pdf",
+      "source_location": "Section 1, p.1-2",
+      "community_hint": "v05-06",
+      "community": 2,
+      "id": "scma_vector_derivative"
+    },
+    {
+      "label": "Unit Tangent Vector T(t)",
+      "file_type": "concept",
+      "source_file": "SCMA/V06_IntDiffVec_handout.pdf",
+      "source_location": "Section 1, p.1-2",
+      "community_hint": "v05-06",
+      "community": 0,
+      "id": "scma_unit_tangent_vector"
+    },
+    {
+      "label": "Tangent Line to a Space Curve",
+      "file_type": "concept",
+      "source_file": "SCMA/V06_IntDiffVec_handout.pdf",
+      "source_location": "Section 1, p.1-2",
+      "community_hint": "v05-06",
+      "community": 2,
+      "id": "scma_tangent_line_space_curve"
+    },
+    {
+      "label": "Smooth Curves & Cusps (r'(t) != 0)",
+      "file_type": "concept",
+      "source_file": "SCMA/V06_IntDiffVec_handout.pdf",
+      "source_location": "Section 1, p.3",
+      "community_hint": "v05-06",
+      "community": 2,
+      "id": "scma_smooth_curves_cusps"
+    },
+    {
+      "label": "Vector Differentiation Rules & Constant-Length Orthogonality",
+      "file_type": "concept",
+      "source_file": "SCMA/V06_IntDiffVec_handout.pdf",
+      "source_location": "Section 1, p.3-4",
+      "community_hint": "v05-06",
+      "community": 0,
+      "id": "scma_vector_diff_rules"
+    },
+    {
+      "label": "Indefinite & Definite Vector Integrals",
+      "file_type": "concept",
+      "source_file": "SCMA/V06_IntDiffVec_handout.pdf",
+      "source_location": "Section 2, p.4",
+      "community_hint": "v05-06",
+      "community": 2,
+      "id": "scma_vector_integrals"
+    },
+    {
+      "label": "Arc Length of a Space Curve",
+      "file_type": "concept",
+      "source_file": "SCMA/V07_ArcLengthCurva_handout.pdf",
+      "source_location": "Page 1",
+      "community_hint": "v07-08",
+      "community": 1,
+      "id": "scma_v07_arc_length"
+    },
+    {
+      "label": "Arc-Length Function s(t)",
+      "file_type": "concept",
+      "source_file": "SCMA/V07_ArcLengthCurva_handout.pdf",
+      "source_location": "Pages 1-2",
+      "community_hint": "v07-08",
+      "community": 1,
+      "id": "scma_v07_arc_length_function"
+    },
+    {
+      "label": "Reparametrization by Arc Length",
+      "file_type": "concept",
+      "source_file": "SCMA/V07_ArcLengthCurva_handout.pdf",
+      "source_location": "Page 2",
+      "community_hint": "v07-08",
+      "community": 1,
+      "id": "scma_v07_arc_length_reparametrization"
+    },
+    {
+      "label": "Unit Tangent Vector T(t)",
+      "file_type": "concept",
+      "source_file": "SCMA/V07_ArcLengthCurva_handout.pdf",
+      "source_location": "Page 2",
+      "community_hint": "v07-08",
+      "community": 1,
+      "id": "scma_v07_unit_tangent_vector"
+    },
+    {
+      "label": "Curvature of a Space Curve",
+      "file_type": "concept",
+      "source_file": "SCMA/V07_ArcLengthCurva_handout.pdf",
+      "source_location": "Page 3",
+      "community_hint": "v07-08",
+      "community": 1,
+      "id": "scma_v07_curvature"
+    },
+    {
+      "label": "Plane Curve Curvature Formula",
+      "file_type": "concept",
+      "source_file": "SCMA/V07_ArcLengthCurva_handout.pdf",
+      "source_location": "Page 4",
+      "community_hint": "v07-08",
+      "community": 1,
+      "id": "scma_v07_plane_curve_curvature"
+    },
+    {
+      "label": "Principal Unit Normal Vector N(t)",
+      "file_type": "concept",
+      "source_file": "SCMA/V08_NormalBinomal_handout.pdf",
+      "source_location": "Page 1",
+      "community_hint": "v07-08",
+      "community": 1,
+      "id": "scma_v08_unit_normal_vector"
+    },
+    {
+      "label": "Binormal Vector B(t) and TNB Frame",
+      "file_type": "concept",
+      "source_file": "SCMA/V08_NormalBinomal_handout.pdf",
+      "source_location": "Page 1",
+      "community_hint": "v07-08",
+      "community": 1,
+      "id": "scma_v08_binormal_vector"
+    },
+    {
+      "label": "Normal Plane and Osculating Plane",
+      "file_type": "concept",
+      "source_file": "SCMA/V08_NormalBinomal_handout.pdf",
+      "source_location": "Page 2",
+      "community_hint": "v07-08",
+      "community": 1,
+      "id": "scma_v08_normal_osculating_planes"
+    },
+    {
+      "label": "Osculating Circle and Radius of Curvature",
+      "file_type": "concept",
+      "source_file": "SCMA/V08_NormalBinomal_handout.pdf",
+      "source_location": "Pages 2-3",
+      "community_hint": "v07-08",
+      "community": 1,
+      "id": "scma_v08_osculating_circle"
+    },
+    {
+      "label": "Velocity Vector v(t)",
+      "file_type": "concept",
+      "source_file": "SCMA/V09_Velocity_handout.pdf",
+      "source_location": "Page 1",
+      "community_hint": "v09-10",
+      "community": 1,
+      "id": "scma_v09_velocity_vector"
+    },
+    {
+      "label": "Speed as Rate of Arc Length ds/dt",
+      "file_type": "concept",
+      "source_file": "SCMA/V09_Velocity_handout.pdf",
+      "source_location": "Page 1",
+      "community_hint": "v09-10",
+      "community": 1,
+      "id": "scma_v09_speed_scalar"
+    },
+    {
+      "label": "Acceleration Vector a(t)",
+      "file_type": "concept",
+      "source_file": "SCMA/V09_Velocity_handout.pdf",
+      "source_location": "Page 1",
+      "community_hint": "v09-10",
+      "community": 1,
+      "id": "scma_v09_acceleration_vector"
+    },
+    {
+      "label": "Recovering Velocity and Position by Integration",
+      "file_type": "concept",
+      "source_file": "SCMA/V09_Velocity_handout.pdf",
+      "source_location": "Page 2",
+      "community_hint": "v09-10",
+      "community": 1,
+      "id": "scma_v09_kinematic_integration"
+    },
+    {
+      "label": "Ideal Projectile Motion",
+      "file_type": "concept",
+      "source_file": "SCMA/V09_Velocity_handout.pdf",
+      "source_location": "Page 2",
+      "community_hint": "v09-10",
+      "community": 1,
+      "id": "scma_v09_projectile_motion"
+    },
+    {
+      "label": "Constant-Speed Acceleration Orthogonality",
+      "file_type": "concept",
+      "source_file": "SCMA/V09_Velocity_handout.pdf",
+      "source_location": "Pages 3-4",
+      "community_hint": "v09-10",
+      "community": 1,
+      "id": "scma_v09_constant_speed_orthogonality"
+    },
+    {
+      "label": "Tangential-Normal Acceleration Decomposition",
+      "file_type": "concept",
+      "source_file": "SCMA/V10_TangentNormal_handout.pdf",
+      "source_location": "Page 1",
+      "community_hint": "v09-10",
+      "community": 1,
+      "id": "scma_v10_accel_tn_decomposition"
+    },
+    {
+      "label": "Tangential Component of Acceleration a_T",
+      "file_type": "concept",
+      "source_file": "SCMA/V10_TangentNormal_handout.pdf",
+      "source_location": "Pages 1-2",
+      "community_hint": "v09-10",
+      "community": 1,
+      "id": "scma_v10_tangential_accel"
+    },
+    {
+      "label": "Normal Component of Acceleration a_N",
+      "file_type": "concept",
+      "source_file": "SCMA/V10_TangentNormal_handout.pdf",
+      "source_location": "Pages 1-2",
+      "community_hint": "v09-10",
+      "community": 1,
+      "id": "scma_v10_normal_accel"
+    },
+    {
+      "label": "Pythagorean Identity |a|^2 = a_T^2 + a_N^2",
+      "file_type": "concept",
+      "source_file": "SCMA/V10_TangentNormal_handout.pdf",
+      "source_location": "Pages 3-4",
+      "community_hint": "v09-10",
+      "community": 1,
+      "id": "scma_v10_accel_pythagorean_identity"
+    },
+    {
+      "label": "Gradient Vector nabla f",
+      "file_type": "concept",
+      "source_file": "SCMA/V11_VecGradient_handout.pdf",
+      "source_location": "Page 1",
+      "community_hint": "v11-12",
+      "community": 3,
+      "id": "scma_v11_gradient_vector"
+    },
+    {
+      "label": "Directional Derivative D_u f",
+      "file_type": "concept",
+      "source_file": "SCMA/V11_VecGradient_handout.pdf",
+      "source_location": "Pages 1-2",
+      "community_hint": "v11-12",
+      "community": 3,
+      "id": "scma_v11_directional_derivative"
+    },
+    {
+      "label": "Maximum and Minimum Rate of Change",
+      "file_type": "concept",
+      "source_file": "SCMA/V11_VecGradient_handout.pdf",
+      "source_location": "Page 2",
+      "community_hint": "v11-12",
+      "community": 3,
+      "id": "scma_v11_max_rate_of_change"
+    },
+    {
+      "label": "Orthogonality of Gradient to Level Curves",
+      "file_type": "concept",
+      "source_file": "SCMA/V11_VecGradient_handout.pdf",
+      "source_location": "Page 3",
+      "community_hint": "v11-12",
+      "community": 3,
+      "id": "scma_v11_level_curve_orthogonality"
+    },
+    {
+      "label": "Del Vector Differential Operator",
+      "file_type": "concept",
+      "source_file": "SCMA/V12_CurlDiv_handout.pdf",
+      "source_location": "Page 1",
+      "community_hint": "v11-12",
+      "community": 3,
+      "id": "scma_v12_del_operator"
+    },
+    {
+      "label": "Curl of a Vector Field (Rotation)",
+      "file_type": "concept",
+      "source_file": "SCMA/V12_CurlDiv_handout.pdf",
+      "source_location": "Pages 1, 3",
+      "community_hint": "v11-12",
+      "community": 3,
+      "id": "scma_v12_curl_vector_field"
+    },
+    {
+      "label": "Conservative Field and Potential Function",
+      "file_type": "concept",
+      "source_file": "SCMA/V12_CurlDiv_handout.pdf",
+      "source_location": "Page 2",
+      "community_hint": "v11-12",
+      "community": 3,
+      "id": "scma_v12_conservative_potential"
+    },
+    {
+      "label": "Divergence of a Vector Field (Outflow)",
+      "file_type": "concept",
+      "source_file": "SCMA/V12_CurlDiv_handout.pdf",
+      "source_location": "Pages 2-3",
+      "community_hint": "v11-12",
+      "community": 3,
+      "id": "scma_v12_divergence_scalar_field"
+    },
+    {
+      "label": "Zero Identities curl(grad f)=0 and div(curl F)=0",
+      "file_type": "concept",
+      "source_file": "SCMA/V12_CurlDiv_handout.pdf",
+      "source_location": "Pages 2-3",
+      "community_hint": "v11-12",
+      "community": 3,
+      "id": "scma_v12_zero_identities"
+    },
+    {
+      "label": "Laplace Operator and Harmonic Functions",
+      "file_type": "concept",
+      "source_file": "SCMA/V12_CurlDiv_handout.pdf",
+      "source_location": "Page 4",
+      "community_hint": "v11-12",
+      "community": 3,
+      "id": "scma_v12_laplacian_harmonic"
+    },
+    {
+      "label": "Double Integral and Double Riemann Sum",
+      "file_type": "concept",
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "source_location": "Pages 1-2",
+      "community_hint": "v13",
+      "community": 4,
+      "id": "scma_v13_double_riemann_sum"
+    },
+    {
+      "label": "Fubini's Theorem and Iterated Integrals",
+      "file_type": "concept",
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "source_location": "Pages 2-3",
+      "community_hint": "v13",
+      "community": 4,
+      "id": "scma_v13_fubini_theorem"
+    },
+    {
+      "label": "Separable Integrand Factorization",
+      "file_type": "concept",
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "source_location": "Pages 3-4",
+      "community_hint": "v13",
+      "community": 4,
+      "id": "scma_v13_separable_integrand"
+    },
+    {
+      "label": "Type I General Region (dy dx)",
+      "file_type": "concept",
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "source_location": "Pages 4-5",
+      "community_hint": "v13",
+      "community": 4,
+      "id": "scma_v13_type1_region"
+    },
+    {
+      "label": "Type II General Region (dx dy)",
+      "file_type": "concept",
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "source_location": "Pages 4, 6",
+      "community_hint": "v13",
+      "community": 4,
+      "id": "scma_v13_type2_region"
+    },
+    {
+      "label": "Reversing the Order of Integration",
+      "file_type": "concept",
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "source_location": "Page 6",
+      "community_hint": "v13",
+      "community": 4,
+      "id": "scma_v13_reverse_order"
+    },
+    {
+      "label": "Linearity and Additivity of Double Integrals",
+      "file_type": "concept",
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "source_location": "Page 7",
+      "community_hint": "v13",
+      "community": 4,
+      "id": "scma_v13_double_integral_properties"
+    },
+    {
+      "label": "Planar Area and Solid Volume via Double Integrals",
+      "file_type": "concept",
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "source_location": "Pages 7-8",
+      "community_hint": "v13",
+      "community": 4,
+      "id": "scma_v13_area_and_volume"
+    },
+    {
+      "label": "Polar Coordinates and Area Element dA = r dr dtheta",
+      "file_type": "concept",
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "source_location": "Page 8",
+      "community_hint": "v13",
+      "community": 4,
+      "id": "scma_v13_polar_coordinates_area_element"
+    },
+    {
+      "label": "Polar Double Integrals (Disks, Roses, Cardioids)",
+      "file_type": "concept",
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "source_location": "Pages 8-9",
+      "community_hint": "v13",
+      "community": 4,
+      "id": "scma_v13_polar_double_integrals"
+    }
+  ],
+  "links": [
+    {
+      "relation": "feeds_into",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "_src": "scma_critical_numbers",
+      "_tgt": "scma_closed_interval_method",
+      "source": "scma_critical_numbers",
+      "target": "scma_closed_interval_method"
+    },
+    {
+      "relation": "classified_by",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "_src": "scma_critical_numbers",
+      "_tgt": "scma_first_derivative_test",
+      "source": "scma_critical_numbers",
+      "target": "scma_first_derivative_test"
+    },
+    {
+      "relation": "solves",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "_src": "scma_critical_numbers",
+      "_tgt": "scma_optimization_fencing",
+      "source": "scma_critical_numbers",
+      "target": "scma_optimization_fencing"
+    },
+    {
+      "relation": "solves",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "_src": "scma_critical_numbers",
+      "_tgt": "scma_optimization_open_box",
+      "source": "scma_critical_numbers",
+      "target": "scma_optimization_open_box"
+    },
+    {
+      "relation": "classified_by",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "_src": "scma_critical_numbers",
+      "_tgt": "scma_second_derivative_test",
+      "source": "scma_critical_numbers",
+      "target": "scma_second_derivative_test"
+    },
+    {
+      "relation": "analogous_zero_derivative_singularity",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "_src": "scma_critical_numbers",
+      "_tgt": "scma_smooth_curves_cusps",
+      "source": "scma_critical_numbers",
+      "target": "scma_smooth_curves_cusps"
+    },
+    {
+      "relation": "complements_for_curve_sketching",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "_src": "scma_first_derivative_test",
+      "_tgt": "scma_inflection_points",
+      "source": "scma_first_derivative_test",
+      "target": "scma_inflection_points"
+    },
+    {
+      "relation": "visualized_by",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "_src": "scma_first_derivative_test",
+      "_tgt": "scma_reading_fprime_graph",
+      "source": "scma_first_derivative_test",
+      "target": "scma_reading_fprime_graph"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "_src": "scma_second_derivative_test",
+      "_tgt": "scma_inflection_points",
+      "source": "scma_second_derivative_test",
+      "target": "scma_inflection_points"
+    },
+    {
+      "relation": "verifies_extremum_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "_src": "scma_second_derivative_test",
+      "_tgt": "scma_optimization_fencing",
+      "source": "scma_second_derivative_test",
+      "target": "scma_optimization_fencing"
+    },
+    {
+      "relation": "verifies_extremum_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "_src": "scma_second_derivative_test",
+      "_tgt": "scma_optimization_open_box",
+      "source": "scma_second_derivative_test",
+      "target": "scma_optimization_open_box"
+    },
+    {
+      "relation": "reveals_via_peaks",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "_src": "scma_reading_fprime_graph",
+      "_tgt": "scma_inflection_points",
+      "source": "scma_inflection_points",
+      "target": "scma_reading_fprime_graph"
+    },
+    {
+      "relation": "extends_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "_src": "scma_vertical_horizontal_asymptotes",
+      "_tgt": "scma_slant_asymptote",
+      "source": "scma_vertical_horizontal_asymptotes",
+      "target": "scma_slant_asymptote"
+    },
+    {
+      "relation": "requires",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "_src": "scma_area_between_curves",
+      "_tgt": "scma_splitting_intersections",
+      "source": "scma_area_between_curves",
+      "target": "scma_splitting_intersections"
+    },
+    {
+      "relation": "generalized_componentwise_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "SCMA/SCMA115-SampleFinal.pdf",
+      "_src": "scma_area_between_curves",
+      "_tgt": "scma_vector_integrals",
+      "source": "scma_area_between_curves",
+      "target": "scma_vector_integrals"
+    },
+    {
+      "relation": "underlies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V01_Intro_handout.pdf",
+      "_src": "scma_3d_coordinates_distance",
+      "_tgt": "scma_vector_algebra",
+      "source": "scma_3d_coordinates_distance",
+      "target": "scma_vector_algebra"
+    },
+    {
+      "relation": "enables",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V01_Intro_handout.pdf",
+      "_src": "scma_vector_algebra",
+      "_tgt": "scma_cross_product",
+      "source": "scma_vector_algebra",
+      "target": "scma_cross_product"
+    },
+    {
+      "relation": "enables",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V01_Intro_handout.pdf",
+      "_src": "scma_vector_algebra",
+      "_tgt": "scma_dot_product",
+      "source": "scma_vector_algebra",
+      "target": "scma_dot_product"
+    },
+    {
+      "relation": "parametrizes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V01_Intro_handout.pdf",
+      "_src": "scma_vector_algebra",
+      "_tgt": "scma_line_equations",
+      "source": "scma_vector_algebra",
+      "target": "scma_line_equations"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V01_Intro_handout.pdf",
+      "_src": "scma_vector_algebra",
+      "_tgt": "scma_parallel_vectors",
+      "source": "scma_vector_algebra",
+      "target": "scma_parallel_vectors"
+    },
+    {
+      "relation": "normalized_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V01_Intro_handout.pdf",
+      "_src": "scma_vector_algebra",
+      "_tgt": "scma_unit_vector",
+      "source": "scma_vector_algebra",
+      "target": "scma_unit_vector"
+    },
+    {
+      "relation": "zero_iff_parallel",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V03_ProjectionAndCrossProduct_handout.pdf",
+      "_src": "scma_cross_product",
+      "_tgt": "scma_parallel_vectors",
+      "source": "scma_parallel_vectors",
+      "target": "scma_cross_product"
+    },
+    {
+      "relation": "sets_direction_of",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V01_Intro_handout.pdf",
+      "_src": "scma_parallel_vectors",
+      "_tgt": "scma_line_equations",
+      "source": "scma_parallel_vectors",
+      "target": "scma_line_equations"
+    },
+    {
+      "relation": "equals_components_of",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V02_UnitVectorAndDotProduct_handout.pdf",
+      "_src": "scma_unit_vector",
+      "_tgt": "scma_direction_cosines",
+      "source": "scma_unit_vector",
+      "target": "scma_direction_cosines"
+    },
+    {
+      "relation": "scales_to_vector_proj",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V02_UnitVectorAndDotProduct_handout.pdf",
+      "_src": "scma_unit_vector",
+      "_tgt": "scma_scalar_vector_projection",
+      "source": "scma_unit_vector",
+      "target": "scma_scalar_vector_projection"
+    },
+    {
+      "relation": "normalizes_tangent_via",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V02_UnitVectorAndDotProduct_handout.pdf",
+      "_src": "scma_unit_vector",
+      "_tgt": "scma_unit_tangent_vector",
+      "source": "scma_unit_vector",
+      "target": "scma_unit_tangent_vector"
+    },
+    {
+      "relation": "computes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V02_UnitVectorAndDotProduct_handout.pdf",
+      "_src": "scma_dot_product",
+      "_tgt": "scma_angle_orthogonality",
+      "source": "scma_dot_product",
+      "target": "scma_angle_orthogonality"
+    },
+    {
+      "relation": "derives",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V02_UnitVectorAndDotProduct_handout.pdf",
+      "_src": "scma_dot_product",
+      "_tgt": "scma_direction_cosines",
+      "source": "scma_dot_product",
+      "target": "scma_direction_cosines"
+    },
+    {
+      "relation": "models",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V02_UnitVectorAndDotProduct_handout.pdf",
+      "_src": "scma_dot_product",
+      "_tgt": "scma_mechanical_work",
+      "source": "scma_dot_product",
+      "target": "scma_mechanical_work"
+    },
+    {
+      "relation": "combines_with_cross_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V02_UnitVectorAndDotProduct_handout.pdf",
+      "_src": "scma_dot_product",
+      "_tgt": "scma_scalar_triple_product",
+      "source": "scma_dot_product",
+      "target": "scma_scalar_triple_product"
+    },
+    {
+      "relation": "computes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V02_UnitVectorAndDotProduct_handout.pdf",
+      "_src": "scma_dot_product",
+      "_tgt": "scma_scalar_vector_projection",
+      "source": "scma_dot_product",
+      "target": "scma_scalar_vector_projection"
+    },
+    {
+      "relation": "proves_constant_length_orthogonality",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V02_UnitVectorAndDotProduct_handout.pdf",
+      "_src": "scma_dot_product",
+      "_tgt": "scma_vector_diff_rules",
+      "source": "scma_dot_product",
+      "target": "scma_vector_diff_rules"
+    },
+    {
+      "relation": "defines_via_normal",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V02_UnitVectorAndDotProduct_handout.pdf",
+      "_src": "scma_angle_orthogonality",
+      "_tgt": "scma_plane_equations",
+      "source": "scma_angle_orthogonality",
+      "target": "scma_plane_equations"
+    },
+    {
+      "relation": "implied_when_length_constant",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "SCMA/V02_UnitVectorAndDotProduct_handout.pdf",
+      "_src": "scma_angle_orthogonality",
+      "_tgt": "scma_vector_diff_rules",
+      "source": "scma_angle_orthogonality",
+      "target": "scma_vector_diff_rules"
+    },
+    {
+      "relation": "motivates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V03_ProjectionAndCrossProduct_handout.pdf",
+      "_src": "scma_scalar_vector_projection",
+      "_tgt": "scma_mechanical_work",
+      "source": "scma_scalar_vector_projection",
+      "target": "scma_mechanical_work"
+    },
+    {
+      "relation": "derives",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V03_ProjectionAndCrossProduct_handout.pdf",
+      "_src": "scma_scalar_vector_projection",
+      "_tgt": "scma_point_to_plane_distance",
+      "source": "scma_scalar_vector_projection",
+      "target": "scma_point_to_plane_distance"
+    },
+    {
+      "relation": "gives_intersection_line_direction",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V03_ProjectionAndCrossProduct_handout.pdf",
+      "_src": "scma_cross_product",
+      "_tgt": "scma_angle_between_planes",
+      "source": "scma_cross_product",
+      "target": "scma_angle_between_planes"
+    },
+    {
+      "relation": "magnitude_equals",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V03_ProjectionAndCrossProduct_handout.pdf",
+      "_src": "scma_cross_product",
+      "_tgt": "scma_parallelogram_triangle_area",
+      "source": "scma_cross_product",
+      "target": "scma_parallelogram_triangle_area"
+    },
+    {
+      "relation": "builds_normal_from_3_points",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V03_ProjectionAndCrossProduct_handout.pdf",
+      "_src": "scma_cross_product",
+      "_tgt": "scma_plane_equations",
+      "source": "scma_cross_product",
+      "target": "scma_plane_equations"
+    },
+    {
+      "relation": "combines_with_dot_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V03_ProjectionAndCrossProduct_handout.pdf",
+      "_src": "scma_cross_product",
+      "_tgt": "scma_scalar_triple_product",
+      "source": "scma_cross_product",
+      "target": "scma_scalar_triple_product"
+    },
+    {
+      "relation": "models",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V03_ProjectionAndCrossProduct_handout.pdf",
+      "_src": "scma_cross_product",
+      "_tgt": "scma_torque",
+      "source": "scma_cross_product",
+      "target": "scma_torque"
+    },
+    {
+      "relation": "obeys_ordered_product_rule",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V03_ProjectionAndCrossProduct_handout.pdf",
+      "_src": "scma_cross_product",
+      "_tgt": "scma_vector_diff_rules",
+      "source": "scma_cross_product",
+      "target": "scma_vector_diff_rules"
+    },
+    {
+      "relation": "restricted_to_0_1",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V04_EqOfLineAndPlane_handout.pdf",
+      "_src": "scma_line_equations",
+      "_tgt": "scma_line_segment_param",
+      "source": "scma_line_equations",
+      "target": "scma_line_segment_param"
+    },
+    {
+      "relation": "intersects_or_normal_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "SCMA/V04_EqOfLineAndPlane_handout.pdf",
+      "_src": "scma_line_equations",
+      "_tgt": "scma_plane_equations",
+      "source": "scma_line_equations",
+      "target": "scma_plane_equations"
+    },
+    {
+      "relation": "classified_into",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V04_EqOfLineAndPlane_handout.pdf",
+      "_src": "scma_line_equations",
+      "_tgt": "scma_skew_lines",
+      "source": "scma_line_equations",
+      "target": "scma_skew_lines"
+    },
+    {
+      "relation": "provides_line_form_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V04_EqOfLineAndPlane_handout.pdf",
+      "_src": "scma_line_equations",
+      "_tgt": "scma_tangent_line_space_curve",
+      "source": "scma_line_equations",
+      "target": "scma_tangent_line_space_curve"
+    },
+    {
+      "relation": "compares_normals_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V04_EqOfLineAndPlane_handout.pdf",
+      "_src": "scma_plane_equations",
+      "_tgt": "scma_angle_between_planes",
+      "source": "scma_plane_equations",
+      "target": "scma_angle_between_planes"
+    },
+    {
+      "relation": "measured_from",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V04_EqOfLineAndPlane_handout.pdf",
+      "_src": "scma_plane_equations",
+      "_tgt": "scma_point_to_plane_distance",
+      "source": "scma_plane_equations",
+      "target": "scma_point_to_plane_distance"
+    },
+    {
+      "relation": "intersects_planes_to_form_curves",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "SCMA/V05_FunctionVec_handout.pdf",
+      "_src": "scma_space_curves_helix",
+      "_tgt": "scma_plane_equations",
+      "source": "scma_plane_equations",
+      "target": "scma_space_curves_helix"
+    },
+    {
+      "relation": "constrains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V05_FunctionVec_handout.pdf",
+      "_src": "scma_vector_function_domain",
+      "_tgt": "scma_vector_limits_continuity",
+      "source": "scma_vector_function_domain",
+      "target": "scma_vector_limits_continuity"
+    },
+    {
+      "relation": "traces_continuous",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V05_FunctionVec_handout.pdf",
+      "_src": "scma_vector_limits_continuity",
+      "_tgt": "scma_space_curves_helix",
+      "source": "scma_vector_limits_continuity",
+      "target": "scma_space_curves_helix"
+    },
+    {
+      "relation": "defines_via_difference_quotient",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V05_FunctionVec_handout.pdf",
+      "_src": "scma_vector_limits_continuity",
+      "_tgt": "scma_vector_derivative",
+      "source": "scma_vector_limits_continuity",
+      "target": "scma_vector_derivative"
+    },
+    {
+      "relation": "special_case",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V05_FunctionVec_handout.pdf",
+      "_src": "scma_space_curves_helix",
+      "_tgt": "scma_line_segment_param",
+      "source": "scma_space_curves_helix",
+      "target": "scma_line_segment_param"
+    },
+    {
+      "relation": "tests_smoothness_via",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V06_IntDiffVec_handout.pdf",
+      "_src": "scma_vector_derivative",
+      "_tgt": "scma_smooth_curves_cusps",
+      "source": "scma_vector_derivative",
+      "target": "scma_smooth_curves_cusps"
+    },
+    {
+      "relation": "sets_direction_of",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V06_IntDiffVec_handout.pdf",
+      "_src": "scma_vector_derivative",
+      "_tgt": "scma_tangent_line_space_curve",
+      "source": "scma_vector_derivative",
+      "target": "scma_tangent_line_space_curve"
+    },
+    {
+      "relation": "normalized_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V06_IntDiffVec_handout.pdf",
+      "_src": "scma_vector_derivative",
+      "_tgt": "scma_unit_tangent_vector",
+      "source": "scma_vector_derivative",
+      "target": "scma_unit_tangent_vector"
+    },
+    {
+      "relation": "obeys",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V06_IntDiffVec_handout.pdf",
+      "_src": "scma_vector_derivative",
+      "_tgt": "scma_vector_diff_rules",
+      "source": "scma_vector_derivative",
+      "target": "scma_vector_diff_rules"
+    },
+    {
+      "relation": "inverted_by",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V06_IntDiffVec_handout.pdf",
+      "_src": "scma_vector_derivative",
+      "_tgt": "scma_vector_integrals",
+      "source": "scma_vector_derivative",
+      "target": "scma_vector_integrals"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V07_ArcLengthCurva_handout.pdf",
+      "_src": "scma_v07_arc_length",
+      "_tgt": "scma_v07_arc_length_function",
+      "source": "scma_v07_arc_length",
+      "target": "scma_v07_arc_length_function"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V07_ArcLengthCurva_handout.pdf",
+      "_src": "scma_v07_arc_length_function",
+      "_tgt": "scma_v07_arc_length_reparametrization",
+      "source": "scma_v07_arc_length_function",
+      "target": "scma_v07_arc_length_reparametrization"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V07_ArcLengthCurva_handout.pdf",
+      "_src": "scma_v07_arc_length_function",
+      "_tgt": "scma_v07_curvature",
+      "source": "scma_v07_arc_length_function",
+      "target": "scma_v07_curvature"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V07_ArcLengthCurva_handout.pdf",
+      "_src": "scma_v07_arc_length_function",
+      "_tgt": "scma_v09_speed_scalar",
+      "source": "scma_v07_arc_length_function",
+      "target": "scma_v09_speed_scalar"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V07_ArcLengthCurva_handout.pdf",
+      "_src": "scma_v07_unit_tangent_vector",
+      "_tgt": "scma_v07_curvature",
+      "source": "scma_v07_unit_tangent_vector",
+      "target": "scma_v07_curvature"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V07_ArcLengthCurva_handout.pdf",
+      "_src": "scma_v07_unit_tangent_vector",
+      "_tgt": "scma_v08_binormal_vector",
+      "source": "scma_v07_unit_tangent_vector",
+      "target": "scma_v08_binormal_vector"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V07_ArcLengthCurva_handout.pdf",
+      "_src": "scma_v07_unit_tangent_vector",
+      "_tgt": "scma_v08_normal_osculating_planes",
+      "source": "scma_v07_unit_tangent_vector",
+      "target": "scma_v08_normal_osculating_planes"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V07_ArcLengthCurva_handout.pdf",
+      "_src": "scma_v07_unit_tangent_vector",
+      "_tgt": "scma_v08_unit_normal_vector",
+      "source": "scma_v07_unit_tangent_vector",
+      "target": "scma_v08_unit_normal_vector"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V07_ArcLengthCurva_handout.pdf",
+      "_src": "scma_v07_unit_tangent_vector",
+      "_tgt": "scma_v10_accel_tn_decomposition",
+      "source": "scma_v07_unit_tangent_vector",
+      "target": "scma_v10_accel_tn_decomposition"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V09_Velocity_handout.pdf",
+      "_src": "scma_v09_velocity_vector",
+      "_tgt": "scma_v07_unit_tangent_vector",
+      "source": "scma_v07_unit_tangent_vector",
+      "target": "scma_v09_velocity_vector"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V07_ArcLengthCurva_handout.pdf",
+      "_src": "scma_v07_curvature",
+      "_tgt": "scma_v07_plane_curve_curvature",
+      "source": "scma_v07_curvature",
+      "target": "scma_v07_plane_curve_curvature"
+    },
+    {
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "SCMA/V07_ArcLengthCurva_handout.pdf",
+      "_src": "scma_v07_curvature",
+      "_tgt": "scma_v08_binormal_vector",
+      "source": "scma_v07_curvature",
+      "target": "scma_v08_binormal_vector"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V07_ArcLengthCurva_handout.pdf",
+      "_src": "scma_v07_curvature",
+      "_tgt": "scma_v08_osculating_circle",
+      "source": "scma_v07_curvature",
+      "target": "scma_v08_osculating_circle"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V07_ArcLengthCurva_handout.pdf",
+      "_src": "scma_v07_curvature",
+      "_tgt": "scma_v10_normal_accel",
+      "source": "scma_v07_curvature",
+      "target": "scma_v10_normal_accel"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "SCMA/V07_ArcLengthCurva_handout.pdf",
+      "_src": "scma_v07_plane_curve_curvature",
+      "_tgt": "scma_v08_osculating_circle",
+      "source": "scma_v07_plane_curve_curvature",
+      "target": "scma_v08_osculating_circle"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V08_NormalBinomal_handout.pdf",
+      "_src": "scma_v08_unit_normal_vector",
+      "_tgt": "scma_v08_binormal_vector",
+      "source": "scma_v08_unit_normal_vector",
+      "target": "scma_v08_binormal_vector"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V08_NormalBinomal_handout.pdf",
+      "_src": "scma_v08_unit_normal_vector",
+      "_tgt": "scma_v08_normal_osculating_planes",
+      "source": "scma_v08_unit_normal_vector",
+      "target": "scma_v08_normal_osculating_planes"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V08_NormalBinomal_handout.pdf",
+      "_src": "scma_v08_unit_normal_vector",
+      "_tgt": "scma_v08_osculating_circle",
+      "source": "scma_v08_unit_normal_vector",
+      "target": "scma_v08_osculating_circle"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V08_NormalBinomal_handout.pdf",
+      "_src": "scma_v08_unit_normal_vector",
+      "_tgt": "scma_v10_accel_tn_decomposition",
+      "source": "scma_v08_unit_normal_vector",
+      "target": "scma_v10_accel_tn_decomposition"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V08_NormalBinomal_handout.pdf",
+      "_src": "scma_v08_binormal_vector",
+      "_tgt": "scma_v08_normal_osculating_planes",
+      "source": "scma_v08_binormal_vector",
+      "target": "scma_v08_normal_osculating_planes"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V08_NormalBinomal_handout.pdf",
+      "_src": "scma_v08_normal_osculating_planes",
+      "_tgt": "scma_v08_osculating_circle",
+      "source": "scma_v08_normal_osculating_planes",
+      "target": "scma_v08_osculating_circle"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V08_NormalBinomal_handout.pdf",
+      "_src": "scma_v08_normal_osculating_planes",
+      "_tgt": "scma_v10_accel_tn_decomposition",
+      "source": "scma_v08_normal_osculating_planes",
+      "target": "scma_v10_accel_tn_decomposition"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V09_Velocity_handout.pdf",
+      "_src": "scma_v09_velocity_vector",
+      "_tgt": "scma_v09_acceleration_vector",
+      "source": "scma_v09_velocity_vector",
+      "target": "scma_v09_acceleration_vector"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V09_Velocity_handout.pdf",
+      "_src": "scma_v09_velocity_vector",
+      "_tgt": "scma_v09_constant_speed_orthogonality",
+      "source": "scma_v09_velocity_vector",
+      "target": "scma_v09_constant_speed_orthogonality"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V09_Velocity_handout.pdf",
+      "_src": "scma_v09_velocity_vector",
+      "_tgt": "scma_v09_speed_scalar",
+      "source": "scma_v09_velocity_vector",
+      "target": "scma_v09_speed_scalar"
+    },
+    {
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "SCMA/V09_Velocity_handout.pdf",
+      "_src": "scma_v09_velocity_vector",
+      "_tgt": "scma_v10_tangential_accel",
+      "source": "scma_v09_velocity_vector",
+      "target": "scma_v10_tangential_accel"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V09_Velocity_handout.pdf",
+      "_src": "scma_v09_speed_scalar",
+      "_tgt": "scma_v09_constant_speed_orthogonality",
+      "source": "scma_v09_speed_scalar",
+      "target": "scma_v09_constant_speed_orthogonality"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V09_Velocity_handout.pdf",
+      "_src": "scma_v09_speed_scalar",
+      "_tgt": "scma_v10_normal_accel",
+      "source": "scma_v09_speed_scalar",
+      "target": "scma_v10_normal_accel"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V09_Velocity_handout.pdf",
+      "_src": "scma_v09_speed_scalar",
+      "_tgt": "scma_v10_tangential_accel",
+      "source": "scma_v09_speed_scalar",
+      "target": "scma_v10_tangential_accel"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V09_Velocity_handout.pdf",
+      "_src": "scma_v09_acceleration_vector",
+      "_tgt": "scma_v09_kinematic_integration",
+      "source": "scma_v09_acceleration_vector",
+      "target": "scma_v09_kinematic_integration"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V09_Velocity_handout.pdf",
+      "_src": "scma_v09_acceleration_vector",
+      "_tgt": "scma_v10_accel_pythagorean_identity",
+      "source": "scma_v09_acceleration_vector",
+      "target": "scma_v10_accel_pythagorean_identity"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V09_Velocity_handout.pdf",
+      "_src": "scma_v09_acceleration_vector",
+      "_tgt": "scma_v10_accel_tn_decomposition",
+      "source": "scma_v09_acceleration_vector",
+      "target": "scma_v10_accel_tn_decomposition"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V09_Velocity_handout.pdf",
+      "_src": "scma_v09_kinematic_integration",
+      "_tgt": "scma_v09_projectile_motion",
+      "source": "scma_v09_kinematic_integration",
+      "target": "scma_v09_projectile_motion"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V09_Velocity_handout.pdf",
+      "_src": "scma_v09_constant_speed_orthogonality",
+      "_tgt": "scma_v10_tangential_accel",
+      "source": "scma_v09_constant_speed_orthogonality",
+      "target": "scma_v10_tangential_accel"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V10_TangentNormal_handout.pdf",
+      "_src": "scma_v10_accel_tn_decomposition",
+      "_tgt": "scma_v10_normal_accel",
+      "source": "scma_v10_accel_tn_decomposition",
+      "target": "scma_v10_normal_accel"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V10_TangentNormal_handout.pdf",
+      "_src": "scma_v10_accel_tn_decomposition",
+      "_tgt": "scma_v10_tangential_accel",
+      "source": "scma_v10_accel_tn_decomposition",
+      "target": "scma_v10_tangential_accel"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V10_TangentNormal_handout.pdf",
+      "_src": "scma_v10_tangential_accel",
+      "_tgt": "scma_v10_accel_pythagorean_identity",
+      "source": "scma_v10_tangential_accel",
+      "target": "scma_v10_accel_pythagorean_identity"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V10_TangentNormal_handout.pdf",
+      "_src": "scma_v10_normal_accel",
+      "_tgt": "scma_v10_accel_pythagorean_identity",
+      "source": "scma_v10_normal_accel",
+      "target": "scma_v10_accel_pythagorean_identity"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V11_VecGradient_handout.pdf",
+      "_src": "scma_v11_gradient_vector",
+      "_tgt": "scma_v11_directional_derivative",
+      "source": "scma_v11_gradient_vector",
+      "target": "scma_v11_directional_derivative"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V11_VecGradient_handout.pdf",
+      "_src": "scma_v11_gradient_vector",
+      "_tgt": "scma_v11_level_curve_orthogonality",
+      "source": "scma_v11_gradient_vector",
+      "target": "scma_v11_level_curve_orthogonality"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V11_VecGradient_handout.pdf",
+      "_src": "scma_v11_gradient_vector",
+      "_tgt": "scma_v11_max_rate_of_change",
+      "source": "scma_v11_gradient_vector",
+      "target": "scma_v11_max_rate_of_change"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V11_VecGradient_handout.pdf",
+      "_src": "scma_v11_gradient_vector",
+      "_tgt": "scma_v12_conservative_potential",
+      "source": "scma_v11_gradient_vector",
+      "target": "scma_v12_conservative_potential"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V11_VecGradient_handout.pdf",
+      "_src": "scma_v11_gradient_vector",
+      "_tgt": "scma_v12_laplacian_harmonic",
+      "source": "scma_v11_gradient_vector",
+      "target": "scma_v12_laplacian_harmonic"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V12_CurlDiv_handout.pdf",
+      "_src": "scma_v12_del_operator",
+      "_tgt": "scma_v11_gradient_vector",
+      "source": "scma_v11_gradient_vector",
+      "target": "scma_v12_del_operator"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "SCMA/V11_VecGradient_handout.pdf",
+      "_src": "scma_v11_directional_derivative",
+      "_tgt": "scma_v11_level_curve_orthogonality",
+      "source": "scma_v11_directional_derivative",
+      "target": "scma_v11_level_curve_orthogonality"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V11_VecGradient_handout.pdf",
+      "_src": "scma_v11_directional_derivative",
+      "_tgt": "scma_v11_max_rate_of_change",
+      "source": "scma_v11_directional_derivative",
+      "target": "scma_v11_max_rate_of_change"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V12_CurlDiv_handout.pdf",
+      "_src": "scma_v12_del_operator",
+      "_tgt": "scma_v12_curl_vector_field",
+      "source": "scma_v12_del_operator",
+      "target": "scma_v12_curl_vector_field"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V12_CurlDiv_handout.pdf",
+      "_src": "scma_v12_del_operator",
+      "_tgt": "scma_v12_divergence_scalar_field",
+      "source": "scma_v12_del_operator",
+      "target": "scma_v12_divergence_scalar_field"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V12_CurlDiv_handout.pdf",
+      "_src": "scma_v12_curl_vector_field",
+      "_tgt": "scma_v12_conservative_potential",
+      "source": "scma_v12_curl_vector_field",
+      "target": "scma_v12_conservative_potential"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V12_CurlDiv_handout.pdf",
+      "_src": "scma_v12_curl_vector_field",
+      "_tgt": "scma_v12_zero_identities",
+      "source": "scma_v12_curl_vector_field",
+      "target": "scma_v12_zero_identities"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V12_CurlDiv_handout.pdf",
+      "_src": "scma_v12_conservative_potential",
+      "_tgt": "scma_v12_zero_identities",
+      "source": "scma_v12_conservative_potential",
+      "target": "scma_v12_zero_identities"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V12_CurlDiv_handout.pdf",
+      "_src": "scma_v12_divergence_scalar_field",
+      "_tgt": "scma_v12_laplacian_harmonic",
+      "source": "scma_v12_divergence_scalar_field",
+      "target": "scma_v12_laplacian_harmonic"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V12_CurlDiv_handout.pdf",
+      "_src": "scma_v12_divergence_scalar_field",
+      "_tgt": "scma_v12_zero_identities",
+      "source": "scma_v12_divergence_scalar_field",
+      "target": "scma_v12_zero_identities"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "_src": "scma_v13_double_riemann_sum",
+      "_tgt": "scma_v13_area_and_volume",
+      "source": "scma_v13_double_riemann_sum",
+      "target": "scma_v13_area_and_volume"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "_src": "scma_v13_double_riemann_sum",
+      "_tgt": "scma_v13_double_integral_properties",
+      "source": "scma_v13_double_riemann_sum",
+      "target": "scma_v13_double_integral_properties"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "_src": "scma_v13_double_riemann_sum",
+      "_tgt": "scma_v13_fubini_theorem",
+      "source": "scma_v13_double_riemann_sum",
+      "target": "scma_v13_fubini_theorem"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "_src": "scma_v13_fubini_theorem",
+      "_tgt": "scma_v13_separable_integrand",
+      "source": "scma_v13_fubini_theorem",
+      "target": "scma_v13_separable_integrand"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "_src": "scma_v13_fubini_theorem",
+      "_tgt": "scma_v13_type1_region",
+      "source": "scma_v13_fubini_theorem",
+      "target": "scma_v13_type1_region"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "_src": "scma_v13_fubini_theorem",
+      "_tgt": "scma_v13_type2_region",
+      "source": "scma_v13_fubini_theorem",
+      "target": "scma_v13_type2_region"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "_src": "scma_v13_separable_integrand",
+      "_tgt": "scma_v13_polar_double_integrals",
+      "source": "scma_v13_separable_integrand",
+      "target": "scma_v13_polar_double_integrals"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "_src": "scma_v13_type1_region",
+      "_tgt": "scma_v13_area_and_volume",
+      "source": "scma_v13_type1_region",
+      "target": "scma_v13_area_and_volume"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "_src": "scma_v13_type1_region",
+      "_tgt": "scma_v13_reverse_order",
+      "source": "scma_v13_type1_region",
+      "target": "scma_v13_reverse_order"
+    },
+    {
+      "relation": "semantically_similar_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "_src": "scma_v13_type1_region",
+      "_tgt": "scma_v13_type2_region",
+      "source": "scma_v13_type1_region",
+      "target": "scma_v13_type2_region"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "_src": "scma_v13_type2_region",
+      "_tgt": "scma_v13_area_and_volume",
+      "source": "scma_v13_type2_region",
+      "target": "scma_v13_area_and_volume"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "_src": "scma_v13_type2_region",
+      "_tgt": "scma_v13_reverse_order",
+      "source": "scma_v13_type2_region",
+      "target": "scma_v13_reverse_order"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "_src": "scma_v13_polar_double_integrals",
+      "_tgt": "scma_v13_area_and_volume",
+      "source": "scma_v13_area_and_volume",
+      "target": "scma_v13_polar_double_integrals"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "SCMA/V13_DoubleIntegral_NOTE.pdf",
+      "_src": "scma_v13_polar_coordinates_area_element",
+      "_tgt": "scma_v13_polar_double_integrals",
+      "source": "scma_v13_polar_coordinates_area_element",
+      "target": "scma_v13_polar_double_integrals"
+    }
+  ],
+  "community_labels": {
+    "0": "Vectors, Products, Lines & Planes",
+    "1": "Arc Length, Curvature & TNB Frame",
+    "2": "Vector Functions, Derivatives & Integrals",
+    "3": "Gradient, Divergence & Curl",
+    "4": "Double Integrals & Regions",
+    "5": "Calculus Applications (Extrema & Area)",
+    "6": "Calculus Applications (Extrema & Area) (2)"
+  }
+}

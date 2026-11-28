@@ -4,7 +4,8 @@ import { initStudyTools, getTodayDateKey, getTodayPomos } from "./tools.js";
 
 let toolsHandle = null;
 
-const VALID_TABS = new Set(["dashboard", "quiz", "exam", "study", "graph", "mistakes", "materials"]);
+const VALID_TABS = new Set(["dashboard", "handbook", "quiz", "exam", "study", "graph", "mistakes", "materials"]);
+const HANDBOOK_READ_KEY = "studyflow_handbook_read_v1";
 const LETTERS = ["A", "B", "C", "D"];
 
 const state = {
@@ -15,6 +16,10 @@ const state = {
   progress: { subjects: {} },
   tab: "dashboard",
   studySubTab: "formulas",
+  handbook: {
+    topicId: "",
+    expandedExamples: new Set(),
+  },
   quiz: {
     filters: { topicId: "all", difficulty: "all", category: "all", count: "10", shuffle: true },
     session: null,
@@ -656,6 +661,8 @@ async function selectSubject(subjectId) {
   state.flashcards.index = 0;
   state.flashcards.flipped = false;
   state.flashcards.hintOpen = false;
+  state.handbook.topicId = "";
+  state.handbook.expandedExamples.clear();
   toolsHandle?.syncSubject(subjectId, state.study.name || subjectId);
   updateHeaderAndBadges();
   populateDrawerTopicOptions();
@@ -818,7 +825,7 @@ function renderDashboard(main) {
             <div class="topic-card-head">
               <div>
                 <span class="pill pill-primary">${escapeHtml(t.code || t.id)}</span>
-                <h3 class="topic-title">${escapeHtml(t.title)}</h3>
+                <h3 class="topic-title">${renderMathText(t.title)}</h3>
               </div>
               <span class="pill ${accPct >= 80 ? "pill-success" : ""}">${accPct}% mastered</span>
             </div>
@@ -844,9 +851,12 @@ function renderDashboard(main) {
                 ${srcFiles.map((fn) => renderSourceChip(fn, fileMap)).join("")}
               </div>
             ` : ""}
-            <div style="margin-top:auto; padding-top:8px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <div style="margin-top:auto; padding-top:8px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
               <span class="muted-xs">${tQuestions.length} Q &middot; ${tFormulas.length} Formulas &middot; ${tCards.length} Cards</span>
-              <button type="button" class="btn btn-primary btn-sm" data-action="topic-quiz" data-topic-id="${escapeHtml(t.id)}">Start Quiz</button>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" data-open-handbook="${escapeHtml(t.id)}">Read Handbook</button>
+                <button type="button" class="btn btn-primary btn-sm" data-action="topic-quiz" data-topic-id="${escapeHtml(t.id)}">Start Quiz</button>
+              </div>
             </div>
           </article>
         `;
@@ -1061,6 +1071,11 @@ function renderDashboard(main) {
     startQuizSession("quiz");
   });
 
+  main.querySelectorAll("[data-open-handbook]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openHandbookTopic(btn.dataset.openHandbook);
+    });
+  });
   main.querySelectorAll("[data-action='topic-quiz']").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.quiz.filters.topicId = btn.dataset.topicId;
@@ -1075,6 +1090,524 @@ function renderDashboard(main) {
   main.querySelector("[data-action='start-drill']")?.addEventListener("click", () => {
     setActiveTab("quiz");
     startQuizSession("drill");
+  });
+}
+
+// --- View 1B: Learning Handbook / Textbook ---
+
+function getHandbookReadMap() {
+  const data = readLsJson(HANDBOOK_READ_KEY, {});
+  return data && typeof data === "object" && !Array.isArray(data) ? data : {};
+}
+
+function handbookReadStorageKey(subjectId, topicId) {
+  return `${subjectId}:${topicId}`;
+}
+
+function isHandbookTopicRead(subjectId, topicId) {
+  if (!subjectId || !topicId) return false;
+  return Boolean(getHandbookReadMap()[handbookReadStorageKey(subjectId, topicId)]);
+}
+
+function toggleHandbookTopicRead(subjectId, topicId) {
+  if (!subjectId || !topicId) return false;
+  const map = getHandbookReadMap();
+  const key = handbookReadStorageKey(subjectId, topicId);
+  if (map[key]) {
+    delete map[key];
+  } else {
+    map[key] = true;
+  }
+  writeLsJson(HANDBOOK_READ_KEY, map);
+  return Boolean(map[key]);
+}
+
+function openHandbookTopic(topicId) {
+  if (topicId) state.handbook.topicId = topicId;
+  setActiveTab("handbook");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderHandbookProse(raw) {
+  const text = String(raw ?? "").trim();
+  if (!text) return "";
+  const fenceRe = /```[A-Za-z0-9_+-]*\r?\n[\s\S]*?```/g;
+  const segments = [];
+  let lastIdx = 0;
+  let match;
+  while ((match = fenceRe.exec(text)) !== null) {
+    if (match.index > lastIdx) {
+      segments.push({ type: "text", value: text.slice(lastIdx, match.index) });
+    }
+    segments.push({ type: "code", value: match[0] });
+    lastIdx = match.index + match[0].length;
+  }
+  if (lastIdx < text.length) {
+    segments.push({ type: "text", value: text.slice(lastIdx) });
+  }
+
+  return segments.map((seg) => {
+    if (seg.type === "code") {
+      return renderMathText(seg.value);
+    }
+    return seg.value
+      .split(/\r?\n\s*\r?\n/)
+      .map((p) => p.trim())
+      .filter(Boolean)
+      .map((p) => `<p>${renderMathText(p)}</p>`)
+      .join("");
+  }).join("");
+}
+
+function resolveTopicHandbook(topic) {
+  const hb = topic?.handbook && typeof topic.handbook === "object" ? topic.handbook : null;
+  const hasAuthored = Boolean(
+    hb && (
+      (typeof hb.bigPicture === "string" && hb.bigPicture.trim()) ||
+      (Array.isArray(hb.sections) && hb.sections.length > 0) ||
+      (Array.isArray(hb.workedExamples) && hb.workedExamples.length > 0)
+    )
+  );
+
+  if (hasAuthored) {
+    return {
+      isFallback: false,
+      subtitle: hb.subtitle || topic.summary || "",
+      readTime: hb.readTime || "8 min read",
+      bigPicture: hb.bigPicture || topic.summary || "",
+      sections: Array.isArray(hb.sections) ? hb.sections : [],
+      workedExamples: Array.isArray(hb.workedExamples) ? hb.workedExamples : [],
+      examTips: Array.isArray(hb.examTips) ? hb.examTips : [],
+    };
+  }
+
+  // Synthesize a complete textbook fallback for topics without authored handbook data
+  const topicFormulas = state.study.formulas.filter((f) => f.topicId === topic.id);
+  const topicQuestions = state.study.questions.filter((q) => q.topicId === topic.id);
+  const keyPoints = Array.isArray(topic.keyPoints) ? topic.keyPoints.filter(Boolean) : [];
+
+  const sections = [];
+  if (keyPoints.length) {
+    sections.push({
+      heading: "Core Concepts & Key Ideas",
+      body: keyPoints.map((kp, i) => `**${i + 1}.** ${kp}`).join("\n\n"),
+      callout: topicFormulas[0]?.whenToUse
+        ? {
+            type: "intuition",
+            title: "When to Apply This Chapter",
+            text: `${topicFormulas[0].name}: ${topicFormulas[0].whenToUse}`,
+          }
+        : null,
+    });
+  } else if (topic.summary) {
+    sections.push({
+      heading: "Chapter Overview",
+      body: topic.summary,
+      callout: null,
+    });
+  }
+
+  const workedExamples = topicQuestions.slice(0, 3).map((q, idx) => {
+    const rawSteps = String(q.solution || "")
+      .split(/\r?\n+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const steps = [];
+    if (q.hint && (!rawSteps.length || rawSteps.length === 1)) {
+      steps.push(`Hint: ${q.hint}`);
+    }
+    if (rawSteps.length) {
+      steps.push(...rawSteps);
+    } else {
+      steps.push("Review the chapter concepts and key formulas above to identify the governing rule.");
+    }
+    const answerText = Array.isArray(q.choices) && q.choices[q.answerIndex] !== undefined
+      ? `${LETTERS[q.answerIndex] || q.answerIndex + 1}. ${q.choices[q.answerIndex]}`
+      : "See worked steps above.";
+
+    return {
+      title: `Worked Problem ${idx + 1}${q.category ? ` (${q.category})` : ""}`,
+      source: q.sourceFile || (q.difficulty ? `${q.difficulty} practice` : ""),
+      problem: q.prompt || "",
+      steps,
+      answer: answerText,
+    };
+  });
+
+  const examTips = [];
+  for (const f of topicFormulas) {
+    if (f.pitfall && examTips.length < 5) {
+      examTips.push(`**${f.name}:** ${f.pitfall}`);
+    }
+  }
+  if (!examTips.length && keyPoints.length) {
+    examTips.push("Verify every unit, boundary condition, and assumption before substituting values.");
+    examTips.push("Practice the chapter quiz after reading to lock in active recall.");
+  }
+
+  const estMins = Math.max(3, Math.min(12, 2 + Math.ceil((keyPoints.length + topicFormulas.length + workedExamples.length * 2) / 2)));
+
+  return {
+    isFallback: true,
+    subtitle: `${state.study.code || state.study.name || "Course"} — Chapter Study Guide`,
+    readTime: `${estMins} min read`,
+    bigPicture: topic.summary || `Master the core principles, formulas, and exam problem patterns in **${topic.title}**.`,
+    sections,
+    workedExamples,
+    examTips,
+  };
+}
+
+function renderHandbook(main) {
+  if (!state.activeSubjectId) {
+    main.innerHTML = `
+      <section id="tab-handbook" class="tab-panel">
+        <div class="card empty-state">
+          <h2>Learning Handbook</h2>
+          <p>Select or create a subject to read its chapter handbook.</p>
+        </div>
+      </section>
+    `;
+    return;
+  }
+
+  const topics = state.study.topics || [];
+  if (!topics.length) {
+    main.innerHTML = `
+      <section id="tab-handbook" class="tab-panel">
+        <div class="card empty-state">
+          <h2 style="margin-top:0;">No chapters yet for ${escapeHtml(state.study.name || state.activeSubjectId)}</h2>
+          <p>Add topics or auto-generate a study pack in Generate &amp; Data to build your interactive handbook.</p>
+          <button type="button" class="btn btn-primary" id="hbGoMaterialsBtn">Open Generate &amp; Data</button>
+        </div>
+      </section>
+    `;
+    document.getElementById("hbGoMaterialsBtn")?.addEventListener("click", () => setActiveTab("materials"));
+    return;
+  }
+
+  const activeIdx = Math.max(0, topics.findIndex((t) => t.id === state.handbook.topicId));
+  const topic = topics[activeIdx] || topics[0];
+  state.handbook.topicId = topic.id;
+
+  const hb = resolveTopicHandbook(topic);
+  const fileMap = subjectFileMap();
+  const srcFiles = Array.isArray(topic.sourceFiles) ? topic.sourceFiles : [];
+  const chapterFormulas = state.study.formulas.filter((f) => f.topicId === topic.id);
+  const chapterQuestions = state.study.questions.filter((q) => q.topicId === topic.id);
+  const chapterCards = state.study.flashcards.filter((fc) => fc.topicId === topic.id);
+
+  const readCount = topics.filter((t) => isHandbookTopicRead(state.activeSubjectId, t.id)).length;
+  const readPct = topics.length ? Math.round((readCount / topics.length) * 100) : 0;
+  const isCurrentRead = isHandbookTopicRead(state.activeSubjectId, topic.id);
+
+  const prevTopic = activeIdx > 0 ? topics[activeIdx - 1] : null;
+  const nextTopic = activeIdx + 1 < topics.length ? topics[activeIdx + 1] : null;
+
+  const jumpLinks = [];
+  if (hb.bigPicture) jumpLinks.push({ href: "#hb-big-picture", label: "Big Picture" });
+  if (hb.sections.length) {
+    hb.sections.forEach((sec, idx) => {
+      jumpLinks.push({ href: `#hb-section-${idx}`, label: `${String(idx + 1).padStart(2, "0")}. ${sec.heading || `Section ${idx + 1}`}` });
+    });
+  }
+  if (chapterFormulas.length) jumpLinks.push({ href: "#hb-formulas", label: `Key Formulas (${chapterFormulas.length})` });
+  if (hb.workedExamples.length) jumpLinks.push({ href: "#hb-examples", label: `Worked Examples (${hb.workedExamples.length})` });
+  if (hb.examTips.length) jumpLinks.push({ href: "#hb-tips", label: "Exam Recognition & Pitfalls" });
+
+  const allExamplesExpanded = hb.workedExamples.length > 0 &&
+    hb.workedExamples.every((_, idx) => state.handbook.expandedExamples.has(`${topic.id}:${idx}`));
+
+  const calloutMeta = {
+    intuition: { cls: "hb-callout-intuition", badge: "Intuition" },
+    rule: { cls: "hb-callout-rule", badge: "Core Rule" },
+    warning: { cls: "hb-callout-warning", badge: "Exam Trap" },
+  };
+
+  main.innerHTML = `
+    <section id="tab-handbook" class="tab-panel">
+      <div class="handbook-layout">
+        <!-- Sticky Left Chapter TOC Rail (Desktop) -->
+        <aside class="card handbook-toc no-print" aria-label="Handbook table of contents">
+          <div class="hb-toc-head">
+            <div class="hb-toc-title-row">
+              <span class="hb-toc-label">Chapters</span>
+              <span class="pill ${readCount === topics.length ? "pill-success" : "pill-primary"}">${readCount} / ${topics.length} read</span>
+            </div>
+            <div class="progress-track" aria-label="${readCount} of ${topics.length} chapters read">
+              <div class="progress-fill ${readPct === 100 ? "good" : ""}" style="width:${readPct}%"></div>
+            </div>
+          </div>
+
+          <div class="hb-chapter-list" role="navigation" aria-label="Subject chapters">
+            ${topics.map((t, i) => {
+              const read = isHandbookTopicRead(state.activeSubjectId, t.id);
+              const active = t.id === topic.id;
+              return `
+                <button type="button" class="hb-chapter-btn ${active ? "active" : ""} ${read ? "is-read" : ""}" data-hb-chapter="${escapeHtml(t.id)}" aria-current="${active ? "page" : "false"}">
+                  <span class="hb-chapter-check" aria-hidden="true">${read ? "&#10003;" : ""}</span>
+                  <span class="hb-chapter-meta">
+                    <span class="hb-chapter-code">${escapeHtml(t.code || `CH ${i + 1}`)}</span>
+                    <span class="hb-chapter-name">${renderMathText(t.title)}</span>
+                  </span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          ${jumpLinks.length ? `
+            <div class="hb-jump-block">
+              <span class="hb-toc-label">In This Chapter</span>
+              <div class="hb-jump-list">
+                ${jumpLinks.map((lnk) => `<a class="hb-jump-link" href="${lnk.href}">${renderMathText(lnk.label)}</a>`).join("")}
+              </div>
+            </div>
+          ` : ""}
+        </aside>
+
+        <!-- Mobile Stacked Chapter Picker -->
+        <div class="card hb-mobile-bar no-print">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <label for="hbMobileChapterSelect" class="hb-toc-label" style="margin:0;">Chapter (${activeIdx + 1}/${topics.length})</label>
+            <span class="pill ${readCount === topics.length ? "pill-success" : "pill-primary"}">${readCount}/${topics.length} read</span>
+          </div>
+          <select id="hbMobileChapterSelect" class="input-select" aria-label="Select handbook chapter">
+            ${topics.map((t, i) => {
+              const read = isHandbookTopicRead(state.activeSubjectId, t.id);
+              return `<option value="${escapeHtml(t.id)}" ${t.id === topic.id ? "selected" : ""}>${read ? "✓ " : ""}${escapeHtml(t.code || `Ch ${i + 1}`)} — ${escapeHtml(t.title)}</option>`;
+            }).join("")}
+          </select>
+          ${jumpLinks.length ? `
+            <details>
+              <summary class="muted-xs" style="cursor:pointer; font-weight:600;">Jump to section (${jumpLinks.length})</summary>
+              <div class="hb-jump-list" style="margin-top:6px;">
+                ${jumpLinks.map((lnk) => `<a class="hb-jump-link" href="${lnk.href}">${renderMathText(lnk.label)}</a>`).join("")}
+              </div>
+            </details>
+          ` : ""}
+        </div>
+
+        <!-- Main Textbook Article -->
+        <article class="handbook-article">
+          <header class="card hb-header">
+            <div class="hb-eyebrow-row">
+              <span class="pill pill-primary">${escapeHtml(topic.code || `Chapter ${activeIdx + 1}`)}</span>
+              <span class="pill">${escapeHtml(hb.readTime)}</span>
+              ${isCurrentRead ? `<span class="pill pill-success">&#10003; Read</span>` : ""}
+              ${hb.isFallback ? `<span class="pill">Auto-synthesized Guide</span>` : ""}
+            </div>
+            <h1 class="hb-title">${renderMathText(topic.title)}</h1>
+            ${hb.subtitle ? `<p class="hb-subtitle">${renderMathText(hb.subtitle)}</p>` : ""}
+            ${srcFiles.length ? `
+              <div class="chip-row">
+                ${srcFiles.map((fn) => renderSourceChip(fn, fileMap)).join("")}
+              </div>
+            ` : ""}
+            <div class="hb-header-actions no-print">
+              <button type="button" id="hbToggleReadBtn" class="btn btn-sm ${isCurrentRead ? "btn-success" : "btn-outline"}">
+                ${isCurrentRead ? "&#10003; Marked as Read" : "Mark as Read"}
+              </button>
+              <button type="button" id="hbPrintBtn" class="btn btn-sm btn-outline">Print Chapter</button>
+            </div>
+          </header>
+
+          ${hb.bigPicture ? `
+            <section id="hb-big-picture" class="hb-big-picture" aria-label="The Big Picture">
+              <div class="hb-section-eyebrow">The Big Picture</div>
+              <div class="hb-prose">${renderHandbookProse(hb.bigPicture)}</div>
+            </section>
+          ` : ""}
+
+          ${hb.sections.length ? `
+            <div id="hb-sections" class="hb-sections-wrap">
+              ${hb.sections.map((sec, idx) => {
+                const cType = sec.callout?.type && calloutMeta[sec.callout.type] ? sec.callout.type : "rule";
+                const cInfo = calloutMeta[cType];
+                return `
+                  <section id="hb-section-${idx}" class="card hb-section">
+                    <h2 class="hb-section-heading">
+                      <span class="hb-section-num">${String(idx + 1).padStart(2, "0")}</span>
+                      <span>${renderMathText(sec.heading || `Section ${idx + 1}`)}</span>
+                    </h2>
+                    <div class="hb-prose">${renderHandbookProse(sec.body || "")}</div>
+                    ${sec.callout && (sec.callout.title || sec.callout.text) ? `
+                      <aside class="hb-callout ${cInfo.cls}">
+                        <div class="hb-callout-title">${renderMathText(sec.callout.title || cInfo.badge)}</div>
+                        <div class="hb-callout-body">${renderHandbookProse(sec.callout.text || "")}</div>
+                      </aside>
+                    ` : ""}
+                  </section>
+                `;
+              }).join("")}
+            </div>
+          ` : ""}
+
+          ${chapterFormulas.length ? `
+            <section id="hb-formulas" class="hb-block" aria-label="Key Formulas and Syntax">
+              <div class="hb-block-head">
+                <h2 class="hb-block-title">Key Formulas &amp; Syntax in This Chapter</h2>
+                <span class="pill pill-primary">${chapterFormulas.length} formula${chapterFormulas.length === 1 ? "" : "s"}</span>
+              </div>
+              <div class="hb-formula-list">
+                ${chapterFormulas.map((f) => `
+                  <div class="card card-compact formula-card hb-formula-item">
+                    <strong style="font-size:14.5px;">${renderMathText(f.name)}</strong>
+                    ${renderFormulaMain(f)}
+                    ${f.variables ? `<p class="formula-detail"><strong>Variables:</strong> ${renderMathText(f.variables)}</p>` : ""}
+                    ${f.whenToUse ? `<p class="formula-detail"><strong>When to use:</strong> ${renderMathText(f.whenToUse)}</p>` : ""}
+                    ${f.pitfall ? `<div class="formula-pitfall"><strong>Pitfall:</strong> ${renderMathText(f.pitfall)}</div>` : ""}
+                  </div>
+                `).join("")}
+              </div>
+            </section>
+          ` : ""}
+
+          ${hb.workedExamples.length ? `
+            <section id="hb-examples" class="hb-block" aria-label="Worked Examples">
+              <div class="hb-block-head">
+                <h2 class="hb-block-title">Worked Examples</h2>
+                <button type="button" id="hbToggleAllExamplesBtn" class="btn btn-sm btn-outline no-print">
+                  ${allExamplesExpanded ? "Collapse All" : "Expand All"}
+                </button>
+              </div>
+              <div class="hb-examples-list">
+                ${hb.workedExamples.map((ex, idx) => {
+                  const key = `${topic.id}:${idx}`;
+                  const isOpen = state.handbook.expandedExamples.has(key);
+                  const steps = Array.isArray(ex.steps) ? ex.steps.filter(Boolean) : [];
+                  return `
+                    <article class="card hb-example-card">
+                      <div class="hb-example-head">
+                        <h3 class="hb-example-title">
+                          <span class="pill pill-primary">Example ${idx + 1}</span>
+                          <span>${renderMathText(ex.title || `Worked Example ${idx + 1}`)}</span>
+                        </h3>
+                        ${ex.source ? `<span class="pill">${escapeHtml(ex.source)}</span>` : ""}
+                      </div>
+                      <div class="hb-example-problem">${renderHandbookProse(ex.problem || "")}</div>
+                      <div class="no-print">
+                        <button type="button" class="btn btn-sm ${isOpen ? "btn-outline" : "btn-primary"}" data-hb-example-toggle="${idx}" aria-expanded="${isOpen ? "true" : "false"}">
+                          ${isOpen ? "Hide Solution" : "Show Solution"}
+                        </button>
+                      </div>
+                      <div class="hb-example-solution" ${isOpen ? "" : "hidden"}>
+                        ${steps.length ? `
+                          <ol class="hb-steps">
+                            ${steps.map((st) => `<li>${renderMathText(st)}</li>`).join("")}
+                          </ol>
+                        ` : ""}
+                        ${ex.answer ? `
+                          <div class="hb-final-answer">
+                            <strong>Final Answer:</strong> ${renderMathText(ex.answer)}
+                          </div>
+                        ` : ""}
+                      </div>
+                    </article>
+                  `;
+                }).join("")}
+              </div>
+            </section>
+          ` : ""}
+
+          ${hb.examTips.length ? `
+            <section id="hb-tips" class="hb-tips-card" aria-label="Exam Recognition and Pitfalls">
+              <div class="hb-section-eyebrow" style="color:var(--accent-amber); margin-bottom:0;">Exam Recognition &amp; Pitfalls</div>
+              <h2 class="hb-block-title" style="font-size:23px;">What to Watch For on the Final</h2>
+              <ul class="hb-tips-list">
+                ${hb.examTips.map((tip) => `<li>${renderMathText(tip)}</li>`).join("")}
+              </ul>
+            </section>
+          ` : ""}
+
+          <footer class="card hb-footer no-print">
+            <div class="hb-footer-actions">
+              <button type="button" id="hbPracticeQuizBtn" class="btn btn-primary" ${chapterQuestions.length === 0 ? "disabled" : ""}>
+                Practice Chapter Quiz (${chapterQuestions.length} Q) &rarr;
+              </button>
+              <button type="button" id="hbStudyCardsBtn" class="btn btn-outline" ${chapterCards.length === 0 && chapterFormulas.length === 0 ? "disabled" : ""}>
+                Study Chapter Flashcards (${chapterCards.length}) &rarr;
+              </button>
+            </div>
+            <div class="hb-footer-nav">
+              ${prevTopic
+                ? `<button type="button" class="btn btn-outline btn-sm" data-hb-chapter="${escapeHtml(prevTopic.id)}">&larr; Prev: ${escapeHtml(prevTopic.code || prevTopic.title)}</button>`
+                : `<span></span>`
+              }
+              ${nextTopic
+                ? `<button type="button" class="btn btn-outline btn-sm" data-hb-chapter="${escapeHtml(nextTopic.id)}">Next: ${escapeHtml(nextTopic.code || nextTopic.title)} &rarr;</button>`
+                : `<span></span>`
+              }
+            </div>
+          </footer>
+        </article>
+      </div>
+    </section>
+  `;
+
+  // Wire Chapter Switching (TOC + Footer Prev/Next + Mobile Select)
+  main.querySelectorAll("[data-hb-chapter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.handbook.topicId = btn.dataset.hbChapter;
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  document.getElementById("hbMobileChapterSelect")?.addEventListener("change", (e) => {
+    state.handbook.topicId = e.target.value;
+    renderCurrentView();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // Mark as Read toggle
+  document.getElementById("hbToggleReadBtn")?.addEventListener("click", () => {
+    const nowRead = toggleHandbookTopicRead(state.activeSubjectId, topic.id);
+    showToast(nowRead ? `Marked "${topic.title}" as read.` : `Unmarked "${topic.title}".`, nowRead ? "success" : "info");
+    renderCurrentView();
+  });
+
+  // Print Chapter
+  document.getElementById("hbPrintBtn")?.addEventListener("click", () => window.print());
+
+  // Worked Examples Toggle (Individual + Expand/Collapse All)
+  main.querySelectorAll("[data-hb-example-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = btn.dataset.hbExampleToggle;
+      const key = `${topic.id}:${idx}`;
+      if (state.handbook.expandedExamples.has(key)) {
+        state.handbook.expandedExamples.delete(key);
+      } else {
+        state.handbook.expandedExamples.add(key);
+      }
+      renderCurrentView();
+    });
+  });
+
+  document.getElementById("hbToggleAllExamplesBtn")?.addEventListener("click", () => {
+    if (allExamplesExpanded) {
+      hb.workedExamples.forEach((_, idx) => state.handbook.expandedExamples.delete(`${topic.id}:${idx}`));
+    } else {
+      hb.workedExamples.forEach((_, idx) => state.handbook.expandedExamples.add(`${topic.id}:${idx}`));
+    }
+    renderCurrentView();
+  });
+
+  // 1-Click Quiz & Flashcards Launchers
+  document.getElementById("hbPracticeQuizBtn")?.addEventListener("click", () => {
+    state.quiz.filters.topicId = topic.id;
+    state.quiz.session = null;
+    setActiveTab("quiz");
+    startQuizSession("quiz");
+  });
+
+  document.getElementById("hbStudyCardsBtn")?.addEventListener("click", () => {
+    state.studySubTab = chapterCards.length ? "flashcards" : "formulas";
+    state.flashcards.topicId = topic.id;
+    state.flashcards.index = 0;
+    state.flashcards.flipped = false;
+    state.flashcards.hintOpen = false;
+    state.formulas.topicId = topic.id;
+    setActiveTab("study");
   });
 }
 
@@ -3044,6 +3577,7 @@ function renderCurrentView() {
   if (!main) return;
   switch (state.tab) {
     case "dashboard": renderDashboard(main); break;
+    case "handbook": renderHandbook(main); break;
     case "quiz": renderQuiz(main); break;
     case "exam": renderExam(main); break;
     case "study": renderStudyView(main); break;

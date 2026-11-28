@@ -42,6 +42,10 @@
           <span class="nav-icon" aria-hidden="true">&#9635;</span>
           <span class="nav-label">Dashboard</span>
         </button>
+        <button class="nav-item" type="button" data-tab="handbook" role="tab" aria-selected="false">
+          <span class="nav-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block; margin:auto;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
+          <span class="nav-label">Handbook</span>
+        </button>
         <button class="nav-item" type="button" data-tab="quiz" role="tab" aria-selected="false">
           <span class="nav-icon" aria-hidden="true">&#10003;</span>
           <span class="nav-label">Topic Quiz</span>
@@ -136,6 +140,7 @@
 
       <main id="mainContent" class="main-content" tabindex="-1">
         <div class="card empty-state">Loading study workspace…</div>
+        <section id="tab-handbook" class="tab-panel" hidden></section>
       </main>
     </div>
   </div>
@@ -145,6 +150,10 @@
     <button class="mbn-item active" type="button" data-tab="dashboard">
       <span class="mbn-icon" aria-hidden="true">&#9635;</span>
       <span class="mbn-label">Home</span>
+    </button>
+    <button class="mbn-item" type="button" data-tab="handbook">
+      <span class="mbn-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
+      <span class="mbn-label">Book</span>
     </button>
     <button class="mbn-item" type="button" data-tab="quiz">
       <span class="mbn-icon" aria-hidden="true">&#10003;</span>
@@ -160,7 +169,7 @@
     </button>
     <button class="mbn-item" type="button" data-tab="materials">
       <span class="mbn-icon" aria-hidden="true">&#10022;</span>
-      <span class="mbn-label">Generate</span>
+      <span class="mbn-label">Gen</span>
     </button>
   </nav>
 

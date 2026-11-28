@@ -23,7 +23,92 @@
         "`strcmp(s1, s2)` returns `0` when equal, `< 0` when `s1 < s2`, and `> 0` when `s1 > s2` in ASCII order (`'A'-'Z'` < `'a'-'z'`); `strncmp(s1, s2, n)` checks at most `n` characters.",
         "An array of strings `char names[N][MAX]` holds `N` strings of maximum capacity `MAX - 1` characters plus `'\\0'`; swapping two rows requires `strcpy` with a temporary buffer.",
         "Use `<ctype.h>` helpers (`toupper`, `tolower`, `isalpha`) and always assign their return values back (e.g., `c = tolower((unsigned char)c)`)."
-      ]
+      ],
+      "handbook": {
+        "subtitle": "Null-terminated character arrays, safe line input, <string.h> operations, and 2D string tables",
+        "readTime": "10–12 min read",
+        "bigPicture": "In C, there is no built-in string type—a string is simply a contiguous 1D `char` array whose end is marked by a hidden sentinel byte, the null terminator `'\\0'` (ASCII 0). Because C does not store array lengths alongside arrays at runtime, every string function (`printf(\"%s\")`, `strlen`, `strcpy`, `strcat`, `strcmp`) walks byte-by-byte from the starting address until it hits `'\\0'`. Mastering C strings means always budgeting $L + 1$ bytes for a string of length $L$, respecting array non-assignability, and choosing safe input and comparison functions.",
+        "sections": [
+          {
+            "heading": "1. Null-Terminated Memory Layout & Initialization Rules",
+            "body": "When you declare `char str[20] = \"mahidol\";`, the compiler stores the 7 characters `'m'`, `'a'`, `'h'`, `'i'`, `'d'`, `'o'`, `'l'` in indices `0` through `6`, automatically places `'\\0'` at index `7`, and zero-fills the remaining bytes. That trailing `'\\0'` is what turns a plain `char` array into a valid C-string. Consequently, storing a string of length $L$ always requires an array capacity of at least $L + 1$ bytes.\n\n```c\nchar ok[8]   = \"mahidol\";                       /* 7 chars + '\\0' = 8 bytes */\nchar alt[8]  = {'m','a','h','i','d','o','l','\\0'}; /* identical to ok */\nchar raw[5]  = {'H','e','l','l','o'};           /* NOT a C-string: no '\\0'! */\n```\n\nTwo exam favorites stem directly from this layout. First, `strlen(str)` scans at runtime until `'\\0'` and returns `7`, whereas `sizeof(str)` returns the total compile-time array allocation (`20` bytes for `char str[20]`). Second, assigning a string literal with `=` is valid **only in a declaration**. Writing `str = \"mahidol\";` on a later statement fails to compile because an array name is not a modifiable lvalue—you must copy the characters with `strcpy(str, \"mahidol\");`.",
+            "callout": {
+              "type": "rule",
+              "title": "The L + 1 Null-Terminator Law",
+              "text": "A string of length L needs at least L + 1 bytes. Passing a char array without '\\0' to printf(\"%s\", ...) or strlen(...) causes undefined behavior as C reads past the end of the array searching for a zero byte."
+            }
+          },
+          {
+            "heading": "2. Safe String Input: scanf(\"%s\") vs. fgets()",
+            "body": "Reading strings from `stdin` depends on whether you want a single whitespace-delimited token or a full line containing spaces. `scanf(\"%s\", word)` skips leading whitespace, reads until the next space, tab, or newline, and appends `'\\0'`. Notice there is **no `&`** before `word` because a `char` array already decays to the address of its first element (`&word[0]`). Always include a field width (`scanf(\"%19s\", word)` for `char word[20]`) to prevent buffer overflow.\n\n```c\nchar word[20], line[100];\nscanf(\"%19s\", word);              /* stops at whitespace; omits & */\nfgets(line, sizeof(line), stdin); /* reads spaces; keeps '\\n' before '\\0' */\n\n/* Strip trailing '\\n' left by fgets before strlen / strcmp */\nsize_t len = strlen(line);\nif (len > 0 && line[len - 1] == '\\n') {\n    line[len - 1] = '\\0';\n}\n```\n\nNever use the removed `gets()` function because it performs no bounds check. Instead, `fgets(line, sizeof(line), stdin)` reads at most `sizeof(line) - 1` characters, preserves spaces, and guarantees `'\\0'` termination. The catch: if the user pressed Enter within the buffer limit, `fgets` keeps `'\\n'` inside `line` right before `'\\0'`, which inflates `strlen(line)` by 1 and breaks exact `strcmp` checks unless stripped.",
+            "callout": {
+              "type": "warning",
+              "title": "Watch Out for Trailing '\\n' After fgets() and Stale '\\n' After scanf()",
+              "text": "If you call scanf(\"%d\", &n) before fgets(...), the Enter key from scanf stays in stdin and fgets immediately reads an empty line \"\\n\". Consume the leftover newline (e.g., getchar() or \" %c\") before calling fgets."
+            }
+          },
+          {
+            "heading": "3. The <string.h> Toolkit: strlen, strcpy, strcat, strcmp",
+            "body": "Because C does not overload `=`, `+`, or `==` for character arrays, `<string.h>` supplies dedicated functions that operate on null-terminated buffers:\n\n```c\n#include <string.h>\nchar dst[40] = \"Mahidol\";\nchar src[20] = \"Engineer\";\nchar copy[40];\n\nsize_t n = strlen(dst);          /* 7 (excludes '\\0') */\nstrcpy(copy, dst);               /* copies \"Mahidol\" + '\\0' into copy */\nstrcat(dst, src);                /* dst becomes \"MahidolEngineer\"; src unchanged */\nint cmp  = strcmp(\"cat\", \"car\"); /* > 0 because 't' (116) > 'r' (114) */\nint pre  = strncmp(\"Mahidol\", \"Mahogany\", 3); /* 0: first 3 chars match */\n```\n\n`strcpy(dst, src)` overwrites `dst` including `'\\0'`, while `strcat(dst, src)` finds `dst`'s existing `'\\0'` and appends `src` in place. Neither checks buffer capacity, so `dst` must be large enough to hold the final text plus `'\\0'`. For comparisons, writing `if (s1 == s2)` compares **memory addresses**, not text! Always use `strcmp(s1, s2)`, which compares characters unsigned byte-by-byte in ASCII order (`'A'`–`'Z'` = 65–90 precede `'a'`–`'z'` = 97–122) and returns `0` when equal, `< 0` when `s1 < s2`, and `> 0` when `s1 > s2`.",
+            "callout": {
+              "type": "warning",
+              "title": "strcmp() Returns 0 on Equality—Not 1!",
+              "text": "Writing if (strcmp(a, b)) executes when a and b are DIFFERENT because 0 is false in C. Always write if (strcmp(a, b) == 0) to test equality."
+            }
+          },
+          {
+            "heading": "4. 2D String Tables (char arr[N][MAX]) & <ctype.h> Pipelines",
+            "body": "To store a list of $N$ strings, declare a 2D array `char names[N][MAX]`, where `N` is the number of rows (strings) and `MAX` is the byte capacity per string (up to `MAX - 1` characters plus `'\\0'`). Each row `names[i]` is a complete C-string that can be passed directly to `printf`, `strcmp`, or `strcpy`. Because a row is still a fixed `char[MAX]` array, you cannot swap rows with `names[i] = names[j]`; instead, swap through a temporary buffer `char tmp[MAX]` and three `strcpy` calls.\n\n```c\n#include <ctype.h>\n#include <string.h>\n\nchar names[3][20] = {\"Scotland\", \"England\", \"Wales\"};\nchar tmp[20];\nif (strcmp(names[0], names[1]) > 0) {\n    strcpy(tmp, names[0]);\n    strcpy(names[0], names[1]);\n    strcpy(names[1], tmp);\n}\n/* Case conversion: ALWAYS assign the return value back! */\nnames[0][0] = (char)tolower((unsigned char)names[0][0]);\n```\n\nWhen transforming characters (palindromes, vowel formatting, word capitalization), `<ctype.h>` provides `tolower`, `toupper`, `isalpha`, `isdigit`, and `isspace`. Always cast the `char` argument to `(unsigned char)` and **assign the return value back**—calling `toupper(s[i]);` by itself does nothing because C passes `s[i]` by value.",
+            "callout": {
+              "type": "intuition",
+              "title": "Think of char names[N][MAX] as N Separate String Slots",
+              "text": "names[i] is the i-th string (type char[MAX], decays to char *), while names[i][j] is the j-th character of that string. Assigning names[i][k] = '\\0' immediately truncates row i to length k."
+            }
+          }
+        ],
+        "workedExamples": [
+          {
+            "title": "Worked Example 1: Space-Skipping, Case-Insensitive Palindrome Trace",
+            "source": "Ch 08 / Ex 22 (22-Palindrome.png)",
+            "problem": "Trace the following palindrome checker and determine its exact output:\n```c\n#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    char s[] = \"Race car\";\n    int i = 0, j = (int)strlen(s) - 1, isPal = 1;\n    while (i < j) {\n        while (i < j && s[i] == ' ') i++;\n        while (i < j && s[j] == ' ') j--;\n        if (tolower((unsigned char)s[i]) != tolower((unsigned char)s[j])) {\n            isPal = 0;\n            break;\n        }\n        i++;\n        j--;\n    }\n    printf(\"%d %d %d\\n\", isPal, i, j);\n    return 0;\n}\n```",
+            "steps": [
+              "Step 1: Map the indices of \"Race car\" (strlen = 8): 0:'R', 1:'a', 2:'c', 3:'e', 4:' ', 5:'c', 6:'a', 7:'r'. Initial state: i = 0, j = 7, isPal = 1.",
+              "Step 2: Iter 1 (0 < 7): neither s[0] nor s[7] is a space; tolower('R') == tolower('r') matches, so i becomes 1 and j becomes 6.",
+              "Step 3: Iter 2 (1 < 6): 'a' == 'a' -> i = 2, j = 5. Iter 3 (2 < 5): 'c' == 'c' -> i = 3, j = 4.",
+              "Step 4: Iter 4 (3 < 4): s[3] is 'e', while s[4] is ' ', so the inner loop decrements j to 3. Now i == j == 3; tolower('e') != tolower('e') is false, so i++ makes i = 4 and j-- makes j = 2. The outer loop stops because 4 < 2 is false."
+            ],
+            "answer": "1 4 2"
+          },
+          {
+            "title": "Worked Example 2: Descending String Sort, Concatenation & Stride Print",
+            "source": "Ch 08 / Ex 24 (24-String.png)",
+            "problem": "Following the Ex 24 pipeline (sort 5-letter strings descending, concatenate into one buffer, and print characters whose index is divisible by 3), what is the exact output?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char w[3][10] = {\"mango\", \"peach\", \"berry\"};\n    char tmp[10], out[40] = \"\";\n    for (int i = 0; i < 2; i++) {\n        for (int j = i + 1; j < 3; j++) {\n            if (strcmp(w[i], w[j]) < 0) {\n                strcpy(tmp, w[i]);\n                strcpy(w[i], w[j]);\n                strcpy(w[j], tmp);\n            }\n        }\n    }\n    for (int i = 0; i < 3; i++) strcat(out, w[i]);\n    for (int i = 0; out[i] != '\\0'; i++) {\n        if (i % 3 == 0) putchar(out[i]);\n    }\n    putchar('\\n');\n    return 0;\n}\n```",
+            "steps": [
+              "Step 1: The condition strcmp(w[i], w[j]) < 0 swaps whenever w[i] comes earlier alphabetically than w[j], sorting into descending order: \"peach\", \"mango\", \"berry\" ('p' > 'm' > 'b').",
+              "Step 2: Starting from out = \"\", three strcat calls produce out = \"peachmangoberry\" (length 15, indices 0..14).",
+              "Step 3: Pick characters at indices divisible by 3: out[0]='p', out[3]='c', out[6]='a', out[9]='o', out[12]='r'."
+            ],
+            "answer": "pcaor"
+          },
+          {
+            "title": "Worked Example 3: strlen vs. sizeof and In-Place Null Truncation",
+            "source": "Ch 08 / 08-String.pdf",
+            "problem": "What is the exact output of this string sizing and truncation snippet?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[20] = \"Mahidol\";\n    size_t a = strlen(s);\n    size_t b = sizeof(s);\n    s[4] = '\\0';\n    printf(\"%zu %zu %s %zu\\n\", a, b, s, strlen(s));\n    return 0;\n}\n```",
+            "steps": [
+              "Step 1: Initially s holds \"Mahidol\\0\" inside a 20-byte buffer, so a = strlen(s) = 7 and b = sizeof(s) = 20.",
+              "Step 2: Setting s[4] = '\\0' overwrites 'd' (index 4) with the null terminator. Bytes 5..7 ('o','l','\\0') remain in memory, but string functions stop at the first '\\0'.",
+              "Step 3: printf(\"%s\", s) prints \"Mahi\" and the second strlen(s) returns 4."
+            ],
+            "answer": "7 20 Mahi 4"
+          }
+        ],
+        "examTips": [
+          "Always check array capacity on string declarations: char s[5] = \"Hello\"; has NO room for '\\0' and is NOT a valid C-string.",
+          "Never write s1 = s2 or s1 == s2 on char arrays—use strcpy(s1, s2) to copy and strcmp(s1, s2) == 0 to test equality.",
+          "Remember ASCII order for strcmp: digits ('0'-'9', 48-57) < uppercase ('A'-'Z', 65-90) < lowercase ('a'-'z', 97-122).",
+          "When tracing fgets(), account for the stored '\\n' before '\\0' unless the code explicitly removes it."
+        ]
+      }
     },
     {
       "id": "ch09",
@@ -45,7 +130,94 @@
         "Precedence matters: `*p++` parses as `*(p++)` (reads `*p`, then moves pointer `p`), whereas `(*p)++` increments the value `*p` points to without moving `p`.",
         "`int *ip[3]` is an array of 3 `int *` pointers (each element holds an address, dereferenced via `*ip[i]`).",
         "`malloc(n * sizeof(T))` allocates uninitialized heap bytes while `calloc(n, sizeof(T))` allocates and zero-initializes; check for `NULL`, release every block once with `free(p)`, and set `p = NULL`."
-      ]
+      ],
+      "handbook": {
+        "subtitle": "Memory addresses, dereferencing, typed pointer arithmetic, array equivalence, and heap allocation",
+        "readTime": "11–14 min read",
+        "bigPicture": "Every variable in C lives at a numbered byte address in RAM. A pointer is simply a variable whose value is the memory address of another variable, paired with a type (`int *`, `char *`, `double *`) that tells the compiler how many bytes to read on dereference and how far to jump during arithmetic. Understanding the exact distinction between an address (`p`), the value at that address (`*p`), and the pointer's own address (`&p`) unlocks arrays, pass-by-pointer functions, and dynamic heap memory.",
+        "sections": [
+          {
+            "heading": "1. Addresses, Declaration (*) vs. Dereference (*), and NULL Safety",
+            "body": "The unary `*` symbol has two completely different roles depending on where it appears. In a **declaration** (`int *pa;`), `*` tells the compiler that `pa` holds the address of an `int`. In an **expression** (`*pa = 10;`), `*` is the dereference (indirection) operator: it follows the address stored in `pa` and reads or modifies the target variable.\n\n```c\nint a = 2, b = 5;\nint *p1 = &a;   /* p1 holds address of a */\nint *p2 = p1;   /* aliasing: p2 also holds &a */\n*p2 = 99;       /* writes 99 into a; both *p1 and a are now 99 */\n/* Identities: &*p1 == p1 == *&p1 == &a; &p1 is p1's own address */\n/* Illegal: &a = p1;  (&a is an rvalue, not an assignable variable) */\n```\n\nNotice the critical difference between `p2 = p1` (address copy: both pointers now alias `a`) and `*p2 = *p1` (value copy: copies the `int` at `p1` into the `int` at `p2`). Always initialize unused pointers to `NULL` (`int *p = NULL;`). Dereferencing an uninitialized **wild pointer**, a `NULL` pointer, or a freed **dangling pointer** causes undefined behavior or an immediate segmentation fault.",
+            "callout": {
+              "type": "rule",
+              "title": "Read * by Context: Declaration vs. Expression",
+              "text": "In int *p = &a;, the * belongs to p's type—the initializer &a is assigned to p (NOT *p). In *p = 10;, the * dereferences p and writes 10 into a."
+            }
+          },
+          {
+            "heading": "2. Typed Pointer Arithmetic & Precedence Traps (*p++ vs. (*p)++)",
+            "body": "Adding an integer `k` to a pointer `T *p` does **not** add `k` bytes—it automatically scales by the size of the pointed-to type: `addr(p + k) = addr(p) + k * sizeof(T)`. For example, if `int *ip` holds address `2345` and `sizeof(int) == 4`, then `ip++` moves `ip` to `2349` (the next `int`), whereas `char *cp` moves by `1` byte. Subtracting two pointers into the same array (`p2 - p1`) yields the signed **element count** (`ptrdiff_t`), not the byte difference. Adding two pointers (`p1 + p2`) is illegal in C.\n\n```c\nint a[3] = {10, 20, 30}, *p = a;\nint x = *p++;    /* parses as *(p++): reads 10, then moves p to &a[1] */\nint y = (*p)++;  /* reads 20, increments a[1] to 21; p stays at &a[1] */\nint z = *++p;    /* moves p to &a[2] first, then reads 30 */\n```\n\nPostfix `++` has higher precedence than unary `*`, while prefix `++` and unary `*` share precedence and associate right-to-left. That is why `*p++` advances the pointer and returns the old element, whereas `(*p)++` requires parentheses to increment the pointed-to value.",
+            "callout": {
+              "type": "warning",
+              "title": "*p++ Moves the Pointer; (*p)++ Increments the Value",
+              "text": "On exam code traces, always check for parentheses around *p. Also check whether a pointer p is reset to the array base (p = a;) before a second pass!"
+            }
+          },
+          {
+            "heading": "3. Arrays, Pointer Equivalence & Arrays of Pointers",
+            "body": "In most expressions, an array name `a` decays to `&a[0]`, the address of its first element. In fact, the C standard defines subscripting `a[i]` as `*(a + i)`. If `int *pa = a;`, then `a[i]`, `*(a + i)`, `pa[i]`, and `*(pa + i)` all access the exact same element. However, an array is **not** a pointer variable: `pa = a;` and `pa++;` compile, while `a = pa;` and `a++;` are compile errors because an array name is not a modifiable lvalue. Likewise, `sizeof(a)` returns total array bytes (`N * sizeof(T)`), whereas `sizeof(pa)` returns pointer size (`4` or `8` bytes).\n\n```c\nint a = 15, b = 26, c = 38;\nint *ip[3] = {&a, &b, &c}; /* array of 3 int* pointers */\n*ip[1] = 50;               /* [] binds tighter than *: modifies b to 50 */\n\n/* Two-pointer in-place array reversal: stop at pa < pb (n / 2 swaps) */\nfor (int *L = arr, *R = arr + n - 1; L < R; L++, R--) {\n    int tmp = *L; *L = *R; *R = tmp;\n}\n```\n\nIn `int *ip[3]`, `[]` binds tighter than `*`, so `ip` is an array of 3 pointers to `int`, and `*ip[i]` means `*(ip[i])`. When reversing an array with two opposing pointers `pa` and `pb`, always stop when `pa < pb` (or `i < n / 2`)—running `n` full iterations swaps every pair twice and restores the original array!",
+            "callout": {
+              "type": "intuition",
+              "title": "Array Name = Fixed Address; Pointer = Movable Bookmark",
+              "text": "Think of array a as a street block bolted to the ground (cannot be moved with a++), and pointer pa as a sticky note holding an address that you can erase and slide forward with pa++."
+            }
+          },
+          {
+            "heading": "4. Dynamic Heap Memory: malloc, calloc, realloc, and free",
+            "body": "When the number of elements `n` is known only at runtime, `<stdlib.h>` allocates resizable memory on the **heap** instead of the fixed-size stack:\n\n```c\n#include <stdlib.h>\ndouble *arr = (double *)malloc(n * sizeof(double)); /* uninitialized bytes */\nint    *cnt = (int *)calloc(n, sizeof(int));        /* zero-initialized */\nif (arr == NULL || cnt == NULL) return 1;\n\n/* Growing safely with realloc: assign to a temp pointer first */\ndouble *grown = (double *)realloc(arr, (2 * n) * sizeof(double));\nif (grown == NULL) { free(arr); return 1; }\narr = grown;\n\nfree(arr); arr = NULL;\nfree(cnt); cnt = NULL;\n```\n\n`malloc(bytes)` takes a **total byte count** (`n * sizeof(T)`) and leaves memory uninitialized (garbage values). `calloc(n, elem_size)` takes element count and element size separately and zeroes every byte. Both return `NULL` if allocation fails. Every heap block must be released exactly once with `free(p)`—never call `free` on a stack array, never free the same pointer twice (double free), and set `p = NULL;` right after `free(p)` to eliminate dangling pointers.",
+            "callout": {
+              "type": "warning",
+              "title": "malloc(n) Is a Classic Bug—Always Multiply by sizeof(T)",
+              "text": "Writing malloc(n) for an int * allocates only n bytes instead of n * sizeof(int) bytes, causing immediate heap corruption. Also remember free(p) does NOT automatically set p to NULL."
+            }
+          }
+        ],
+        "workedExamples": [
+          {
+            "title": "Worked Example 1: Precedence Trace (*p++, (*p)++, *++p)",
+            "source": "Ch 09 / 09-Pointer.pdf",
+            "problem": "Determine the exact output of this pointer precedence trace:\n```c\n#include <stdio.h>\n\nint main(void) {\n    int a[4] = {5, 10, 15, 20};\n    int *p = a;\n    int u = *p++;\n    int v = (*p)++;\n    int w = *++p;\n    printf(\"%d %d %d | %d %td\\n\", u, v, w, a[1], p - a);\n    return 0;\n}\n```",
+            "steps": [
+              "Step 1: Initially p points to &a[0] (value 5).",
+              "Step 2: u = *p++ parses as *(p++): it reads *p (5) into u, then advances p to &a[1].",
+              "Step 3: v = (*p)++ reads *p (a[1] = 10) into v, then post-increments a[1] from 10 to 11; p stays at &a[1].",
+              "Step 4: w = *++p pre-increments p to &a[2], then reads a[2] (15) into w. Finally, p - a is 2 - 0 = 2 elements."
+            ],
+            "answer": "5 10 15 | 11 2"
+          },
+          {
+            "title": "Worked Example 2: Pointer Walk & Integer Halving (Dragon's Gold)",
+            "source": "Ch 09 / Ex 24 (24-Dragon.png)",
+            "problem": "Trace this pointer-walking loop inspired by Dragon's Half Gold. What does it print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int piles[4] = {15, 22, 9, 40};\n    int *p = piles;\n    int total = 0;\n    for (int i = 0; i < 4; i++) {\n        *p = *p / 2;\n        total += *p;\n        p++;\n    }\n    printf(\"%d %d %d\\n\", piles[0], piles[2], total);\n    return 0;\n}\n```",
+            "steps": [
+              "Step 1: p starts at &piles[0]. Each iteration divides *p by 2 using integer division (truncating decimals), adds the new value to total, and advances p to the next int.",
+              "Step 2: i = 0: piles[0] = 15 / 2 = 7 (total = 7). i = 1: piles[1] = 22 / 2 = 11 (total = 18).",
+              "Step 3: i = 2: piles[2] = 9 / 2 = 4 (total = 22). i = 3: piles[3] = 40 / 2 = 20 (total = 42).",
+              "Step 4: Print piles[0] (7), piles[2] (4), and total (42)."
+            ],
+            "answer": "7 4 42"
+          },
+          {
+            "title": "Worked Example 3: Dynamic Heap Allocation & Average Score",
+            "source": "Ch 09 / Ex 25 (25-molloc.png)",
+            "problem": "Trace this dynamic allocation snippet using `malloc`, pointer offsets, and `free`. What is printed?\n```c\n#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int n = 4;\n    double *scores = (double *)malloc(n * sizeof(double));\n    if (scores == NULL) return 1;\n    double data[4] = {80.0, 90.0, 75.0, 85.0};\n    double sum = 0.0;\n    for (int i = 0; i < n; i++) {\n        *(scores + i) = data[i];\n        sum += scores[i];\n    }\n    printf(\"%.2f\\n\", sum / n);\n    free(scores);\n    scores = NULL;\n    return 0;\n}\n```",
+            "steps": [
+              "Step 1: malloc(4 * sizeof(double)) allocates 32 bytes on the heap for 4 doubles and verifies scores != NULL.",
+              "Step 2: *(scores + i) is identical to scores[i], storing {80.0, 90.0, 75.0, 85.0} into the heap block.",
+              "Step 3: sum accumulates 80.0 + 90.0 + 75.0 + 85.0 = 330.0. Dividing by n = 4 gives 82.50.",
+              "Step 4: free(scores) releases the heap block and scores = NULL prevents a dangling pointer."
+            ],
+            "answer": "82.50"
+          }
+        ],
+        "examTips": [
+          "Check pointer arithmetic scaling: adding k to int * advances by k * sizeof(int) bytes (usually 4k), while p2 - p1 returns element count, NOT bytes.",
+          "Memorize the lvalue rule: pa = a; and pa++; are legal; a = pa; and a++; are compile errors.",
+          "Distinguish malloc (1 argument: total bytes, uninitialized) from calloc (2 arguments: count and element size, zero-initialized).",
+          "In string pointer walks (Ex 26 Count Words), loop while (*p != '\\0' && *p != '\\n') and track an in_word flag so multiple consecutive spaces never double-count words."
+        ]
+      }
     },
     {
       "id": "ch10",
@@ -66,7 +238,92 @@
         "A local variable with the same name shadows a global variable; `static` local variables are initialized once and preserve their value across calls.",
         "Every recursive function needs a reachable terminating condition (base case) and a recursive step that shrinks toward it; each call gets an independent stack frame.",
         "Key lab patterns: `printNumTriangle` sums + `(float)A/B` cast (`27-Triangle.png`), `calBmi` converts cm to m (`28-BMI.png`), Towers of Hanoi takes $2^n - 1$ moves, and `gossip(round)` yields $3^{\\text{round}}$ (`29-Gossip.png`)."
-      ]
+      ],
+      "handbook": {
+        "subtitle": "Function prototypes, pass-by-value vs. pass-by-pointer, scope/lifetime, and call-stack recursion",
+        "readTime": "10–12 min read",
+        "bigPicture": "Every time a C function is called, the runtime pushes a fresh **stack frame** onto the call stack containing copies of its arguments and its own local variables; when the function returns, that frame is destroyed. Because C passes scalar arguments by value (copies), a function can only modify a caller's variable if the caller passes its memory address (`&x`) into a pointer parameter (`int *p`)—or passes an array, which automatically decays to its base address. Understanding stack frames makes scope, `static` variables, and recursion completely mechanical to trace.",
+        "sections": [
+          {
+            "heading": "1. Function Prototypes, Signatures & the Four Forms",
+            "body": "The C compiler reads source files from top to bottom. If `main()` calls a user-defined function whose body is written **below** `main()`, you must place a **function prototype** above `main()` so the compiler knows its return type and parameter types in advance. Parameter names are optional in a prototype, but the return type, parameter types, and trailing semicolon `;` are mandatory.\n\n```c\nfloat calBmi(float, float);   /* Prototype before main: trailing ';' required */\n\nint main(void) {\n    float bmi = calBmi(50.0f, 160.0f);\n    printf(\"%.2f\\n\", bmi);    /* 19.53 */\n    return 0;\n}\n\nfloat calBmi(float w, float h_cm) { /* Definition header: NO trailing ';' */\n    float m = h_cm / 100.0f;\n    return w / (m * m);\n}\n```\n\nUser-defined functions span four combinations: no-argument/`void`, no-argument/return-value, arguments/`void`, and arguments/return-value. Watch for arithmetic traps inside helper functions from EGCO labs: use `(float)a / b` (not `a / b`) when floating-point division is required (`27-Triangle.png`), and parenthesize `w / (m * m)` (`28-BMI.png`) because `w / m * m` evaluates left-to-right as `(w / m) * m = w`.",
+            "callout": {
+              "type": "rule",
+              "title": "Prototype Semicolon Yes, Definition Header Semicolon No",
+              "text": "Writing float calBmi(float w, float h); { ... } puts an unwanted semicolon before the body and causes a syntax error."
+            }
+          },
+          {
+            "heading": "2. Pass-by-Value vs. Pass-by-Pointer & Array Parameter Decay",
+            "body": "In C, scalar arguments (`int`, `float`, `char`, `double`) are always **passed by value**: the callee receives an independent copy. Modifying the parameter inside the function never alters the caller's variable. To mutate a caller variable (or return multiple values), pass its address with `&` into a pointer parameter (`*`) and dereference it inside the callee.\n\n```c\nvoid bumpVal(int m)   { m += 2; }        /* modifies local copy only */\nvoid bumpPtr(int *m)  { *m += 2; }       /* modifies caller's variable */\nvoid doubleAll(int a[], int n) {         /* a[] decays to int *a */\n    for (int i = 0; i < n; i++) a[i] *= 2;\n}\n```\n\nArrays behave differently from scalars: calling `doubleAll(arr, 4)` passes the **base address** `&arr[0]`, not a copy of the array. Therefore, assignments to `a[i]` inside `doubleAll` directly modify `arr` in `main()`. Because `a` decays to a pointer inside the function, `sizeof(a)` returns pointer size (`4` or `8` bytes), NOT the array's total byte size—so always pass the element count `n` as a separate parameter.",
+            "callout": {
+              "type": "intuition",
+              "title": "C Is Always Pass-by-Value—Pointers Pass an Address by Value",
+              "text": "When you call bumpPtr(&x), C copies the address of x into m. Dereferencing *m reaches back into main()'s stack frame and edits x directly."
+            }
+          },
+          {
+            "heading": "3. Scope, Shadowing & Storage Lifetime (local, global, static)",
+            "body": "A variable's **scope** determines where its name is visible, while its **lifetime** determines how long its memory exists:\n\n- **Local (automatic) variables** declared inside a function or `{}` block are visible only inside that block and are freshly created on every call (destroyed on return).\n- **Global variables** declared outside all functions live for the entire program and are visible to every function below them.\n- **`static` local variables** are visible only inside their function, but are initialized **once** and keep their value across calls.\n\n```c\nint a = 1, b = 1;            /* globals */\nvoid assign(int x) {\n    int a = 5;               /* local 'a' SHADOWS global 'a' */\n    static int calls = 0;    /* initialized once; persists across calls */\n    b = 6;                   /* modifies global 'b' */\n    calls++;\n}\n```\n\nThe #1 exam trace trap is **variable shadowing**: declaring `int a = 5;` inside `assign` creates a brand-new local variable `a` that hides the global `a`. Any writes to `a` inside `assign` leave global `a` untouched at `1`, while `b = 6` (with no local `b`) modifies global `b`.",
+            "callout": {
+              "type": "warning",
+              "title": "Local Declarations Shadow Globals; static Local Variables Never Reset",
+              "text": "When tracing a function, check every local declaration first. If a local shares a global's name, the global is untouched. If a local is marked static, carry its value forward into the next call."
+            }
+          },
+          {
+            "heading": "4. Recursion & the Call Stack",
+            "body": "A **recursive function** calls itself on a smaller subproblem. Every valid recursive function has two mandatory parts: (1) a **base case** (terminating condition) that returns directly without recursing, and (2) a **recursive step** that strictly progresses toward that base case. Missing or unreachable base cases cause infinite recursion and a stack overflow.\n\n```c\nint multiply(int m, int n) {\n    if (n == 1) return m;              /* Base case */\n    return m + multiply(m, n - 1);     /* Recursive step */\n}\n\n/* Towers of Hanoi: requires 2^n - 1 moves for n disks */\nvoid move(int n, int src, int dst, int tmp) {\n    if (n > 0) {\n        move(n - 1, src, tmp, dst);\n        printf(\"Move %d -> %d\\n\", src, dst);\n        move(n - 1, tmp, dst, src);\n    }\n}\n```\n\nEach recursive invocation gets its own independent stack frame holding its own parameter values. To trace recursion reliably on an exam, write out the **wind-down** chain until the base case hits, then **unwind** bottom-up substituting each return value. Remember the two classic EGCO growth formulas: Towers of Hanoi takes $2^n - 1$ moves, and `gossip(round)` (`return 3 * gossip(round - 1);` with `gossip(0) == 1`) yields $3^{\\text{round}}$.",
+            "callout": {
+              "type": "rule",
+              "title": "Trace Recursion in Two Phases: Wind Down, Then Unwind Up",
+              "text": "Never try to evaluate a recursive expression in your head all at once. Expand each suspended call on paper until the base case returns, then collapse upward one frame at a time."
+            }
+          }
+        ],
+        "workedExamples": [
+          {
+            "title": "Worked Example 1: Pass-by-Value vs. Pass-by-Pointer Trace",
+            "source": "Ch 10 / 10-Function.pdf",
+            "problem": "What is the exact output of the following C program?\n```c\n#include <stdio.h>\n\nvoid addVal(int x)  { x += 10; }\nvoid addPtr(int *x) { *x += 10; }\n\nint main(void) {\n    int a = 5, b = 5;\n    addVal(a);\n    addPtr(&b);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n```",
+            "steps": [
+              "Step 1: In main(), a = 5 and b = 5.",
+              "Step 2: addVal(a) copies 5 into parameter x; x += 10 changes only the copy x to 15, leaving main()'s a unchanged at 5.",
+              "Step 3: addPtr(&b) passes the address of b into pointer x; *x += 10 dereferences &b and updates main()'s b from 5 to 15."
+            ],
+            "answer": "5 15"
+          },
+          {
+            "title": "Worked Example 2: Global Shadowing & static Persistence",
+            "source": "Ch 10 / 10-Function.pdf",
+            "problem": "Trace this scope and `static` lifetime program. What does it print?\n```c\n#include <stdio.h>\n\nint g = 10;\n\nint bump(int x) {\n    int g = 2;\n    static int acc = 0;\n    acc += x + g;\n    return acc;\n}\n\nint main(void) {\n    int r1 = bump(3);\n    int r2 = bump(4);\n    printf(\"%d %d %d\\n\", r1, r2, g);\n    return 0;\n}\n```",
+            "steps": [
+              "Step 1: Inside bump(), int g = 2 declares a local variable that shadows global g (10), and static int acc = 0 is initialized only on the first call.",
+              "Step 2: Call 1 — bump(3): acc = 0 + 3 + 2 = 5, returns r1 = 5.",
+              "Step 3: Call 2 — bump(4): acc retains 5 from Call 1, so acc = 5 + 4 + 2 = 11, returns r2 = 11.",
+              "Step 4: Global g was never modified, so main() prints 5 11 10."
+            ],
+            "answer": "5 11 10"
+          },
+          {
+            "title": "Worked Example 3: Recursive Gossip Spread & Call Stack Unwinding",
+            "source": "Ch 10 / Ex 29 (29-Gossip.png)",
+            "problem": "Trace the recursive `gossip` function below and give the exact output:\n```c\n#include <stdio.h>\n\nlong long gossip(int round) {\n    if (round == 0) return 1;\n    return 3 * gossip(round - 1);\n}\n\nint main(void) {\n    printf(\"%lld %lld\\n\", gossip(4), gossip(6));\n    return 0;\n}\n```",
+            "steps": [
+              "Step 1: Wind down gossip(4): 3 * gossip(3) -> 3 * 3 * gossip(2) -> 3 * 3 * 3 * gossip(1) -> 3 * 3 * 3 * 3 * gossip(0).",
+              "Step 2: Base case gossip(0) returns 1. Unwinding gives 3 -> 9 -> 27 -> 81.",
+              "Step 3: Similarly, gossip(6) = 3 * 3 * gossip(4) = 9 * 81 = 729 (i.e., 3^6)."
+            ],
+            "answer": "81 729"
+          }
+        ],
+        "examTips": [
+          "Always verify whether a function takes int x (copy—caller unchanged) or int *x / int arr[] (address—caller modified).",
+          "Watch for local variables with the same name as globals (shadowing) and static locals that persist across calls.",
+          "Never pass arr[5] when a function expects an array int a[]—pass the array name arr and its length 5 separately.",
+          "For recursion questions, check the base case first (e.g., n == 0 vs n <= 1) and verify Towers of Hanoi (2^n - 1 moves) and gossip (3^round)."
+        ]
+      }
     },
     {
       "id": "ch11",
@@ -85,7 +342,91 @@
         "`fgets(str, num, fp)` reads at most `num - 1` chars, retains `'\\n'`, appends `'\\0'`, and returns `NULL` on EOF; `fputs(str, fp)` does NOT auto-append `'\\n'`.",
         "`feof(fp)` becomes non-zero only AFTER a read hits EOF; naive `while (!feof(fp)) { fscanf(...); printf(...); }` prints the last item twice unless a priming read or `fscanf(...) == N` check is used.",
         "`remove(\"file\")` and `rename(\"old\", \"new\")` manage files on disk after closing handles; Caesar decoding (`31-SecretDecoder.png`) shifts letters with `'a' + (ch - 'a' - key + 26) % 26`."
-      ]
+      ],
+      "handbook": {
+        "subtitle": "FILE * streams, fopen() modes, character/line/formatted I/O, feof() pitfalls, and text vs. binary files",
+        "readTime": "10–13 min read",
+        "bigPicture": "To read or write persistent data on disk, C uses buffered stream handles of type `FILE *` from `<stdio.h>`. `fopen()` connects a filename to a `FILE *` stream with a specific mode (`\"r\"`, `\"w\"`, `\"a\"`, etc.) and returns `NULL` on failure; all I/O functions move an internal file-position cursor forward through that stream until `fclose()` flushes any buffered writes back to disk. Avoiding C's classic file bugs comes down to four habits: checking `fp == NULL`, storing `fgetc()` in an `int`, never misusing `feof()`, and always closing streams.",
+        "sections": [
+          {
+            "heading": "1. Streams, FILE *, fopen() Modes & Mandatory Guards",
+            "body": "Every file operation starts by declaring `FILE *fp;` (note uppercase `FILE`) and calling `fopen(filename, mode)`. If the OS cannot open the file (missing file, bad path, or permissions), `fopen()` returns `NULL`—never `EOF`. Always guard against `NULL` before reading or writing, and always call `fclose(fp)` when done so buffered output is flushed to disk and OS handles are released before reopening, `rename()`, or `remove()`.\n\n```c\n#include <stdio.h>\nFILE *fp = fopen(\"scores.txt\", \"r\");\nif (fp == NULL) {\n    printf(\"Error: cannot open file.\\n\");\n    return 1;\n}\n/* ... process stream ... */\nfclose(fp);\n```\n\nKnow all six text modes cold for the exam:\n- `\"r\"`: Read only; **returns `NULL` if missing**.\n- `\"w\"`: Write only; creates if missing, **erases/truncates existing content**.\n- `\"a\"`: Append at end; creates if missing, preserves existing content.\n- `\"r+\"`: Read + write; file **must exist** (`NULL` if missing).\n- `\"w+\"`: Read + write; creates or **truncates** existing content.\n- `\"a+\"`: Read + append; creates if missing, writes always go to the end.",
+            "callout": {
+              "type": "warning",
+              "title": "Opening an Existing File With \"w\" or \"w+\" Immediately Wipes It",
+              "text": "Even if you never call fprintf() or fputs(), fopen(\"log.txt\", \"w\") truncates log.txt to 0 bytes the instant it succeeds. Use \"a\" to preserve previous records."
+            }
+          },
+          {
+            "heading": "2. Character I/O (fgetc / fputc) & the int EOF Rule",
+            "body": "When processing a file byte-by-byte—such as counting characters or implementing a Caesar cipher decoder (`31-SecretDecoder.png`)—use `fgetc(fp)` and `fputc(ch, fp)`. Notice the argument order of `fputc(ch, fp)`: the character comes **first**, and the `FILE *` comes **second**.\n\n```c\nint ch; /* MUST be int, NOT char! */\nwhile ((ch = fgetc(inFp)) != EOF) {\n    if (ch >= 'a' && ch <= 'z')\n        ch = 'a' + (ch - 'a' - key + 26) % 26;\n    else if (ch >= 'A' && ch <= 'Z')\n        ch = 'A' + (ch - 'A' - key + 26) % 26;\n    fputc(ch, outFp);\n}\n```\n\nWhy must `ch` be `int` instead of `char`? Because `fgetc()` returns every possible byte value (`0..255`) **plus** one extra sentinel value, `EOF` (typically `-1`). A `char` holds only 256 distinct values: if `char` is unsigned, `ch == EOF` can never be true (infinite loop); if `char` is signed, a valid byte `0xFF` becomes `-1` and falsely triggers `EOF` early.",
+            "callout": {
+              "type": "rule",
+              "title": "Always Store fgetc() in an int, Never a char",
+              "text": "256 valid byte values + 1 EOF sentinel = 257 distinct return values, which cannot fit in an 8-bit char."
+            }
+          },
+          {
+            "heading": "3. Line & Formatted I/O (fgets, fputs, fprintf, fscanf) & the feof() Trap",
+            "body": "`fgets(buf, num, fp)` reads at most `num - 1` characters, stops early if it hits `'\\n'` (which it **keeps** in `buf`) or `EOF`, appends `'\\0'`, and returns `NULL` on end-of-file. If a line is longer than `num - 1` characters, the remainder stays in the stream for the next `fgets()` call. Meanwhile, `fputs(str, fp)` writes `str` verbatim and does **not** append `'\\n'` (unlike `puts()`).\n\nFor structured columns, `fprintf(fp, fmt, ...)` and `fscanf(fp, fmt, ...)` mirror `printf`/`scanf`. The most famous C file bug is writing `while (!feof(fp)) { fscanf(...); printf(...); }`. In C, `feof(fp)` becomes true only **after** a read attempt actually hits EOF. After reading the last token, trailing whitespace/newline remains, so `feof(fp)` is still `0`; the loop enters one extra time, `fscanf` fails without changing the variables, and `printf` outputs the last record **twice**!\n\n```c\nint num;\n/* Safe Pattern A: check fscanf's return count directly (recommended) */\nwhile (fscanf(fp, \"%d\", &num) == 1) {\n    printf(\"%d \", num);\n}\n\n/* Safe Pattern B: priming read before while (!feof(fp)) */\nfscanf(fp, \"%d\", &num);\nwhile (!feof(fp)) {\n    printf(\"%d \", num);\n    fscanf(fp, \"%d\", &num);\n}\n```",
+            "callout": {
+              "type": "warning",
+              "title": "Never Loop on while (!feof(fp)) Without a Priming Read",
+              "text": "feof(fp) is NOT a lookahead check—it reports whether a PREVIOUS read failed at EOF. Prefer while (fscanf(fp, ...) == N) or while (fgets(...) != NULL)."
+            }
+          },
+          {
+            "heading": "4. Text Files vs. Binary Files (fread / fwrite)",
+            "body": "Text files (`.txt`, `.c`, `.csv`) store human-readable ASCII characters; on Windows, text mode translates `'\\n'` to `'\\r\\n'` automatically. Binary files (`.bin`, `.dat`, `.exe`) store raw in-memory bytes without translation and require the `b` flag in the mode string (`\"rb\"`, `\"wb\"`, `\"ab\"`, `\"r+b\"`).\n\n```c\ntypedef struct { int id; double gpa; } Record;\nRecord out = {101, 3.85}, in;\n\nFILE *wb = fopen(\"rec.bin\", \"wb\");\nif (wb != NULL) {\n    fwrite(&out, sizeof(Record), 1, wb); /* writes raw bytes of 1 Record */\n    fclose(wb);\n}\n\nFILE *rb = fopen(\"rec.bin\", \"rb\");\nif (rb != NULL) {\n    if (fread(&in, sizeof(Record), 1, rb) == 1) {\n        printf(\"%d %.2f\\n\", in.id, in.gpa);\n    }\n    fclose(rb);\n}\n```\n\nBoth `fwrite(ptr, elem_size, count, fp)` and `fread(ptr, elem_size, count, fp)` transfer `count` items of `elem_size` bytes each and return the number of items successfully transferred. Binary I/O is compact and exact for structs/arrays, whereas text I/O is portable and directly inspectable in any text editor.",
+            "callout": {
+              "type": "intuition",
+              "title": "Text I/O Translates to Characters; Binary I/O Copies Raw RAM",
+              "text": "Writing the int 12345 with fprintf stores 5 ASCII bytes ('1','2','3','4','5'); writing it with fwrite stores its exact 4-byte binary representation."
+            }
+          }
+        ],
+        "workedExamples": [
+          {
+            "title": "Worked Example 1: Tracing Sequential \"w\", \"a\", and \"r\" Operations",
+            "source": "Ch 11 / 11-File.pdf",
+            "problem": "Assuming all `fopen` calls succeed, what does this program print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    FILE *fp = fopen(\"note.txt\", \"w\");\n    fputs(\"EG\", fp);\n    fclose(fp);\n\n    fp = fopen(\"note.txt\", \"a\");\n    fprintf(fp, \"CO-%d\", 101);\n    fclose(fp);\n\n    fp = fopen(\"note.txt\", \"r\");\n    char buf[32];\n    fgets(buf, sizeof(buf), fp);\n    fclose(fp);\n    printf(\"%s\\n\", buf);\n    return 0;\n}\n```",
+            "steps": [
+              "Step 1: fopen(\"note.txt\", \"w\") creates/truncates note.txt; fputs(\"EG\", fp) writes \"EG\" with NO trailing newline, and fclose(fp) flushes it.",
+              "Step 2: fopen(\"note.txt\", \"a\") opens at the end of note.txt; fprintf(fp, \"CO-%d\", 101) appends \"CO-101\", making the file contain \"EGCO-101\".",
+              "Step 3: fopen(\"note.txt\", \"r\") reads from the start; fgets reads \"EGCO-101\" into buf and appends '\\0'. printf prints EGCO-101."
+            ],
+            "answer": "EGCO-101"
+          },
+          {
+            "title": "Worked Example 2: Avoiding the feof() Double-Read Bug",
+            "source": "Ch 11 / 11-File.pdf",
+            "problem": "Suppose `nums.txt` contains `12 34 56\\n`. Compare the output of a safe `fscanf` loop versus a buggy `while (!feof(fp))` loop:\n```c\nint x, sum = 0;\nwhile (fscanf(fp, \"%d\", &x) == 1) {\n    printf(\"%d \", x);\n    sum += x;\n}\nprintf(\"| sum=%d\\n\", sum);\n```",
+            "steps": [
+              "Step 1: Iter 1 reads 12 (returns 1), prints 12, sum = 12. Iter 2 reads 34 (returns 1), prints 34, sum = 46.",
+              "Step 2: Iter 3 reads 56 (returns 1), prints 56, sum = 102.",
+              "Step 3: Iter 4 skips the trailing '\\n', hits EOF, and fscanf returns EOF (not 1), so the loop terminates cleanly without re-printing 56 (a naive while (!feof(fp)) loop would print 56 twice and compute sum=158)."
+            ],
+            "answer": "12 34 56 | sum=102"
+          },
+          {
+            "title": "Worked Example 3: Caesar Cipher File Decoder",
+            "source": "Ch 11 / Ex 31 (31-SecretDecoder.png)",
+            "problem": "Using the Ex 31 Caesar decoder (`'a' + (ch - 'a' - key + 26) % 26` for lowercase, `'A' + (ch - 'A' - key + 26) % 26` for uppercase, non-letters unchanged), what is written to `plain.txt` if `secret.txt` contains `\"Khoor, 2026!\"` and `key = 3`?\n```c\nint ch, key = 3;\nwhile ((ch = fgetc(inFp)) != EOF) {\n    if (ch >= 'a' && ch <= 'z')\n        fputc('a' + (ch - 'a' - key + 26) % 26, outFp);\n    else if (ch >= 'A' && ch <= 'Z')\n        fputc('A' + (ch - 'A' - key + 26) % 26, outFp);\n    else\n        fputc(ch, outFp);\n}\n```",
+            "steps": [
+              "Step 1: Shift each letter backward by 3 (adding 26 before % 26 keeps wrap-around non-negative): 'K'(10) -> 7('H'), 'h'(7) -> 4('e'), 'o'(14) -> 11('l'), 'o'(14) -> 11('l'), 'r'(17) -> 14('o').",
+              "Step 2: Non-letter characters ',', ' ', '2', '0', '2', '6', and '!' fall into the else branch and are copied verbatim via fputc(ch, outFp).",
+              "Step 3: The loop exits cleanly when fgetc(inFp) returns EOF."
+            ],
+            "answer": "Hello, 2026!"
+          }
+        ],
+        "examTips": [
+          "Check three things in every file-handling snippet: uppercase FILE *, if (fp == NULL) error check, and fclose(fp) before reopening or renaming.",
+          "Remember fgets(buf, N, fp) reads at most N - 1 characters—if a line is longer than N - 1, the leftover characters are read by the NEXT fgets call.",
+          "fputs() does NOT add '\\n' automatically; fprintf() only writes spaces/newlines you explicitly put in the format string.",
+          "In Caesar cipher wrap-around math, always add + 26 before % 26 when subtracting key so negative remainders in C never produce invalid characters."
+        ]
+      }
     },
     {
       "id": "ch12",
@@ -104,7 +445,92 @@
         "Nested and array-of-struct members chain left-to-right with `.` and `[]` (e.g. `p[i].stats.kills`, `&st[i].score`).",
         "For a struct pointer `pa`, `pa->member` and `(*pa).member` are equivalent; parentheses in `(*pa).member` are mandatory because `.` has higher precedence than `*`.",
         "Pointer arithmetic on struct arrays advances by `sizeof(StructType)`: `(pa + 1)->a` reads the next element, and `(--pa)->a` steps back one element."
-      ]
+      ],
+      "handbook": {
+        "subtitle": "Composite types (struct & union), typedef, dot vs. arrow operators, nested arrays, and struct passing",
+        "readTime": "10–12 min read",
+        "bigPicture": "Arrays group elements of the **same** type, whereas a `struct` bundles heterogeneous fields (`char name[30]`, `int kills`, `float score`) into a single composite value stored in contiguous memory. Unlike standalone C arrays, a `struct` is a true first-class value that can be copied in one assignment (`s1 = s2`), passed to functions, or pointed to with `ptr->member`. Mastering structures means knowing the storage difference between `struct` and `union`, operator precedence between `.` and `*`, and when to pass structs by value versus by pointer.",
+        "sections": [
+          {
+            "heading": "1. Defining struct, typedef Aliases & struct vs. union",
+            "body": "A `struct` allocates separate storage for each member, so all members exist simultaneously. A `union` uses almost identical syntax, but overlays **all members in the same memory block**—its size is at least its largest member, and writing one member overwrites the others. Both definitions **must end with a semicolon `;`** after the closing brace.\n\n```c\ntypedef struct {\n    char name[30];\n    float score;\n} Student;         /* typedef lets you write 'Student s;' without 'struct' */\n\nunion Value {\n    int number;\n    float price;\n};                 /* number and price share the exact same bytes */\n```\n\nC allows **whole-struct assignment** (`st1 = st2;`), which copies every member—including embedded fixed-size arrays like `char name[30]` and nested structs—in a single statement! That is why sorting `Player` structs in `30-SquadMVP.png` swaps two players in just 3 assignments without calling `strcpy`. However, whole-struct comparisons (`st1 == st2` or `st2 > st1`) are **compile errors**; you must compare individual members (`st2.score > st1.score`, `strcmp(st1.name, st2.name) == 0`).",
+            "callout": {
+              "type": "rule",
+              "title": "Whole-Struct = Is Legal; Whole-Struct == or > Is a Compile Error",
+              "text": "You can assign s1 = s2 even if the struct contains char name[30]. You can NEVER compare two structs directly with ==, !=, <, or >."
+            }
+          },
+          {
+            "heading": "2. Dot Operator (.), Nested Structs & Arrays of Structs",
+            "body": "Use the dot operator `.` to access a member of a struct variable. Structs can contain other structs (**nested structs**) and can be stored inside arrays (**arrays of structs**). Access chains evaluate left-to-right combining `[]` and `.`:\n\n```c\ntypedef struct { int kills, assists, deaths; } Score;\ntypedef struct { char name[30]; Score stats; } Player;\n\nPlayer squad[3] = {\n    {\"Rex\",  {12, 4, 3}},\n    {\"Tony\", {25, 3, 10}},\n    {\"Mina\", {9, 15, 1}}\n};\n\n/* Left-to-right chaining & scanf address rules */\nsquad[1].stats.kills += 1;\nscanf(\"%29s\", squad[0].name);         /* NO &: name is already char[] */\nscanf(\"%d\",  &squad[0].stats.deaths); /* & applies to the final int member */\n```\n\nNotice the `scanf` rule: `.` and `[]` have higher precedence than `&`, so `&squad[0].stats.deaths` takes the address of the `int` member `deaths`. For `squad[0].name`, omit `&` because `name` is a `char` array that already decays to `char *`.",
+            "callout": {
+              "type": "intuition",
+              "title": "Read Member Chains Left-to-Right, One Box at a Time",
+              "text": "squad[0] picks Player #0 -> .stats opens its Score box -> .deaths selects the int field inside."
+            }
+          },
+          {
+            "heading": "3. Struct Pointers: Arrow (->) vs. (*ptr).member & Pointer Arithmetic",
+            "body": "When `pa` is a **pointer** to a struct (`Point *pa = &pt;`), you cannot write `pa.x` because `pa` is an address, not a struct. You must dereference `pa` first and then select the member—either with `(*pa).x` or with the **arrow operator** `pa->x`. The two forms are 100% equivalent, and `->` is cleaner and less error-prone.\n\n```c\ntypedef struct { int x, y; } Point;\nPoint pts[3] = {{1, 4}, {2, 8}, {3, 12}};\nPoint *pa = &pts[1];\n\npa->y = 10;              /* modifies pts[1].y to 10 (same as (*pa).y = 10) */\nint nextX = (pa + 1)->x; /* reads pts[2].x (3) without moving pa */\nint prevX = (--pa)->x;   /* moves pa back to &pts[0], reads pts[0].x (1) */\nscanf(\"%d\", &pa->x);     /* -> binds tighter than &: parses as &(pa->x) */\n```\n\nNever write `*pa.x` without parentheses: because `.` has higher precedence than unary `*`, C parses `*pa.x` as `*(pa.x)`, causing a compile error. Also remember that pointer arithmetic on `Point *pa` scales by `sizeof(Point)` bytes, so `pa + 1` steps cleanly to the next struct element in an array.",
+            "callout": {
+              "type": "warning",
+              "title": "Parentheses in (*pa).member Are Mandatory—Prefer pa->member",
+              "text": "*pa.x fails to compile because '.' binds tighter than '*'. Use pa->x (or (*pa).x) for pointers, and s.x for non-pointer struct variables."
+            }
+          },
+          {
+            "heading": "4. Passing Structs to Functions: By Value vs. By Pointer / Array",
+            "body": "Just like scalar variables, a single struct passed to a function is **passed by value** (an independent copy of all its fields is pushed onto the stack). Passing by value is ideal for small, read-only calculations such as `int points(Score s)` in `30-SquadMVP.png`. However, if a function must **modify** the caller's struct—or if the struct is large and you want to avoid copying—pass a pointer (`&x` to `Complex *px`). Passing an **array of structs** (`Player p[]`) automatically decays to `Player *p`, so sorting or editing `p[i]` inside the function mutates the caller's array directly.\n\n```c\nint  points(Score s)          { return 2 * s.kills + s.assists - s.deaths; }\nvoid readOne(Complex *px)     { scanf(\"%d %d\", &px->r, &px->c); }\nvoid swapPlayers(Player *a, Player *b) {\n    Player tmp = *a;\n    *a = *b;\n    *b = tmp;\n}\n```",
+            "callout": {
+              "type": "rule",
+              "title": "Value Copy for Read-Only Small Structs; Pointer for Mutation",
+              "text": "If a function signature is void update(Student s), any changes to s.score vanish when update() returns. Change it to void update(Student *s) and call update(&st)."
+            }
+          }
+        ],
+        "workedExamples": [
+          {
+            "title": "Worked Example 1: Struct Pointer & Array Arithmetic Trace",
+            "source": "Ch 12 / 12-Structure.pdf",
+            "problem": "Trace this struct-pointer program and determine its exact output:\n```c\n#include <stdio.h>\n\ntypedef struct { char tag[8]; int val; } Node;\n\nint main(void) {\n    Node arr[3] = {{\"A1\", 10}, {\"B2\", 20}, {\"C3\", 30}};\n    Node *p = &arr[1];\n    (*p).val += 5;\n    int x = (p + 1)->val;\n    int y = (--p)->val;\n    printf(\"%s %d %d %d\\n\", p->tag, arr[1].val, x, y);\n    return 0;\n}\n```",
+            "steps": [
+              "Step 1: p starts pointing to &arr[1] ({\"B2\", 20}).",
+              "Step 2: (*p).val += 5 updates arr[1].val from 20 to 25.",
+              "Step 3: (p + 1)->val temporarily looks ahead to arr[2].val (30) without changing p, so x = 30.",
+              "Step 4: (--p)->val decrements p to &arr[0] and reads arr[0].val (10) into y. Now p->tag is \"A1\"."
+            ],
+            "answer": "A1 25 30 10"
+          },
+          {
+            "title": "Worked Example 2: Passing a Struct by Value vs. by Pointer",
+            "source": "Ch 12 / 12-Structure.pdf",
+            "problem": "What is the exact output of the following C program?\n```c\n#include <stdio.h>\n\ntypedef struct { int r, c; } Complex;\n\nvoid tryVal(Complex z)   { z.r *= 2; z.c += 10; }\nvoid editPtr(Complex *z) { z->r *= 2; (*z).c += 10; }\n\nint main(void) {\n    Complex num = {3, 4};\n    tryVal(num);\n    editPtr(&num);\n    printf(\"%d %d\\n\", num.r, num.c);\n    return 0;\n}\n```",
+            "steps": [
+              "Step 1: num starts as {3, 4}.",
+              "Step 2: tryVal(num) receives a copy of num; doubling z.r and adding 10 to z.c modifies only the local copy, leaving num at {3, 4}.",
+              "Step 3: editPtr(&num) receives num's address; z->r *= 2 sets num.r = 6, and (*z).c += 10 sets num.c = 14."
+            ],
+            "answer": "6 14"
+          },
+          {
+            "title": "Worked Example 3: Squad MVP Nested Structs, Ranking & 3-Assignment Swap",
+            "source": "Ch 12 / Ex 30 (30-SquadMVP.png)",
+            "problem": "In Ex 30 (`30-SquadMVP.png`), `points(Score s)` computes $2 \\times \\text{kills} + \\text{assists} - \\text{deaths}$, players are sorted highest points first using 3 whole-struct assignments (`Player tmp = p[i]; p[i] = p[j]; p[j] = tmp;`), and each bar prints `pts / 5` `#` symbols. Trace the ranked result for:\n```c\nPlayer p[3] = {\n    {\"Leo\", {10, 6, 4}},\n    {\"Ava\", {18, 4, 5}},\n    {\"Kai\", {14, 8, 2}}\n};\n```",
+            "steps": [
+              "Step 1: Compute points(p[i].stats) for each player: Leo = 2(10) + 6 - 4 = 22; Ava = 2(18) + 4 - 5 = 35; Kai = 2(14) + 8 - 2 = 34.",
+              "Step 2: Sort descending by points using whole-struct assignment (which copies both name[30] and nested stats automatically): p[0] = Ava (35), p[1] = Kai (34), p[2] = Leo (22).",
+              "Step 3: Compute '#' bar counts via integer division pts / 5: Ava -> 35 / 5 = 7, Kai -> 34 / 5 = 6, Leo -> 22 / 5 = 4."
+            ],
+            "answer": "1. Ava 35 (7) | 2. Kai 34 (6) | 3. Leo 22 (4)"
+          }
+        ],
+        "examTips": [
+          "Always terminate struct { ... }; and union { ... }; definitions with a semicolon ';'.",
+          "After an anonymous typedef struct { ... } Player;, declare variables as Player p; (NOT struct Player p;).",
+          "In a union, all members share the same memory address—writing the second member overwrites the first.",
+          "Use '.' on struct values (st.score) and '->' or '(*ptr).' on struct pointers (ptr->score), and remember '->' binds tighter than '&'."
+        ]
+      }
     }
   ],
   "formulas": [
