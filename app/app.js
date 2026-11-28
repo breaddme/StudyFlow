@@ -74,18 +74,21 @@ function escapeHtml(value) {
 function renderKatexExpr(expr, displayMode) {
   if (window.katex && typeof window.katex.renderToString === "function") {
     try {
-      return window.katex.renderToString(expr, {
+      const rendered = window.katex.renderToString(expr, {
         displayMode,
         throwOnError: false,
         strict: false,
       });
+      return displayMode
+        ? `<div class="math-keep-block notranslate" translate="no">${rendered}</div>`
+        : `<span class="math-keep notranslate" translate="no">${rendered}</span>`;
     } catch {
       // Fall back to escaped text below
     }
   }
   return displayMode
-    ? `<div class="math-fallback"><code>${escapeHtml(expr)}</code></div>`
-    : `<code class="math-fallback">${escapeHtml(expr)}</code>`;
+    ? `<div class="math-fallback notranslate" translate="no"><code>${escapeHtml(expr)}</code></div>`
+    : `<code class="math-fallback notranslate" translate="no">${escapeHtml(expr)}</code>`;
 }
 
 function renderLatexBlock(rawLatex) {
@@ -99,15 +102,15 @@ function renderLatexBlock(rawLatex) {
 
 function renderFormulaMain(f) {
   if (f?.code && String(f.code).trim()) {
-    return `<pre class="code-block formula-code"><code>${escapeHtml(String(f.code).trimEnd())}</code></pre>`;
+    return `<pre class="code-block formula-code notranslate" translate="no"><code>${escapeHtml(String(f.code).trimEnd())}</code></pre>`;
   }
-  return `<div class="formula-math">${renderLatexBlock(f?.latex)}</div>`;
+  return `<div class="formula-math notranslate" translate="no">${renderLatexBlock(f?.latex)}</div>`;
 }
 
 function formatPlainSegment(str) {
   const codeSpans = [];
   let out = escapeHtml(str).replace(/`([^`\n]+?)`/g, (_, code) => {
-    codeSpans.push(`<code class="inline-code">${code}</code>`);
+    codeSpans.push(`<code class="inline-code notranslate" translate="no">${code}</code>`);
     return `\uE000${codeSpans.length - 1}\uE001`;
   });
   // Render simple inline **bold** markdown without allowing raw HTML
@@ -198,7 +201,7 @@ function renderMathText(raw) {
       out += renderMathInlineAndPlain(text.slice(lastIdx, match.index));
     }
     const codeBody = match[1].replace(/\r?\n$/, "");
-    out += `<pre class="code-block"><code>${escapeHtml(codeBody)}</code></pre>`;
+    out += `<pre class="code-block notranslate" translate="no"><code>${escapeHtml(codeBody)}</code></pre>`;
     lastIdx = match.index + match[0].length;
   }
   if (lastIdx < text.length) {

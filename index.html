@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#faf8f5">
+  <meta name="theme-color" content="#f4efe6">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>StudyFlow</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233730a3'/%3E%3Cpath d='M9 22L16 8l7 14h-3.2l-1.4-3h-4.8l-1.4 3H9zm5.4-5.5h3.2L16 13l-1.6 3.5z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c2410c'/%3E%3Cpath d='M9 22L16 8l7 14h-3.2l-1.4-3h-4.8l-1.4 3H9zm5.4-5.5h3.2L16 13l-1.6 3.5z' fill='%23fffdf9'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="./app/styles.css">
@@ -20,10 +20,10 @@
   <div class="app-shell">
     <aside id="sidebar" class="sidebar" aria-label="Main navigation">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">SF</div>
+        <div class="brand-mark notranslate" translate="no" aria-hidden="true">SF</div>
         <div class="brand-text">
-          <span class="brand-title">StudyFlow</span>
-          <span class="brand-sub">Academic Exam Studio</span>
+          <span class="brand-title notranslate" translate="no">StudyFlow</span>
+          <span class="brand-sub">Atelier Study Notebook</span>
         </div>
         <button id="closeSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Close navigation">&times;</button>
       </div>
@@ -85,33 +85,33 @@
         <div class="topbar-left">
           <button id="openSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Open navigation">&#9776;</button>
           <div id="activeSubjectBadge" class="subject-badge">
-            <span class="subject-code-pill" id="topSubjectCode">—</span>
+            <span class="subject-code-pill notranslate" translate="no" id="topSubjectCode">—</span>
             <span class="subject-name-text" id="topSubjectName">Loading…</span>
           </div>
         </div>
         <div class="topbar-right">
           <div id="topMasteryPill" class="mastery-pill" title="Overall question mastery">
-            Mastery: <strong>0%</strong>
+            Mastery: <strong class="notranslate" translate="no">0%</strong>
           </div>
           <div class="pomo-anchor">
             <button id="pomoToggleBtn" class="btn btn-sm btn-outline pomo-btn" type="button" aria-label="Open Pomodoro focus timer">
               <span class="pomo-dot" aria-hidden="true"></span>
-              <span id="pomoTopTime" style="font-family:var(--font-mono);">25:00</span>
+              <span id="pomoTopTime" class="notranslate" translate="no" style="font-family:var(--font-mono);">25:00</span>
             </button>
             <div id="pomoPopover" class="card pomo-popover" hidden>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
                 <span id="pomoPhasePill" class="pill pill-primary">Focus Session</span>
                 <span class="muted-xs"><strong id="pomoTodayCount">0</strong> today</span>
               </div>
-              <div id="pomoBigTime" class="pomo-time-big">25:00</div>
+              <div id="pomoBigTime" class="pomo-time-big notranslate" translate="no">25:00</div>
               <div style="display:flex; gap:8px;">
                 <button id="pomoStartBtn" class="btn btn-primary btn-sm" type="button" style="flex:1;">Start</button>
                 <button id="pomoResetBtn" class="btn btn-outline btn-sm" type="button">Reset</button>
                 <button id="pomoSkipBtn" class="btn btn-ghost btn-sm" type="button">Skip</button>
               </div>
               <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-                <button type="button" class="btn btn-sm btn-outline" data-pomo-preset="25/5">25/5</button>
-                <button type="button" class="btn btn-sm btn-outline" data-pomo-preset="50/10">50/10</button>
+                <button type="button" class="btn btn-sm btn-outline notranslate" translate="no" data-pomo-preset="25/5">25/5</button>
+                <button type="button" class="btn btn-sm btn-outline notranslate" translate="no" data-pomo-preset="50/10">50/10</button>
                 <div style="display:flex; gap:4px; align-items:center; margin-left:auto;">
                   <input id="pomoFocusMins" class="input" type="number" min="1" max="180" value="25" aria-label="Focus minutes" style="width:54px; padding:4px 6px; font-size:12px;">
                   <span class="muted-xs">/</span>
@@ -203,14 +203,14 @@
       <section class="card card-compact">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
           <strong style="font-size:14px;">Scientific Calculator</strong>
-          <button id="calcAngleToggle" class="btn btn-sm btn-outline" type="button" title="Toggle Degrees / Radians">DEG</button>
+          <button id="calcAngleToggle" class="btn btn-sm btn-outline notranslate" translate="no" type="button" title="Toggle Degrees / Radians">DEG</button>
         </div>
         <div style="display:flex; gap:6px; margin-bottom:8px;">
-          <input id="calcInput" class="input" type="text" placeholder="e.g. sqrt(2*9.8*10) or sin(30)" style="font-family:var(--font-mono); font-size:13.5px;">
-          <button id="calcEvalBtn" class="btn btn-primary btn-sm" type="button">=</button>
+          <input id="calcInput" class="input notranslate" translate="no" type="text" placeholder="e.g. sqrt(2*9.8*10) or sin(30)" style="font-family:var(--font-mono); font-size:13.5px;">
+          <button id="calcEvalBtn" class="btn btn-primary btn-sm notranslate" translate="no" type="button">=</button>
         </div>
-        <div id="calcOutput" class="calc-output">= 0</div>
-        <div class="calc-keypad">
+        <div id="calcOutput" class="calc-output notranslate" translate="no">= 0</div>
+        <div class="calc-keypad notranslate" translate="no">
           <button type="button" class="btn btn-sm btn-outline" data-calc-insert="sin(">sin</button>
           <button type="button" class="btn btn-sm btn-outline" data-calc-insert="cos(">cos</button>
           <button type="button" class="btn btn-sm btn-outline" data-calc-insert="tan(">tan</button>
@@ -222,7 +222,7 @@
           <button type="button" class="btn btn-sm btn-outline" data-calc-insert="ans">ans</button>
           <button type="button" class="btn btn-sm btn-ghost" data-calc-insert="CLEAR">CLR</button>
         </div>
-        <div id="calcHistory" class="calc-history"></div>
+        <div id="calcHistory" class="calc-history notranslate" translate="no"></div>
       </section>
 
       <section class="card card-compact" style="display:flex; flex-direction:column; gap:8px; flex:1;">

@@ -1,74 +1,82 @@
-/* Editorial Academic Studio Theme — Light (Warm Ivory) & Dark (Midnight Ink) */
+/* Warm Atelier / Swiss Notebook Theme — Light (Atelier Parchment) & Dark (Warm Charcoal Studio) */
 
 :root {
-  --bg: #faf8f5;
-  --bg-glow-1: rgba(55, 48, 163, 0.06);
-  --bg-glow-2: rgba(180, 83, 9, 0.05);
-  --surface: #ffffff;
-  --surface-2: #f4f0e8;
-  --surface-hover: #fbf9f5;
-  --surface-glass: rgba(255, 255, 255, 0.84);
-  --border: #e8e2d6;
-  --border-strong: #d5cbb9;
-  --text: #161822;
-  --text-muted: #525866;
-  --text-faint: #7c8291;
-  --primary: #3730a3;
-  --primary-hover: #312e81;
-  --primary-soft: #eef0ff;
-  --primary-text: #312e81;
+  --bg: #f4efe6;
+  --bg-dot: rgba(25, 23, 20, 0.085);
+  --bg-glow-1: rgba(194, 65, 12, 0.07);
+  --bg-glow-2: rgba(27, 94, 67, 0.06);
+  --sidebar-bg: #ece5d8;
+  --surface: #fffdf9;
+  --surface-2: #efe9dc;
+  --surface-hover: #f9f5ec;
+  --surface-glass: rgba(244, 239, 230, 0.88);
+  --border: #ddd4c3;
+  --border-strong: #bfb29b;
+  --ink-line: rgba(25, 23, 20, 0.14);
+  --text: #191714;
+  --text-muted: #575046;
+  --text-faint: #877d6e;
+  --primary: #c2410c;
+  --primary-hover: #9a3412;
+  --primary-deep: #7c2d12;
+  --primary-soft: #fcece4;
+  --primary-text: #9a3412;
   --accent-amber: #b45309;
   --accent-amber-soft: #fef3c7;
-  --success: #047857;
-  --success-soft: #ecfdf5;
-  --success-text: #065f46;
-  --warning: #d97706;
-  --warning-soft: #fffbeb;
-  --warning-text: #92400e;
-  --danger: #dc2626;
-  --danger-soft: #fef2f2;
+  --success: #1b5e43;
+  --success-soft: #e6f4ee;
+  --success-text: #144933;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+  --warning-text: #854d0e;
+  --danger: #b91c1c;
+  --danger-soft: #feeceb;
   --danger-text: #991b1b;
-  --shadow-sm: 0 1px 2px rgba(22, 24, 34, 0.04), 0 4px 12px rgba(22, 24, 34, 0.03);
-  --shadow-md: 0 10px 28px rgba(22, 24, 34, 0.09);
-  --radius: 16px;
-  --radius-sm: 10px;
+  --shadow-sm: 0 2px 0 rgba(25, 23, 20, 0.07), 0 4px 12px rgba(25, 23, 20, 0.03);
+  --shadow-md: 0 4px 0 rgba(25, 23, 20, 0.09), 0 12px 24px rgba(25, 23, 20, 0.08);
+  --radius: 10px;
+  --radius-sm: 7px;
   --sidebar-w: 272px;
   --topbar-h: 62px;
-  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Instrument Serif", "IBM Plex Sans Thai", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 [data-theme="dark"] {
-  --bg: #0c101b;
-  --bg-glow-1: rgba(99, 102, 241, 0.14);
-  --bg-glow-2: rgba(245, 158, 11, 0.07);
-  --surface: #131929;
-  --surface-2: #1b2439;
-  --surface-hover: #172034;
-  --surface-glass: rgba(19, 25, 41, 0.84);
-  --border: #253049;
-  --border-strong: #374769;
-  --text: #f3f1ec;
-  --text-muted: #a1abbf;
-  --text-faint: #6c778f;
-  --primary: #818cf8;
-  --primary-hover: #6366f1;
-  --primary-soft: rgba(129, 140, 248, 0.16);
-  --primary-text: #c7d2fe;
-  --accent-amber: #fbbf24;
-  --accent-amber-soft: rgba(251, 191, 36, 0.15);
+  --bg: #141210;
+  --bg-dot: rgba(242, 237, 228, 0.075);
+  --bg-glow-1: rgba(232, 111, 60, 0.12);
+  --bg-glow-2: rgba(52, 211, 153, 0.07);
+  --sidebar-bg: #191613;
+  --surface: #1f1c18;
+  --surface-2: #292520;
+  --surface-hover: #25211c;
+  --surface-glass: rgba(20, 18, 16, 0.88);
+  --border: #332d26;
+  --border-strong: #4d443a;
+  --ink-line: rgba(242, 237, 228, 0.12);
+  --text: #f3eee5;
+  --text-muted: #b0a696;
+  --text-faint: #7d7467;
+  --primary: #e86f3c;
+  --primary-hover: #f08354;
+  --primary-deep: #9a3412;
+  --primary-soft: rgba(232, 111, 60, 0.16);
+  --primary-text: #fdb99b;
+  --accent-amber: #f5b942;
+  --accent-amber-soft: rgba(245, 185, 66, 0.15);
   --success: #34d399;
-  --success-soft: rgba(16, 185, 129, 0.15);
-  --success-text: #6ee7b7;
+  --success-soft: rgba(52, 211, 153, 0.14);
+  --success-text: #86efac;
   --warning: #fbbf24;
-  --warning-soft: rgba(245, 158, 11, 0.16);
+  --warning-soft: rgba(251, 191, 36, 0.15);
   --warning-text: #fde68a;
   --danger: #f87171;
-  --danger-soft: rgba(239, 68, 68, 0.16);
+  --danger-soft: rgba(248, 113, 113, 0.15);
   --danger-text: #fca5a5;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 2px 0 rgba(0, 0, 0, 0.42), 0 4px 12px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 4px 0 rgba(0, 0, 0, 0.55), 0 14px 28px rgba(0, 0, 0, 0.45);
 }
 
 *, *::before, *::after {
@@ -80,13 +88,15 @@ html, body {
   padding: 0;
   background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse 80% 50% at 18% -10%, var(--bg-glow-1), transparent),
-    radial-gradient(ellipse 60% 40% at 88% 8%, var(--bg-glow-2), transparent);
+    radial-gradient(var(--bg-dot) 1px, transparent 1px),
+    radial-gradient(ellipse 75% 45% at 15% -8%, var(--bg-glow-1), transparent),
+    radial-gradient(ellipse 55% 40% at 90% 8%, var(--bg-glow-2), transparent);
+  background-size: 22px 22px, 100% 100%, 100% 100%;
   background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 15px;
-  line-height: 1.55;
+  line-height: 1.58;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -123,8 +133,8 @@ button, input, select, textarea {
   position: fixed;
   inset: 0 auto 0 0;
   width: var(--sidebar-w);
-  background: var(--surface);
-  border-right: 1px solid var(--border);
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border-strong);
   display: flex;
   flex-direction: column;
   z-index: 40;
@@ -182,16 +192,18 @@ button, input, select, textarea {
 .brand-mark {
   width: 36px;
   height: 36px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--primary) 0%, #5b21b6 100%);
-  color: #fff;
-  font-weight: 800;
-  font-size: 14px;
-  letter-spacing: 0.03em;
+  border-radius: 6px;
+  background: var(--primary);
+  color: #fffdf9;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.05em;
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 10px rgba(55, 48, 163, 0.25);
+  border: 1px solid var(--primary-deep);
+  box-shadow: 0 2px 0 var(--primary-deep);
 }
 
 .brand-text {
@@ -242,6 +254,7 @@ button, input, select, textarea {
 }
 
 .nav-item {
+  position: relative;
   width: 100%;
   display: flex;
   align-items: center;
@@ -254,19 +267,36 @@ button, input, select, textarea {
   text-align: left;
   color: var(--text-muted);
   font-weight: 500;
-  transition: background 0.14s, color 0.14s, border-color 0.14s;
+  transition: background 0.14s, color 0.14s, border-color 0.14s, transform 0.1s;
 }
 
 .nav-item:hover {
-  background: var(--surface-2);
+  background: var(--surface);
+  border-color: var(--border);
   color: var(--text);
 }
 
 .nav-item.active {
-  background: var(--primary-soft);
-  border-color: rgba(55, 48, 163, 0.15);
-  color: var(--primary-text);
-  font-weight: 600;
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text);
+  font-weight: 700;
+  box-shadow: 0 2px 0 var(--ink-line);
+}
+
+.nav-item.active::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 7px;
+  bottom: 7px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--primary);
+}
+
+.nav-item.active .nav-icon {
+  color: var(--primary);
 }
 
 .nav-icon {
@@ -341,13 +371,14 @@ button, input, select, textarea {
   font-family: var(--font-mono);
 }
 
-/* Editorial Hero Banner */
+/* Editorial Swiss Hero Banner */
 .hero-banner {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
-  border: 1px solid var(--border);
-  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--primary);
+  border-radius: var(--radius);
   padding: 26px 28px;
   margin-bottom: 22px;
   box-shadow: var(--shadow-sm);
@@ -360,12 +391,15 @@ button, input, select, textarea {
 .hero-banner::after {
   content: "";
   position: absolute;
-  top: -60px;
-  right: -60px;
+  top: 0;
+  right: 0;
   width: 240px;
-  height: 240px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--bg-glow-1) 0%, transparent 70%);
+  height: 100%;
+  background-image: linear-gradient(135deg, transparent 48%, var(--border) 48.5%, var(--border) 49.5%, transparent 50%);
+  background-size: 16px 16px;
+  opacity: 0.38;
+  mask-image: linear-gradient(to left, black, transparent);
+  -webkit-mask-image: linear-gradient(to left, black, transparent);
   pointer-events: none;
 }
 
@@ -374,23 +408,24 @@ button, input, select, textarea {
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--primary-text);
   background: var(--primary-soft);
-  padding: 4px 11px;
-  border-radius: 999px;
+  border: 1px solid rgba(194, 65, 12, 0.22);
+  padding: 3px 10px;
+  border-radius: 5px;
   margin-bottom: 10px;
 }
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(30px, 4vw, 42px);
+  font-size: clamp(32px, 4.2vw, 46px);
   font-weight: 400;
-  line-height: 1.08;
-  margin: 0 0 8px;
+  line-height: 1.04;
+  margin: 0 0 10px;
   letter-spacing: -0.01em;
 }
 
@@ -408,16 +443,18 @@ button, input, select, textarea {
 }
 
 .mastery-ring-box {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
   padding: 14px 18px;
-  border-radius: 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-  min-width: 144px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 0 0 3px var(--surface), var(--shadow-sm);
+  min-width: 148px;
 }
 
 .mastery-ring {
@@ -558,8 +595,9 @@ button, input, select, textarea {
 
 .btn-primary {
   background: var(--primary);
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(55, 48, 163, 0.22);
+  color: #fffdf9;
+  border-color: var(--primary-deep);
+  box-shadow: 0 2px 0 var(--primary-deep);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -567,30 +605,44 @@ button, input, select, textarea {
   text-decoration: none;
 }
 
+.btn-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--primary-deep);
+}
+
 .btn-success {
   background: var(--success);
-  color: #fff;
+  color: #fffdf9;
+  border-color: var(--success-text);
+  box-shadow: 0 2px 0 var(--success-text);
 }
 
 .btn-warning {
   background: var(--warning);
-  color: #fff;
+  color: #fffdf9;
 }
 
 .btn-danger {
   background: var(--danger);
-  color: #fff;
+  color: #fffdf9;
 }
 
 .btn-outline {
   background: var(--surface);
   border-color: var(--border-strong);
   color: var(--text);
+  box-shadow: 0 2px 0 var(--ink-line);
 }
 
 .btn-outline:hover:not(:disabled) {
   background: var(--surface-2);
+  border-color: var(--text-faint);
   text-decoration: none;
+}
+
+.btn-outline:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--ink-line);
 }
 
 .btn-ghost {
@@ -1894,8 +1946,9 @@ button, input, select, textarea {
 
 .hb-chapter-btn.active {
   background: var(--primary-soft);
-  border-color: rgba(55, 48, 163, 0.18);
+  border-color: rgba(194, 65, 12, 0.28);
   color: var(--primary-text);
+  box-shadow: 0 1px 0 rgba(194, 65, 12, 0.12);
 }
 
 .hb-chapter-check {
@@ -2129,7 +2182,7 @@ button, input, select, textarea {
 
 .hb-callout-rule {
   background: var(--primary-soft);
-  border-color: rgba(55, 48, 163, 0.22);
+  border-color: rgba(194, 65, 12, 0.26);
   border-left-color: var(--primary);
 }
 
@@ -2361,4 +2414,81 @@ button, input, select, textarea {
   .hb-footer-actions .btn {
     flex: 1 1 100%;
   }
+}
+
+/* Warm Atelier / Swiss Notebook Finishes & Translate-Safe Math Wrappers */
+.topic-card {
+  position: relative;
+  border-top: 3px solid var(--border-strong);
+}
+
+.topic-card:hover {
+  border-top-color: var(--primary);
+}
+
+.hb-header {
+  border-top: 3px solid var(--primary);
+}
+
+.hb-big-picture {
+  border-left: 4px solid var(--primary);
+}
+
+.hb-section-num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  border-radius: 5px;
+}
+
+.math-keep {
+  display: inline;
+}
+
+.math-keep-block {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+/* Prevent wide KaTeX equations in Handbook from expanding grid/mobile viewport */
+.handbook-layout,
+.handbook-article,
+.hb-section,
+.hb-formula-item,
+.hb-example-card,
+.hb-big-picture,
+.hb-tips-card,
+.hb-mobile-bar {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.hb-prose,
+.hb-example-problem,
+.hb-example-solution,
+.hb-formula-item .formula-math,
+.hb-formula-item .formula-detail,
+.hb-formula-item .formula-pitfall,
+.hb-steps li,
+.hb-final-answer {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.hb-prose .katex-display,
+.hb-example-problem .katex-display,
+.hb-example-solution .katex-display,
+.formula-math .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding-bottom: 4px;
+}
+
+.hb-mobile-bar select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }

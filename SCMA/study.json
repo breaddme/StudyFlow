@@ -1199,7 +1199,7 @@
       "latex": "\\vec{r}(t) = (v_0\\cos\\alpha)t\\,\\vec{i} + \\left[(v_0\\sin\\alpha)t - \\frac{1}{2}gt^2\\right]\\vec{j}",
       "variables": "$v_0$: launch speed, $\\alpha$: launch angle above horizontal, $g$: gravitational acceleration ($9.8\\text{ m/s}^2$), $t$: time since launch from origin",
       "whenToUse": "Finding trajectory, time of flight ($y=0$), horizontal range ($x(t_{\\text{land}})$), and maximum height ($v_y = 0$) with no air drag.",
-      "pitfall": "Swapping $\\sin\u0007lpha$ and $\\cos\u0007lpha$, or forgetting to add initial height $h_0$ if the projectile is not launched from ground level."
+      "pitfall": "Swapping $\\sin\\alpha$ and $\\cos\\alpha$, or forgetting to add initial height $h_0$ if the projectile is not launched from ground level."
     },
     {
       "id": "scma-f61",
@@ -1361,7 +1361,7 @@
       "latex": "\\iint_D f(x,y)\\,dA = \\int_\\alpha^\\beta \\int_{h_1(\\theta)}^{h_2(\\theta)} f(r\\cos\\theta, r\\sin\\theta)\\,r\\,dr\\,d\\theta",
       "variables": "$\\alpha \\le \\theta \\le \\beta$: angular sweep, $h_1(\\theta) \\le r \\le h_2(\\theta)$: inner and outer radial curves",
       "whenToUse": "Evaluating double integrals over disks, rings, sectors, cardioids, or rose curves.",
-      "pitfall": "Using $r^2 = 4$ as the upper limit $r = 4$ instead of $r = 2$, or getting the angular bounds $\u0007lpha, \\beta$ wrong for half-disks or rose petals."
+      "pitfall": "Using $r^2 = 4$ as the upper limit $r = 4$ instead of $r = 2$, or getting the angular bounds $\\alpha, \\beta$ wrong for half-disks or rose petals."
     }
   ],
   "flashcards": [
