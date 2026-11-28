@@ -1,0 +1,2338 @@
+{
+  "id": "EGCO",
+  "name": "การเขียนโปรแกรมคอมพิวเตอร์ (ภาษา C) — ปลายภาค",
+  "code": "EGCO",
+  "description": "ขอบเขตข้อสอบปลายภาควิชา Computer Programming (ภาษา C) มหาวิทยาลัยมหิดล — บทที่ 08–12 (String, Pointer, Function, File I/O และ Structure) + แบบฝึกหัด 22–31",
+  "topics": [
+    {
+      "id": "ch08",
+      "code": "CH08",
+      "title": "String (สตริง)",
+      "summary": "ครอบคลุมพื้นฐาน C string ในฐานะ 1D `char` array ที่ปิดท้ายด้วย null terminator (`'\\0'`), กฎการกำหนดขนาด (`L + 1` ไบต์สำหรับความยาว `L`), การกำหนดค่าเริ่มต้นเทียบกับการกำหนดค่าภายหลังด้วย `strcpy`, การรับอินพุตแบบคำเดียวเทียบกับทั้งบรรทัด (`scanf` กับ `gets`/`fgets`) และความเสี่ยง buffer overflow, ฟังก์ชันมาตรฐานใน `<string.h>` (`strlen`, `strcpy`, `strcat`, `strcmp`, `strncmp`), ตาราง string 2 มิติ (`char arr[N][MAX]`) และการเรียงลำดับตามพจนานุกรม รวมถึงการแปลงตัวพิมพ์ใน `<ctype.h>` (`toupper`, `tolower`, `isalpha`) เพื่อประยุกต์ใช้กับการตรวจ palindrome, จัดรูปแบบสระ และโจทย์จัดการ string แบบกำหนดความยาวคงที่",
+      "sourceFiles": [
+        "08-String.pdf",
+        "22-Palindrome.png",
+        "24-String.png"
+      ],
+      "keyPoints": [
+        "ในภาษา C, string คือ `char` array 1 มิติที่ปิดท้ายด้วย `'\\0'`; string ความยาว `L` ต้องใช้พื้นที่อย่างน้อย `L + 1` ตัวอักษร ส่วน `char` array ที่ไม่มี `'\\0'` ไม่ถือว่าเป็น string ที่ถูกต้อง",
+        "การกำหนดค่า string literal ด้วย `=` (เช่น `char str[20] = \"mahidol\";`) ทำได้เฉพาะตอนประกาศตัวแปรเท่านั้น หากเขียน `str = \"mahidol\";` ในบรรทัดถัดมาจะเกิด compile error เพราะ `str` เป็นชื่อ array — ต้องใช้ `strcpy(str, \"mahidol\")` แทน",
+        "`strlen(s)` นับจำนวนตัวอักษรก่อนถึง `'\\0'` (ไม่รวม `'\\0'`) ส่วน `sizeof(s)` คืนค่าขนาดหน่วยความจำทั้งหมดที่จองไว้ให้ array เป็นไบต์",
+        "`scanf(\"%s\", str)` อ่านถึงแค่ช่องว่างและไม่ต้องใส่ `&` หน้า `str` ส่วน `fgets(str, sizeof(str), stdin)` อ่านช่องว่างได้ด้วยและจะเก็บ `'\\n'` ไว้ก่อน `'\\0'`",
+        "`strcat(dst, src)` ต่อ `src` เข้ากับท้าย `dst` โดยตรง (เขียนทับ `'\\0'` เดิมของ `dst`) โดยทั้ง `strcpy` และ `strcat` ไม่ตรวจขนาด buffer จึงต้องแน่ใจว่า `dst` มีพื้นที่เพียงพอ",
+        "`strcmp(s1, s2)` คืนค่า `0` เมื่อเท่ากัน, `< 0` เมื่อ `s1 < s2` และ `> 0` เมื่อ `s1 > s2` ตามลำดับ ASCII (`'A'-'Z'` < `'a'-'z'`); ส่วน `strncmp(s1, s2, n)` เปรียบเทียบไม่เกิน `n` ตัวอักษร",
+        "Array ของ string `char names[N][MAX]` เก็บได้ `N` สตริง โดยแต่ละสตริงยาวได้สูงสุด `MAX - 1` ตัวอักษรบวก `'\\0'`; การสลับสองแถวต้องใช้ `strcpy` ร่วมกับ buffer ชั่วคราว",
+        "ใช้ฟังก์ชันช่วยใน `<ctype.h>` (`toupper`, `tolower`, `isalpha`) และต้องรับค่า return กลับไปเก็บเสมอ (เช่น `c = tolower((unsigned char)c)`)"
+      ],
+      "handbook": {
+        "subtitle": "Array ของตัวอักษรที่ปิดท้ายด้วย `'\\0'`, การรับข้อมูลทั้งบรรทัดอย่างปลอดภัย, ฟังก์ชันใน `<string.h>` และตาราง string 2 มิติ",
+        "readTime": "อ่านประมาณ 10–12 นาที",
+        "bigPicture": "ในภาษา C ไม่มีชนิดข้อมูล string ในตัว — string คือ 1D `char` array ที่เรียงติดกันในหน่วยความจำและมีตัวคั่นปิดท้ายที่มองไม่เห็นคือ null terminator `'\\0'` (รหัส ASCII 0) เนื่องจากภาษา C ไม่ได้เก็บความยาวของ array ไว้ตอนรันไทม์ ฟังก์ชันจัดการ string ทุกตัว (`printf(\"%s\")`, `strlen`, `strcpy`, `strcat`, `strcmp`) จึงต้องไล่อ่านทีละไบต์จากแอดเดรสเริ่มต้นไปเรื่อย ๆ จนกว่าจะเจอ `'\\0'` หัวใจของการใช้ C string ให้คล่องคือการเผื่อพื้นที่ $L + 1$ ไบต์เสมอสำหรับความยาว $L$, เข้าใจว่า array ใช้ `=` กำหนดค่าภายหลังไม่ได้ และเลือกใช้ฟังก์ชันรับข้อมูลกับเปรียบเทียบอย่างปลอดภัย",
+        "sections": [
+          {
+            "heading": "1. โครงสร้างหน่วยความจำแบบ Null-Terminated และกฎการกำหนดค่าเริ่มต้น",
+            "body": "เมื่อประกาศ `char str[20] = \"mahidol\";` คอมไพเลอร์จะเก็บตัวอักษรทั้ง 7 ตัว `'m'`, `'a'`, `'h'`, `'i'`, `'d'`, `'o'`, `'l'` ไว้ที่ index `0` ถึง `6` จากนั้นเติม `'\\0'` ไว้ที่ index `7` โดยอัตโนมัติ และเติมศูนย์ให้ไบต์ที่เหลือ ตัว `'\\0'` ที่ปิดท้ายนี่เองที่ทำให้ `char` array ธรรมดากลายเป็น C-string ที่สมบูรณ์ ดังนั้นการเก็บ string ความยาว $L$ จึงต้องมีขนาด array อย่างน้อย $L + 1$ ไบต์เสมอ\n\n```c\nchar ok[8]   = \"mahidol\";                       /* 7 chars + '\\0' = 8 bytes */\nchar alt[8]  = {'m','a','h','i','d','o','l','\\0'}; /* identical to ok */\nchar raw[5]  = {'H','e','l','l','o'};           /* NOT a C-string: no '\\0'! */\n```\n\nจุดที่ออกสอบบ่อยมากมี 2 เรื่อง หนึ่งคือ `strlen(str)` จะไล่นับตอนรันไทม์จนถึง `'\\0'` ได้ `7` ส่วน `sizeof(str)` คืนค่าขนาด array ทั้งหมดที่จองไว้ตอนคอมไพล์ (`20` ไบต์สำหรับ `char str[20]`) สองคือ การกำหนดค่า string literal ด้วยเครื่องหมาย `=` ทำได้ **เฉพาะตอนประกาศตัวแปรเท่านั้น** หากเขียน `str = \"mahidol\";` ในบรรทัดถัดมาจะคอมไพล์ไม่ผ่าน เพราะชื่อ array ไม่ใช่ modifiable lvalue — ต้องใช้ `strcpy(str, \"mahidol\");` เพื่อคัดลอกข้อความแทน",
+            "callout": {
+              "type": "rule",
+              "title": "กฎ L + 1 ของ Null Terminator",
+              "text": "string ความยาว L ต้องใช้พื้นที่อย่างน้อย L + 1 ไบต์ หากส่ง char array ที่ไม่มี '\\0' เข้าไปใน printf(\"%s\", ...) หรือ strlen(...) จะเกิด undefined behavior เพราะ C จะอ่านทะลุขอบเขต array ออกไปเรื่อย ๆ จนกว่าจะบังเอิญเจอไบต์ศูนย์"
+            }
+          },
+          {
+            "heading": "2. การรับอินพุต String อย่างปลอดภัย: scanf(\"%s\") เทียบกับ fgets()",
+            "body": "การรับ string จาก `stdin` ขึ้นอยู่กับว่าเราต้องการรับคำเดียว (คั่นด้วยช่องว่าง) หรือรับทั้งบรรทัดที่มีช่องว่างด้วย `scanf(\"%s\", word)` จะข้ามช่องว่างนำหน้า อ่านไปจนกว่าจะเจอเว้นวรรค, แท็บ หรือขึ้นบรรทัดใหม่ แล้วเติม `'\\0'` ให้เอง สังเกตว่า **ไม่ต้องใส่ `&`** หน้า `word` เพราะ `char` array จะ decay เป็นแอดเดรสของสมาชิกตัวแรก (`&word[0]`) อยู่แล้ว และควรระบุความกว้างสูงสุดเสมอ (เช่น `scanf(\"%19s\", word)` สำหรับ `char word[20]`) เพื่อป้องกัน buffer overflow\n\n```c\nchar word[20], line[100];\nscanf(\"%19s\", word);              /* stops at whitespace; omits & */\nfgets(line, sizeof(line), stdin); /* reads spaces; keeps '\\n' before '\\0' */\n\n/* Strip trailing '\\n' left by fgets before strlen / strcmp */\nsize_t len = strlen(line);\nif (len > 0 && line[len - 1] == '\\n') {\n    line[len - 1] = '\\0';\n}\n```\n\nห้ามใช้ฟังก์ชัน `gets()` ที่ถูกถอดออกไปแล้วเพราะไม่เช็กขอบเขต buffer ให้ใช้ `fgets(line, sizeof(line), stdin)` แทน ซึ่งอ่านได้ไม่เกิน `sizeof(line) - 1` ตัวอักษร เก็บช่องว่างได้ และรับประกันการเติม `'\\0'` ข้อควรระวังคือ ถ้าผู้ใช้กด Enter ภายในขนาด buffer ตัว `fgets` จะเก็บ `'\\n'` ไว้ใน `line` ก่อน `'\\0'` ด้วย ทำให้ `strlen(line)` เกินมา 1 และอาจทำให้ `strcmp` ไม่ตรงกันหากไม่ตัด `'\\n'` ทิ้งก่อน",
+            "callout": {
+              "type": "warning",
+              "title": "ระวัง '\\n' ท้ายข้อความจาก fgets() และ '\\n' ค้างใน buffer หลัง scanf()",
+              "text": "ถ้าเรียก scanf(\"%d\", &n) ก่อน fgets(...) ตัว Enter จาก scanf จะค้างอยู่ใน stdin ทำให้ fgets อ่านได้บรรทัดว่าง \"\\n\" ทันที ให้เคลียร์ newline ที่ค้างออกก่อน (เช่น ใช้ getchar() หรือ \" %c\") ก่อนเรียก fgets"
+            }
+          },
+          {
+            "heading": "3. ชุดเครื่องมือใน <string.h>: strlen, strcpy, strcat, strcmp",
+            "body": "เนื่องจากภาษา C ไม่ได้รองรับการใช้ `=`, `+`, หรือ `==` กับ array ของตัวอักษรโดยตรง ไลบรารี `<string.h>` จึงมีฟังก์ชันเฉพาะสำหรับทำงานกับ buffer ที่ปิดท้ายด้วย `'\\0'`:\n\n```c\n#include <string.h>\nchar dst[40] = \"Mahidol\";\nchar src[20] = \"Engineer\";\nchar copy[40];\n\nsize_t n = strlen(dst);          /* 7 (excludes '\\0') */\nstrcpy(copy, dst);               /* copies \"Mahidol\" + '\\0' into copy */\nstrcat(dst, src);                /* dst becomes \"MahidolEngineer\"; src unchanged */\nint cmp  = strcmp(\"cat\", \"car\"); /* > 0 because 't' (116) > 'r' (114) */\nint pre  = strncmp(\"Mahidol\", \"Mahogany\", 3); /* 0: first 3 chars match */\n```\n\n`strcpy(dst, src)` คัดลอก `src` รวม `'\\0'` ไปทับใน `dst` ส่วน `strcat(dst, src)` จะหาตำแหน่ง `'\\0'` เดิมของ `dst` แล้วนำ `src` มาต่อท้ายตรงนั้นเลย ทั้งสองฟังก์ชันไม่เช็กขนาด buffer ดังนั้น `dst` ต้องใหญ่พอสำหรับข้อความรวมและ `'\\0'` สำหรับการเปรียบเทียบ การเขียน `if (s1 == s2)` เป็นการเทียบ **แอดเดรสในหน่วยความจำ** ไม่ใช่เทียบข้อความ! ต้องใช้ `strcmp(s1, s2)` เสมอ ซึ่งเทียบทีละไบต์แบบ unsigned ตามลำดับ ASCII (`'A'`–`'Z'` = 65–90 มาก่อน `'a'`–`'z'` = 97–122) คืนค่า `0` เมื่อเท่ากัน, `< 0` เมื่อ `s1 < s2` และ `> 0` เมื่อ `s1 > s2`",
+            "callout": {
+              "type": "warning",
+              "title": "strcmp() คืนค่า 0 เมื่อเท่ากัน — ไม่ใช่ 1!",
+              "text": "การเขียน if (strcmp(a, b)) จะเข้าเงื่อนไขเมื่อ a และ b ต่างกัน เพราะ 0 คือค่าเท็จในภาษา C ให้เขียน if (strcmp(a, b) == 0) เสมอเมื่อต้องการเช็กว่าข้อความเหมือนกัน"
+            }
+          },
+          {
+            "heading": "4. ตาราง String 2 มิติ (char arr[N][MAX]) และการใช้งาน <ctype.h>",
+            "body": "หากต้องการเก็บรายการ string จำนวน $N$ คำ ให้ประกาศ array 2 มิติ `char names[N][MAX]` โดย `N` คือจำนวนแถว (จำนวน string) และ `MAX` คือขนาดไบต์สูงสุดต่อ string (เก็บได้สูงสุด `MAX - 1` ตัวอักษรบวก `'\\0'`) แต่ละแถว `names[i]` คือ C-string 1 ตัวที่ส่งให้ `printf`, `strcmp` หรือ `strcpy` ได้โดยตรง แต่เพราะแต่ละแถวยังเป็น `char[MAX]` array คงที่ เราจึงสลับแถวด้วย `names[i] = names[j]` ไม่ได้ ต้องสลับผ่าน buffer ชั่วคราว `char tmp[MAX]` ด้วย `strcpy` 3 ครั้ง\n\n```c\n#include <ctype.h>\n#include <string.h>\n\nchar names[3][20] = {\"Scotland\", \"England\", \"Wales\"};\nchar tmp[20];\nif (strcmp(names[0], names[1]) > 0) {\n    strcpy(tmp, names[0]);\n    strcpy(names[0], names[1]);\n    strcpy(names[1], tmp);\n}\n/* Case conversion: ALWAYS assign the return value back! */\nnames[0][0] = (char)tolower((unsigned char)names[0][0]);\n```\n\nเวลาแปลงตัวอักษร (เช่น เช็ก palindrome, แปลงสระเป็นตัวใหญ่ หรือทำตัวพิมพ์ใหญ่ต้นคำ) ไลบรารี `<ctype.h>` มีฟังก์ชัน `tolower`, `toupper`, `isalpha`, `isdigit` และ `isspace` ให้ใช้ ควร cast อาร์กิวเมนต์ `char` เป็น `(unsigned char)` และ **นำค่าที่ return กลับมาเก็บไว้เสมอ** — การเรียก `toupper(s[i]);` ลอย ๆ จะไม่เปลี่ยนค่าใน `s[i]` เพราะภาษา C ส่ง `s[i]` แบบ pass-by-value",
+            "callout": {
+              "type": "intuition",
+              "title": "มอง char names[N][MAX] เป็นช่องเก็บ String แยกกัน N ช่อง",
+              "text": "names[i] คือ string ตัวที่ i (ชนิด char[MAX] ซึ่ง decay เป็น char *) ส่วน names[i][j] คือตัวอักษรตัวที่ j ของ string นั้น การกำหนด names[i][k] = '\\0' จะตัดความยาวของแถว i ให้เหลือ k ตัวอักษรทันที"
+            }
+          }
+        ],
+        "workedExamples": [
+          {
+            "title": "ตัวอย่างที่ 1: ไล่โค้ดตรวจ Palindrome แบบข้ามช่องว่างและไม่สนตัวพิมพ์เล็ก-ใหญ่",
+            "source": "บทที่ 08 / แบบฝึกหัด 22 (22-Palindrome.png)",
+            "problem": "ไล่การทำงานของโค้ดตรวจ palindrome ด้านล่างแล้วหาผลลัพธ์ที่พิมพ์ออกมา:\n```c\n#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    char s[] = \"Race car\";\n    int i = 0, j = (int)strlen(s) - 1, isPal = 1;\n    while (i < j) {\n        while (i < j && s[i] == ' ') i++;\n        while (i < j && s[j] == ' ') j--;\n        if (tolower((unsigned char)s[i]) != tolower((unsigned char)s[j])) {\n            isPal = 0;\n            break;\n        }\n        i++;\n        j--;\n    }\n    printf(\"%d %d %d\\n\", isPal, i, j);\n    return 0;\n}\n```",
+            "steps": [
+              "ขั้นที่ 1: ระบุ index ของ \"Race car\" (strlen = 8): 0:'R', 1:'a', 2:'c', 3:'e', 4:' ', 5:'c', 6:'a', 7:'r' ค่าเริ่มต้นคือ i = 0, j = 7, isPal = 1",
+              "ขั้นที่ 2: รอบที่ 1 (0 < 7): ทั้ง s[0] และ s[7] ไม่ใช่ช่องว่าง; tolower('R') == tolower('r') ตรงกัน ดังนั้น i เป็น 1 และ j เป็น 6",
+              "ขั้นที่ 3: รอบที่ 2 (1 < 6): 'a' == 'a' -> i = 2, j = 5 และรอบที่ 3 (2 < 5): 'c' == 'c' -> i = 3, j = 4",
+              "ขั้นที่ 4: รอบที่ 4 (3 < 4): s[3] คือ 'e' ส่วน s[4] คือ ' ' ลูปในจึงลด j ลงเป็น 3 ตอนนี้ i == j == 3; tolower('e') != tolower('e') เป็นเท็จ ดังนั้น i++ ทำให้ i = 4 และ j-- ทำให้ j = 2 ลูปนอกจึงหยุดเพราะ 4 < 2 เป็นเท็จ"
+            ],
+            "answer": "1 4 2"
+          },
+          {
+            "title": "ตัวอย่างที่ 2: เรียง String จากมากไปน้อย, ต่อสตริง และพิมพ์ตัวอักษรตามระยะก้าว",
+            "source": "บทที่ 08 / แบบฝึกหัด 24 (24-String.png)",
+            "problem": "ตามแนวโจทย์แบบฝึกหัด 24 (เรียง string 5 ตัวอักษรจากมากไปน้อย นำมาต่อกันใน buffer เดียว แล้วพิมพ์ตัวอักษรที่ index หารด้วย 3 ลงตัว) ผลลัพธ์ที่พิมพ์ออกมาคืออะไร?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char w[3][10] = {\"mango\", \"peach\", \"berry\"};\n    char tmp[10], out[40] = \"\";\n    for (int i = 0; i < 2; i++) {\n        for (int j = i + 1; j < 3; j++) {\n            if (strcmp(w[i], w[j]) < 0) {\n                strcpy(tmp, w[i]);\n                strcpy(w[i], w[j]);\n                strcpy(w[j], tmp);\n            }\n        }\n    }\n    for (int i = 0; i < 3; i++) strcat(out, w[i]);\n    for (int i = 0; out[i] != '\\0'; i++) {\n        if (i % 3 == 0) putchar(out[i]);\n    }\n    putchar('\\n');\n    return 0;\n}\n```",
+            "steps": [
+              "ขั้นที่ 1: เงื่อนไข strcmp(w[i], w[j]) < 0 จะสลับเมื่อ w[i] มาก่อน w[j] ตามพจนานุกรม จึงเรียงจากมากไปน้อยได้เป็น \"peach\", \"mango\", \"berry\" ('p' > 'm' > 'b')",
+              "ขั้นที่ 2: เริ่มจาก out = \"\" เมื่อเรียก strcat 3 ครั้งจะได้ out = \"peachmangoberry\" (ความยาว 15, index 0..14)",
+              "ขั้นที่ 3: เลือกตัวอักษรที่ index หารด้วย 3 ลงตัว: out[0]='p', out[3]='c', out[6]='a', out[9]='o', out[12]='r'"
+            ],
+            "answer": "pcaor"
+          },
+          {
+            "title": "ตัวอย่างที่ 3: strlen เทียบกับ sizeof และการตัด String ด้วย '\\0'",
+            "source": "บทที่ 08 / 08-String.pdf",
+            "problem": "ผลลัพธ์ของโค้ดตรวจขนาดและการตัด string ด้านล่างคืออะไร?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[20] = \"Mahidol\";\n    size_t a = strlen(s);\n    size_t b = sizeof(s);\n    s[4] = '\\0';\n    printf(\"%zu %zu %s %zu\\n\", a, b, s, strlen(s));\n    return 0;\n}\n```",
+            "steps": [
+              "ขั้นที่ 1: ตอนเริ่มต้น s เก็บ \"Mahidol\\0\" ใน buffer ขนาด 20 ไบต์ ดังนั้น a = strlen(s) = 7 และ b = sizeof(s) = 20",
+              "ขั้นที่ 2: การกำหนด s[4] = '\\0' จะเขียนทับ 'd' (index 4) ด้วย null terminator แม้ไบต์ที่ 5..7 ('o','l','\\0') จะยังอยู่ในหน่วยความจำ แต่ฟังก์ชัน string จะหยุดที่ '\\0' ตัวแรก",
+              "ขั้นที่ 3: printf(\"%s\", s) พิมพ์ \"Mahi\" และ strlen(s) รอบหลังคืนค่า 4"
+            ],
+            "answer": "7 20 Mahi 4"
+          }
+        ],
+        "examTips": [
+          "เช็กขนาด array ตอนประกาศ string เสมอ: char s[5] = \"Hello\"; ไม่มีที่ว่างสำหรับ '\\0' จึงไม่ใช่ C-string ที่ถูกต้อง",
+          "ห้ามเขียน s1 = s2 หรือ s1 == s2 กับ char array — ต้องใช้ strcpy(s1, s2) เพื่อคัดลอก และ strcmp(s1, s2) == 0 เพื่อเทียบว่าเท่ากัน",
+          "จำลำดับ ASCII สำหรับ strcmp ให้แม่น: ตัวเลข ('0'-'9', 48-57) < ตัวพิมพ์ใหญ่ ('A'-'Z', 65-90) < ตัวพิมพ์เล็ก ('a'-'z', 97-122)",
+          "เวลาไล่โค้ดที่ใช้ fgets() อย่าลืมว่ามี '\\n' เก็บอยู่ก่อน '\\0' เว้นแต่โค้ดจะตัดทิ้งอย่างชัดเจน"
+        ]
+      }
+    },
+    {
+      "id": "ch09",
+      "code": "CH09",
+      "title": "Pointer (พอยน์เตอร์)",
+      "summary": "ครอบคลุมพื้นฐาน pointer (ตัวแปรที่เก็บ memory address), ความต่างของ `*` ตอนประกาศตัวแปรกับ `*` ตอน dereference และตัวดำเนินการหาแอดเดรส `&`, การกำหนดค่าเริ่มต้นเป็น `NULL` และอันตรายจาก wild/dangling pointer, pointer aliasing, การคำนวณ pointer ตามชนิดข้อมูล (`p + k` เลื่อนไป `k * sizeof(*p)` ไบต์) และการลบ pointer, ลำดับความสำคัญของตัวดำเนินการ (`*p++` เทียบกับ `(*p)++`), ความสมมูลระหว่าง pointer กับ array (`a[i] == *(a + i)`) และกฎ lvalue (`pa++` ถูก แต่ `a++` ผิด), array ของ pointer (`int *ip[N]`), การใช้ two-pointer ไล่ array/string แบบ in-place และการจองหน่วยความจำแบบไดนามิกบน heap (`malloc`, `calloc`, `sizeof`, `free` ใน `<stdlib.h>`)",
+      "sourceFiles": [
+        "09-Pointer.pdf",
+        "24-Dragon.png",
+        "25-molloc.png",
+        "26-CountWords.png"
+      ],
+      "keyPoints": [
+        "ตัวแปร pointer เก็บ memory address; เครื่องหมาย `*` ใช้ประกาศ pointer ตอนประกาศตัวแปร (`int *p;`) และใช้เข้าถึงค่าปลายทางในนิพจน์ (`*p = 5;`) ส่วน `&x` คืนแอดเดรสของ `x` (ดังนั้น `&*pa == pa == &a` แต่ `&a = pa;` ผิด)",
+        "กำหนดค่าเริ่มต้นให้ pointer เป็น `NULL` หรือแอดเดรสที่ถูกต้องเสมอ การ dereference pointer ที่ยังไม่ได้กำหนดค่า (wild pointer) หรือถูก `free` ไปแล้ว (dangling pointer) ทำให้เกิด undefined behavior หรือโปรแกรมแครช",
+        "Pointer arithmetic ขยายระยะตามขนาดชนิดข้อมูล: สำหรับ `T *p`, `p + k` เลื่อนไป `k * sizeof(T)` ไบต์ (`1` ไบต์สำหรับ `char *`, `4` ไบต์สำหรับ `int *` ขนาด 32-bit) ส่วน `p2 - p1` คืนจำนวนสมาชิก (element count) ระหว่าง pointer สองตัวใน array เดียวกัน",
+        "สำหรับ array `int a[9]` และ pointer `int *pa = a` นิพจน์ `a[i]`, `*(a + i)`, `pa[i]` และ `*(pa + i)` มีความหมายเหมือนกัน แต่ `pa = a; pa++;` ถูกต้อง ส่วน `a = pa; a++;` คอมไพล์ไม่ผ่านเพราะชื่อ array ไม่ใช่ modifiable lvalue",
+        "`sizeof(arr)` เท่ากับขนาดรวมของ array ทั้งหมด (`N * sizeof(T)`) ส่วน `sizeof(ptr)` เท่ากับขนาดของตัวแปร pointer (`4` หรือ `8` ไบต์ขึ้นกับสถาปัตยกรรม)",
+        "ลำดับความสำคัญสำคัญมาก: `*p++` ถูกตีความเป็น `*(p++)` (อ่าน `*p` แล้วเลื่อน pointer `p`) ส่วน `(*p)++` จะเพิ่มค่าที่ `*p` ชี้อยู่โดยไม่เลื่อน `p`",
+        "`int *ip[3]` คือ array ของ `int *` pointer จำนวน 3 ตัว (แต่ละช่องเก็บแอดเดรส เข้าถึงค่าปลายทางด้วย `*ip[i]`)",
+        "`malloc(n * sizeof(T))` จองหน่วยความจำบน heap โดยไม่ล้างค่า ส่วน `calloc(n, sizeof(T))` จองและล้างค่าเป็นศูนย์ทั้งหมด ต้องตรวจ `NULL` เสมอ คืนหน่วยความจำด้วย `free(p)` เพียงครั้งเดียว แล้วตั้ง `p = NULL`"
+      ],
+      "handbook": {
+        "subtitle": "Memory address, การ dereference, pointer arithmetic ตามชนิดข้อมูล, ความสมมูลกับ array และการจองหน่วยความจำบน heap",
+        "readTime": "อ่านประมาณ 11–14 นาที",
+        "bigPicture": "ตัวแปรทุกตัวในภาษา C อยู่ใน RAM ที่มีเลขที่อยู่ (byte address) กำกับอยู่ pointer ก็คือตัวแปรธรรมดาตัวหนึ่งที่เก็บค่าเป็นแอดเดรสของตัวแปรอื่น พร้อมระบุชนิดข้อมูล (`int *`, `char *`, `double *`) เพื่อให้คอมไพเลอร์รู้ว่าเวลา dereference ต้องอ่านกี่ไบต์ และเวลาบวกลบ pointer ต้องกระโดดข้ามกี่ไบต์ การแยกให้ออกอย่างแม่นยำระหว่างแอดเดรส (`p`), ค่าที่แอดเดรสนั้น (`*p`) และแอดเดรสของตัว pointer เอง (`&p`) คือกุญแจที่ทำให้เข้าใจ array, การส่งค่าแบบ pass-by-pointer และหน่วยความจำแบบไดนามิกบน heap",
+        "sections": [
+          {
+            "heading": "1. แอดเดรส, การประกาศ (*) เทียบกับการ Dereference (*) และความปลอดภัยด้วย NULL",
+            "body": "เครื่องหมาย `*` แบบ unary มีบทบาทต่างกันโดยสิ้นเชิง 2 แบบตามตำแหน่งที่ปรากฏ ใน **การประกาศตัวแปร** (`int *pa;`) เครื่องหมาย `*` บอกคอมไพเลอร์ว่า `pa` เก็บแอดเดรสของ `int` ส่วนใน **นิพจน์** (`*pa = 10;`) เครื่องหมาย `*` คือตัวดำเนินการ dereference (indirection) ที่ตามแอดเดรสใน `pa` ไปอ่านหรือแก้ไขตัวแปรปลายทาง\n\n```c\nint a = 2, b = 5;\nint *p1 = &a;   /* p1 holds address of a */\nint *p2 = p1;   /* aliasing: p2 also holds &a */\n*p2 = 99;       /* writes 99 into a; both *p1 and a are now 99 */\n/* Identities: &*p1 == p1 == *&p1 == &a; &p1 is p1's own address */\n/* Illegal: &a = p1;  (&a is an rvalue, not an assignable variable) */\n```\n\nสังเกตความต่างสำคัญระหว่าง `p2 = p1` (คัดลอกแอดเดรส: ทำให้ทั้งสอง pointer ชี้ไปที่ `a` เหมือนกันหรือ aliasing) กับ `*p2 = *p1` (คัดลอกค่า: เอาค่า `int` ที่ `p1` ชี้ไปใส่ใน `int` ที่ `p2` ชี้) ควรกำหนดค่าเริ่มต้นให้ pointer ที่ยังไม่ใช้เป็น `NULL` เสมอ (`int *p = NULL;`) เพราะการ dereference **wild pointer** (ยังไม่กำหนดค่า), `NULL` pointer หรือ **dangling pointer** (ชี้ไปที่หน่วยความจำที่ `free` ไปแล้ว) จะทำให้เกิด undefined behavior หรือ segmentation fault ทันที",
+            "callout": {
+              "type": "rule",
+              "title": "อ่านความหมายของ * ตามบริบท: ตอนประกาศ vs ตอนใช้งาน",
+              "text": "ใน int *p = &a; ตัว * เป็นส่วนหนึ่งของชนิดข้อมูล p — ค่าเริ่มต้น &a ถูกเก็บลงใน p (ไม่ใช่ *p) ส่วนใน *p = 10; ตัว * คือการ dereference p เพื่อเขียน 10 ลงในตัวแปร a"
+            }
+          },
+          {
+            "heading": "2. Pointer Arithmetic ตามชนิดข้อมูล และกับดักลำดับความสำคัญ (*p++ vs (*p)++)",
+            "body": "การบวกจำนวนเต็ม `k` ให้กับ pointer `T *p` **ไม่ได้** บวกเพิ่มไป `k` ไบต์ตรง ๆ แต่จะคูณด้วยขนาดของชนิดข้อมูลปลายทางโดยอัตโนมัติ: `addr(p + k) = addr(p) + k * sizeof(T)` เช่น ถ้า `int *ip` เก็บแอดเดรส `2345` และ `sizeof(int) == 4` คำสั่ง `ip++` จะเลื่อน `ip` ไปที่ `2349` (ช่อง `int` ถัดไป) ในขณะที่ `char *cp` จะเลื่อนไปแค่ `1` ไบต์ ส่วนการลบ pointer สองตัวที่ชี้ใน array เดียวกัน (`p2 - p1`) จะคืนค่าเป็น **จำนวนสมาชิก** (`ptrdiff_t`) ไม่ใช่ผลต่างเป็นไบต์ และการบวก pointer สองตัวเข้าด้วยกัน (`p1 + p2`) ทำไม่ได้ในภาษา C\n\n```c\nint a[3] = {10, 20, 30}, *p = a;\nint x = *p++;    /* parses as *(p++): reads 10, then moves p to &a[1] */\nint y = (*p)++;  /* reads 20, increments a[1] to 21; p stays at &a[1] */\nint z = *++p;    /* moves p to &a[2] first, then reads 30 */\n```\n\nตัวดำเนินการ postfix `++` มีลำดับความสำคัญสูงกว่า unary `*` ส่วน prefix `++` กับ unary `*` มีลำดับความสำคัญเท่ากันและจับคู่จากขวาไปซ้าย นี่คือเหตุผลที่ `*p++` เลื่อน pointer แล้วคืนค่าสมาชิกเดิม ในขณะที่ `(*p)++` ต้องใส่วงเล็บเพื่อเพิ่มค่าของตัวแปรที่ถูกชี้อยู่แทน",
+            "callout": {
+              "type": "warning",
+              "title": "*p++ เลื่อนตัว Pointer; (*p)++ เพิ่มค่าตัวแปรปลายทาง",
+              "text": "เวลาไล่โค้ดในข้อสอบ ให้ดูวงเล็บรอบ *p เสมอ และเช็กด้วยว่ามีการรีเซ็ต pointer p กลับไปต้น array (p = a;) ก่อนวนลูปรอบสองหรือไม่!"
+            }
+          },
+          {
+            "heading": "3. Array, ความสมมูลกับ Pointer และ Array ของ Pointer",
+            "body": "ในนิพจน์ส่วนใหญ่ ชื่อ array `a` จะ decay เป็น `&a[0]` ซึ่งเป็นแอดเดรสของสมาชิกตัวแรก มาตรฐานภาษา C นิยามการอ้างอิง `a[i]` ไว้เท่ากับ `*(a + i)` ดังนั้นถ้า `int *pa = a;` นิพจน์ `a[i]`, `*(a + i)`, `pa[i]` และ `*(pa + i)` ล้วนเข้าถึงสมาชิกตัวเดียวกันทั้งหมด อย่างไรก็ตาม array **ไม่ใช่** ตัวแปร pointer: `pa = a;` และ `pa++;` คอมไพล์ผ่าน แต่ `a = pa;` และ `a++;` เป็น compile error เพราะชื่อ array ไม่ใช่ modifiable lvalue เช่นเดียวกัน `sizeof(a)` คืนขนาดรวมของ array (`N * sizeof(T)`) ส่วน `sizeof(pa)` คืนขนาดของตัว pointer (`4` หรือ `8` ไบต์)\n\n```c\nint a = 15, b = 26, c = 38;\nint *ip[3] = {&a, &b, &c}; /* array of 3 int* pointers */\n*ip[1] = 50;               /* [] binds tighter than *: modifies b to 50 */\n\n/* Two-pointer in-place array reversal: stop at pa < pb (n / 2 swaps) */\nfor (int *L = arr, *R = arr + n - 1; L < R; L++, R--) {\n    int tmp = *L; *L = *R; *R = tmp;\n}\n```\n\nใน `int *ip[3]` เครื่องหมาย `[]` จับคู่แน่นกว่า `*` ดังนั้น `ip` จึงเป็น array ของ pointer ชนิด `int *` จำนวน 3 ตัว และ `*ip[i]` หมายถึง `*(ip[i])` เวลาสลับกลับด้าน array ด้วย pointer สองตัว `pa` และ `pb` ที่วิ่งเข้าหากัน ต้องหยุดเมื่อ `pa < pb` (หรือ `i < n / 2`) เสมอ — ถ้าวนครบ `n` รอบจะสลับทุกคู่สองครั้งจนกลับมาเหมือนเดิม!",
+            "callout": {
+              "type": "intuition",
+              "title": "ชื่อ Array = แอดเดรสที่ยึดตายตัว; Pointer = ที่คั่นหนังสือที่เลื่อนได้",
+              "text": "มอง array a เหมือนบ้านเลขที่ที่ปักลงดินไว้ถาวร (เลื่อนด้วย a++ ไม่ได้) ส่วน pointer pa เหมือนโพสต์อิทที่จดเลขที่บ้านไว้ ซึ่งเราลบเขียนใหม่หรือเลื่อนไปหลังถัดไปด้วย pa++ ได้"
+            }
+          },
+          {
+            "heading": "4. หน่วยความจำแบบไดนามิกบน Heap: malloc, calloc, realloc และ free",
+            "body": "เมื่อจำนวนสมาชิก `n` ทราบเฉพาะตอนรันไทม์ ไลบรารี `<stdlib.h>` ช่วยจองหน่วยความจำที่ปรับขนาดได้บน **heap** แทนการใช้ stack ที่ขนาดคงที่:\n\n```c\n#include <stdlib.h>\ndouble *arr = (double *)malloc(n * sizeof(double)); /* uninitialized bytes */\nint    *cnt = (int *)calloc(n, sizeof(int));        /* zero-initialized */\nif (arr == NULL || cnt == NULL) return 1;\n\n/* Growing safely with realloc: assign to a temp pointer first */\ndouble *grown = (double *)realloc(arr, (2 * n) * sizeof(double));\nif (grown == NULL) { free(arr); return 1; }\narr = grown;\n\nfree(arr); arr = NULL;\nfree(cnt); cnt = NULL;\n```\n\n`malloc(bytes)` รับ **จำนวนไบต์ทั้งหมด** (`n * sizeof(T)`) และไม่ล้างค่าในหน่วยความจำ (ยังมีค่าขยะอยู่) ส่วน `calloc(n, elem_size)` รับจำนวนสมาชิกและขนาดต่อสมาชิกแยกกัน พร้อมล้างทุกไบต์เป็นศูนย์ ทั้งคู่จะคืน `NULL` หากจองไม่สำเร็จ ทุกบล็อกที่จองบน heap ต้องคืนด้วย `free(p)` เพียงครั้งเดียว — ห้ามเรียก `free` กับ stack array, ห้าม `free` ซ้ำสองครั้ง (double free) และควรตั้ง `p = NULL;` ทันทีหลัง `free(p)` เพื่อป้องกัน dangling pointer",
+            "callout": {
+              "type": "warning",
+              "title": "malloc(n) คือบั๊กสุดคลาสสิก — ต้องคูณด้วย sizeof(T) เสมอ",
+              "text": "การเขียน malloc(n) สำหรับ int * จะจองแค่ n ไบต์ แทนที่จะเป็น n * sizeof(int) ไบต์ ทำให้เขียนทับ heap ทันที และอย่าลืมว่า free(p) ไม่ได้ตั้งค่า p เป็น NULL ให้โดยอัตโนมัติ"
+            }
+          }
+        ],
+        "workedExamples": [
+          {
+            "title": "ตัวอย่างที่ 1: ไล่ลำดับความสำคัญของตัวดำเนินการ (*p++, (*p)++, *++p)",
+            "source": "บทที่ 09 / 09-Pointer.pdf",
+            "problem": "หาผลลัพธ์ที่พิมพ์ออกมาจากโค้ดไล่ลำดับความสำคัญของ pointer ด้านล่าง:\n```c\n#include <stdio.h>\n\nint main(void) {\n    int a[4] = {5, 10, 15, 20};\n    int *p = a;\n    int u = *p++;\n    int v = (*p)++;\n    int w = *++p;\n    printf(\"%d %d %d | %d %td\\n\", u, v, w, a[1], p - a);\n    return 0;\n}\n```",
+            "steps": [
+              "ขั้นที่ 1: เริ่มต้น p ชี้ไปที่ &a[0] (ค่า 5)",
+              "ขั้นที่ 2: u = *p++ ตีความเป็น *(p++): อ่านค่า *p (5) เก็บใน u แล้วเลื่อน p ไปที่ &a[1]",
+              "ขั้นที่ 3: v = (*p)++ อ่านค่า *p (a[1] = 10) เก็บใน v แล้วค่อยเพิ่มค่า a[1] จาก 10 เป็น 11 โดย p ยังอยู่ที่ &a[1]",
+              "ขั้นที่ 4: w = *++p เลื่อน p ไปที่ &a[2] ก่อน แล้วอ่านค่า a[2] (15) เก็บใน w สุดท้าย p - a เท่ากับ 2 - 0 = 2 สมาชิก"
+            ],
+            "answer": "5 10 15 | 11 2"
+          },
+          {
+            "title": "ตัวอย่างที่ 2: การไล่ Pointer และการหารครึ่งแบบจำนวนเต็ม (Dragon's Gold)",
+            "source": "บทที่ 09 / แบบฝึกหัด 24 (24-Dragon.png)",
+            "problem": "ไล่การทำงานของลูปเลื่อน pointer ที่ได้แรงบันดาลใจจากโจทย์ Dragon's Half Gold โค้ดนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int piles[4] = {15, 22, 9, 40};\n    int *p = piles;\n    int total = 0;\n    for (int i = 0; i < 4; i++) {\n        *p = *p / 2;\n        total += *p;\n        p++;\n    }\n    printf(\"%d %d %d\\n\", piles[0], piles[2], total);\n    return 0;\n}\n```",
+            "steps": [
+              "ขั้นที่ 1: p เริ่มที่ &piles[0] แต่ละรอบจะหาร *p ด้วย 2 แบบ integer division (ปัดเศษทิ้ง) นำค่าใหม่ไปบวกเข้า total แล้วเลื่อน p ไปยัง int ตัวถัดไป",
+              "ขั้นที่ 2: i = 0: piles[0] = 15 / 2 = 7 (total = 7), i = 1: piles[1] = 22 / 2 = 11 (total = 18)",
+              "ขั้นที่ 3: i = 2: piles[2] = 9 / 2 = 4 (total = 22), i = 3: piles[3] = 40 / 2 = 20 (total = 42)",
+              "ขั้นที่ 4: พิมพ์ piles[0] (7), piles[2] (4) และ total (42)"
+            ],
+            "answer": "7 4 42"
+          },
+          {
+            "title": "ตัวอย่างที่ 3: การจองหน่วยความจำบน Heap และหาค่าเฉลี่ยคะแนน",
+            "source": "บทที่ 09 / แบบฝึกหัด 25 (25-molloc.png)",
+            "problem": "ไล่โค้ดการจองหน่วยความจำแบบไดนามิกที่ใช้ `malloc`, pointer offset และ `free` ด้านล่าง ผลลัพธ์ที่พิมพ์คืออะไร?\n```c\n#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int n = 4;\n    double *scores = (double *)malloc(n * sizeof(double));\n    if (scores == NULL) return 1;\n    double data[4] = {80.0, 90.0, 75.0, 85.0};\n    double sum = 0.0;\n    for (int i = 0; i < n; i++) {\n        *(scores + i) = data[i];\n        sum += scores[i];\n    }\n    printf(\"%.2f\\n\", sum / n);\n    free(scores);\n    scores = NULL;\n    return 0;\n}\n```",
+            "steps": [
+              "ขั้นที่ 1: malloc(4 * sizeof(double)) จองพื้นที่ 32 ไบต์บน heap สำหรับ double 4 ตัว และตรวจว่า scores != NULL",
+              "ขั้นที่ 2: *(scores + i) เหมือนกับ scores[i] โดยเก็บค่า {80.0, 90.0, 75.0, 85.0} ลงในพื้นที่ heap",
+              "ขั้นที่ 3: sum สะสมค่าได้ 80.0 + 90.0 + 75.0 + 85.0 = 330.0 เมื่อหารด้วย n = 4 จะได้ 82.50",
+              "ขั้นที่ 4: free(scores) คืนพื้นที่ heap และตั้ง scores = NULL เพื่อป้องกัน dangling pointer"
+            ],
+            "answer": "82.50"
+          }
+        ],
+        "examTips": [
+          "เช็กการคูณขนาดของ pointer arithmetic เสมอ: การบวก k ให้ int * จะเลื่อนไป k * sizeof(int) ไบต์ (มักเป็น 4k) ส่วน p2 - p1 คืนจำนวนสมาชิก ไม่ใช่จำนวนไบต์",
+          "จำกฎ lvalue ให้แม่น: pa = a; และ pa++; ทำได้ แต่ a = pa; และ a++; เป็น compile error",
+          "แยกความต่างระหว่าง malloc (1 อาร์กิวเมนต์: จำนวนไบต์รวม ไม่ล้างค่า) กับ calloc (2 อาร์กิวเมนต์: จำนวนสมาชิกและขนาดต่อตัว ล้างเป็น 0 ทั้งหมด)",
+          "ในโจทย์ไล่ string ด้วย pointer (แบบฝึกหัด 26 Count Words) ให้วนลูป while (*p != '\\0' && *p != '\\n') และใช้แฟล็ก in_word เพื่อไม่ให้นับคำซ้ำเมื่อมีช่องว่างติดกันหลายช่อง"
+        ]
+      }
+    },
+    {
+      "id": "ch10",
+      "code": "CH10",
+      "title": "Function (ฟังก์ชัน)",
+      "summary": "การแบ่งโปรแกรมออกเป็นส่วนย่อยด้วยฟังก์ชันมาตรฐานและฟังก์ชันที่ผู้ใช้สร้างเองในภาษา C ครอบคลุม function prototype, รูปแบบฟังก์ชันทั้ง 4 แบบตามการรับ-ส่งค่า, pass-by-value เทียบกับ pass-by-pointer (`&` และ `*`) และการ decay ของ array parameter, ขอบเขตตัวแปรแบบ local/global/static และการบดบังชื่อ (shadowing) รวมถึง recursion (base case, call stack frame, factorial, การคูณด้วยการบวก, Towers of Hanoi และการแพร่ข่าวลือแบบเลขชี้กำลัง)",
+      "sourceFiles": [
+        "10-Function.pdf",
+        "27-Triangle.png",
+        "28-BMI.png",
+        "29-Gossip.png"
+      ],
+      "keyPoints": [
+        "Function prototype (`return_type name(param_types);`) ที่วางไว้ก่อน `main()` เป็นการประกาศหน้าตาฟังก์ชันล่วงหน้า เพื่อให้เขียนตัวนิยามฟังก์ชันไว้หลัง `main()` ได้",
+        "ฟังก์ชันที่ผู้ใช้สร้างเองแบ่งเป็น 4 รูปแบบ: ไม่รับค่า/ไม่คืนค่า (`void`), ไม่รับค่า/คืนค่า, รับค่า/ไม่คืนค่า และรับค่า/คืนค่า",
+        "อาร์กิวเมนต์แบบ scalar ถูกส่งแบบ pass-by-value (ส่งสำเนา): การแก้พารามิเตอร์ในฟังก์ชันจะไม่กระทบตัวแปรของผู้เรียก เว้นแต่จะส่งผ่าน pointer (`&var` เข้าไปใน `*param`)",
+        "การส่ง array (`func(arr)`) จะส่งแอดเดรสเริ่มต้นของ array ดังนั้นการแก้ `num[i]` ใน `func(int num[])` จะเปลี่ยนค่าใน array ของผู้เรียกโดยตรง",
+        "ตัวแปร local ที่ชื่อซ้ำกับ global จะบดบัง (shadow) ตัวแปร global; ตัวแปร `static` local จะถูกกำหนดค่าเริ่มต้นเพียงครั้งเดียวและจำค่าไว้ข้ามการเรียกฟังก์ชัน",
+        "Recursive function ทุกตัวต้องมีเงื่อนไขหยุดที่ไปถึงได้จริง (base case) และขั้นตอน recursive ที่ย่อขนาดปัญหาเข้าหา base case โดยการเรียกแต่ละครั้งจะมี stack frame แยกเป็นของตัวเอง",
+        "แพตเทิร์นสำคัญจากแล็บ: `printNumTriangle` หาผลรวม + cast `(float)A/B` (`27-Triangle.png`), `calBmi` แปลง cm เป็น m (`28-BMI.png`), Towers of Hanoi ใช้ $2^n - 1$ ครั้ง และ `gossip(round)` ให้ผลลัพธ์ $3^{\\text{round}}$ (`29-Gossip.png`)"
+      ],
+      "handbook": {
+        "subtitle": "Function prototype, pass-by-value vs pass-by-pointer, ขอบเขตและอายุตัวแปร และ recursion บน call stack",
+        "readTime": "อ่านประมาณ 10–12 นาที",
+        "bigPicture": "ทุกครั้งที่มีการเรียกฟังก์ชันในภาษา C ระบบจะสร้าง **stack frame** ใหม่ซ้อนขึ้นบน call stack เพื่อเก็บสำเนาอาร์กิวเมนต์และตัวแปร local ของรอบนั้น ๆ และเมื่อฟังก์ชัน return เฟรมนั้นจะถูกลบทิ้ง เพราะภาษา C ส่งค่าแบบ scalar ด้วยวิธี pass-by-value (ส่งสำเนา) ฟังก์ชันจึงจะแก้ตัวแปรของผู้เรียกได้ก็ต่อเมื่อผู้เรียกส่งแอดเดรส (`&x`) เข้าไปใน pointer parameter (`int *p`) — หรือส่ง array ซึ่ง decay เป็นแอดเดรสเริ่มต้นโดยอัตโนมัติ เมื่อเข้าใจภาพของ stack frame แล้ว การไล่ scope, ตัวแปร `static` และ recursion จะเป็นระบบและตรงไปตรงมามาก",
+        "sections": [
+          {
+            "heading": "1. Function Prototype, Signature และรูปแบบทั้ง 4 ของฟังก์ชัน",
+            "body": "คอมไพเลอร์ภาษา C อ่านไฟล์ซอร์สโค้ดจากบนลงล่าง หาก `main()` เรียกใช้ฟังก์ชันที่เขียนนิยามไว้ **ด้านล่าง** `main()` เราต้องวาง **function prototype** ไว้เหนือ `main()` เพื่อบอกชนิดค่าที่คืนและชนิดของพารามิเตอร์ให้คอมไพเลอร์ทราบล่วงหน้า ใน prototype จะใส่ชื่อพารามิเตอร์หรือไม่ก็ได้ แต่ชนิดค่าที่คืน, ชนิดพารามิเตอร์ และเครื่องหมายเซมิโคลอน `;` ปิดท้ายต้องมีครบ\n\n```c\nfloat calBmi(float, float);   /* Prototype before main: trailing ';' required */\n\nint main(void) {\n    float bmi = calBmi(50.0f, 160.0f);\n    printf(\"%.2f\\n\", bmi);    /* 19.53 */\n    return 0;\n}\n\nfloat calBmi(float w, float h_cm) { /* Definition header: NO trailing ';' */\n    float m = h_cm / 100.0f;\n    return w / (m * m);\n}\n```\n\nฟังก์ชันที่สร้างเองแบ่งได้ 4 แบบ: ไม่รับพารามิเตอร์/`void`, ไม่รับพารามิเตอร์/คืนค่า, รับพารามิเตอร์/`void` และรับพารามิเตอร์/คืนค่า ข้อควรระวังเรื่องการคำนวณจากแล็บ EGCO คือ ให้ใช้ `(float)a / b` (ไม่ใช่ `a / b`) เมื่อต้องการหารแบบทศนิยม (`27-Triangle.png`) และใส่วงเล็บ `w / (m * m)` (`28-BMI.png`) เพราะ `w / m * m` จะคำนวณจากซ้ายไปขวาเป็น `(w / m) * m = w`",
+            "callout": {
+              "type": "rule",
+              "title": "Prototype ต้องมีเซมิโคลอน ส่วนหัวของ Definition ห้ามมีเซมิโคลอน",
+              "text": "การเขียน float calBmi(float w, float h); { ... } เป็นการเผลอใส่เซมิโคลอนหน้าบล็อกคำสั่ง ทำให้เกิด syntax error ทันที"
+            }
+          },
+          {
+            "heading": "2. Pass-by-Value เทียบกับ Pass-by-Pointer และการ Decay ของ Array Parameter",
+            "body": "ในภาษา C อาร์กิวเมนต์แบบ scalar (`int`, `float`, `char`, `double`) จะถูกส่งแบบ **pass-by-value** เสมอ นั่นคือฟังก์ชันที่ถูกเรียกจะได้สำเนาที่เป็นอิสระ การแก้ค่าพารามิเตอร์ภายในฟังก์ชันจึงไม่กระทบตัวแปรของผู้เรียก หากต้องการแก้ไขตัวแปรของผู้เรียก (หรือคืนค่าหลายตัวพร้อมกัน) ต้องส่งแอดเดรสด้วย `&` เข้าไปใน pointer parameter (`*`) แล้ว dereference ภายในฟังก์ชัน\n\n```c\nvoid bumpVal(int m)   { m += 2; }        /* modifies local copy only */\nvoid bumpPtr(int *m)  { *m += 2; }       /* modifies caller's variable */\nvoid doubleAll(int a[], int n) {         /* a[] decays to int *a */\n    for (int i = 0; i < n; i++) a[i] *= 2;\n}\n```\n\nArray ต่างจากตัวแปร scalar: การเรียก `doubleAll(arr, 4)` จะส่ง **แอดเดรสเริ่มต้น** `&arr[0]` ไม่ใช่การคัดลอกทั้ง array ดังนั้นการแก้ `a[i]` ภายใน `doubleAll` จึงเปลี่ยนค่า `arr` ใน `main()` โดยตรง และเพราะ `a` decay เป็น pointer ภายในฟังก์ชัน ค่า `sizeof(a)` จึงคืนขนาดของ pointer (`4` หรือ `8` ไบต์) ไม่ใช่ขนาดรวมของ array เราจึงต้องส่งจำนวนสมาชิก `n` เข้าไปเป็นพารามิเตอร์แยกต่างหากเสมอ",
+            "callout": {
+              "type": "intuition",
+              "title": "ภาษา C เป็น Pass-by-Value เสมอ — Pointer คือการส่งแอดเดรสแบบ Pass-by-Value",
+              "text": "เมื่อเรียก bumpPtr(&x) ภาษา C จะคัดลอกแอดเดรสของ x ไปใส่ใน m จากนั้นการ dereference *m จะเอื้อมกลับไปแก้ตัวแปร x ใน stack frame ของ main() โดยตรง"
+            }
+          },
+          {
+            "heading": "3. ขอบเขต (Scope), การบดบังชื่อ (Shadowing) และอายุตัวแปร (local, global, static)",
+            "body": "**Scope** ของตัวแปรกำหนดว่าชื่อนั้นมองเห็นได้ตรงไหนบ้าง ส่วน **lifetime** กำหนดว่าหน่วยความจำของมันคงอยู่นานแค่ไหน:\n\n- **ตัวแปร Local (automatic)** ที่ประกาศในฟังก์ชันหรือบล็อก `{}` มองเห็นได้เฉพาะในบล็อกนั้น ถูกสร้างใหม่ทุกครั้งที่เรียกฟังก์ชัน และถูกทำลายเมื่อ return\n- **ตัวแปร Global** ที่ประกาศนอกทุกฟังก์ชันมีอายุตลอดการทำงานของโปรแกรม และทุกฟังก์ชันด้านล่างมองเห็นได้\n- **ตัวแปร `static` local** มองเห็นได้เฉพาะในฟังก์ชันของตัวเอง แต่ถูกกำหนดค่าเริ่มต้นเพียง **ครั้งเดียว** และเก็บค่าเดิมไว้ข้ามการเรียกฟังก์ชัน\n\n```c\nint a = 1, b = 1;            /* globals */\nvoid assign(int x) {\n    int a = 5;               /* local 'a' SHADOWS global 'a' */\n    static int calls = 0;    /* initialized once; persists across calls */\n    b = 6;                   /* modifies global 'b' */\n    calls++;\n}\n```\n\nกับดักไล่โค้ดอันดับ 1 ในข้อสอบคือ **variable shadowing**: การประกาศ `int a = 5;` ใน `assign` จะสร้างตัวแปร local `a` ตัวใหม่มาบัง global `a` ดังนั้นการแก้ `a` ใน `assign` จะไม่แตะต้อง global `a` (ยังคงเป็น `1`) ส่วน `b = 6` ที่ไม่มี local `b` จะไปแก้ global `b` แทน",
+            "callout": {
+              "type": "warning",
+              "title": "ตัวแปร Local บดบัง Global; ตัวแปร static Local ไม่รีเซ็ตค่า",
+              "text": "เวลาไล่โค้ดฟังก์ชัน ให้เช็กการประกาศตัวแปร local ก่อนเสมอ ถ้าชื่อซ้ำกับ global ตัว global จะไม่ถูกแก้ และถ้าเป็น static ให้จำค่าล่าสุดไปใช้ต่อในการเรียกครั้งถัดไป"
+            }
+          },
+          {
+            "heading": "4. Recursion และ Call Stack",
+            "body": "**Recursive function** คือฟังก์ชันที่เรียกตัวเองด้วยปัญหาย่อยที่เล็กลง ฟังก์ชัน recursive ที่ถูกต้องต้องมี 2 ส่วนสำคัญเสมอ: (1) **base case** (เงื่อนไขหยุด) ที่ return ค่าได้เลยโดยไม่เรียกตัวเองต่อ และ (2) **recursive step** ที่ทำให้ปัญหาเล็กลงเข้าหา base case อย่างแน่นอน หากขาด base case หรือไปไม่ถึงจะเกิด infinite recursion และ stack overflow\n\n```c\nint multiply(int m, int n) {\n    if (n == 1) return m;              /* Base case */\n    return m + multiply(m, n - 1);     /* Recursive step */\n}\n\n/* Towers of Hanoi: requires 2^n - 1 moves for n disks */\nvoid move(int n, int src, int dst, int tmp) {\n    if (n > 0) {\n        move(n - 1, src, tmp, dst);\n        printf(\"Move %d -> %d\\n\", src, dst);\n        move(n - 1, tmp, dst, src);\n    }\n}\n```\n\nการเรียก recursive แต่ละครั้งจะได้ stack frame แยกเป็นของตัวเองพร้อมค่าพารามิเตอร์เฉพาะรอบนั้น วิธีไล่ recursion ในข้อสอบให้แม่นยำคือเขียนขยายขาลง (**wind-down**) จนชน base case แล้วค่อยแทนค่าย้อนกลับขึ้น (**unwind**) ทีละชั้น จำสูตรยอดฮิตของ EGCO ไว้ด้วย: Towers of Hanoi ใช้ $2^n - 1$ ครั้ง และ `gossip(round)` (`return 3 * gossip(round - 1);` โดย `gossip(0) == 1`) ให้ผลลัพธ์ $3^{\\text{round}}$",
+            "callout": {
+              "type": "rule",
+              "title": "ไล่ Recursion เป็น 2 ขั้น: ขยายลง (Wind Down) แล้วแทนค่าย้อนขึ้น (Unwind Up)",
+              "text": "อย่าพยายามคิดนิพจน์ recursive ในหัวรวดเดียว ให้เขียนการเรียกที่ค้างอยู่ลงกระดาษทีละชั้นจนถึง base case แล้วค่อยยุบค่ากลับขึ้นมาทีละเฟรม"
+            }
+          }
+        ],
+        "workedExamples": [
+          {
+            "title": "ตัวอย่างที่ 1: ไล่โค้ด Pass-by-Value เทียบกับ Pass-by-Pointer",
+            "source": "บทที่ 10 / 10-Function.pdf",
+            "problem": "ผลลัพธ์ของโปรแกรมภาษา C ด้านล่างคืออะไร?\n```c\n#include <stdio.h>\n\nvoid addVal(int x)  { x += 10; }\nvoid addPtr(int *x) { *x += 10; }\n\nint main(void) {\n    int a = 5, b = 5;\n    addVal(a);\n    addPtr(&b);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n```",
+            "steps": [
+              "ขั้นที่ 1: ใน main() ค่าเริ่มต้นคือ a = 5 และ b = 5",
+              "ขั้นที่ 2: addVal(a) คัดลอกค่า 5 ไปใส่พารามิเตอร์ x; คำสั่ง x += 10 แก้เฉพาะสำเนา x เป็น 15 โดย a ใน main() ยังเป็น 5 เหมือนเดิม",
+              "ขั้นที่ 3: addPtr(&b) ส่งแอดเดรสของ b เข้าไปใน pointer x; คำสั่ง *x += 10 dereference &b แล้วแก้ค่า b ใน main() จาก 5 เป็น 15"
+            ],
+            "answer": "5 15"
+          },
+          {
+            "title": "ตัวอย่างที่ 2: การบดบัง Global (Shadowing) และการคงอยู่ของ static",
+            "source": "บทที่ 10 / 10-Function.pdf",
+            "problem": "ไล่การทำงานของโปรแกรมเรื่อง scope และ `static` ด้านล่าง โค้ดนี้พิมพ์อะไร?\n```c\n#include <stdio.h>\n\nint g = 10;\n\nint bump(int x) {\n    int g = 2;\n    static int acc = 0;\n    acc += x + g;\n    return acc;\n}\n\nint main(void) {\n    int r1 = bump(3);\n    int r2 = bump(4);\n    printf(\"%d %d %d\\n\", r1, r2, g);\n    return 0;\n}\n```",
+            "steps": [
+              "ขั้นที่ 1: ใน bump() คำสั่ง int g = 2 ประกาศตัวแปร local ที่มาบัง global g (10) และ static int acc = 0 จะถูกกำหนดค่าเริ่มต้นเฉพาะการเรียกครั้งแรก",
+              "ขั้นที่ 2: รอบที่ 1 — bump(3): acc = 0 + 3 + 2 = 5 คืนค่า r1 = 5",
+              "ขั้นที่ 3: รอบที่ 2 — bump(4): acc ยังจำค่า 5 จากรอบแรกไว้ จึงได้ acc = 5 + 4 + 2 = 11 คืนค่า r2 = 11",
+              "ขั้นที่ 4: global g ไม่เคยถูกแก้ไข ดังนั้น main() พิมพ์ 5 11 10"
+            ],
+            "answer": "5 11 10"
+          },
+          {
+            "title": "ตัวอย่างที่ 3: ฟังก์ชัน Recursive แพร่ข่าวลือ (Gossip) และการ Unwind Call Stack",
+            "source": "บทที่ 10 / แบบฝึกหัด 29 (29-Gossip.png)",
+            "problem": "ไล่ฟังก์ชัน recursive `gossip` ด้านล่างแล้วระบุผลลัพธ์ที่พิมพ์ออกมา:\n```c\n#include <stdio.h>\n\nlong long gossip(int round) {\n    if (round == 0) return 1;\n    return 3 * gossip(round - 1);\n}\n\nint main(void) {\n    printf(\"%lld %lld\\n\", gossip(4), gossip(6));\n    return 0;\n}\n```",
+            "steps": [
+              "ขั้นที่ 1: ขยายลง gossip(4): 3 * gossip(3) -> 3 * 3 * gossip(2) -> 3 * 3 * 3 * gossip(1) -> 3 * 3 * 3 * 3 * gossip(0)",
+              "ขั้นที่ 2: base case gossip(0) คืนค่า 1 เมื่อแทนค่าย้อนกลับขึ้นจะได้ 3 -> 9 -> 27 -> 81",
+              "ขั้นที่ 3: ทำนองเดียวกัน gossip(6) = 3 * 3 * gossip(4) = 9 * 81 = 729 (หรือ 3^6)"
+            ],
+            "answer": "81 729"
+          }
+        ],
+        "examTips": [
+          "เช็กเสมอว่าฟังก์ชันรับ int x (ส่งสำเนา — ผู้เรียกไม่เปลี่ยน) หรือรับ int *x / int arr[] (ส่งแอดเดรส — ผู้เรียกถูกแก้)",
+          "ระวังตัวแปร local ที่ตั้งชื่อเหมือน global (shadowing) และตัวแปร static local ที่เก็บค่าข้ามการเรียกฟังก์ชัน",
+          "ห้ามส่ง arr[5] เวลาฟังก์ชันรับ array int a[] — ต้องส่งชื่อ array arr และความยาว 5 แยกกัน",
+          "สำหรับโจทย์ recursion ให้เช็ก base case ก่อนเสมอ (เช่น n == 0 vs n <= 1) และจำสูตร Towers of Hanoi (2^n - 1 ครั้ง) กับ gossip (3^round)"
+        ]
+      }
+    },
+    {
+      "id": "ch11",
+      "code": "CH11",
+      "title": "File (การจัดการไฟล์)",
+      "summary": "การอ่านและเขียนไฟล์ข้อความ (text file) และไฟล์ไบนารี (binary file) ในภาษา C ผ่าน `<stdio.h>` ครอบคลุม `FILE *` pointer, โหมดการเปิดไฟล์ของ `fopen()` (`r`, `w`, `a`, `r+`, `w+`, `a+`, `t`/`b`), การตรวจข้อผิดพลาดด้วย `NULL`, `fclose()`, การอ่านเขียนทีละตัวอักษร (`fgetc`/`fputc` ที่ต้องใช้ `int` และ `EOF`), การอ่านเขียนทีละบรรทัด (`fgets`/`fputs`), การอ่านเขียนแบบมีรูปแบบ (`fscanf`/`fprintf`), กับดัก `feof()` ที่ต้องใช้ priming read, `remove()`/`rename()` และการถอดรหัสข้อความทีละตัวอักษร",
+      "sourceFiles": [
+        "11-File.pdf",
+        "31-SecretDecoder.png"
+      ],
+      "keyPoints": [
+        "Text file เก็บตัวอักษร ASCII ที่มนุษย์อ่านออก (`.c`, `.txt`) ส่วน binary file เก็บไบต์ดิบ (`.exe`, `.obj`) และต้องใส่แฟล็ก `b` ในโหมด (`rb`, `wb`)",
+        "ประกาศ `FILE *fp;` (ตัวพิมพ์ใหญ่ `FILE`) เสมอ ตรวจ `if (fp == NULL)` หลังเรียก `fopen()` และเรียก `fclose(fp)` เมื่อใช้งานเสร็จหรือก่อนเปิดไฟล์เดิมในโหมดใหม่",
+        "สรุปโหมด: `\"r\"` ล้มเหลว (`NULL`) ถ้าไม่มีไฟล์; `\"w\"` สร้างใหม่หรือล้างข้อมูลเดิมทิ้ง; `\"a\"` สร้างใหม่หรือเขียนต่อท้าย; `+` เพิ่มสิทธิ์อ่าน+เขียน",
+        "`fgetc(fp)` คืนค่าเป็น `int` (ไม่ใช่ `char`) เพื่อไม่ให้สับสนระหว่าง `EOF` กับไบต์ข้อมูลปกติ; `fputc(ch, fp)` เขียนทีละ 1 ไบต์โดยไม่เขียน `'\\0'`",
+        "`fgets(str, num, fp)` อ่านได้ไม่เกิน `num - 1` ตัวอักษร คง `'\\n'` ไว้ เติม `'\\0'` และคืน `NULL` เมื่อถึง EOF; ส่วน `fputs(str, fp)` ไม่เติม `'\\n'` ให้อัตโนมัติ",
+        "`feof(fp)` จะเป็นค่าไม่เป็นศูนย์ก็ต่อเมื่อการอ่านครั้งก่อนชน EOF แล้วเท่านั้น ลูป `while (!feof(fp)) { fscanf(...); printf(...); }` แบบตรงไปตรงมาจะพิมพ์ข้อมูลตัวสุดท้ายซ้ำสองครั้ง เว้นแต่จะใช้ priming read หรือเช็ก `fscanf(...) == N`",
+        "`remove(\"file\")` และ `rename(\"old\", \"new\")` ใช้จัดการไฟล์บนดิสก์หลังจากปิดไฟล์แล้ว; การถอดรหัส Caesar (`31-SecretDecoder.png`) เลื่อนตัวอักษรด้วยสูตร `'a' + (ch - 'a' - key + 26) % 26`"
+      ],
+      "handbook": {
+        "subtitle": "สตรีม `FILE *`, โหมดของ `fopen()`, การอ่านเขียนระดับตัวอักษร/บรรทัด/ฟอร์แมต, กับดัก `feof()` และ text เทียบกับ binary file",
+        "readTime": "อ่านประมาณ 10–13 นาที",
+        "bigPicture": "ในการอ่านหรือเขียนข้อมูลถาวรบนดิสก์ ภาษา C ใช้ตัวชี้สตรีมแบบมี buffer ชนิด `FILE *` จาก `<stdio.h>` ฟังก์ชัน `fopen()` ทำหน้าที่เชื่อมต่อชื่อไฟล์เข้ากับ `FILE *` ตามโหมดที่ระบุ (`\"r\"`, `\"w\"`, `\"a\"` ฯลฯ) และคืน `NULL` หากเปิดไม่สำเร็จ ฟังก์ชัน I/O ทุกตัวจะเลื่อนตัวชี้ตำแหน่งไฟล์ภายในไปข้างหน้าเรื่อย ๆ จนกว่า `fclose()` จะล้างข้อมูลที่ค้างใน buffer ลงดิสก์ การหลีกเลี่ยงบั๊กไฟล์ยอดฮิตในภาษา C ทำได้ด้วย 4 นิสัยหลัก: เช็ก `fp == NULL`, เก็บค่า `fgetc()` ใน `int`, ไม่ใช้ `feof()` ผิดวิธี และปิดสตรีมทุกครั้ง",
+        "sections": [
+          {
+            "heading": "1. สตรีม, FILE *, โหมดของ fopen() และการป้องกันที่ต้องทำเสมอ",
+            "body": "งานไฟล์ทุกอย่างเริ่มจากการประกาศ `FILE *fp;` (ต้องเป็นตัวพิมพ์ใหญ่ `FILE`) แล้วเรียก `fopen(filename, mode)` หาก OS เปิดไฟล์ไม่ได้ (หาไม่เจอ, พาธผิด หรือไม่มีสิทธิ์) `fopen()` จะคืน `NULL` — ไม่ใช่ `EOF` ให้เช็ก `NULL` ก่อนอ่านหรือเขียนเสมอ และเรียก `fclose(fp)` เมื่อเสร็จงานเพื่อ flush ข้อมูลใน buffer ลงดิสก์และคืน handle ให้ OS ก่อนเปิดใหม่, `rename()` หรือ `remove()`\n\n```c\n#include <stdio.h>\nFILE *fp = fopen(\"scores.txt\", \"r\");\nif (fp == NULL) {\n    printf(\"Error: cannot open file.\\n\");\n    return 1;\n}\n/* ... process stream ... */\nfclose(fp);\n```\n\nต้องจำโหมด text ทั้ง 6 แบบให้แม่นสำหรับสอบ:\n- `\"r\"`: อ่านอย่างเดียว; **คืน `NULL` ถ้าไม่มีไฟล์**\n- `\"w\"`: เขียนอย่างเดียว; สร้างใหม่ถ้าไม่มี, **ลบ/ล้างเนื้อหาเดิมทิ้ง** ถ้ามีอยู่แล้ว\n- `\"a\"`: เขียนต่อท้าย; สร้างใหม่ถ้าไม่มี, เก็บเนื้อหาเดิมไว้\n- `\"r+\"`: อ่าน + เขียน; ไฟล์ **ต้องมีอยู่แล้ว** (`NULL` ถ้าไม่มี)\n- `\"w+\"`: อ่าน + เขียน; สร้างใหม่หรือ **ล้างเนื้อหาเดิมทิ้ง**\n- `\"a+\"`: อ่าน + เขียนต่อท้าย; สร้างใหม่ถ้าไม่มี โดยการเขียนจะไปต่อท้ายไฟล์เสมอ",
+            "callout": {
+              "type": "warning",
+              "title": "เปิดไฟล์เดิมด้วย \"w\" หรือ \"w+\" จะล้างข้อมูลทันที",
+              "text": "ต่อให้คุณยังไม่เคยเรียก fprintf() หรือ fputs() เลยก็ตาม fopen(\"log.txt\", \"w\") จะตัดขนาด log.txt เหลือ 0 ไบต์ทันทีที่เปิดสำเร็จ ให้ใช้ \"a\" หากต้องการเก็บข้อมูลเก่าไว้"
+            }
+          },
+          {
+            "heading": "2. การอ่านเขียนทีละตัวอักษร (fgetc / fputc) และกฎ int EOF",
+            "body": "เมื่อต้องประมวลผลไฟล์ทีละไบต์ — เช่น นับจำนวนตัวอักษร หรือทำตัวถอดรหัส Caesar cipher (`31-SecretDecoder.png`) — ให้ใช้ `fgetc(fp)` และ `fputc(ch, fp)` สังเกตลำดับอาร์กิวเมนต์ของ `fputc(ch, fp)`: ตัวอักษรอยู่ **ตัวแรก** และ `FILE *` อยู่ **ตัวที่สอง**\n\n```c\nint ch; /* MUST be int, NOT char! */\nwhile ((ch = fgetc(inFp)) != EOF) {\n    if (ch >= 'a' && ch <= 'z')\n        ch = 'a' + (ch - 'a' - key + 26) % 26;\n    else if (ch >= 'A' && ch <= 'Z')\n        ch = 'A' + (ch - 'A' - key + 26) % 26;\n    fputc(ch, outFp);\n}\n```\n\nทำไม `ch` ต้องเป็น `int` แทนที่จะเป็น `char`? เพราะ `fgetc()` คืนค่าไบต์ที่เป็นไปได้ทั้งหมด (`0..255`) **บวกกับ** ค่าพิเศษอีก 1 ตัวคือ `EOF` (ปกติคือ `-1`) ตัวแปร `char` เก็บค่าได้แค่ 256 ค่า: ถ้า `char` เป็น unsigned เงื่อนไข `ch == EOF` จะไม่มีวันเป็นจริง (ลูปไม่รู้จบ) แต่ถ้า `char` เป็น signed ไบต์ข้อมูลปกติ `0xFF` จะกลายเป็น `-1` แล้วไปชน `EOF` ก่อนจบไฟล์จริง",
+            "callout": {
+              "type": "rule",
+              "title": "เก็บค่าจาก fgetc() ใน int เสมอ ห้ามเก็บใน char",
+              "text": "ค่าไบต์ปกติ 256 ค่า + ค่า EOF 1 ค่า = 257 ค่าที่ต่างกัน ซึ่งไม่สามารถเก็บได้ครบใน char ขนาด 8 บิต"
+            }
+          },
+          {
+            "heading": "3. การอ่านเขียนทีละบรรทัดและแบบมีรูปแบบ (fgets, fputs, fprintf, fscanf) กับกับดัก feof()",
+            "body": "`fgets(buf, num, fp)` อ่านได้ไม่เกิน `num - 1` ตัวอักษร จะหยุดก่อนหากเจอ `'\\n'` (โดย **เก็บ `'\\n'` ไว้** ใน `buf`) หรือ `EOF` แล้วเติม `'\\0'` และคืน `NULL` เมื่อจบไฟล์ ถ้าบรรทัดยาวกว่า `num - 1` ตัวอักษร ส่วนที่เหลือจะค้างอยู่ในสตรีมรอให้ `fgets()` รอบถัดไปอ่านต่อ ส่วน `fputs(str, fp)` จะเขียน `str` ตามตรงและ **ไม่** เติม `'\\n'` ให้อัตโนมัติ (ต่างจาก `puts()`)\n\nสำหรับข้อมูลแบบคอลัมน์ `fprintf(fp, fmt, ...)` และ `fscanf(fp, fmt, ...)` ทำงานเหมือน `printf`/`scanf` บั๊กไฟล์ที่ดังที่สุดในภาษา C คือการเขียน `while (!feof(fp)) { fscanf(...); printf(...); }` เพราะในภาษา C ฟังก์ชัน `feof(fp)` จะเป็นจริงก็ต่อเมื่อการอ่าน **พยายามอ่านเลยจุด EOF ไปแล้ว** หลังจากอ่านข้อมูลตัวสุดท้ายเสร็จ มักยังมีช่องว่างหรือ `'\\n'` ค้างอยู่ ทำให้ `feof(fp)` ยังเป็น `0` ลูปจึงเข้าทำงานอีกรอบ `fscanf` ล้มเหลวโดยไม่เปลี่ยนค่าตัวแปร และ `printf` ก็พิมพ์ข้อมูลตัวสุดท้ายออกมา **ซ้ำสองครั้ง**!\n\n```c\nint num;\n/* Safe Pattern A: check fscanf's return count directly (recommended) */\nwhile (fscanf(fp, \"%d\", &num) == 1) {\n    printf(\"%d \", num);\n}\n\n/* Safe Pattern B: priming read before while (!feof(fp)) */\nfscanf(fp, \"%d\", &num);\nwhile (!feof(fp)) {\n    printf(\"%d \", num);\n    fscanf(fp, \"%d\", &num);\n}\n```",
+            "callout": {
+              "type": "warning",
+              "title": "ห้ามวนลูป while (!feof(fp)) โดยไม่มี Priming Read",
+              "text": "feof(fp) ไม่ใช่การมองล่วงหน้า — แต่มันรายงานว่าการอ่านรอบก่อนหน้าล้มเหลวที่ EOF แนะนำให้ใช้ while (fscanf(fp, ...) == N) หรือ while (fgets(...) != NULL) แทน"
+            }
+          },
+          {
+            "heading": "4. Text File เทียบกับ Binary File (fread / fwrite)",
+            "body": "Text file (`.txt`, `.c`, `.csv`) เก็บตัวอักษร ASCII ที่อ่านเข้าใจได้ บน Windows โหมด text จะแปลง `'\\n'` เป็น `'\\r\\n'` ให้อัตโนมัติ ส่วน binary file (`.bin`, `.dat`, `.exe`) เก็บไบต์ดิบจากหน่วยความจำโดยไม่แปลงใด ๆ และต้องใส่แฟล็ก `b` ในสตริงโหมด (`\"rb\"`, `\"wb\"`, `\"ab\"`, `\"r+b\"`)\n\n```c\ntypedef struct { int id; double gpa; } Record;\nRecord out = {101, 3.85}, in;\n\nFILE *wb = fopen(\"rec.bin\", \"wb\");\nif (wb != NULL) {\n    fwrite(&out, sizeof(Record), 1, wb); /* writes raw bytes of 1 Record */\n    fclose(wb);\n}\n\nFILE *rb = fopen(\"rec.bin\", \"rb\");\nif (rb != NULL) {\n    if (fread(&in, sizeof(Record), 1, rb) == 1) {\n        printf(\"%d %.2f\\n\", in.id, in.gpa);\n    }\n    fclose(rb);\n}\n```\n\nทั้ง `fwrite(ptr, elem_size, count, fp)` และ `fread(ptr, elem_size, count, fp)` ถ่ายโอนข้อมูล `count` ชิ้น ชิ้นละ `elem_size` ไบต์ และคืนจำนวนชิ้นที่อ่าน/เขียนสำเร็จ Binary I/O กะทัดรัดและตรงค่าเป๊ะสำหรับ struct/array ส่วน text I/O พกพาง่ายและเปิดดูด้วยโปรแกรมแก้ไขข้อความทั่วไปได้ทันที",
+            "callout": {
+              "type": "intuition",
+              "title": "Text I/O แปลงเป็นตัวอักษร; Binary I/O คัดลอกไบต์ดิบจาก RAM",
+              "text": "การเขียน int 12345 ด้วย fprintf จะเก็บเป็น ASCII 5 ไบต์ ('1','2','3','4','5') ส่วนการเขียนด้วย fwrite จะเก็บข้อมูลไบนารีขนาด 4 ไบต์ตามในหน่วยความจำโดยตรง"
+            }
+          }
+        ],
+        "workedExamples": [
+          {
+            "title": "ตัวอย่างที่ 1: ไล่การทำงานต่อเนื่องของโหมด \"w\", \"a\" และ \"r\"",
+            "source": "บทที่ 11 / 11-File.pdf",
+            "problem": "สมมติว่าทุกคำสั่ง `fopen` สำเร็จ โปรแกรมนี้จะพิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n\nint main(void) {\n    FILE *fp = fopen(\"note.txt\", \"w\");\n    fputs(\"EG\", fp);\n    fclose(fp);\n\n    fp = fopen(\"note.txt\", \"a\");\n    fprintf(fp, \"CO-%d\", 101);\n    fclose(fp);\n\n    fp = fopen(\"note.txt\", \"r\");\n    char buf[32];\n    fgets(buf, sizeof(buf), fp);\n    fclose(fp);\n    printf(\"%s\\n\", buf);\n    return 0;\n}\n```",
+            "steps": [
+              "ขั้นที่ 1: fopen(\"note.txt\", \"w\") สร้างหรือล้าง note.txt; fputs(\"EG\", fp) เขียน \"EG\" โดยไม่ขึ้นบรรทัดใหม่ แล้ว fclose(fp) บันทึกข้อมูลลงดิสก์",
+              "ขั้นที่ 2: fopen(\"note.txt\", \"a\") เปิดเพื่อเขียนต่อท้าย note.txt; fprintf(fp, \"CO-%d\", 101) ต่อท้าย \"CO-101\" ทำให้ไฟล์มีเนื้อหาเป็น \"EGCO-101\"",
+              "ขั้นที่ 3: fopen(\"note.txt\", \"r\") เปิดอ่านจากต้นไฟล์; fgets อ่าน \"EGCO-101\" เข้า buf พร้อมเติม '\\0' จากนั้น printf พิมพ์ EGCO-101"
+            ],
+            "answer": "EGCO-101"
+          },
+          {
+            "title": "ตัวอย่างที่ 2: การหลีกเลี่ยงบั๊กอ่านซ้ำสองรอบของ feof()",
+            "source": "บทที่ 11 / 11-File.pdf",
+            "problem": "สมมติว่า `nums.txt` มีเนื้อหา `12 34 56\\n` เปรียบเทียบผลลัพธ์ของลูป `fscanf` แบบปลอดภัยกับลูป `while (!feof(fp))` ที่มีบั๊ก:\n```c\nint x, sum = 0;\nwhile (fscanf(fp, \"%d\", &x) == 1) {\n    printf(\"%d \", x);\n    sum += x;\n}\nprintf(\"| sum=%d\\n\", sum);\n```",
+            "steps": [
+              "ขั้นที่ 1: รอบที่ 1 อ่าน 12 (คืนค่า 1) พิมพ์ 12, sum = 12; รอบที่ 2 อ่าน 34 (คืนค่า 1) พิมพ์ 34, sum = 46",
+              "ขั้นที่ 2: รอบที่ 3 อ่าน 56 (คืนค่า 1) พิมพ์ 56, sum = 102",
+              "ขั้นที่ 3: รอบที่ 4 ข้าม '\\n' ท้ายไฟล์แล้วชน EOF ทำให้ fscanf คืนค่า EOF (ไม่ใช่ 1) ลูปจึงจบอย่างสะอาดโดยไม่พิมพ์ 56 ซ้ำ (ถ้าใช้ while (!feof(fp)) แบบผิด ๆ จะพิมพ์ 56 สองรอบและได้ sum=158)"
+            ],
+            "answer": "12 34 56 | sum=102"
+          },
+          {
+            "title": "ตัวอย่างที่ 3: โปรแกรมถอดรหัสไฟล์แบบ Caesar Cipher",
+            "source": "บทที่ 11 / แบบฝึกหัด 31 (31-SecretDecoder.png)",
+            "problem": "ใช้สูตรถอดรหัส Caesar จากแบบฝึกหัด 31 (`'a' + (ch - 'a' - key + 26) % 26` สำหรับตัวพิมพ์เล็ก, `'A' + (ch - 'A' - key + 26) % 26` สำหรับตัวพิมพ์ใหญ่ และคงอักขระที่ไม่ใช่ตัวอักษรไว้เหมือนเดิม) ถ้า `secret.txt` มีข้อความ `\"Khoor, 2026!\"` และ `key = 3` จะเขียนอะไรลงใน `plain.txt`?\n```c\nint ch, key = 3;\nwhile ((ch = fgetc(inFp)) != EOF) {\n    if (ch >= 'a' && ch <= 'z')\n        fputc('a' + (ch - 'a' - key + 26) % 26, outFp);\n    else if (ch >= 'A' && ch <= 'Z')\n        fputc('A' + (ch - 'A' - key + 26) % 26, outFp);\n    else\n        fputc(ch, outFp);\n}\n```",
+            "steps": [
+              "ขั้นที่ 1: เลื่อนตัวอักษรแต่ละตัวถอยหลัง 3 ตำแหน่ง (บวก 26 ก่อน % 26 เพื่อให้ผลลัพธ์ไม่ติดลบเวลาวนรอบ): 'K'(10) -> 7('H'), 'h'(7) -> 4('e'), 'o'(14) -> 11('l'), 'o'(14) -> 11('l'), 'r'(17) -> 14('o')",
+              "ขั้นที่ 2: อักขระที่ไม่ใช่ตัวอักษรอย่าง ',', ' ', '2', '0', '2', '6' และ '!' จะเข้าเงื่อนไข else และถูกเขียนตามเดิมด้วย fputc(ch, outFp)",
+              "ขั้นที่ 3: ลูปจบการทำงานเมื่อ fgetc(inFp) คืนค่า EOF"
+            ],
+            "answer": "Hello, 2026!"
+          }
+        ],
+        "examTips": [
+          "เช็ก 3 อย่างในโค้ดจัดการไฟล์ทุกข้อ: ตัวพิมพ์ใหญ่ FILE *, การตรวจ if (fp == NULL) และ fclose(fp) ก่อนเปิดใหม่หรือเปลี่ยนชื่อไฟล์",
+          "จำไว้ว่า fgets(buf, N, fp) อ่านได้ไม่เกิน N - 1 ตัวอักษร — ถ้าบรรทัดยาวกว่า N - 1 ส่วนที่เหลือจะถูกอ่านในการเรียก fgets ครั้งถัดไป",
+          "fputs() ไม่ได้เติม '\\n' ให้อัตโนมัติ; fprintf() จะเขียนช่องว่างหรือขึ้นบรรทัดใหม่เฉพาะที่เราใส่ไว้ใน format string เท่านั้น",
+          "ในการคำนวณวนรอบของ Caesar cipher ต้องบวก + 26 ก่อน % 26 เสมอเวลาลบ key เพื่อไม่ให้เศษติดลบในภาษา C กลายเป็นอักขระเพี้ยน"
+        ]
+      }
+    },
+    {
+      "id": "ch12",
+      "code": "CH12",
+      "title": "Structure (โครงสร้างข้อมูล)",
+      "summary": "ชนิดข้อมูลแบบประกอบในภาษา C: `struct` (จัดสรรหน่วยความจำแยกให้แต่ละสมาชิก) เทียบกับ `union` (ใช้พื้นที่หน่วยความจำร่วมกัน), การตั้งชื่อย่อด้วย `typedef`, การเข้าถึงสมาชิกด้วยจุด (`.`), การกำหนดค่าทั้ง struct ด้วย `=` ที่ทำได้เทียบกับการเปรียบเทียบตรง ๆ (`>`/`==`) ที่ทำไม่ได้, array ของ struct, struct ซ้อน struct (nested structure), การส่ง struct เข้าฟังก์ชันแบบ pass-by-value เทียบกับ pointer/array และการเข้าถึงผ่าน pointer (`(*ptr).m` เทียบกับ `ptr->m`) รวมถึง pointer arithmetic",
+      "sourceFiles": [
+        "12-Structure.pdf",
+        "30-SquadMVP.png"
+      ],
+      "keyPoints": [
+        "`struct` จองหน่วยความจำแยกให้สมาชิกแต่ละตัว ส่วน `union` ใช้พื้นที่หน่วยความจำก้อนเดียวกันร่วมกันทุกสมาชิก ทำให้การเขียนค่าให้สมาชิกใหม่จะทับค่าของสมาชิกเดิม",
+        "ต้องปิดท้ายนิยาม `struct { ... };` และ `union { ... };` ด้วยเครื่องหมายเซมิโคลอน `;` เสมอ",
+        "`typedef struct { ... } TypeName;` สร้างชื่อแทนชนิดข้อมูล ทำให้ประกาศตัวแปร (`TypeName x;`, `TypeName arr[10];`) ได้โดยไม่ต้องพิมพ์คำว่า `struct` นำหน้า",
+        "การกำหนดค่าทั้ง struct ด้วย `s1 = s2` ทำได้และคัดลอกสมาชิกทุกตัว — รวมถึง array ขนาดคงที่ข้างใน (`30-SquadMVP.png` สลับ `Player` ด้วยการกำหนดค่าแค่ 3 บรรทัด) — แต่ `s1 == s2` และ `s1 > s2` เป็น compile error",
+        "การเข้าถึงสมาชิกใน nested struct และ array ของ struct ต่อเนื่องกันจากซ้ายไปขวาด้วย `.` และ `[]` (เช่น `p[i].stats.kills`, `&st[i].score`)",
+        "สำหรับ pointer ชี้ struct ชื่อ `pa` นิพจน์ `pa->member` และ `(*pa).member` มีความหมายเหมือนกัน โดยต้องใส่วงเล็บใน `(*pa).member` เสมอเพราะ `.` มีลำดับความสำคัญสูงกว่า `*`",
+        "Pointer arithmetic บน array ของ struct จะเลื่อนทีละ `sizeof(StructType)`: `(pa + 1)->a` อ่านสมาชิกถัดไป และ `(--pa)->a` ถอยหลังหนึ่งสมาชิก"
+      ],
+      "handbook": {
+        "subtitle": "ชนิดข้อมูลประกอบ (`struct` & `union`), `typedef`, ตัวดำเนินการจุด (`.`) vs ลูกศร (`->`), array ซ้อน และการส่ง struct เข้าฟังก์ชัน",
+        "readTime": "อ่านประมาณ 10–12 นาที",
+        "bigPicture": "Array รวมสมาชิกที่เป็นชนิดข้อมูล **เดียวกัน** แต่ `struct` รวมฟิลด์ต่างชนิดกัน (`char name[30]`, `int kills`, `float score`) เข้าเป็นก้อนข้อมูลเดียวที่เรียงติดกันในหน่วยความจำ ต่างจาก array ทั่วไปตรงที่ `struct` เป็นค่าที่คัดลอกทั้งก้อนได้ในคำสั่งเดียว (`s1 = s2`), ส่งเข้าฟังก์ชันได้ หรือชี้ด้วย pointer แล้วเข้าถึงผ่าน `ptr->member` ได้ หัวใจของบทนี้คือเข้าใจความต่างด้านหน่วยความจำระหว่าง `struct` กับ `union`, ลำดับความสำคัญระหว่าง `.` กับ `*` และเลือกได้ว่าเมื่อไรควรส่ง struct แบบ pass-by-value หรือ pass-by-pointer",
+        "sections": [
+          {
+            "heading": "1. การนิยาม struct, ชื่อแทนด้วย typedef และ struct เทียบกับ union",
+            "body": "`struct` จัดสรรพื้นที่แยกให้สมาชิกแต่ละตัว ทำให้ทุกสมาชิกเก็บค่าพร้อมกันได้ ส่วน `union` มีไวยากรณ์แทบเหมือนกันทุกอย่าง แต่เอา **สมาชิกทุกตัวมาวางซ้อนทับในหน่วยความจำก้อนเดียวกัน** — ขนาดของมันจึงอย่างน้อยเท่ากับสมาชิกที่ใหญ่ที่สุด และเมื่อเขียนค่าให้สมาชิกหนึ่งจะไปทับค่าของสมาชิกอื่น นิยามทั้งสองแบบ **ต้องปิดท้ายด้วย `;`** หลังปีกกาปิดเสมอ\n\n```c\ntypedef struct {\n    char name[30];\n    float score;\n} Student;         /* typedef lets you write 'Student s;' without 'struct' */\n\nunion Value {\n    int number;\n    float price;\n};                 /* number and price share the exact same bytes */\n```\n\nภาษา C อนุญาตให้ **กำหนดค่าทั้ง struct** (`st1 = st2;`) ซึ่งจะคัดลอกทุกสมาชิก — รวมถึง array ขนาดคงที่ที่อยู่ข้างในอย่าง `char name[30]` และ struct ซ้อน — ในคำสั่งเดียว! นี่คือเหตุผลที่การเรียง `Player` ใน `30-SquadMVP.png` สลับผู้เล่นสองคนได้ด้วยคำสั่ง `=` แค่ 3 บรรทัดโดยไม่ต้องเรียก `strcpy` แต่การเปรียบเทียบทั้ง struct (`st1 == st2` หรือ `st2 > st1`) จะเกิด **compile error** ต้องเปรียบเทียบทีละสมาชิกแทน (`st2.score > st1.score`, `strcmp(st1.name, st2.name) == 0`)",
+            "callout": {
+              "type": "rule",
+              "title": "ใช้ = กับทั้ง Struct ได้; แต่ == หรือ > กับทั้ง Struct เป็น Compile Error",
+              "text": "คุณสามารถเขียน s1 = s2 ได้แม้ใน struct จะมี char name[30] อยู่ข้างใน แต่ห้ามเปรียบเทียบ struct สองตัวตรง ๆ ด้วย ==, !=, < หรือ >"
+            }
+          },
+          {
+            "heading": "2. ตัวดำเนินการจุด (.), Nested Struct และ Array ของ Struct",
+            "body": "ใช้ตัวดำเนินการจุด `.` เพื่อเข้าถึงสมาชิกของตัวแปร struct ตัว struct สามารถมี struct อื่นอยู่ข้างใน (**nested struct**) และเก็บเรียงกันใน array (**array of structs**) ได้ การอ้างอิงแบบลูกโซ่จะประเมินจากซ้ายไปขวาโดยผสม `[]` และ `.`:\n\n```c\ntypedef struct { int kills, assists, deaths; } Score;\ntypedef struct { char name[30]; Score stats; } Player;\n\nPlayer squad[3] = {\n    {\"Rex\",  {12, 4, 3}},\n    {\"Tony\", {25, 3, 10}},\n    {\"Mina\", {9, 15, 1}}\n};\n\n/* Left-to-right chaining & scanf address rules */\nsquad[1].stats.kills += 1;\nscanf(\"%29s\", squad[0].name);         /* NO &: name is already char[] */\nscanf(\"%d\",  &squad[0].stats.deaths); /* & applies to the final int member */\n```\n\nสังเกตกฎของ `scanf`: ตัวดำเนินการ `.` และ `[]` มีลำดับความสำคัญสูงกว่า `&` ดังนั้น `&squad[0].stats.deaths` จึงหมายถึงการหาแอดเดรสของสมาชิก `int` ชื่อ `deaths` ส่วน `squad[0].name` ไม่ต้องใส่ `&` เพราะ `name` เป็น `char` array ที่ decay เป็น `char *` อยู่แล้ว",
+            "callout": {
+              "type": "intuition",
+              "title": "อ่านสายโซ่สมาชิกจากซ้ายไปขวา ทีละกล่อง",
+              "text": "squad[0] เลือก Player ตัวที่ 0 -> .stats เปิดกล่อง Score ข้างใน -> .deaths เลือกฟิลด์ int ตัวสุดท้าย"
+            }
+          },
+          {
+            "heading": "3. Struct Pointer: ลูกศร (->) เทียบกับ (*ptr).member และ Pointer Arithmetic",
+            "body": "เมื่อ `pa` เป็น **pointer** ชี้ไปที่ struct (`Point *pa = &pt;`) เราเขียน `pa.x` ไม่ได้เพราะ `pa` เป็นแอดเดรส ไม่ใช่ตัว struct เอง ต้อง dereference `pa` ก่อนแล้วค่อยเลือกสมาชิก — จะเขียน `(*pa).x` หรือใช้ **ตัวดำเนินการลูกศร (arrow operator)** `pa->x` ก็ได้ ทั้งสองแบบมีความหมายเหมือนกัน 100% แต่ `->` อ่านง่ายและพลาดน้อยกว่า\n\n```c\ntypedef struct { int x, y; } Point;\nPoint pts[3] = {{1, 4}, {2, 8}, {3, 12}};\nPoint *pa = &pts[1];\n\npa->y = 10;              /* modifies pts[1].y to 10 (same as (*pa).y = 10) */\nint nextX = (pa + 1)->x; /* reads pts[2].x (3) without moving pa */\nint prevX = (--pa)->x;   /* moves pa back to &pts[0], reads pts[0].x (1) */\nscanf(\"%d\", &pa->x);     /* -> binds tighter than &: parses as &(pa->x) */\n```\n\nห้ามเขียน `*pa.x` โดยไม่มีวงเล็บเด็ดขาด เพราะ `.` มีลำดับความสำคัญสูงกว่า unary `*` ทำให้ภาษา C ตีความเป็น `*(pa.x)` แล้วเกิด compile error และอย่าลืมว่า pointer arithmetic บน `Point *pa` จะขยับทีละ `sizeof(Point)` ไบต์ ดังนั้น `pa + 1` จึงเลื่อนไปยัง struct ตัวถัดไปใน array ได้อย่างพอดี",
+            "callout": {
+              "type": "warning",
+              "title": "วงเล็บใน (*pa).member ห้ามลืม — แนะนำให้ใช้ pa->member",
+              "text": "*pa.x คอมไพล์ไม่ผ่านเพราะ '.' จับคู่แน่นกว่า '*' ให้ใช้ pa->x (หรือ (*pa).x) กับ pointer และใช้ s.x กับตัวแปร struct ทั่วไป"
+            }
+          },
+          {
+            "heading": "4. การส่ง Struct เข้าฟังก์ชัน: แบบ Pass-by-Value เทียบกับ Pointer / Array",
+            "body": "เช่นเดียวกับตัวแปร scalar การส่ง struct หนึ่งตัวเข้าฟังก์ชันจะเป็น **pass-by-value** (คัดลอกทุกฟิลด์ลงบน stack เป็นชุดใหม่) เหมาะสำหรับงานคำนวณขนาดเล็กที่อ่านอย่างเดียว เช่น `int points(Score s)` ใน `30-SquadMVP.png` แต่ถ้าฟังก์ชันต้อง **แก้ไข** struct ของผู้เรียก — หรือ struct มีขนาดใหญ่และไม่อยากเสียเวลาคัดลอก — ให้ส่งเป็น pointer (`&x` เข้าไปใน `Complex *px`) ส่วนการส่ง **array ของ struct** (`Player p[]`) จะ decay เป็น `Player *p` โดยอัตโนมัติ ทำให้การเรียงหรือแก้ `p[i]` ในฟังก์ชันเปลี่ยนค่าใน array ของผู้เรียกโดยตรง\n\n```c\nint  points(Score s)          { return 2 * s.kills + s.assists - s.deaths; }\nvoid readOne(Complex *px)     { scanf(\"%d %d\", &px->r, &px->c); }\nvoid swapPlayers(Player *a, Player *b) {\n    Player tmp = *a;\n    *a = *b;\n    *b = tmp;\n}\n```",
+            "callout": {
+              "type": "rule",
+              "title": "ส่งแบบ Value สำหรับ Struct เล็กที่อ่านอย่างเดียว; ส่งแบบ Pointer เมื่อต้องแก้ไขค่า",
+              "text": "ถ้าหัวฟังก์ชันคือ void update(Student s) การแก้ s.score ข้างในจะหายไปเมื่อจบฟังก์ชัน ต้องเปลี่ยนเป็น void update(Student *s) แล้วเรียก update(&st)"
+            }
+          }
+        ],
+        "workedExamples": [
+          {
+            "title": "ตัวอย่างที่ 1: ไล่โค้ด Struct Pointer และ Pointer Arithmetic บน Array",
+            "source": "บทที่ 12 / 12-Structure.pdf",
+            "problem": "ไล่โปรแกรม struct pointer ด้านล่างแล้วหาผลลัพธ์ที่พิมพ์ออกมา:\n```c\n#include <stdio.h>\n\ntypedef struct { char tag[8]; int val; } Node;\n\nint main(void) {\n    Node arr[3] = {{\"A1\", 10}, {\"B2\", 20}, {\"C3\", 30}};\n    Node *p = &arr[1];\n    (*p).val += 5;\n    int x = (p + 1)->val;\n    int y = (--p)->val;\n    printf(\"%s %d %d %d\\n\", p->tag, arr[1].val, x, y);\n    return 0;\n}\n```",
+            "steps": [
+              "ขั้นที่ 1: p เริ่มต้นชี้ไปที่ &arr[1] ({\"B2\", 20})",
+              "ขั้นที่ 2: (*p).val += 5 แก้ค่า arr[1].val จาก 20 เป็น 25",
+              "ขั้นที่ 3: (p + 1)->val มองไปข้างหน้าชั่วคราวที่ arr[2].val (30) โดยไม่เปลี่ยนตำแหน่งของ p ดังนั้น x = 30",
+              "ขั้นที่ 4: (--p)->val ลดตำแหน่ง p ถอยมาที่ &arr[0] แล้วอ่าน arr[0].val (10) เก็บใน y ตอนนี้ p->tag จึงเป็น \"A1\""
+            ],
+            "answer": "A1 25 30 10"
+          },
+          {
+            "title": "ตัวอย่างที่ 2: การส่ง Struct แบบ Pass-by-Value เทียบกับ Pass-by-Pointer",
+            "source": "บทที่ 12 / 12-Structure.pdf",
+            "problem": "ผลลัพธ์ของโปรแกรมภาษา C ด้านล่างคืออะไร?\n```c\n#include <stdio.h>\n\ntypedef struct { int r, c; } Complex;\n\nvoid tryVal(Complex z)   { z.r *= 2; z.c += 10; }\nvoid editPtr(Complex *z) { z->r *= 2; (*z).c += 10; }\n\nint main(void) {\n    Complex num = {3, 4};\n    tryVal(num);\n    editPtr(&num);\n    printf(\"%d %d\\n\", num.r, num.c);\n    return 0;\n}\n```",
+            "steps": [
+              "ขั้นที่ 1: ค่าเริ่มต้นของ num คือ {3, 4}",
+              "ขั้นที่ 2: tryVal(num) รับสำเนาของ num ไป การคูณ z.r ด้วย 2 และบวก 10 ให้ z.c แก้เฉพาะสำเนา local ทำให้ num ยังคงเป็น {3, 4}",
+              "ขั้นที่ 3: editPtr(&num) รับแอดเดรสของ num; คำสั่ง z->r *= 2 แก้ num.r เป็น 6 และ (*z).c += 10 แก้ num.c เป็น 14"
+            ],
+            "answer": "6 14"
+          },
+          {
+            "title": "ตัวอย่างที่ 3: Squad MVP — Nested Struct, การจัดอันดับ และการสลับด้วย 3 คำสั่ง =",
+            "source": "บทที่ 12 / แบบฝึกหัด 30 (30-SquadMVP.png)",
+            "problem": "ในแบบฝึกหัด 30 (`30-SquadMVP.png`) ฟังก์ชัน `points(Score s)` คำนวณ $2 \\times \\text{kills} + \\text{assists} - \\text{deaths}$ จากนั้นเรียงผู้เล่นจากคะแนนมากไปน้อยด้วยการกำหนดค่าทั้ง struct 3 บรรทัด (`Player tmp = p[i]; p[i] = p[j]; p[j] = tmp;`) และแต่ละแท่งกราฟพิมพ์ `#` จำนวน `pts / 5` ตัว จงไล่ผลลัพธ์การจัดอันดับสำหรับ:\n```c\nPlayer p[3] = {\n    {\"Leo\", {10, 6, 4}},\n    {\"Ava\", {18, 4, 5}},\n    {\"Kai\", {14, 8, 2}}\n};\n```",
+            "steps": [
+              "ขั้นที่ 1: คำนวณ points(p[i].stats) ของแต่ละคน: Leo = 2(10) + 6 - 4 = 22; Ava = 2(18) + 4 - 5 = 35; Kai = 2(14) + 8 - 2 = 34",
+              "ขั้นที่ 2: เรียงจากมากไปน้อยตามคะแนนโดยใช้ whole-struct assignment (ซึ่งคัดลอกทั้ง name[30] และ nested stats ให้อัตโนมัติ): p[0] = Ava (35), p[1] = Kai (34), p[2] = Leo (22)",
+              "ขั้นที่ 3: คำนวณจำนวนเครื่องหมาย '#' ด้วยการหารจำนวนเต็ม pts / 5: Ava -> 35 / 5 = 7, Kai -> 34 / 5 = 6, Leo -> 22 / 5 = 4"
+            ],
+            "answer": "1. Ava 35 (7) | 2. Kai 34 (6) | 3. Leo 22 (4)"
+          }
+        ],
+        "examTips": [
+          "ต้องปิดท้ายนิยาม struct { ... }; และ union { ... }; ด้วยเครื่องหมายเซมิโคลอน ';' เสมอ",
+          "หลังใช้ anonymous typedef struct { ... } Player; ให้ประกาศตัวแปรว่า Player p; (ไม่ใช่ struct Player p;)",
+          "ใน union สมาชิกทุกตัวใช้แอดเดรสหน่วยความจำเดียวกัน — การเขียนสมาชิกตัวที่สองจะทับค่าตัวแรก",
+          "ใช้ '.' กับตัวแปร struct (st.score) และใช้ '->' หรือ '(*ptr).' กับ struct pointer (ptr->score) โดยจำไว้ว่า '->' จับคู่แน่นกว่า '&'"
+        ]
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "id": "f-egco-ch08-01",
+      "topicId": "ch08",
+      "name": "การประกาศและกำหนดค่าเริ่มต้นของ String แบบ Null-Terminated",
+      "code": "char str[20] = \"mahidol\";           /* size >= L + 1 for '\\0' */\nchar alt[20] = {'m','a','h','i','d','o','l','\\0'};\n/* Char array, NOT a C-string (no '\\0'): char raw[5] = {'H','e','l','l','o'}; */",
+      "latex": "",
+      "variables": "`L`: จำนวนตัวอักษรที่มองเห็น (`strlen`); `L + 1`: ขนาดขั้นต่ำของ `char` array ที่ต้องเผื่อไว้สำหรับ null character `'\\0'` (ASCII 0)",
+      "whenToUse": "ใช้ตอนประกาศ string buffer, เลือกขนาด array ที่ถูกต้องในข้อสอบ และแยกแยะ C-string ที่ถูกต้องออกจาก character array ทั่วไป",
+      "pitfall": "การเขียน `char s[5] = \"Hello\";` จะไม่มีที่ว่างให้ `'\\0'` (5 ไบต์พอดีแค่ `'H'`..`'o'`) และการเขียน `str = \"mahidol\";` หลังประกาศตัวแปรแล้วจะเกิด compile error — ต้องใช้ `strcpy(str, \"mahidol\");` แทน"
+    },
+    {
+      "id": "f-egco-ch08-02",
+      "topicId": "ch08",
+      "name": "การรับและแสดงผล String (scanf, gets, fgets, printf)",
+      "code": "char word[20], line[200];\nscanf(\"%19s\", word);              /* stops at whitespace; no & needed */\nfgets(line, sizeof(line), stdin); /* reads spaces; keeps '\\n' before '\\0' */\nprintf(\"%s\", line);               /* prints until '\\0' */",
+      "latex": "",
+      "variables": "`word`/`line`: `char[]` ที่ decay เป็น `char *` (ห้ามใส่ `&word`); `%s`: หยุดอ่านเมื่อเจอช่องว่าง; `fgets(buf, cap, stdin)`: อ่านได้ไม่เกิน `cap - 1` ตัวอักษรและเก็บ `'\\n'` ไว้หากอ่านเจอ",
+      "whenToUse": "ใช้ `scanf(\"%s\", s)` สำหรับรับคำเดียวที่ไม่มีช่องว่าง; ใช้ `fgets(s, sizeof(s), stdin)` สำหรับรับทั้งประโยคที่มีช่องว่าง (เช่น โจทย์ Count Words)",
+      "pitfall": "การใส่ `&word` ใน `scanf(\"%s\", ...)` ทำให้ชนิดข้อมูลไม่ตรง; `fgets` เก็บ `'\\n'` ไว้ใน buffer (กระทบ `strlen` และ `strcmp` ถ้าไม่ตัดทิ้ง); `printf(\"%s\", ...)` กับ array ที่ไม่มี `'\\0'` จะอ่านทะลุขอบเขต"
+    },
+    {
+      "id": "f-egco-ch08-03",
+      "topicId": "ch08",
+      "name": "การหาความยาวและคัดลอก String (strlen, strcpy ใน <string.h>)",
+      "code": "#include <string.h>\nchar word1[40] = \"Mahidol\";\nchar word3[40];\nsize_t len = strlen(word1); /* 7: excludes '\\0' */\nstrcpy(word3, word1);       /* copies characters + '\\0' into word3 */",
+      "latex": "",
+      "variables": "`strlen(s)`: คืนจำนวนตัวอักษรก่อนถึง `'\\0'` ตัวแรก; `strcpy(dst, src)`: คัดลอก `src` (รวม `'\\0'`) ลงใน `dst` แล้วคืนค่า `dst`",
+      "whenToUse": "ใช้วัดความยาวจริงของ string, ตรวจสอบความยาวที่ต้องการ (เช่น `strlen(s) == 5`) และกำหนดหรือคัดลอก string หลังประกาศตัวแปรแล้ว",
+      "pitfall": "สับสนระหว่าง `strlen(s)` (จำนวนตัวอักษรก่อน `'\\0'`) กับ `sizeof(s)` (ขนาด buffer ทั้งหมดที่จองไว้) หรือเกิด buffer overflow เมื่อ `sizeof(dst) < strlen(src) + 1`"
+    },
+    {
+      "id": "f-egco-ch08-04",
+      "topicId": "ch08",
+      "name": "การต่อ String (strcat ใน <string.h>)",
+      "code": "#include <string.h>\nchar dst[40] = \"Mahidol\";\nchar src[40] = \"Engineer\";\nstrcat(dst, src); /* dst becomes \"MahidolEngineer\", returns dst */",
+      "latex": "",
+      "variables": "`dst`: buffer ปลายทางที่เก็บ C-string ที่มี `'\\0'` อยู่แล้วและมีพื้นที่ว่างพอ; `src`: string ที่จะนำไปต่อท้ายโดยเริ่มทับตำแหน่ง `'\\0'` เดิมของ `dst`",
+      "whenToUse": "ใช้เชื่อมต่อ string หลายตัวเข้าด้วยกัน (เช่น นำ string ที่เรียงลำดับแล้วมาต่อเป็นข้อความเดียว)",
+      "pitfall": "`strcat(dst, src)` แก้ไข `dst` โดยตรง (ไม่แก้ `src`) และไม่เช็กขนาด buffer — `dst` ต้องมีขนาดอย่างน้อย `strlen(dst) + strlen(src) + 1` ไบต์และต้องปิดท้ายด้วย `'\\0'` อยู่แล้ว"
+    },
+    {
+      "id": "f-egco-ch08-05",
+      "topicId": "ch08",
+      "name": "การเปรียบเทียบตามลำดับพจนานุกรม (strcmp, strncmp ใน <string.h>)",
+      "code": "#include <string.h>\nint r1 = strcmp(s1, s2);     /* 0 if equal, <0 if s1<s2, >0 if s1>s2 */\nint r2 = strncmp(s1, s2, n); /* compares at most first n characters */",
+      "latex": "",
+      "variables": "ค่าที่คืน: `0` เมื่อเท่ากัน; ติดลบ (`< 0`) เมื่อตัวอักษรตำแหน่งแรกที่ต่างกันของ `s1` มีค่า unsigned char/ASCII น้อยกว่า `s2`; เป็นบวก (`> 0`) เมื่อมากกว่า; `n`: จำนวนตัวอักษรสูงสุดที่ `strncmp` เทียบ",
+      "whenToUse": "ใช้ตรวจความเท่ากัน (`strcmp(s, \"quit\") == 0`), เรียงลำดับ string จากน้อยไปมากหรือมากไปน้อย และเทียบคำขึ้นต้นด้วย `strncmp`",
+      "pitfall": "การใช้ `s1 == s2` จะเทียบแอดเดรสในหน่วยความจำไม่ใช่ข้อความ! และอย่าลืมว่า `strcmp` คืน `0` เมื่อเท่ากัน (`if (strcmp(a, b))` จึงเป็นจริงเมื่อต่างกัน) โดยตัวพิมพ์ใหญ่ `'A'-'Z'` (65–90) มาก่อนตัวพิมพ์เล็ก `'a'-'z'` (97–122)"
+    },
+    {
+      "id": "f-egco-ch08-06",
+      "topicId": "ch08",
+      "name": "Array ของ String (char arr[N][MAX]) และการสลับแถว",
+      "code": "char names[3][20] = {\"Scotland\", \"England\", \"Wales\"};\nchar tmp[20];\nstrcpy(tmp, names[0]);\nstrcpy(names[0], names[1]);\nstrcpy(names[1], tmp);",
+      "latex": "",
+      "variables": "`N`: จำนวน string (จำนวนแถว); `MAX`: ขนาด buffer ต่อ string (เก็บได้สูงสุด `MAX - 1` ตัวอักษร + `'\\0'`); `names[i]`: string แถวที่ `i` (เป็น `char *` เมื่อส่งให้ `printf`, `strcmp`, `strcpy`)",
+      "whenToUse": "ใช้เก็บรายการ string ที่จำกัดความยาวสูงสุด และเรียงลำดับด้วย `strcmp` กับ `strcpy` (เช่น Fruit Sorting, 24-String)",
+      "pitfall": "การเขียน `tmp = names[0]; names[0] = names[1];` จะเกิด compile error เพราะแต่ละแถว `names[i]` เป็น `char[20]` array ที่กำหนดค่าด้วย `=` ไม่ได้ — ต้องสลับด้วย `strcpy` ผ่าน buffer ชั่วคราว"
+    },
+    {
+      "id": "f-egco-ch08-07",
+      "topicId": "ch08",
+      "name": "ฟังก์ชันจำแนกและแปลงตัวพิมพ์ของตัวอักษร (<ctype.h>)",
+      "code": "#include <ctype.h>\nchar lo = (char)tolower((unsigned char)ch); /* 'A'..'Z' -> 'a'..'z' */\nchar up = (char)toupper((unsigned char)ch); /* 'a'..'z' -> 'A'..'Z' */\nint letter = isalpha((unsigned char)ch);",
+      "latex": "",
+      "variables": "`tolower`/`toupper`: คืนค่าตัวอักษรที่แปลงแล้ว (ตัวที่ไม่ใช่ตัวอักษรคงเดิม); `isalpha(c)`: ไม่เป็นศูนย์ถ้าเป็น `'A'-'Z'` หรือ `'a'-'z'`; `isspace(c)`: ไม่เป็นศูนย์สำหรับช่องว่าง (`' '`, `'\\t'`, `'\\n'`)",
+      "whenToUse": "ใช้ตรวจ palindrome แบบไม่สนตัวพิมพ์เล็ก-ใหญ่, แปลงสระเป็นตัวพิมพ์ใหญ่/เล็ก และทำตัวพิมพ์ใหญ่ต้นคำขณะไล่ประโยค",
+      "pitfall": "เรียก `toupper(s[i]);` โดยไม่รับค่ากลับมาเก็บ `s[i] = toupper((unsigned char)s[i]);` จะทำให้ `s[i]` ไม่เปลี่ยนค่า เพราะภาษา C ส่ง `s[i]` แบบ pass-by-value"
+    },
+    {
+      "id": "f-egco-ch09-01",
+      "topicId": "ch09",
+      "name": "การประกาศ Pointer, ตัวดำเนินการหาแอดเดรส (&) และการ Dereference (*)",
+      "code": "int a = 2;\nint *pa = &a;  /* '*' in declaration: pa holds address of an int */\n*pa = 10;      /* '*' in expression: dereference -> modifies a to 10 */\n/* Identities: &*pa == pa == *&pa == &a; &pa is pa's own address */",
+      "latex": "",
+      "variables": "`&x`: ตัวดำเนินการ address-of คืนแอดเดรสของตัวแปร `x`; `*p` (ในนิพจน์): ตัวดำเนินการ indirection/dereference เข้าถึงข้อมูลที่แอดเดรสใน `p`; `%p`: format specifier ของ `printf` สำหรับแสดงแอดเดรส pointer",
+      "whenToUse": "ใช้อ่านหรือแก้ไขตัวแปรทางอ้อมผ่านแอดเดรส และใช้ไล่นิพจน์ที่มี `&` กับ `*`",
+      "pitfall": "การเขียน `&a = pa;` เป็น compile error (`&a` ไม่ใช่ lvalue) และการใช้ `*p` ก่อนกำหนดแอดเดรสที่ถูกต้องให้ `p` (wild pointer) จะเกิด undefined behavior หรือโปรแกรมแครช"
+    },
+    {
+      "id": "f-egco-ch09-02",
+      "topicId": "ch09",
+      "name": "การกำหนดค่าเริ่มต้นเป็น NULL และ Pointer Aliasing",
+      "code": "int *p1 = NULL, *p2 = NULL;\nint x = 123, y = 456;\np1 = &x;\np2 = p1;     /* aliasing: p2 holds the same address as p1 (&x) */\n*p2 = y;     /* writes 456 into x through p2 */",
+      "latex": "",
+      "variables": "`NULL`: ค่าคงที่ null pointer ที่บ่งบอกว่า pointer ยังไม่ได้ชี้ไปที่ใด; `p2 = p1`: คัดลอกแอดเดรสใน `p1` ไปให้ `p2` ทำให้ทั้งคู่ชี้ไปที่ `x` เหมือนกัน",
+      "whenToUse": "ใช้กำหนดค่าเริ่มต้น pointer อย่างปลอดภัยก่อนใช้งาน, ตรวจ `if (p != NULL)` และไล่โค้ดที่มีหลาย pointer ชี้ตัวแปรเดียวกัน",
+      "pitfall": "การ dereference `NULL` ทำให้โปรแกรมแครชทันที และการสับสนระหว่าง `p2 = p1` (คัดลอกแอดเดรส / aliasing) กับ `*p2 = *p1` (คัดลอกค่าปลายทาง) จะทำให้ผลลัพธ์ผิดความหมายไปเลย"
+    },
+    {
+      "id": "f-egco-ch09-03",
+      "topicId": "ch09",
+      "name": "Pointer Arithmetic ตามชนิดข้อมูลและการลบ Pointer",
+      "code": "int a[4] = {10, 20, 30, 40};\nint *ip = a;         /* e.g. base address 2345 */\nip++;                /* moves by 1 * sizeof(int) = 4 bytes -> 2349 */\nint *end = &a[3];\nptrdiff_t n = end - ip; /* element distance: 3 - 1 = 2 (NOT bytes!) */",
+      "latex": "",
+      "variables": "`p + k`: แอดเดรสใหม่ = `addr(p) + k * sizeof(*p)` (`1 * k` ไบต์สำหรับ `char *`, `4 * k` ไบต์เมื่อ `sizeof(int) == 4`); `p2 - p1`: จำนวนสมาชิกใน array ที่อยู่ระหว่าง `p1` กับ `p2`",
+      "whenToUse": "ใช้เลื่อนตำแหน่งผ่าน array ชนิดต่าง ๆ (`char *`, `int *`, `double *`) และหาระยะห่างเป็นจำนวนสมาชิกระหว่าง pointer สองตัวใน array เดียวกัน",
+      "pitfall": "เข้าใจผิดว่า `ip++` บวกเพิ่ม `1` ไบต์ — จริง ๆ มันเลื่อนทีละ `sizeof(*ip)` ไบต์เสมอ! นอกจากนี้การบวก pointer สองตัว (`p1 + p2`) ทำไม่ได้ในภาษา C"
+    },
+    {
+      "id": "f-egco-ch09-04",
+      "topicId": "ch09",
+      "name": "ความสมมูลระหว่าง Pointer กับ Array, กฎ Lvalue และ sizeof",
+      "code": "int a[9] = {0}, *pa = a; /* a decays to &a[0] */\nint v1 = a[5];           /* identical to *(a + 5) */\nint v2 = *(pa + 5);      /* identical to pa[5] and a[5] */\npa++;                    /* LEGAL: pa is a pointer variable */\n/* a++;  a = pa;         // ILLEGAL: array name is not an lvalue */",
+      "latex": "",
+      "variables": "`a[i]` ถูกคอมไพล์เป็น `*(a + i)`; `sizeof(a)` คืนขนาดรวมของ array (`9 * sizeof(int)`) ส่วน `sizeof(pa)` คืนขนาดของตัวแปร pointer (`4` หรือ `8` ไบต์)",
+      "whenToUse": "ใช้แปลงไปมาระหว่าง `a[i]` กับ `*(a + i)`, ตรวจว่าคำสั่งกำหนดค่า/เพิ่มค่าคอมไพล์ผ่านหรือไม่ และหลีกเลี่ยงบั๊ก `sizeof` กับ array เทียบกับ pointer",
+      "pitfall": "การเขียน `a = pa;` หรือ `a++;` คอมไพล์ไม่ผ่านเพราะชื่อ array ไม่ใช่ modifiable lvalue; และการส่ง array เข้าฟังก์ชันจะ decay เป็น pointer ทำให้ `sizeof(param)` ในฟังก์ชันได้ขนาด pointer ไม่ใช่ขนาด array"
+    },
+    {
+      "id": "f-egco-ch09-05",
+      "topicId": "ch09",
+      "name": "ลำดับความสำคัญของ Dereference และ Increment (*p++ vs (*p)++)",
+      "code": "int a[3] = {10, 20, 30}, *p = a;\nint x = *p++;    /* yields *p (10), then advances p to &a[1] */\nint y = (*p)++;  /* yields *p (20), increments a[1] to 21; p stays */\nint z = *++p;    /* advances p to &a[2], then yields *p (30) */",
+      "latex": "",
+      "variables": "Postfix `++` มีลำดับความสำคัญสูงกว่า unary `*` ดังนั้น `*p++` หมายถึง `*(p++)` (เลื่อน pointer แล้วอ่านค่าช่องเดิม); การใส่วงเล็บ `(*p)++` จะเพิ่มค่าตัวแปรปลายทางแทน",
+      "whenToUse": "ใช้ไล่ลูปที่เลื่อน pointer (`printf(\"%d \", *(pa++))`, Dragon's Half Gold) และตรวจหาบั๊ก off-by-one จากการแก้ค่าผ่าน pointer",
+      "pitfall": "เผลอเขียน `*p++` ทั้งที่อยากเพิ่มค่าสมาชิกที่ถูกชี้ (`(*p)++`) หรือลืมรีเซ็ต `p = a;` ก่อนวนลูปรอบที่สอง"
+    },
+    {
+      "id": "f-egco-ch09-06",
+      "topicId": "ch09",
+      "name": "Array ของ Pointer (int *ip[N] / char *sp[N])",
+      "code": "int a = 154, b = 267, c = 389;\nint *ip[3];           /* array of 3 int* pointers */\nip[0] = &a; ip[1] = &b; ip[2] = &c;\n*ip[1] = 500;         /* [] binds tighter than *: modifies b to 500 */",
+      "latex": "",
+      "variables": "`ip[i]`: pointer ที่เก็บในช่องที่ `i` (`int *`); `*ip[i]`: มีความหมายเหมือน `*(ip[i])` คือ dereference pointer ตัวที่ `i` เพื่อเข้าถึง `int` ปลายทาง",
+      "whenToUse": "ใช้เก็บ pointer ที่ชี้ไปยังตัวแปรแยกกัน หรือเก็บ string literal ความยาวไม่เท่ากัน (`char *msgs[]`) โดยไม่ต้องคัดลอกทั้งแถว",
+      "pitfall": "สับสนระหว่าง `int *ip[3]` (array ของ `int *` 3 ตัว) กับ `int (*ip)[3]` (pointer 1 ตัวที่ชี้ไปยัง array ของ `int` 3 ตัว) หรือ dereference `*ip[i]` ก่อนกำหนดแอดเดรสที่ถูกต้อง"
+    },
+    {
+      "id": "f-egco-ch09-07",
+      "topicId": "ch09",
+      "name": "การกลับด้าน Array ด้วย Two-Pointer และการไล่ String ด้วย Pointer",
+      "code": "for (int *pa = a, *pb = a + n - 1; pa < pb; pa++, pb--) {\n    int tmp = *pa; *pa = *pb; *pb = tmp;\n}\nfor (char *p = s; *p != '\\0' && *p != '\\n'; p++) { /* visit *p */ }",
+      "latex": "",
+      "variables": "`pa`, `pb`: pointer สองตัวที่วิ่งเข้าหากันตราบใดที่ `pa < pb` (เทียบเท่าการสลับ `n / 2` ครั้ง); `char *p`: ไล่ทีละไบต์จนกว่าจะเจอ `'\\0'` (หรือ `'\\n'` จาก `fgets`)",
+      "whenToUse": "ใช้กลับด้าน array แบบ in-place ด้วย pointer (สไลด์ 16) และใช้นับ/แปลงคำใน buffer ที่รับจาก `fgets` (โจทย์ Count Words)",
+      "pitfall": "วนลูปครบ `n` รอบแทนที่จะเป็น `n / 2` (หรือ `pa < pb`) จะทำให้กลับด้านสองรอบจนกลับมาเหมือนเดิม; ลืมหยุดที่ `'\\0'` จะทำให้ pointer วิ่งทะลุขอบเขต"
+    },
+    {
+      "id": "f-egco-ch09-08",
+      "topicId": "ch09",
+      "name": "การจองหน่วยความจำแบบไดนามิกบน Heap (malloc, calloc, sizeof, free)",
+      "code": "#include <stdlib.h>\ndouble *arr = (double *)malloc(n * sizeof(double)); /* uninitialized */\nint    *cnt = (int *)calloc(n, sizeof(int));       /* zero-initialized */\nif (arr == NULL || cnt == NULL) { /* handle OOM */ }\nfree(arr); arr = NULL;\nfree(cnt); cnt = NULL;",
+      "latex": "",
+      "variables": "`malloc(bytes)`: จองพื้นที่บน heap ขนาด `bytes` ไบต์โดยไม่ล้างค่า; `calloc(n, elem_size)`: จอง `n * elem_size` ไบต์และล้างเป็น 0 ทั้งหมด; ทั้งคู่คืน `void *` หรือ `NULL` เมื่อจองไม่สำเร็จ; `free(ptr)`: คืนพื้นที่ heap",
+      "whenToUse": "ใช้จอง array ที่รู้จำนวนสมาชิก `n` เฉพาะตอนรันไทม์ (เช่น โจทย์ Average Score ด้วย `malloc`)",
+      "pitfall": "ส่ง `n` แทนที่จะเป็น `n * sizeof(type)` ให้ `malloc`; คิดว่า `malloc` ล้างค่าเป็น 0 (มีแค่ `calloc` ที่ล้าง); ลืม `free(p)` (memory leak); หรือใช้/free `p` ซ้ำหลัง `free(p)` (dangling pointer / double free) รวมถึงเอา `free` ไปใช้กับ stack array"
+    },
+    {
+      "id": "f-egco-ch10-01",
+      "topicId": "ch10",
+      "name": "Function Prototype, การเรียกใช้ และการนิยามฟังก์ชัน",
+      "code": "int square(int);          /* Prototype before main */\n\nint main(void) {\n    int y = square(5);    /* Function call */\n    return 0;\n}\n\nint square(int m) {       /* Implementation */\n    return m * m;\n}",
+      "latex": "",
+      "variables": "`return_type`: ชนิดข้อมูลที่คืน (หรือ `void`); ชนิดพารามิเตอร์ใน prototype (ชื่อพารามิเตอร์ใส่หรือไม่ก็ได้); ต้องมีเซมิโคลอน `;` ปิดท้าย prototype",
+      "whenToUse": "วาง prototype ไว้เหนือ `main()` ทุกครั้งที่เขียนตัวนิยามฟังก์ชันไว้ด้านล่าง `main()`",
+      "pitfall": "ลืมเซมิโคลอนท้าย prototype, ลืมประกาศ prototype ก่อนเรียกฟังก์ชันที่นิยามไว้ล่าง `main()` หรือเผลอใส่เซมิโคลอนหลังหัวฟังก์ชัน `int square(int m); { ... }`"
+    },
+    {
+      "id": "f-egco-ch10-02",
+      "topicId": "ch10",
+      "name": "Pass-by-Value เทียบกับ Pass-by-Pointer",
+      "code": "void bumpVal(int m)   { m = m + 2; }      /* Copy only: caller unchanged */\nvoid bumpPtr(int *m)  { *m = *m + 2; }    /* Dereference modifies caller */\n\nint x = 5;\nbumpVal(x);      /* x is still 5 */\nbumpPtr(&x);     /* Pass address &x; x becomes 7 */",
+      "latex": "",
+      "variables": "`int *m`: pointer parameter ที่รับแอดเดรสจากผู้เรียก (`&x`); `*m`: ตัวแปรของผู้เรียกที่ถูก dereference",
+      "whenToUse": "ใช้ pass-by-pointer เมื่อฟังก์ชันจำเป็นต้องแก้ไขตัวแปรของผู้เรียกหรือคืนค่าผลลัพธ์หลายตัว",
+      "pitfall": "ส่ง `x` แทนที่จะเป็น `&x` ให้ pointer parameter หรือคาดหวังว่า pass-by-value `m = m + 2` จะไปเปลี่ยนค่า `x` ใน `main()`"
+    },
+    {
+      "id": "f-egco-ch10-03",
+      "topicId": "ch10",
+      "name": "การส่ง Array เข้าฟังก์ชัน (Decay เป็น Pointer)",
+      "code": "int FindMax(int num[], int n) {   /* Equivalent to int *num */\n    int maximum = num[0];\n    for (int i = 1; i < n; i++)\n        if (num[i] > maximum) maximum = num[i];\n    return maximum;\n}\n/* Call: max = FindMax(number, 5); */",
+      "latex": "",
+      "variables": "`num[]`: รับแอดเดรสเริ่มต้นของ array จากผู้เรียก; `n`: จำนวนสมาชิกที่ต้องส่งแยกเข้าไป",
+      "whenToUse": "ใช้เมื่อฟังก์ชันต้องอ่านหรือแก้ไขสมาชิกใน array โดยไม่ต้องคัดลอกทั้ง array",
+      "pitfall": "เรียก `FindMax(number[5])` (เป็นการส่งสมาชิกตัวเดียว/นอกขอบเขต แทนที่จะส่งแอดเดรสเริ่มต้นของ array) หรือใช้ `sizeof(num)` ในฟังก์ชันโดยนึกว่าจะได้ขนาดรวมของ array (จริง ๆ จะได้ขนาด pointer!)"
+    },
+    {
+      "id": "f-egco-ch10-04",
+      "topicId": "ch10",
+      "name": "ขอบเขตของตัวแปร Local, Global และ static",
+      "code": "int a = 1, b = 1;           /* Global variables */\n\nvoid assign(int x) {\n    int a = 5;              /* Local a shadows global a */\n    static int count = 0;   /* Initialized once; persists across calls */\n    b = 6;                  /* Modifies global b */\n    x++; count++;           /* x is local copy; count retains value */\n}",
+      "latex": "",
+      "variables": "Global: มองเห็นได้ทุกฟังก์ชันที่อยู่ด้านล่าง; Local: มองเห็นเฉพาะในบล็อก/ฟังก์ชัน; `static` local: มองเห็นเฉพาะในบล็อก แต่มีอายุอยู่ตลอดการทำงานของโปรแกรม",
+      "whenToUse": "ใช้ไล่การบดบังชื่อตัวแปร (shadowing) ในข้อสอบ หรือเก็บสถานะข้ามการเรียกฟังก์ชันด้วย `static`",
+      "pitfall": "เข้าใจผิดว่า `int a;` ในฟังก์ชันหมายถึง global `a` (จริง ๆ เป็นการสร้าง local ตัวใหม่ที่บัง global `a`) หรือนึกว่า `static int count = 0;` จะรีเซ็ตเป็น `0` ทุกครั้งที่เรียกฟังก์ชัน"
+    },
+    {
+      "id": "f-egco-ch10-05",
+      "topicId": "ch10",
+      "name": "รูปแบบ Recursion และ Towers of Hanoi",
+      "code": "int multiply(int m, int n) {\n    if (n == 1) return m;                /* Base / terminating case */\n    return m + multiply(m, n - 1);       /* Recursive step */\n}\n\n/* Towers of Hanoi: 2^n - 1 moves for n disks */\nvoid move(int n, int src, int dst, int tmp) {\n    if (n > 0) {\n        move(n - 1, src, tmp, dst);\n        printf(\"Move %d -> %d\\n\", src, dst);\n        move(n - 1, tmp, dst, src);\n    }\n}",
+      "latex": "",
+      "variables": "Base case ทำหน้าที่หยุดการเรียกซ้ำ; recursive step ปรับค่าพารามิเตอร์เข้าใกล้ base case โดยแต่ละรอบจะได้ stack frame ใหม่แยกกัน",
+      "whenToUse": "ใช้กับปัญหาที่ย่อขนาดลงเป็นปัญหาเดิมที่เล็กลงได้ (factorial, `multiply`, `gossip(round)`, Towers of Hanoi)",
+      "pitfall": "ขาดเงื่อนไขหยุดหรือเงื่อนไขหยุดไปไม่ถึง (เกิด infinite recursion / stack overflow) หรือเข้าใจผิดว่าตัวแปร local ถูกใช้ร่วมกันข้าม recursive stack frame"
+    },
+    {
+      "id": "f-egco-ch11-01",
+      "topicId": "ch11",
+      "name": "FILE Pointer, การตรวจ NULL หลัง fopen() และ fclose()",
+      "code": "#include <stdio.h>\nFILE *fp;\nif ((fp = fopen(\"myfile.txt\", \"r\")) == NULL) {\n    printf(\"Error! Cannot open file.\\n\");\n    return 1;\n}\n/* ... process file ... */\nfclose(fp);",
+      "latex": "",
+      "variables": "`FILE`: ชนิด struct ตัวพิมพ์ใหญ่ใน `<stdio.h>`; `fp`: file stream pointer; `NULL`: ค่าที่คืนเมื่อเปิดไฟล์ไม่สำเร็จ",
+      "whenToUse": "โครงสร้างมาตรฐานสำหรับเปิดไฟล์อย่างปลอดภัยและปิดสตรีมให้เรียบร้อยทุกครั้ง",
+      "pitfall": "เขียน `file *fp` ตัวพิมพ์เล็ก, อ่านเขียน `fp` โดยไม่ตรวจ `fp == NULL` หรือลืมเรียก `fclose(fp)` ก่อนเปิดไฟล์เดิมในโหมดอื่น"
+    },
+    {
+      "id": "f-egco-ch11-02",
+      "topicId": "ch11",
+      "name": "โหมดการเปิดไฟล์ของ fopen() (r, w, a, r+, w+, a+, b)",
+      "code": "fopen(\"f.txt\", \"r\");   /* Read only; NULL if missing */\nfopen(\"f.txt\", \"w\");   /* Write; creates or OVERWRITES existing */\nfopen(\"f.txt\", \"a\");   /* Append at end; creates if missing */\nfopen(\"f.txt\", \"r+\");  /* Read & write; file MUST exist */\nfopen(\"f.txt\", \"w+\");  /* Read & write; truncates existing */\nfopen(\"f.txt\", \"a+\");  /* Read & append; creates if missing */\n/* Add 'b' for binary files: \"rb\", \"wb\", \"ab\", \"r+b\" */",
+      "latex": "",
+      "variables": "`\"t\"` (text, ค่าเริ่มต้น) เทียบกับ `\"b\"` (binary); เครื่องหมาย `\"+\"` เปิดสิทธิ์ทั้งอ่านและเขียน",
+      "whenToUse": "เลือก `\"r\"` เพื่ออ่านโดยไม่แก้ไข, `\"w\"` เพื่อเขียนไฟล์ใหม่ และ `\"a\"` เพื่อเก็บข้อมูลเดิมไว้แล้วเขียนต่อท้าย",
+      "pitfall": "การเปิดไฟล์ที่มีอยู่แล้วด้วย `\"w\"` หรือ `\"w+\"` จะล้างข้อมูลเดิมทิ้งทันที และการเปิดไฟล์ที่ไม่มีอยู่ด้วย `\"r\"` หรือ `\"r+\"` จะคืนค่า `NULL`"
+    },
+    {
+      "id": "f-egco-ch11-03",
+      "topicId": "ch11",
+      "name": "การอ่านเขียนไฟล์ทีละตัวอักษร: fgetc() และ fputc()",
+      "code": "int ch;                          /* Must be int to detect EOF */\nwhile ((ch = fgetc(inFp)) != EOF) {\n    fputc(ch, outFp);\n}",
+      "latex": "",
+      "variables": "`fgetc(fp)`: อ่าน 1 ไบต์แล้วแปลงเป็น `int` (หรือคืน `EOF` เมื่อจบไฟล์/ผิดพลาด); `fputc(ch, fp)`: เขียน 1 ไบต์และคืนค่า `ch` หรือ `EOF`",
+      "whenToUse": "ใช้ประมวลผลไฟล์ข้อความทีละตัวอักษร (เช่น นับตัวอักษร, ถอดรหัส Caesar cipher ใน `31-SecretDecoder.png`)",
+      "pitfall": "เก็บค่าจาก `fgetc(fp)` ใน `char` แทนที่จะเป็น `int` (เสี่ยงตรวจ `EOF` พลาดหรือชนกับไบต์ `0xFF`) หรือสลับลำดับอาร์กิวเมนต์ของ `fputc(fp, ch)`"
+    },
+    {
+      "id": "f-egco-ch11-04",
+      "topicId": "ch11",
+      "name": "การอ่านเขียนไฟล์ทีละบรรทัด/สตริง: fgets() และ fputs()",
+      "code": "char str[80];\nwhile (fgets(str, 80, inFp) != NULL) {\n    printf(\"%s\", str);           /* fgets keeps '\\n' if read */\n}\nfputs(\"Hello\\n\", outFp);        /* fputs does NOT add '\\n' */",
+      "latex": "",
+      "variables": "`str`: buffer ปลายทาง; `num` (80): ขนาดสูงสุดของ buffer (อ่านได้ไม่เกิน `num - 1` ตัวอักษรบวก `'\\0'`); คืนค่า `NULL` เมื่อถึง EOF",
+      "whenToUse": "ใช้อ่านไฟล์ข้อความทีละบรรทัดอย่างปลอดภัย หรือเขียนสตริงตรง ๆ โดยไม่ตีความ format specifier",
+      "pitfall": "เข้าใจผิดว่า `fgets(buf, 6, fp)` อ่าน 6 ตัวอักษร (จริง ๆ อ่านได้ไม่เกิน 5 ตัวบวก `'\\0'` ส่วนที่เหลือค้างให้ `fgets` รอบถัดไป) หรือนึกว่า `fputs()` เติม `'\\n'` ให้อัตโนมัติเหมือน `puts()`"
+    },
+    {
+      "id": "f-egco-ch11-05",
+      "topicId": "ch11",
+      "name": "การอ่านเขียนแบบมีรูปแบบ (fscanf / fprintf) และ Priming Read ของ feof()",
+      "code": "int acc; char name[30]; float bal;\nfscanf(fp, \"%d %29s %f\", &acc, name, &bal);   /* Priming read */\nwhile (!feof(fp)) {\n    printf(\"%d %s %.2f\\n\", acc, name, bal);\n    fscanf(fp, \"%d %29s %f\", &acc, name, &bal);\n}",
+      "latex": "",
+      "variables": "`feof(fp)`: คืนค่าไม่เป็นศูนย์ (`1`) เฉพาะหลังจากมีความพยายามอ่านเลย EOF แล้วเท่านั้น; นอกนั้นคืน `0`",
+      "whenToUse": "ใช้อ่านหรือเขียนข้อมูลที่เป็นคอลัมน์คั่นด้วยช่องว่างในไฟล์ข้อความ โดยให้ตัวคั่นของ `fprintf` ตรงกับ `fscanf`",
+      "pitfall": "ใช้ `while (!feof(fp)) { fscanf(...); printf(...); }` โดยไม่มี priming read — เมื่อมีช่องว่างหรือขึ้นบรรทัดใหม่ท้ายไฟล์ ข้อมูลแถวสุดท้ายจะถูกพิมพ์ซ้ำสองครั้ง"
+    },
+    {
+      "id": "f-egco-ch12-01",
+      "topicId": "ch12",
+      "name": "การประกาศและหน่วยความจำของ struct เทียบกับ union",
+      "code": "struct Student {        /* Each member has its own memory */\n    char name[30];\n    float score;\n} st1, st2;\n\nunion Value {           /* All members share the SAME memory */\n    int number;\n    float price;\n} book;",
+      "latex": "",
+      "variables": "ขนาดของ `struct` >= ผลรวมขนาดสมาชิกทั้งหมด; ขนาดของ `union` >= ขนาดสมาชิกที่ใหญ่ที่สุด (การเขียนสมาชิกหนึ่งจะทับค่าสมาชิกอื่น)",
+      "whenToUse": "ใช้ `struct` เมื่อต้องเก็บฟิลด์ที่เกี่ยวข้องกันหลายค่าพร้อมกัน; ใช้ `union` เพื่อประหยัดหน่วยความจำเมื่อใช้งานทีละฟิลด์เดียว",
+      "pitfall": "ลืม `;` หลัง `}`, พยายามอ่านสมาชิก `union` ที่ถูกเขียนทับไปแล้ว หรือเปรียบเทียบ struct สองตัวตรง ๆ ด้วย `if (st1 == st2)` หรือ `if (st2 > st1)` (compile error ในภาษา C)"
+    },
+    {
+      "id": "f-egco-ch12-02",
+      "topicId": "ch12",
+      "name": "typedef struct และการกำหนดค่าทั้ง Struct",
+      "code": "typedef struct {\n    int kills, assists, deaths;\n} Score;\n\ntypedef struct {\n    char name[30];\n    Score stats;\n} Player;\n\nPlayer tmp = p[i]; p[i] = p[j]; p[j] = tmp;  /* Copies name & stats */",
+      "latex": "",
+      "variables": "`typedef` สร้างชื่อชนิดข้อมูลเดี่ยว ๆ ทำให้ประกาศตัวแปรได้โดยไม่ต้องใส่ `struct`; เครื่องหมาย `=` คัดลอกสมาชิกทุกตัวรวมถึง array ข้างใน",
+      "whenToUse": "ใช้ประกาศ struct, array ของ struct และพารามิเตอร์ฟังก์ชันให้กระชับ หรือใช้สลับ struct ตอนเรียงลำดับ (`30-SquadMVP.png`)",
+      "pitfall": "เขียน `struct Player` หลังประกาศ anonymous `typedef struct { ... } Player;` (struct ไม่มี tag จึงใช้ได้แค่ `Player`) หรือเข้าใจผิดว่า `=` ใช้ไม่ได้กับ struct ที่มี `char name[30]`"
+    },
+    {
+      "id": "f-egco-ch12-03",
+      "topicId": "ch12",
+      "name": "Array ของ Structure และการเข้าถึงสมาชิกซ้อน (Nested Member)",
+      "code": "struct Time { int hour, min, sec; };\nstruct SMS  { char sender[20]; struct Time t; };\n\nstruct SMS list[40] = { {\"Pisut\", {9, 30, 5}} };\nlist[0].t.hour = 10;\nscanf(\"%d\", &list[0].t.min);   /* . binds tighter than & */",
+      "latex": "",
+      "variables": "ดัชนีเลือกสมาชิก `list[i]`; ตัวดำเนินการจุด `.` เข้าถึงสมาชิกและฟิลด์ใน nested struct จากซ้ายไปขวา",
+      "whenToUse": "ใช้แทนข้อมูลแบบตาราง (เช่น นักศึกษา 40 คน หรือผู้เล่นในทีม) และฟิลด์ที่มีโครงสร้างย่อยอย่างเวลาหรือสถิติ",
+      "pitfall": "เขียน `&list.t.min[0]` หรือลืมใส่ `[i]` กับ array ของ struct หรือเผลอใส่ `&` หน้า `list[i].name` ใน `scanf(\"%s\", ...)` (`name` เป็น `char*` อยู่แล้ว)"
+    },
+    {
+      "id": "f-egco-ch12-04",
+      "topicId": "ch12",
+      "name": "การเข้าถึงสมาชิกผ่าน Structure Pointer (-> vs (*ptr).member)",
+      "code": "typedef struct { int x, y; } Point;\nPoint pt = {1, 4};\nPoint *pa = &pt;\n\npa->y = 10;          /* Arrow operator: dereference + member access */\n(*pa).x = 5;         /* Equivalent; parentheses around *pa required */\nscanf(\"%d\", &pa->x); /* -> binds tighter than & */",
+      "latex": "",
+      "variables": "`pa`: pointer ชี้ไปยัง `Point`; `pa->y` เป็นรูปย่อของ `(*pa).y`",
+      "whenToUse": "ใช้อ่านหรือแก้ไขสมาชิกของ struct ผ่าน pointer หรือใช้ร่วมกับ pointer arithmetic (`(pa + 1)->x`)",
+      "pitfall": "เขียน `*pa.x` หรือ `*(--pa).a` โดยไม่ใส่วงเล็บ — เพราะ `.` มีลำดับความสำคัญสูงกว่า `*` และ `--` ทำให้ภาษา C ตีความเป็น `*(pa.x)` แล้วเกิด compile error"
+    },
+    {
+      "id": "f-egco-ch12-05",
+      "topicId": "ch12",
+      "name": "การส่ง Struct เข้าฟังก์ชันแบบ Pass-by-Value เทียบกับ Pointer / Array",
+      "code": "void show(Complex s)        { printf(\"%d %d\", s.r, s.c); } /* Value copy */\nvoid readOne(Complex *px)   { scanf(\"%d %d\", &px->r, &px->c); }\nvoid readArr(Complex px[], int n) {\n    for (int i = 0; i < n; i++)\n        scanf(\"%d %d\", &px[i].r, &(px + i)->c);\n}",
+      "latex": "",
+      "variables": "`Complex s`: รับสำเนาที่เป็นอิสระ; `Complex *px` / `Complex px[]`: เข้าถึง struct ของผู้เรียกโดยตรง",
+      "whenToUse": "ส่งแบบ pass-by-value สำหรับ struct ขนาดเล็กที่อ่านอย่างเดียว (`points(Score s)`); ส่งแบบ pointer หรือ array เมื่อต้องแก้ไขข้อมูลของผู้เรียก (`readOne(&x)` / `sortPlayers(p, n)`)",
+      "pitfall": "พยายามแก้ค่า struct ของผู้เรียกในฟังก์ชันแบบ pass-by-value `void read(Complex px)` — ค่าที่แก้จะเปลี่ยนแค่ในสำเนา local แล้วหายไปเมื่อจบฟังก์ชัน"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "fc-egco-ch08-01",
+      "topicId": "ch08",
+      "front": "อะไรที่ทำให้ `char` array เป็น C string ที่ถูกต้อง และต้องมีสมาชิกอย่างน้อยกี่ช่องเพื่อเก็บ string ความยาว `L`?",
+      "back": "C string ต้องปิดท้ายด้วย null character `'\\0'` ดังนั้นการเก็บ string ความยาว `L` ต้องใช้ array ขนาดอย่างน้อย `L + 1` ตัวอักษร (`L` ตัวอักษรข้อมูล + `'\\0'`)",
+      "hint": "อย่าลืมไบต์ปิดท้ายที่ซ่อนอยู่ตรง index `L`"
+    },
+    {
+      "id": "fc-egco-ch08-02",
+      "topicId": "ch08",
+      "front": "ทำไม `char str[20] = \"mahidol\";` จึงถูกต้อง แต่ `char str[20]; str = \"mahidol\";` ถึงคอมไพล์ไม่ผ่าน?",
+      "back": "การใช้ `=` กับ string literal ทำได้เฉพาะตอนประกาศตัวแปรเท่านั้น หลังจากประกาศแล้ว `str` เป็นชื่อ array (ไม่ใช่ modifiable lvalue) จึงต้องใช้ `strcpy(str, \"mahidol\");` แทน",
+      "hint": "กฎสไลด์ 8***: ใช้ `=` ได้เฉพาะตอนประกาศตัวแปร"
+    },
+    {
+      "id": "fc-egco-ch08-03",
+      "topicId": "ch08",
+      "front": "สำหรับ `char s[20] = \"Mahidol\";` ค่าของ `strlen(s)` กับ `sizeof(s)` ต่างกันอย่างไร?",
+      "back": "`strlen(s)` คืนค่า `7` (จำนวนตัวอักษรก่อนถึง `'\\0'`) ส่วน `sizeof(s)` คืนค่า `20` (ขนาดไบต์ทั้งหมดที่จองไว้ให้ array)",
+      "hint": "จำนวนตัวอักษรจริงก่อน `'\\0'` เทียบกับขนาดความจุ array ตอนคอมไพล์"
+    },
+    {
+      "id": "fc-egco-ch08-04",
+      "topicId": "ch08",
+      "front": "เปรียบเทียบ `scanf(\"%s\", str)` กับ `fgets(str, sizeof(str), stdin)` เมื่อรับข้อมูล `\"A man\\n\"`",
+      "back": "`scanf(\"%s\", str)` หยุดที่ช่องว่างจึงอ่านได้แค่ `\"A\"` (ไม่ต้องใส่ `&` หน้า `str`) ส่วน `fgets` อ่านช่องว่างได้ด้วยและเก็บ `'\\n'` ไว้ก่อน `'\\0'` จึงได้ `\"A man\\n\"`",
+      "hint": "หยุดที่ช่องว่าง เทียบกับอ่านทั้งบรรทัดพร้อมเก็บ newline"
+    },
+    {
+      "id": "fc-egco-ch08-05",
+      "topicId": "ch08",
+      "front": "จะเกิดอะไรขึ้นถ้าส่ง `char arr[5] = {'H','e','l','l','o'};` (ไม่มี `'\\0'`) ให้ `printf(\"%s\", arr)`?",
+      "back": "`printf` ไม่เช็กขนาด array — มันจะพิมพ์ไบต์ต่อไปเรื่อย ๆ เลยขอบเขตของ `arr` ในหน่วยความจำจนกว่าจะบังเอิญเจอไบต์ `'\\0'` (undefined behavior / แสดงอักขระขยะ)",
+      "hint": "`%s` มองหา `'\\0'` ไม่ได้ดูขนาด array"
+    },
+    {
+      "id": "fc-egco-ch08-06",
+      "topicId": "ch08",
+      "front": "กำหนด `char w1[40] = \"Mahidol\", w2[40] = \"Engineer\";` หลังเรียก `strcat(w1, w2)` ค่าใน `w1` และ `w2` คืออะไร?",
+      "back": "`w1` กลายเป็น `\"MahidolEngineer\"` (และ `strcat` คืนค่า `w1`) ส่วน `w2` ยังคงเป็น `\"Engineer\"` เหมือนเดิม",
+      "hint": "`strcat(dst, src)` แก้ไขอาร์กิวเมนต์ตัวแรก `dst` โดยตรง"
+    },
+    {
+      "id": "fc-egco-ch08-07",
+      "topicId": "ch08",
+      "front": "ค่าที่คืนจาก `strcmp(s1, s2)` (`0`, `< 0`, `> 0`) หมายความว่าอย่างไร และทำไมการเขียน `s1 == s2` จึงผิดสำหรับเทียบ C string?",
+      "back": "`0` แปลว่าเท่ากัน, `< 0` แปลว่า `s1 < s2` ตามลำดับ ASCII, `> 0` แปลว่า `s1 > s2` ส่วน `s1 == s2` เป็นการเทียบแอดเดรสเริ่มต้นของ array ไม่ใช่เทียบตัวอักษร!",
+      "hint": "`0` = เท่ากัน; ตัวพิมพ์ใหญ่ `'A'` (65) < ตัวพิมพ์เล็ก `'a'` (97)"
+    },
+    {
+      "id": "fc-egco-ch08-08",
+      "topicId": "ch08",
+      "front": "ใน `char names[3][20] = {\"Scotland\", \"England\", \"Wales\"};` ตัวเลข `[3]` และ `[20]` หมายถึงอะไร และจะสลับ `names[0]` กับ `names[1]` อย่างไร?",
+      "back": "`3` คือจำนวน string และ `20` คือขนาด array สูงสุดต่อ string (เก็บได้สูงสุด 19 ตัวอักษร + `'\\0'`) การสลับต้องใช้ buffer ชั่วคราว `char tmp[20]` ร่วมกับ `strcpy` 3 ครั้ง",
+      "hint": "แถว = จำนวน string, คอลัมน์ = ขนาด buffer สูงสุด; สลับด้วย `strcpy`"
+    },
+    {
+      "id": "fc-egco-ch08-09",
+      "topicId": "ch08",
+      "front": "ข้อผิดพลาดที่พบบ่อยเวลาเรียก `toupper(c)` หรือ `tolower(c)` จาก `<ctype.h>` คืออะไร?",
+      "back": "ลืมนำค่าที่ return กลับมาเก็บ! การเขียน `toupper(c);` ลอย ๆ จะไม่เปลี่ยนค่า `c` เพราะภาษา C ส่ง `c` แบบ pass-by-value ต้องเขียนว่า `c = toupper((unsigned char)c);`",
+      "hint": "เป็นฟังก์ชันคืนค่า ไม่ได้แก้ผ่าน pointer"
+    },
+    {
+      "id": "fc-egco-ch09-01",
+      "topicId": "ch09",
+      "front": "ความหมายทั้ง 2 แบบของ unary `*` ในภาษา C คืออะไร และเมื่อ `int a = 2, *pa = &a;` ค่าของ `&*pa`, `*&pa` และ `&pa` ต่างกันอย่างไร?",
+      "back": "ตอนประกาศตัวแปร (`int *pa;`) `*` บอกว่า `pa` เป็น pointer; ในนิพจน์ (`*pa`) `*` คือการ dereference เพื่อเข้าถึง `a` (`2`) โดย `&*pa` และ `*&pa` เท่ากับ `pa` (`&a`) ทั้งคู่ ส่วน `&pa` คือแอดเดรสของตัวแปร pointer `pa` เอง",
+      "hint": "`&` กับ `*` หักล้างกันบน `*pa` เหลือ `pa` (`&a`)"
+    },
+    {
+      "id": "fc-egco-ch09-02",
+      "topicId": "ch09",
+      "front": "ทำไม `&a = pa;` ถึงคอมไพล์ไม่ผ่าน และทำไมควรกำหนดค่าเริ่มต้นของ pointer ที่ยังไม่ใช้เป็น `NULL`?",
+      "back": "`&a` ให้ค่าแอดเดรสแบบ rvalue ไม่ใช่ตัวแปรที่รับค่าได้ (lvalue) ส่วนการกำหนดค่าเริ่มต้นเป็น `NULL` ช่วยป้องกัน wild pointer ที่ชี้ไปยังหน่วยความจำมั่ว ๆ",
+      "hint": "ไม่สามารถกำหนดค่าให้นิพจน์หาแอดเดรส `&a` ได้"
+    },
+    {
+      "id": "fc-egco-ch09-03",
+      "topicId": "ch09",
+      "front": "ถ้า `int *ip` ชี้ไปที่ `a[0]` ซึ่งอยู่ที่แอดเดรสฐานสิบ `2345` และ `sizeof(int) == 4` หลังทำ `ip++` ตัวแปร `ip` จะเก็บแอดเดรสใด?",
+      "back": "`2349` (ไม่ใช่ `2346`) เพราะการเพิ่มค่า pointer จะเลื่อนไป `1 * sizeof(*ip)` ไบต์ (`4` ไบต์สำหรับ `int`, `1` ไบต์สำหรับ `char`)",
+      "hint": "Pointer arithmetic คูณด้วย `sizeof` ของชนิดข้อมูลที่ชี้"
+    },
+    {
+      "id": "fc-egco-ch09-04",
+      "topicId": "ch09",
+      "front": "กำหนด `int *pa, a[9]; pa = a;` ทำไม `pa = a;` และ `pa++;` ถึงถูก แต่ `a = pa;` และ `a++;` ถึงเป็น compile error?",
+      "back": "Pointer (`pa`) เป็นตัวแปรที่เปลี่ยนค่าแอดเดรสได้ ส่วนชื่อ array (`a`) แทนแอดเดรสคงที่ตอนคอมไพล์และไม่ใช่ modifiable lvalue",
+      "hint": "Pointer = ตัวแปร; ชื่อ array = แอดเดรสคงที่ที่กำหนดค่าทับไม่ได้"
+    },
+    {
+      "id": "fc-egco-ch09-05",
+      "topicId": "ch09",
+      "front": "สำหรับ `int a[9]; int *pa = a;` (โดย `sizeof(int) == 4`, `sizeof(int *) == 8`) ค่าของ `sizeof(a)` กับ `sizeof(pa)` คือเท่าไรและเพราะอะไร?",
+      "back": "`sizeof(a)` เท่ากับ `36` (`9 * 4` ไบต์ของ array ทั้งหมด) ส่วน `sizeof(pa)` เท่ากับ `8` (ขนาดของตัวแปร pointer หนึ่งตัวที่เก็บแอดเดรส)",
+      "hint": "`sizeof` ที่ใช้กับ array จะไม่ decay เป็น pointer"
+    },
+    {
+      "id": "fc-egco-ch09-06",
+      "topicId": "ch09",
+      "front": "`*p++` กับ `(*p)++` ต่างกันอย่างไรเมื่อ `p` ชี้เข้าไปใน `int` array?",
+      "back": "`*p++` ตีความเป็น `*(p++)`: อ่านค่า `*p` แล้วเลื่อน pointer `p` ไปยังสมาชิกถัดไป ส่วน `(*p)++` อ่านค่า `*p` แล้วเพิ่มค่าจำนวนเต็มปลายทางขึ้น 1 โดย `p` ยังอยู่ที่เดิม",
+      "hint": "Postfix `++` จับคู่แน่นกว่า unary `*`"
+    },
+    {
+      "id": "fc-egco-ch09-07",
+      "topicId": "ch09",
+      "front": "`int *ip[3]` กับ `int (*ip)[3]` ต่างกันอย่างไร และจะ dereference สมาชิกของ `int *ip[3]` อย่างไร?",
+      "back": "`int *ip[3]` คือ array ของ `int *` pointer 3 ตัว (dereference สมาชิกที่ `i` ด้วย `*ip[i]`) ส่วน `int (*ip)[3]` คือ pointer 1 ตัวที่ชี้ไปยัง array ของ `int` ขนาด 3 ช่อง",
+      "hint": "`[]` มีลำดับความสำคัญสูงกว่า `*`"
+    },
+    {
+      "id": "fc-egco-ch09-08",
+      "topicId": "ch09",
+      "front": "เปรียบเทียบ `malloc(n * sizeof(int))` กับ `calloc(n, sizeof(int))` ใน `<stdlib.h>`",
+      "back": "`malloc` รับอาร์กิวเมนต์เดียวคือจำนวนไบต์รวมและไม่ล้างค่าใน heap (ยังมีค่าขยะ) ส่วน `calloc` รับ `(count, element_size)` และล้างทุกไบต์เป็น `0` ทั้งคู่คืน `NULL` เมื่อจองไม่สำเร็จ",
+      "hint": "ตัว `c` ใน `calloc` = clear (ล้างค่าเป็นศูนย์)"
+    },
+    {
+      "id": "fc-egco-ch09-09",
+      "topicId": "ch09",
+      "front": "Memory leak กับ dangling pointer ต่างกันอย่างไรเมื่อใช้ `malloc` และ `free`?",
+      "back": "Memory leak เกิดจากการจองพื้นที่ heap ด้วย `malloc`/`calloc` แล้วไม่เคยคืนด้วย `free()` (หรือทำ pointer หาย) ส่วน dangling pointer คือ pointer ที่ยังเก็บแอดเดรสเดิมหลังเรียก `free(p)` ไปแล้ว — แก้โดยตั้ง `p = NULL;` หลัง `free(p)`",
+      "hint": "Leak = ลืม `free`; dangling = เอาแอดเดรสที่ `free` ไปแล้วมาใช้ต่อ"
+    },
+    {
+      "id": "fc-egco-ch10-01",
+      "topicId": "ch10",
+      "front": "เมื่อไรที่ต้องเขียน **function prototype** ในภาษา C และมีกฎไวยากรณ์อะไรบ้าง?",
+      "back": "ต้องวางไว้ก่อน `main()` (หรือก่อนจุดที่เรียกใช้) ทุกครั้งที่ตัวนิยามฟังก์ชันอยู่ **ด้านล่าง** ผู้เรียก ไวยากรณ์คือ `return_type name(param_types);` — ชื่อพารามิเตอร์ใส่หรือไม่ก็ได้ แต่ **ต้องมีเซมิโคลอน `;` ปิดท้ายเสมอ**",
+      "hint": "ประกาศก่อนใช้; ปิดท้ายด้วยเซมิโคลอน"
+    },
+    {
+      "id": "fc-egco-ch10-02",
+      "topicId": "ch10",
+      "front": "ทำไมการเรียก `increment(i, x)` กับ `void increment(int m, float n)` ไม่เปลี่ยนค่า `i` และ `x` ใน `main()` แต่การเรียก `increment(&i, &x)` กับ `int *m, float *n` เปลี่ยนได้?",
+      "back": "`increment(i, x)` เป็นแบบ **pass-by-value** จึงคัดลอก `i` และ `x` ไปใส่พารามิเตอร์ local `m` กับ `n` ส่วนการส่ง `&i, &x` เข้า pointer parameter `int *m, float *n` ทำให้ `*m = ...` dereference ไปแก้หน่วยความจำของผู้เรียกได้โดยตรง",
+      "hint": "ส่งสำเนาค่า เทียบกับส่งแอดเดรสหน่วยความจำ (`&` และ `*`)"
+    },
+    {
+      "id": "fc-egco-ch10-03",
+      "topicId": "ch10",
+      "front": "ถ้า `FindMax(int num[])` แก้ค่า `num[0] = 99` ทำไม `number[0]` ใน `main()` ถึงเปลี่ยนตามด้วย?",
+      "back": "การส่งชื่อ array เป็นการส่ง **แอดเดรสเริ่มต้น** (array-to-pointer decay) ไม่ได้คัดลอกสมาชิกทั้ง array ดังนั้น `num[i]` ข้างในฟังก์ชันจึงอ่านและเขียนลงบน array ต้นฉบับของผู้เรียกโดยตรง",
+      "hint": "ชื่อ array = แอดเดรสของสมาชิกช่อง `0`"
+    },
+    {
+      "id": "fc-egco-ch10-04",
+      "topicId": "ch10",
+      "front": "กำหนด global `int a = 1, b = 1;` จะเกิดอะไรขึ้นถ้าใน `assign()` เขียน `int a; a = 5; b = 6;`?",
+      "back": "ตัวแปร local `int a;` จะ **บดบัง (shadow)** global `a` ทำให้ `a = 5` แก้เฉพาะ local `a` (global `a` ยังเป็น `1`) ส่วน `b` ไม่มีตัวแปร local จึงไปแก้ **global `b`** เป็น `6`",
+      "hint": "การประกาศ local ชื่อซ้ำจะบังตัวแปร global"
+    },
+    {
+      "id": "fc-egco-ch10-05",
+      "topicId": "ch10",
+      "front": "ตัวแปร `static` local ต่างจากตัวแปร local ธรรมดาในฟังก์ชันภาษา C อย่างไร?",
+      "back": "ทั้งคู่มองเห็นได้เฉพาะในฟังก์ชัน/บล็อกเดียวกัน แต่ local ธรรมดาจะถูกสร้างและกำหนดค่าเริ่มต้นใหม่ทุกครั้งที่เรียกฟังก์ชัน ส่วน **`static` local** ถูกกำหนดค่าเริ่มต้นเพียง **ครั้งเดียว** และคงค่าเดิมไว้ข้ามการเรียกฟังก์ชัน",
+      "hint": "Scope เป็น local แต่อายุยาวตลอดโปรแกรม"
+    },
+    {
+      "id": "fc-egco-ch10-06",
+      "topicId": "ch10",
+      "front": "องค์ประกอบสำคัญ 2 อย่างของ recursive function คืออะไร และ Towers of Hanoi สำหรับ $n$ แผ่นใช้กี่ครั้ง (รวมถึงสูตร `gossip(round)`)?",
+      "back": "1) **เงื่อนไขหยุด (base case)** และ 2) **recursive step** ที่ย่อปัญหาเข้าหา base case โดย Towers of Hanoi ใช้ $2^n - 1$ ครั้ง และ `gossip(round)` ที่แต่ละคนบอกเพื่อนใหม่ 3 คนต่อรอบจะคืนค่า $3^{\\text{round}}$ คนใหม่",
+      "hint": "Base case กัน stack overflow; การเติบโตฐาน 2 เทียบกับฐาน 3"
+    },
+    {
+      "id": "fc-egco-ch11-01",
+      "topicId": "ch11",
+      "front": "เปรียบเทียบ **text file** กับ **binary file** ในภาษา C รวมถึงตัวอักษรต่อท้ายโหมด `fopen()` สำหรับ binary file",
+      "back": "**Text file** (`.c`, `.txt`) เก็บตัวอักษร ASCII ที่คนอ่านออก (`\"r\"`, `\"w\"`, `\"a\"` หรือ `\"rt\"`/`\"wt\"`) ส่วน **Binary file** (`.exe`, `.obj`) เก็บไบต์ดิบสำหรับคอมพิวเตอร์และต้องใส่ `'b'` ในโหมด (`\"rb\"`, `\"wb\"`, `\"ab\"`, `\"r+b\"`)",
+      "hint": "ตัวอักษร ASCII เทียบกับไบต์ดิบ (`b`)"
+    },
+    {
+      "id": "fc-egco-ch11-02",
+      "topicId": "ch11",
+      "front": "โหมด `fopen()` แบบ `\"r\"`, `\"w\"`, `\"a\"` และ `\"r+\"` มีพฤติกรรมอย่างไรเมื่อไฟล์มีอยู่แล้วเทียบกับยังไม่มีไฟล์?",
+      "back": "- `\"r\"`: อ่านอย่างเดียว; คืน `NULL` ถ้าไม่มีไฟล์\n- `\"w\"`: เขียน; สร้างใหม่ถ้าไม่มี, **เขียนทับ/ล้างของเก่า** ถ้ามีอยู่แล้ว\n- `\"a\"`: ต่อท้าย; สร้างใหม่ถ้าไม่มี, เขียนต่อท้ายโดยเก็บของเดิมไว้\n- `\"r+\"`: อ่าน+เขียน; ไฟล์ **ต้องมีอยู่แล้ว** (`NULL` ถ้าไม่มี)",
+      "hint": "`w` ล้างของเก่า; `a` ต่อท้าย; `r`/`r+` ต้องมีไฟล์อยู่ก่อน"
+    },
+    {
+      "id": "fc-egco-ch11-03",
+      "topicId": "ch11",
+      "front": "ทำไมค่าที่คืนจาก `fgetc(fp)` **ต้อง** เก็บไว้ในตัวแปร `int` แทนที่จะเป็น `char`?",
+      "back": "`fgetc(fp)` คืนค่า `unsigned char` ที่แปลงเป็น `int` (`0..255`) หรือคืน **`EOF`** (ปกติ `-1`) ตัวแปร `char` เก็บทั้ง 256 ค่าไบต์และ `EOF` พร้อมกันไม่ได้ (ถ้าเป็น unsigned `char` จะไม่มีวันเท่ากับ `-1`; ถ้าเป็น signed `char` จะชนกับไบต์ `0xFF`)",
+      "hint": "256 ค่าไบต์ปกติ + 1 ค่า `EOF` > 256 สถานะของ `char`"
+    },
+    {
+      "id": "fc-egco-ch11-04",
+      "topicId": "ch11",
+      "front": "`fgets(str, 10, fp)` อ่านได้กี่ตัวอักษร จัดการ `'\\n'` และ `'\\0'` อย่างไร และ `fputs()` ต่างจาก `puts()` อย่างไร?",
+      "back": "`fgets(str, 10, fp)` อ่านได้ไม่เกิน **9 ตัวอักษร** (`num - 1`) หยุดเมื่อเจอ `'\\n'` (โดย **เก็บ `'\\n'` ไว้** ใน `str`) เติม `'\\0'` และคืน `NULL` เมื่อถึง EOF ส่วน `fputs(str, fp)` เขียน `str` ลง `fp` โดย **ไม่** เติม `'\\n'` ให้อัตโนมัติ (ต่างจาก `puts`)",
+      "hint": "`num - 1` ตัวอักษร + `'\\0'`; `fputs` ไม่แถมขึ้นบรรทัดใหม่"
+    },
+    {
+      "id": "fc-egco-ch11-05",
+      "topicId": "ch11",
+      "front": "ทำไม `while (!feof(fp)) { fscanf(fp, \"%d\", &n); printf(\"%d\\n\", n); }` จึงอาจพิมพ์เลขตัวสุดท้ายซ้ำสองครั้ง และแก้ได้อย่างไร?",
+      "back": "`feof(fp)` จะคืนค่าไม่เป็นศูนย์ (`1`) ก็ต่อเมื่อ **หลัง** มีการอ่านชน EOF แล้วเท่านั้น หลังอ่านเลขตัวสุดท้ายถ้ามีช่องว่างค้างอยู่ `feof` จะยังเป็น `0` รอบถัดมา `fscanf` ล้มเหลวโดยไม่แก้ `n` ทำให้ `printf` พิมพ์ค่า `n` เดิมซ้ำ แก้ได้ด้วย **priming read** ก่อนลูป (หรือเช็ก `fscanf(...) == 1`)",
+      "hint": "`feof` ตรวจการอ่านที่ *พลาดไปแล้ว* ไม่ได้มองล่วงหน้า"
+    },
+    {
+      "id": "fc-egco-ch11-06",
+      "topicId": "ch11",
+      "front": "`remove(\"a.txt\")` และ `rename(\"old.txt\", \"new.txt\")` ทำหน้าที่อะไร และต้องทำอะไรก่อนเรียกใช้กับไฟล์ที่เปิดอยู่?",
+      "back": "`remove` ใช้ลบไฟล์และ `rename` ใช้เปลี่ยนชื่อ/ย้ายไฟล์ (อยู่ใน `<stdio.h>`, คืน `0` เมื่อสำเร็จ) ต้อง **ปิดสตรีมด้วย `fclose(fp)`** ให้เรียบร้อยก่อนเสมอ",
+      "hint": "ล้าง buffer และปิดสตรีมด้วย `fclose` ก่อน"
+    },
+    {
+      "id": "fc-egco-ch12-01",
+      "topicId": "ch12",
+      "front": "ความต่างสำคัญด้านหน่วยความจำระหว่าง `struct` กับ `union` ในภาษา C คืออะไร?",
+      "back": "**`struct`** แบ่งพื้นที่หน่วยความจำแยกให้สมาชิกแต่ละตัว (ขนาดรวม $\\ge$ ผลรวมของสมาชิก) ส่วน **`union`** ใช้พื้นที่หน่วยความจำ **ก้อนเดียวกัน** ร่วมกันทุกสมาชิก (ขนาด $\\ge$ สมาชิกที่ใหญ่ที่สุด) การกำหนดค่าสมาชิกหนึ่งจึงทับค่าของสมาชิกอื่น",
+      "hint": "กล่องแยกกัน (`struct`) เทียบกับกล่องเดียวใช้ร่วมกัน (`union`)"
+    },
+    {
+      "id": "fc-egco-ch12-02",
+      "topicId": "ch12",
+      "front": "คำสั่ง `typedef struct { char name[30]; float score; } student;` ทำหน้าที่อะไร?",
+      "back": "สร้างชื่อแทนชนิดข้อมูล **`student`** สำหรับ struct นั้น ทำให้ประกาศตัวแปร, array, pointer และพารามิเตอร์ได้ว่า `student st[40];` โดยไม่ต้องเขียนคำว่า `struct` ซ้ำ",
+      "hint": "`typedef` ทำให้ชื่อหลัง `}` เป็นชื่อชนิดข้อมูล ไม่ใช่ชื่อตัวแปร"
+    },
+    {
+      "id": "fc-egco-ch12-03",
+      "topicId": "ch12",
+      "front": "กำหนด `struct student st1, st2;` การดำเนินการทั้ง struct แบบใดทำได้และแบบใดทำไม่ได้ (`st1 = st2` vs `st1 == st2` vs `st2 > st1`)?",
+      "back": "**การกำหนดค่า (`st1 = st2`) ทำได้** โดยคัดลอกทุกสมาชิก (รวมถึง array ขนาดคงที่ข้างในอย่าง `char name[30]`) แต่ **การเปรียบเทียบ (`==`, `!=`, `<`, `>`) กับทั้ง struct ทำไม่ได้** และคอมไพล์ไม่ผ่าน — ต้องเปรียบเทียบทีละสมาชิกแทน",
+      "hint": "คัดลอกได้ (`=`) แต่เปรียบเทียบตรง ๆ ไม่ได้ (`>`, `==`)"
+    },
+    {
+      "id": "fc-egco-ch12-04",
+      "topicId": "ch12",
+      "front": "ถ้า `Point *pa = &pt;` ทำไม `*pa.x` คอมไพล์ไม่ผ่าน แต่ `(*pa).x` และ `pa->x` ใช้ได้?",
+      "back": "ตัวดำเนินการจุด **`.` มีลำดับความสำคัญสูงกว่า `*`** (และ `++`/`--`) ถ้าไม่ใส่วงเล็บ `*pa.x` จะถูกตีความเป็น `*(pa.x)` ซึ่งผิดเพราะใช้ `.` กับ pointer ทั้ง `(*pa).x` และ `pa->x` จะ dereference `pa` ก่อน",
+      "hint": "`.` ชนะ `*`; ให้ใช้ `(*pa).x` หรือ `pa->x`"
+    },
+    {
+      "id": "fc-egco-ch12-05",
+      "topicId": "ch12",
+      "front": "กำหนด `point A[3] = {{\"aa\",1}, {\"bb\",2}, {\"cc\",3}};` และ `point *pa = &A[1];` ค่าของ `(pa + 1)->a` และ `(--pa)->a` คือเท่าไร?",
+      "back": "`pa` เริ่มที่ `&A[1]` ดังนั้น `(pa + 1)->a` อ่าน `A[2].a` = **`3`** โดยไม่เลื่อน `pa` จากนั้น `(--pa)->a` ถอย `pa` ไปที่ `&A[0]` แล้วอ่าน `A[0].a` = **`1`**",
+      "hint": "Pointer arithmetic เลื่อนทีละ `sizeof(point)`"
+    },
+    {
+      "id": "fc-egco-ch12-06",
+      "topicId": "ch12",
+      "front": "ใน `30-SquadMVP.png` ทำไม `sortPlayers(Player p[], int n)` ถึงสลับ `Player` สองตัว (ที่มี `char name[30]` และ `Score stats`) ได้ด้วยการกำหนดค่า `=` แค่ 3 บรรทัด?",
+      "back": "เพราะ `=` บน `struct` คัดลอก **สมาชิกทุกตัวแบบ by-value** รวมถึง `char name[30]` ทั้ง array และ nested struct `Score stats` ข้างใน `Player` ดังนั้น `Player tmp = p[i]; p[i] = p[j]; p[j] = tmp;` จึงสลับทุกอย่างได้ในทันที",
+      "hint": "Array เดี่ยว ๆ ใช้ `=` ไม่ได้ แต่ array ที่ห่ออยู่ใน `struct` คัดลอกพร้อม struct ได้"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-egco-ch08-01",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "prompt": "ในภาษา C, `char` array ต้องมีสมาชิกอย่างน้อยกี่ช่องเพื่อเก็บ string ที่มีความยาวมองเห็น `L = 12` ได้อย่างปลอดภัย?",
+      "choices": [
+        "12 ช่อง",
+        "13 ช่อง",
+        "11 ช่อง",
+        "24 ช่อง"
+      ],
+      "answerIndex": 1,
+      "hint": "C string ทุกตัวต้องปิดท้ายด้วยตัวอักษรพิเศษหนึ่งตัว",
+      "solution": "C string คือ `char` array 1 มิติที่ปิดท้ายด้วย null terminator `'\\0'` ดังนั้นการเก็บ string ความยาว `L = 12` ต้องใช้ `L + 1 = 13` ตัวอักษร (`index 0..11` สำหรับข้อความ และ `index 12` สำหรับ `'\\0'`)",
+      "formulaIds": [
+        "f-egco-ch08-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-02",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "prompt": "การประกาศตัวแปรข้อใดสร้าง C string ที่มี null-terminated อย่างถูกต้อง (ไม่ใช่แค่ character array ธรรมดา)?",
+      "choices": [
+        "`char s[5] = {'H', 'e', 'l', 'l', 'o'};`",
+        "`char s[5] = \"Hello\";`",
+        "`char s[6] = {'H', 'e', 'l', 'l', 'o', '\\0'};`",
+        "`char s[] = {'H', 'e', 'l', 'l', 'o'};`"
+      ],
+      "answerIndex": 2,
+      "hint": "นับจำนวนตัวอักษรใน `\"Hello\"` บวกกับ `'\\0'` ที่ต้องมีปิดท้าย",
+      "solution": "มีเพียง `char s[6] = {'H', 'e', 'l', 'l', 'o', '\\0'};` เท่านั้นที่มี `'\\0'` ปิดท้าย ส่วนอีก 3 ข้อสร้าง array ขนาด 5 ไบต์ที่เก็บ `'H','e','l','l','o'` โดยไม่มีที่ว่างให้ `'\\0'` จึงเป็นแค่ character array ไม่ใช่ C string ที่ถูกต้อง",
+      "formulaIds": [
+        "f-egco-ch08-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-03",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "prompt": "จะเกิดอะไรขึ้นเมื่อคอมไพล์คำสั่งภาษา C ด้านล่าง?\n```c\nchar str[20];\nstr = \"mahidol\";\n```",
+      "choices": [
+        "เกิด compile error: `str` เป็น array (กำหนดค่าด้วย `=` ไม่ได้) ต้องใช้ `strcpy(str, \"mahidol\");` แทน",
+        "คอมไพล์ผ่านและคัดลอก `\"mahidol\\0\"` ลงใน `str[0..7]`",
+        "คอมไพล์ผ่านและเก็บเฉพาะ `'m'` ไว้ใน `str[0]`",
+        "คอมไพล์ผ่านแต่เกิด segmentation fault ตอนรัน"
+      ],
+      "answerIndex": 0,
+      "hint": "ทบทวนกฎ `Note***` ในบทที่ 8 ว่าใช้ `=` กับ string literal ได้เมื่อไร",
+      "solution": "การกำหนดค่า string literal ด้วย `=` ทำได้เฉพาะในคำสั่งประกาศตัวแปรเท่านั้น (`char str[20] = \"mahidol\";`) หลังจากประกาศแล้ว `str` เป็นชื่อ array (ไม่ใช่ modifiable lvalue) ดังนั้น `str = \"mahidol\";` จึงเป็น compile error ต้องใช้ `strcpy(str, \"mahidol\");` แทน",
+      "formulaIds": [
+        "f-egco-ch08-01",
+        "f-egco-ch08-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-04",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "prompt": "ผลลัพธ์ที่พิมพ์ออกมาจากโค้ดภาษา C ด้านล่างคืออะไร?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[20] = \"Mahidol\";\n    char t[] = \"Hi\";\n    printf(\"%zu %zu %zu %zu\", strlen(s), sizeof(s), strlen(t), sizeof(t));\n    return 0;\n}\n```",
+      "choices": [
+        "`7 7 2 2`",
+        "`8 20 3 3`",
+        "`7 20 2 2`",
+        "`7 20 2 3`"
+      ],
+      "answerIndex": 3,
+      "hint": "`strlen` ไม่นับ `'\\0'` ส่วน `sizeof` บน array นับไบต์ทั้งหมดที่จองไว้รวม `'\\0'`",
+      "solution": "`strlen(s)` นับตัวอักษร 7 ตัวของ `\"Mahidol\"` (`7`) ส่วน `sizeof(s)` คือขนาด array ทั้งหมดที่ประกาศ (`20`) สำหรับ `char t[] = \"Hi\";` ค่า `strlen(t)` คือ `2` ขณะที่คอมไพเลอร์จอง `t` ไว้ 3 ไบต์ (`'H'`, `'i'`, `'\\0'`) ทำให้ `sizeof(t)` คือ `3` ผลลัพธ์คือ `7 20 2 3`",
+      "formulaIds": [
+        "f-egco-ch08-01",
+        "f-egco-ch08-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-05",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "prompt": "โค้ดภาษา C ด้านล่างจะพิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[20] = \"Computer\";\n    s[4] = '\\0';\n    printf(\"%s %zu\", s, strlen(s));\n    return 0;\n}\n```",
+      "choices": [
+        "`Comp 8`",
+        "`Comp 4`",
+        "`Computer 8`",
+        "`Compu 5`"
+      ],
+      "answerIndex": 1,
+      "hint": "ทั้ง `printf(\"%s\", ...)` และ `strlen(...)` จะหยุดทันทีเมื่อเจอ `'\\0'` ตัวแรก",
+      "solution": "ช่อง `0..3` เก็บ `'C'`, `'o'`, `'m'`, `'p'` การกำหนด `s[4] = '\\0'` เขียนทับ `'u'` ด้วย null terminator ทำให้ทั้ง `printf(\"%s\")` และ `strlen(s)` หยุดที่ index `4` จึงพิมพ์ `Comp` และความยาว `4`",
+      "formulaIds": [
+        "f-egco-ch08-01",
+        "f-egco-ch08-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-06",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "prompt": "ไล่การทำงานของฟังก์ชันใน `<string.h>` ด้านล่าง ผลลัพธ์ที่พิมพ์คืออะไร?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char w1[30] = \"EGCO\";\n    char w2[30] = \"111\";\n    char w3[30];\n    strcpy(w3, w1);\n    strcat(w1, w2);\n    printf(\"%s %s %s\", w1, w2, w3);\n    return 0;\n}\n```",
+      "choices": [
+        "`EGCO 111EGCO EGCO`",
+        "`EGCO111 111 EGCO111`",
+        "`EGCO111 111 EGCO`",
+        "`111EGCO 111 EGCO`"
+      ],
+      "answerIndex": 2,
+      "hint": "`strcpy(w3, w1)` คัดลอกลง `w3` ก่อนที่ `strcat(w1, w2)` จะแก้ `w1` โดยตรง",
+      "solution": "1. `strcpy(w3, w1)` คัดลอก `\"EGCO\"` ไปไว้ใน `w3` (array แยกกัน)\n2. `strcat(w1, w2)` ต่อ `w2` (`\"111\"`) เข้าท้าย `w1` ทำให้ `w1` เป็น `\"EGCO111\"` ขณะที่ `w2` ยังเป็น `\"111\"` และ `w3` ยังเป็น `\"EGCO\"`\nผลลัพธ์คือ `EGCO111 111 EGCO`",
+      "formulaIds": [
+        "f-egco-ch08-03",
+        "f-egco-ch08-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-07",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "prompt": "ผลลัพธ์ที่พิมพ์ออกมาจากโค้ดเปรียบเทียบ string ใน `<string.h>` ด้านล่างคืออะไร?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char a[] = \"Mahidol\";\n    char b[] = \"Engineer\";\n    char c[] = \"Mahogany\";\n    int r1 = strcmp(a, \"Mahidol\") == 0;\n    int r2 = strcmp(a, b) > 0;\n    int r3 = strncmp(a, c, 3) == 0;\n    int r4 = strcmp(\"cat\", \"car\") < 0;\n    printf(\"%d %d %d %d\", r1, r2, r3, r4);\n    return 0;\n}\n```",
+      "choices": [
+        "`1 1 1 0`",
+        "`1 0 1 0`",
+        "`1 1 0 1`",
+        "`0 1 1 0`"
+      ],
+      "answerIndex": 0,
+      "hint": "เทียบตัวอักษรตำแหน่งแรกที่ต่างกันตามลำดับ ASCII (`'M'` กับ `'E'`, `'t'` กับ `'r'`)",
+      "solution": "- `r1`: `strcmp(\"Mahidol\", \"Mahidol\")` ได้ `0` ดังนั้น `r1 = 1`\n- `r2`: `'M'` (77) > `'E'` (69) ดังนั้น `strcmp(a, b) > 0` เป็นจริง (`1`)\n- `r3`: 3 ตัวแรกของ `\"Mahidol\"` และ `\"Mahogany\"` คือ `\"Mah\"` เหมือนกัน ดังนั้น `strncmp(a, c, 3) == 0` เป็นจริง (`1`)\n- `r4`: `\"cat\"` กับ `\"car\"` ต่างกันที่ `'t'` กับ `'r'` เนื่องจาก `'t' > 'r'` จึงได้ `strcmp(\"cat\", \"car\") > 0` ทำให้ `< 0` เป็นเท็จ (`0`)\nผลลัพธ์คือ `1 1 1 0`",
+      "formulaIds": [
+        "f-egco-ch08-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-08",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "prompt": "สมมติ `char s[40];` และผู้ใช้พิมพ์ `Mahidol University` แล้วกด Enter ข้อใดอธิบายความต่างระหว่าง `scanf(\"%s\", s)` กับ `fgets(s, sizeof(s), stdin)` ได้ถูกต้อง?",
+      "choices": [
+        "ทั้ง `scanf(\"%s\", s)` และ `fgets` เก็บ `\"Mahidol University\"` โดยไม่มี `'\\n'`",
+        "`scanf(\"%s\", s)` ต้องใส่ `&s` และอ่านช่องว่างได้; `fgets` หยุดที่ช่องว่าง",
+        "`scanf(\"%s\", s)` เก็บ `\"Mahidol University\"`; `fgets` ตัด `\"Mahidol\"` ทิ้ง",
+        "`scanf(\"%s\", s)` หยุดที่ช่องว่างและเก็บแค่ `\"Mahidol\"`; `fgets` อ่านช่องว่างได้ด้วยและเก็บ `'\\n'` ไว้ก่อน `'\\0'`"
+      ],
+      "answerIndex": 3,
+      "hint": "`%s` ตัดคำที่ช่องว่าง ส่วน `fgets` อ่านทั้งบรรทัดรวมถึง newline",
+      "solution": "`scanf(\"%s\", s)` ข้ามช่องว่างนำหน้าแล้วหยุดอ่านที่ช่องว่างตัวแรก ทำให้เก็บแค่ `\"Mahidol\"` ใน `s` ส่วน `fgets(s, sizeof(s), stdin)` อ่านทั้งบรรทัดรวมช่องว่างและเก็บ `'\\n'` ไว้ก่อน `'\\0'` (`\"Mahidol University\\n\"`)",
+      "formulaIds": [
+        "f-egco-ch08-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-09",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "prompt": "ผลลัพธ์ของโค้ด 2D string array ด้านล่างคืออะไร?\n```c\n#include <stdio.h>\n\nint main(void) {\n    char names[3][20] = {\"Scotland\", \"England\", \"Wales\"};\n    names[1][3] = '\\0';\n    printf(\"%s-%c\", names[1], names[2][1]);\n    return 0;\n}\n```",
+      "choices": [
+        "`Engl-W`",
+        "`Eng-a`",
+        "`England-a`",
+        "`Eng-l`"
+      ],
+      "answerIndex": 1,
+      "hint": "`names[1]` คือแถวที่ 1 (`\"England\"`) และการตั้ง index `3` เป็น `'\\0'` จะตัดข้อความให้เหลือ 3 ตัวอักษร",
+      "solution": "`names[1]` คือ `\"England\"` (`'E'`, `'n'`, `'g'`, `'l'`, ...) การกำหนด `names[1][3] = '\\0'` เขียนทับ `'l'` ดังนั้น `%s` จึงพิมพ์ `Eng` ส่วน `names[2]` คือ `\"Wales\"` และ `names[2][1]` คือ `'a'` ผลลัพธ์คือ `Eng-a`",
+      "formulaIds": [
+        "f-egco-ch08-06",
+        "f-egco-ch08-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-10",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "prompt": "ไล่การสลับคู่ติดกัน 1 รอบตามแนวโจทย์ Fruit Sorting โค้ดนี้จะพิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char f[4][10] = {\"orange\", \"banana\", \"mango\", \"apple\"};\n    char tmp[10];\n    for (int i = 0; i < 3; i++) {\n        if (strcmp(f[i], f[i + 1]) > 0) {\n            strcpy(tmp, f[i]);\n            strcpy(f[i], f[i + 1]);\n            strcpy(f[i + 1], tmp);\n        }\n    }\n    printf(\"%s %s %s %s\", f[0], f[1], f[2], f[3]);\n    return 0;\n}\n```",
+      "choices": [
+        "`apple banana mango orange`",
+        "`banana orange mango apple`",
+        "`banana mango apple orange`",
+        "`orange mango banana apple`"
+      ],
+      "answerIndex": 2,
+      "hint": "ไล่ทีละรอบ `i = 0`, `i = 1` และ `i = 2`; คำว่า `\"orange\"` มากที่สุดในบรรดาชื่อผลไม้ชุดนี้",
+      "solution": "- `i = 0`: `strcmp(\"orange\", \"banana\") > 0` -> สลับ -> `[\"banana\", \"orange\", \"mango\", \"apple\"]`\n- `i = 1`: `strcmp(\"orange\", \"mango\") > 0` -> สลับ -> `[\"banana\", \"mango\", \"orange\", \"apple\"]`\n- `i = 2`: `strcmp(\"orange\", \"apple\") > 0` -> สลับ -> `[\"banana\", \"mango\", \"apple\", \"orange\"]`\nสังเกตว่าการวน 1 รอบจะดันคำที่มากที่สุด (`\"orange\"`) ไปไว้ท้ายสุด ได้เป็น `banana mango apple orange`",
+      "formulaIds": [
+        "f-egco-ch08-05",
+        "f-egco-ch08-06"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-11",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "24-String.png",
+      "prompt": "ตามแนวแบบฝึกหัด `24-String.png` (เรียง string 5 ตัวอักษรจากมากไปน้อย นำมาต่อกัน แล้วพิมพ์ตัวอักษรที่ index หารด้วย 3 ลงตัว) ผลลัพธ์ที่พิมพ์ออกมาคืออะไร?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char w[3][10] = {\"apple\", \"zebra\", \"tiger\"};\n    char tmp[10], out[40] = \"\";\n    for (int i = 0; i < 2; i++) {\n        for (int j = i + 1; j < 3; j++) {\n            if (strcmp(w[i], w[j]) < 0) {\n                strcpy(tmp, w[i]); strcpy(w[i], w[j]); strcpy(w[j], tmp);\n            }\n        }\n    }\n    for (int i = 0; i < 3; i++) strcat(out, w[i]);\n    for (int i = 0; out[i] != '\\0'; i++) {\n        if (i % 3 == 0) putchar(out[i]);\n    }\n    return 0;\n}\n```",
+      "choices": [
+        "`zrirp`",
+        "`zebratigerapple`",
+        "`ztipl`",
+        "`altrb`"
+      ],
+      "answerIndex": 0,
+      "hint": "เรียงจากมากไปน้อยจะได้ `\"zebra\"`, `\"tiger\"`, `\"apple\"` แล้วดู index `0, 3, 6, 9, 12`",
+      "solution": "1. การเรียงจากมากไปน้อย (`strcmp(w[i], w[j]) < 0` แล้วสลับ) จะเรียง `w` เป็น `\"zebra\"`, `\"tiger\"`, `\"apple\"`\n2. นำมาต่อกันได้ `out = \"zebratigerapple\"` (index `0..14`)\n3. ตัวอักษรที่ `i % 3 == 0`: `out[0]='z'`, `out[3]='r'`, `out[6]='i'`, `out[9]='r'`, `out[12]='p'`\nผลลัพธ์คือ `zrirp`",
+      "formulaIds": [
+        "f-egco-ch08-04",
+        "f-egco-ch08-05",
+        "f-egco-ch08-06"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-12",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "prompt": "ตามแนวโจทย์ Reverse & Vowel ใน `08-String.pdf` (กลับด้าน string, ทำสระเป็นตัวพิมพ์ใหญ่, ทำพยัญชนะเป็นตัวพิมพ์เล็ก และนับจำนวนสระ) โค้ดนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    char s[] = \"Code\";\n    int n = strlen(s), v = 0;\n    for (int i = n - 1; i >= 0; i--) {\n        char c = tolower((unsigned char)s[i]);\n        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {\n            v++;\n            putchar(toupper((unsigned char)c));\n        } else {\n            putchar(c);\n        }\n    }\n    printf(\" %d\", v);\n    return 0;\n}\n```",
+      "choices": [
+        "`edoc 2`",
+        "`EdOC 2`",
+        "`eDoC 2`",
+        "`EdOc 2`"
+      ],
+      "answerIndex": 3,
+      "hint": "วนจาก index `3` ลงไป `0`: `'e'`, `'d'`, `'o'`, `'C'`",
+      "solution": "ไล่ `i = 3..0` บน `\"Code\"`:\n- `i=3`: `'e'` -> สระ (`v=1`) -> `'E'`\n- `i=2`: `'d'` -> พยัญชนะ -> `'d'`\n- `i=1`: `'o'` -> สระ (`v=2`) -> `'O'`\n- `i=0`: `'C'` -> `tolower` ได้ `'c'` (พยัญชนะ) -> `'c'`\nผลลัพธ์คือ `EdOc 2`",
+      "formulaIds": [
+        "f-egco-ch08-03",
+        "f-egco-ch08-07"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-13",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "22-Palindrome.png",
+      "prompt": "ไล่โค้ดตรวจ palindrome แบบข้ามช่องว่างและไม่สนตัวพิมพ์เล็ก-ใหญ่ (จาก `22-Palindrome.png`) โค้ดนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    char s[] = \"A ba\";\n    int i = 0, j = (int)strlen(s) - 1, match = 1;\n    while (i < j) {\n        while (i < j && s[i] == ' ') i++;\n        while (i < j && s[j] == ' ') j--;\n        if (tolower((unsigned char)s[i]) != tolower((unsigned char)s[j])) {\n            match = 0;\n            break;\n        }\n        i++;\n        j--;\n    }\n    printf(\"%d %d %d\", match, i, j);\n    return 0;\n}\n```",
+      "choices": [
+        "`1 2 2`",
+        "`1 3 1`",
+        "`0 1 2`",
+        "`1 2 1`"
+      ],
+      "answerIndex": 1,
+      "hint": "สังเกตว่า `s[1]` คือ `' '` ดังนั้นในรอบที่ 2 ตัว `i` จะข้ามช่องว่างไปที่ `2` แล้วค่อยทำทั้ง `i++` และ `j--`!",
+      "solution": "index ของ `\"A ba\"`: `0:'A', 1:' ', 2:'b', 3:'a'` (`strlen=4`, เริ่มที่ `i=0, j=3`)\n- รอบที่ 1 (`0 < 3`): ไม่มีช่องว่างที่ `0` หรือ `3`; `tolower('A') == tolower('a')` ดังนั้น `i` เป็น `1`, `j` เป็น `2`\n- รอบที่ 2 (`1 < 2`): `while` ในข้ามช่องว่างที่ `s[1]` เลื่อน `i` เป็น `2` ตอนนี้ `i == j == 2`; เงื่อนไข `!=` เป็นเท็จ จึงทำ `i++` ได้ `i = 3` และ `j--` ได้ `j = 1`\n- ลูปหยุด (`3 < 1` เป็นเท็จ) โดย `match = 1` ผลลัพธ์คือ `1 3 1`",
+      "formulaIds": [
+        "f-egco-ch08-03",
+        "f-egco-ch08-07"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-14",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "prompt": "ข้อใดอธิบายกับดัก string ในภาษา C ได้ถูกต้อง **ทั้งสองกรณี**: (1) ส่ง `char buf[5] = {'H','e','l','l','o'};` ให้ `printf(\"%s\", buf)` และ (2) เปรียบเทียบ `char` array สองตัวด้วย `if (s1 == s2)`?",
+      "choices": [
+        "`printf` พิมพ์ 5 ตัวอักษรแล้วหยุด; `s1 == s2` เปรียบเทียบความยาว string",
+        "`printf` เกิด compile error; `s1 == s2` เปรียบเทียบตัวอักษรตั้งแต่ index 0",
+        "`printf` อ่านเลยขอบเขต `buf` ไปเรื่อย ๆ จนเจอไบต์ `'\\0'` ในหน่วยความจำ (undefined behavior); `s1 == s2` เปรียบเทียบแอดเดรสเริ่มต้นของ array แทนที่จะเทียบข้อความ",
+        "`printf` แทรก `'\\0'` ที่ `buf[5]` ให้เอง; `s1 == s2` ใช้ได้เมื่อ `s1` และ `s2` ยาวเท่ากัน"
+      ],
+      "answerIndex": 2,
+      "hint": "ทั้ง `printf(\"%s\", ...)` และ `==` ไม่ได้ตรวจสอบขนาดหรือเนื้อหาภายใน array ให้อัตโนมัติ",
+      "solution": "`printf(\"%s\", buf)` อาศัยการหา `'\\0'` เพียงอย่างเดียวและไม่รู้ขนาดของ `buf` การไม่มี `'\\0'` จึงทำให้เกิดการอ่านทะลุขอบเขต (undefined behavior) ส่วน `s1 == s2` เป็นการเทียบแอดเดรสเริ่มต้นของ array สองตัว ไม่ใช่เนื้อหาข้อความ — ต้องใช้ `strcmp(s1, s2) == 0`",
+      "formulaIds": [
+        "f-egco-ch08-01",
+        "f-egco-ch08-02",
+        "f-egco-ch08-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-01",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "กำหนด `int a = 2, *pa = &a;` บรรทัดใดจาก `09-Pointer.pdf` ที่ **ไม่ถูกต้อง** และคอมไพล์ไม่ผ่าน?",
+      "choices": [
+        "`printf(\"%p\", (void *)&*pa);`",
+        "`printf(\"%p\", (void *)*&pa);`",
+        "`&a = pa;`",
+        "`printf(\"%p\", (void *)&pa);`"
+      ],
+      "answerIndex": 2,
+      "hint": "มองหาคำสั่งที่พยายามกำหนดค่าให้กับนิพจน์ที่ไม่ใช่ตัวแปรในหน่วยความจำ",
+      "solution": "`&a = pa;` คอมไพล์ไม่ผ่านเพราะ `&a` เป็นค่าแอดเดรสชั่วคราว (rvalue) ไม่ใช่ตัวแปรที่รับค่าได้ (lvalue) ส่วน `&*pa` และ `*&pa` ต่างก็มีค่าเท่ากับ `pa` (`&a`) และ `&pa` คือแอดเดรสของตัวแปร pointer `pa` เอง",
+      "formulaIds": [
+        "f-egco-ch09-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-02",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "ผลลัพธ์ที่พิมพ์ออกมาจากโค้ดไล่ pointer ด้านล่างคืออะไร?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int *pa, a = 123, b = 456, c = 789;\n    pa = &a;\n    b = *pa;\n    *pa = c;\n    printf(\"%d %d %d %d\", *pa, a, b, c);\n    return 0;\n}\n```",
+      "choices": [
+        "`789 789 123 789`",
+        "`789 123 123 789`",
+        "`789 789 789 789`",
+        "`123 789 456 789`"
+      ],
+      "answerIndex": 0,
+      "hint": "เช็กบรรทัด `b = *pa;` ก่อนที่ `*pa = c;` จะเปลี่ยนค่า `a`",
+      "solution": "1. `pa = &a;` ทำให้ `pa` ชี้ไปที่ `a` (`123`)\n2. `b = *pa;` อ่านค่า `a` (`123`) ไปเก็บใน `b`\n3. `*pa = c;` เขียน `789` ลงในตัวแปรที่ `pa` ชี้ (`a`) ดังนั้น `a` กลายเป็น `789` (ส่วน `b` ยังเป็น `123`)\nผลลัพธ์คือ `789 789 123 789`",
+      "formulaIds": [
+        "f-egco-ch09-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-03",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "ไล่คำสั่ง pointer aliasing ด้านล่าง โค้ดนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n\nint main(void) {\n    char a = 'M', b = 'F', *cp1, *cp2;\n    cp1 = &a;\n    cp2 = cp1;\n    *cp2 = 'K';\n    b = *cp1;\n    printf(\"%c %c\", a, b);\n    return 0;\n}\n```",
+      "choices": [
+        "`M F`",
+        "`M K`",
+        "`K F`",
+        "`K K`"
+      ],
+      "answerIndex": 3,
+      "hint": "`cp2 = cp1` ทำให้ pointer ทั้งสองตัวเก็บ `&a` เหมือนกัน",
+      "solution": "`cp1` เก็บ `&a` และ `cp2 = cp1` คัดลอก `&a` ไปให้ `cp2` ดังนั้น `*cp2 = 'K'` จึงเปลี่ยน `a` เป็น `'K'` ต่อมา `b = *cp1` อ่านค่า `*cp1` (ซึ่งก็คือ `a` ที่เป็น `'K'`) ไปใส่ `b` ผลลัพธ์คือ `K K`",
+      "formulaIds": [
+        "f-egco-ch09-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-04",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "สมมติ `sizeof(int) == 4` และ `int a[5] = {10, 20, 30, 40, 50};` เริ่มที่แอดเดรสฐานสิบ `2345` หลังรันคำสั่ง:\n```c\nint *ip = a;\nip += 2;\n```\nแอดเดรสฐานสิบที่เก็บใน `ip` และค่า `*ip` คืออะไร?",
+      "choices": [
+        "แอดเดรส `2347`, ค่า `30`",
+        "แอดเดรส `2353`, ค่า `30`",
+        "แอดเดรส `2353`, ค่า `20`",
+        "แอดเดรส `2349`, ค่า `20`"
+      ],
+      "answerIndex": 1,
+      "hint": "การบวก `2` ให้ `int *` จะเลื่อนไป `2 * sizeof(int)` ไบต์ ไม่ใช่ `2` ไบต์",
+      "solution": "`ip = a` ตั้ง `ip` เป็น `&a[0]` (`2345`) เนื่องจาก pointer arithmetic คูณด้วย `sizeof(int) = 4` คำสั่ง `ip += 2` จึงเลื่อน `ip` ไป `2 * 4 = 8` ไบต์ เป็น `2345 + 8 = 2353` ซึ่งชี้ที่ `a[2]` ที่มีค่า `*ip` เท่ากับ `30`",
+      "formulaIds": [
+        "f-egco-ch09-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-05",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "ผลลัพธ์ที่พิมพ์ออกมาจากโค้ดลบ pointer และเลื่อนตำแหน่งด้านล่างคืออะไร?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int arr[] = {5, 10, 15, 20, 25, 30};\n    int *p1 = &arr[1];\n    int *p2 = arr + 5;\n    printf(\"%td %d\", p2 - p1, *(p1 + 2));\n    return 0;\n}\n```",
+      "choices": [
+        "`16 20`",
+        "`4 15`",
+        "`4 20`",
+        "`5 25`"
+      ],
+      "answerIndex": 2,
+      "hint": "การลบ pointer สองตัวใน array เดียวกันคืนจำนวนสมาชิก ไม่ใช่ระยะห่างเป็นไบต์",
+      "solution": "`p1` ชี้ที่ `arr[1]` (`10`) และ `p2 = arr + 5` ชี้ที่ `arr[5]` (`30`) การลบ pointer `p2 - p1` คืนผลต่างจำนวนสมาชิก `5 - 1 = 4` ส่วน `*(p1 + 2)` เข้าถึง `arr[1 + 2] = arr[3] = 20` ผลลัพธ์คือ `4 20`",
+      "formulaIds": [
+        "f-egco-ch09-03",
+        "f-egco-ch09-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-06",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "บนระบบ 64-bit (`sizeof(int) == 4`, `sizeof(int *) == 8`) พิจารณา `int a[9]; int *pa = a;` ข้อใด **เป็นจริง**?",
+      "choices": [
+        "`pa = a;` และ `pa++;` คอมไพล์ผ่าน แต่ `a = pa;` และ `a++;` คอมไพล์ไม่ผ่าน; `sizeof(a)` คือ `36` และ `sizeof(pa)` คือ `8`",
+        "ทั้ง `pa++;` และ `a++;` คอมไพล์ผ่าน; `sizeof(a)` และ `sizeof(pa)` เท่ากับ `8` ทั้งคู่",
+        "`a = pa;` คอมไพล์ผ่าน แต่ `pa++;` คอมไพล์ไม่ผ่าน; `sizeof(a)` คือ `36` และ `sizeof(pa)` คือ `4`",
+        "`pa++` เลื่อน 1 ไบต์ ส่วน `a++` เลื่อน 4 ไบต์; `sizeof(a)` คือ `9`"
+      ],
+      "answerIndex": 0,
+      "hint": "Pointer เป็นตัวแปร แต่ชื่อ array ไม่ใช่ modifiable lvalue และ `sizeof` เห็นขนาดทั้ง array เทียบกับขนาด pointer ตัวเดียว",
+      "solution": "`pa` เป็นตัวแปร pointer ดังนั้น `pa = a;` และ `pa++;` ทำได้ ส่วน `a` เป็นชื่อ array (ไม่ใช่ assignable lvalue) ดังนั้น `a = pa;` และ `a++;` เป็น compile error โดย `sizeof(a)` เท่ากับ `9 * 4 = 36` ไบต์ และ `sizeof(pa)` คือขนาด pointer `8` ไบต์",
+      "formulaIds": [
+        "f-egco-ch09-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-07",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "ไล่ลำดับความสำคัญของตัวดำเนินการอย่างละเอียด (`*p++` vs `(*p)++` vs `*++p`) โค้ดนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int a[4] = {10, 20, 30, 40};\n    int *p = a;\n    int x = *p++;\n    int y = (*p)++;\n    int z = *++p;\n    printf(\"%d %d %d | %d %d\", x, y, z, a[1], (int)(p - a));\n    return 0;\n}\n```",
+      "choices": [
+        "`11 20 30 | 21 2`",
+        "`20 21 30 | 21 2`",
+        "`10 21 30 | 21 3`",
+        "`10 20 30 | 21 2`"
+      ],
+      "answerIndex": 3,
+      "hint": "Postfix `++` คืนค่าเดิมก่อนแล้วค่อยเพิ่ม; `*p++` เลื่อน `p` ส่วน `(*p)++` เพิ่มค่าสมาชิก `*p`",
+      "solution": "เริ่มที่ `p = &a[0]`:\n1. `x = *p++`: อ่าน `a[0]` (`10`) ใส่ `x` แล้วเลื่อน `p` ไปที่ `&a[1]`\n2. `y = (*p)++`: อ่าน `a[1]` (`20`) ใส่ `y` แล้วเพิ่มค่า `a[1]` เป็น `21` โดย `p` ยังอยู่ที่ `&a[1]`\n3. `z = *++p`: เลื่อน `p` ไปที่ `&a[2]` ก่อน แล้วอ่าน `a[2]` (`30`) ใส่ `z`\nตอน `printf`: `x=10, y=20, z=30, a[1]=21, p - a = 2` ผลลัพธ์คือ `10 20 30 | 21 2`",
+      "formulaIds": [
+        "f-egco-ch09-05",
+        "f-egco-ch09-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-08",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "24-Dragon.png",
+      "prompt": "ได้แรงบันดาลใจจาก `24-Dragon.png` (หารครึ่งกองทองด้วย pointer walk และ integer division) โค้ดภาษา C ด้านล่างพิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int gold[4] = {10, 25, 30, 41};\n    int *p = gold;\n    for (int i = 0; i < 4; i++) {\n        *p = *p / 2;\n        p++;\n    }\n    p = gold;\n    printf(\"%d %d\", *(p + 1), *(p + 3));\n    return 0;\n}\n```",
+      "choices": [
+        "`12.5 20.5`",
+        "`12 20`",
+        "`13 21`",
+        "`25 41`"
+      ],
+      "answerIndex": 1,
+      "hint": "ทั้ง `*p` และ `2` เป็น `int` ดังนั้น `*p / 2` ปัดเศษทิ้ง จากนั้น `p = gold` รีเซ็ต `p` กลับไป index `0`",
+      "solution": "การเลื่อน `p` ผ่าน `gold[0..3]` และหารจำนวนเต็มด้วย 2 จะได้ `{5, 12, 15, 20}` เมื่อรีเซ็ต `p = gold` แล้ว `*(p + 1) = gold[1] = 12` และ `*(p + 3) = gold[3] = 20` ผลลัพธ์คือ `12 20`",
+      "formulaIds": [
+        "f-egco-ch09-03",
+        "f-egco-ch09-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-09",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "ใช้ความสมมูลระหว่าง pointer กับ array (`a[i] == *(a + i)`) หาผลลัพธ์ของโค้ดภาษา C ด้านล่าง:\n```c\n#include <stdio.h>\n\nint main(void) {\n    int a[5] = {2, 4, 6, 8, 10};\n    int *pa = a + 1;\n    printf(\"%d %d %d\", pa[2], *(pa + 3), *(a + 1));\n    return 0;\n}\n```",
+      "choices": [
+        "`6 8 4`",
+        "`4 10 2`",
+        "`8 10 4`",
+        "`8 10 2`"
+      ],
+      "answerIndex": 2,
+      "hint": "`pa` เริ่มที่ `&a[1]` (ค่า `4`) ดังนั้น `pa[k]` หมายถึง `*(pa + k)` = `a[1 + k]`",
+      "solution": "`pa = a + 1` ชี้ที่ `a[1]` (`4`)\n- `pa[2]` คือ `*(pa + 2) = a[1 + 2] = a[3] = 8`\n- `*(pa + 3)` คือ `a[1 + 3] = a[4] = 10`\n- `*(a + 1)` คือ `a[1] = 4`\nผลลัพธ์คือ `8 10 4`",
+      "formulaIds": [
+        "f-egco-ch09-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-10",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "ไล่โค้ด array ของ pointer (`int *ip[3]`) ด้านล่าง โค้ดนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int a = 15, b = 26, c = 38;\n    int *ip[3] = {&a, &b, &c};\n    *ip[0] += 5;\n    ip[1] = ip[2];\n    *ip[1] -= 8;\n    printf(\"%d %d %d\", a, b, c);\n    return 0;\n}\n```",
+      "choices": [
+        "`20 26 30`",
+        "`20 18 38`",
+        "`20 30 30`",
+        "`15 26 30`"
+      ],
+      "answerIndex": 0,
+      "hint": "ดูให้ดีว่า `ip[1] = ip[2];` เปลี่ยนอะไร ก่อนที่ `*ip[1] -= 8;` จะทำงาน",
+      "solution": "1. `*ip[0] += 5` บวก `5` ให้ `a` ทำให้ `a = 20`\n2. `ip[1] = ip[2]` เปลี่ยน `ip[1]` จาก `&b` ไปชี้ที่ `&c` (ปล่อย `b = 26` ไว้เหมือนเดิม)\n3. `*ip[1] -= 8` ลบ `8` ออกจาก `c` ทำให้ `c = 30`\nผลลัพธ์คือ `20 26 30`",
+      "formulaIds": [
+        "f-egco-ch09-06",
+        "f-egco-ch09-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-11",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "ในสไลด์ 16 ของ `09-Pointer.pdf` ลูปกลับด้าน array แบบ in-place หยุดที่ `i < SIZE / 2` ถ้าเขียนพลาดเป็น `i < 4` โค้ดนี้จะพิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int a[4] = {1, 2, 3, 4};\n    int *pa = &a[0], *pb = &a[3];\n    for (int i = 0; i < 4; i++) {\n        int tmp = *pa; *pa = *pb; *pb = tmp;\n        pa++; pb--;\n    }\n    printf(\"%d %d %d %d\", a[0], a[1], a[2], a[3]);\n    return 0;\n}\n```",
+      "choices": [
+        "`4 3 2 1`",
+        "`4 2 3 1`",
+        "`2 1 4 3`",
+        "`1 2 3 4`"
+      ],
+      "answerIndex": 3,
+      "hint": "ไล่การสลับทั้ง 4 รอบ — สมาชิกทุกคู่ถูกสลับกลับไปกลับมา 2 ครั้ง!",
+      "solution": "- `i=0`: สลับ `a[0]` กับ `a[3]` -> `{4, 2, 3, 1}`\n- `i=1`: สลับ `a[1]` กับ `a[2]` -> `{4, 3, 2, 1}`\n- `i=2`: `pa=&a[2], pb=&a[1]` สลับ `a[2]` กับ `a[1]` กลับคืน -> `{4, 2, 3, 1}`\n- `i=3`: `pa=&a[3], pb=&a[0]` สลับ `a[3]` กับ `a[0]` กลับคืน -> `{1, 2, 3, 4}`\nการวนครบ `SIZE` รอบแทนที่จะเป็น `SIZE / 2` ทำให้สลับทุกคู่สองครั้ง จึงกลับมาเป็น `1 2 3 4`",
+      "formulaIds": [
+        "f-egco-ch09-07"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-12",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "26-CountWords.png",
+      "prompt": "ไล่ลูป Count Words ที่ใช้ pointer เดินบนข้อความ (จาก `26-CountWords.png`) ซึ่ง `fgets` เหลือ `'\\n'` ไว้ท้ายข้อความ โค้ดนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n    char sentence[40] = \"  c  FUN!\\n\";\n    char *p = sentence;\n    int words = 0, in_word = 0;\n    while (*p != '\\0' && *p != '\\n') {\n        if (isalpha((unsigned char)*p)) {\n            if (!in_word) {\n                words++;\n                in_word = 1;\n                *p = (char)toupper((unsigned char)*p);\n            } else {\n                *p = (char)tolower((unsigned char)*p);\n            }\n        } else if (*p == ' ') {\n            in_word = 0;\n        }\n        p++;\n    }\n    if (*p == '\\n') *p = '\\0';\n    printf(\"%d|%s\", words, sentence);\n    return 0;\n}\n```",
+      "choices": [
+        "`4|  C  Fun!`",
+        "`2|  C  Fun!`",
+        "`2|C Fun!`",
+        "`3|  C  Fun!`"
+      ],
+      "answerIndex": 1,
+      "hint": "ช่องว่างนำหน้าและช่องว่างที่ติดกันหลายช่องไม่เพิ่ม `words` จะนับคำใหม่เฉพาะเมื่อเจอตัวอักษรขณะที่ `in_word == 0`",
+      "solution": "- ช่องว่างนำหน้า 2 ช่องทำให้ `in_word = 0` (`sentence[0..1]` ยังเป็นช่องว่าง)\n- `'c'`: `isalpha` เป็นจริงและ `!in_word` ดังนั้น `words = 1`, `in_word = 1` และเปลี่ยนเป็น `'C'`\n- ช่องว่างถัดมา 2 ช่องตั้ง `in_word = 0`\n- `'F'`: `words = 2`, `in_word = 1`, คงเป็น `'F'`; ส่วน `'U'`, `'N'` เจอ `in_word == 1` จึงเปลี่ยนเป็น `'u'`, `'n'`\n- `'!'`: ไม่ใช่ทั้ง `isalpha` และ `' '` จึงคงเป็น `'!'`\n- ลูปหยุดที่ `'\\n'` แล้วแทนด้วย `'\\0'` ผลลัพธ์คือ `2|  C  Fun!`",
+      "formulaIds": [
+        "f-egco-ch09-07",
+        "f-egco-ch08-07",
+        "f-egco-ch08-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-13",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "ข้อใด **เป็นจริง** เกี่ยวกับการจองหน่วยความจำแบบไดนามิกใน `<stdlib.h>` (`malloc`, `calloc`, `free`)?",
+      "choices": [
+        "`malloc(n * sizeof(int))` ล้างค่าสมาชิกทุกตัวเป็น `0` ส่วน `calloc` ทิ้งค่าขยะไว้",
+        "`free(p)` ตั้งค่า `p` เป็น `NULL` ให้อัตโนมัติและใช้คืนพื้นที่ของ local stack array ได้อย่างปลอดภัย",
+        "`calloc(n, sizeof(int))` ล้างค่าหน่วยความจำที่จองเป็นศูนย์ทั้งหมด ส่วน `malloc(n * sizeof(int))` ไม่ล้างค่าเริ่มต้น โดยทั้งคู่คืน `NULL` หากจองไม่สำเร็จ",
+        "`malloc(n)` จองพื้นที่ `n * sizeof(int)` ไบต์ให้อัตโนมัติเมื่อกำหนดให้ `int *`"
+      ],
+      "answerIndex": 2,
+      "hint": "`malloc` รับจำนวนไบต์ดิบและไม่ล้างค่า; `free` ไม่เปลี่ยนค่าตัวแปร pointer ของผู้เรียก",
+      "solution": "`calloc(n, elem_size)` จอง `n * elem_size` ไบต์และล้างทุกไบต์เป็น `0` ส่วน `malloc(bytes)` จองไบต์ดิบโดยไม่ล้างค่า ทั้งคู่คืน `NULL` เมื่อจองไม่สำเร็จ ส่วน `free(p)` ใช้คืนเฉพาะบล็อกบน heap จาก `malloc`/`calloc`/`realloc` และไม่ได้ตั้ง `p = NULL` ให้อัตโนมัติ",
+      "formulaIds": [
+        "f-egco-ch09-08"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-14",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "25-molloc.png",
+      "prompt": "ไล่โค้ดจองหน่วยความจำบน heap (ใช้ `calloc` และ pointer arithmetic) ด้านล่าง โค้ดนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *p = (int *)calloc(4, sizeof(int));\n    if (p == NULL) return 1;\n    for (int i = 0; i < 4; i++) {\n        *(p + i) += i * 3;\n    }\n    int *q = p + 2;\n    *q = *(p + 1) + *(p + 3);\n    printf(\"%d %d %d %d\", p[0], p[1], p[2], p[3]);\n    free(p);\n    return 0;\n}\n```",
+      "choices": [
+        "`0 3 12 9`",
+        "`0 3 6 9`",
+        "`0 3 9 9`",
+        "`3 6 12 9`"
+      ],
+      "answerIndex": 0,
+      "hint": "`calloc` เริ่มต้นสมาชิกทั้ง 4 ตัวเป็น `0` จากนั้น `q = p + 2` ชี้ไปที่ `p[2]`",
+      "solution": "1. `calloc(4, sizeof(int))` กำหนดค่าเริ่มต้น `{0, 0, 0, 0}`\n2. ลูปบวก `i * 3` ได้ `{0, 3, 6, 9}`\n3. `q = p + 2` ชี้ที่ `p[2]`; คำสั่ง `*q = p[1] + p[3] = 3 + 9 = 12` เขียนทับ `p[2]` เป็น `12`\nผลลัพธ์คือ `0 3 12 9` (และ `free(p)` คืนพื้นที่ heap เรียบร้อย)",
+      "formulaIds": [
+        "f-egco-ch09-08",
+        "f-egco-ch09-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-01",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "โปรแกรมภาษา C นิยาม `int compute(int x, float y) { ... }` ไว้ **ด้านล่าง** `main()` ข้อใดคือ function prototype ที่วางไว้ **เหนือ** `main()` ได้อย่างถูกต้อง?",
+      "choices": [
+        "`int compute(int, float);`",
+        "`int compute(int, float)`",
+        "`compute(int x, float y);`",
+        "`int compute(x, y);`"
+      ],
+      "answerIndex": 0,
+      "hint": "Function prototype ต้องมีชนิดค่าที่คืน, ชนิดพารามิเตอร์ (ชื่อใส่หรือไม่ก็ได้) และเซมิโคลอนปิดท้าย",
+      "solution": "Function prototype ในภาษา C มีรูปแบบ `return_type name(param_type_1, param_type_2);` โดยชื่อพารามิเตอร์ใส่หรือไม่ก็ได้ แต่ชนิดค่าที่คืน (`int`), ชนิดพารามิเตอร์ (`int, float`) และเซมิโคลอนปิดท้าย (`;`) ต้องมีครบ",
+      "formulaIds": [
+        "f-egco-ch10-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-02",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "โปรแกรมภาษา C ด้านล่างพิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\nvoid increment(int m, float n) {\n    int i = 2;\n    m = m + i;\n    n = n + i;\n    printf(\"%d %.1f | \", m, n);\n}\nint main(void) {\n    int i = 5;\n    float x = 3.5f;\n    increment(i, x);\n    printf(\"%d %.1f\\n\", i, x);\n    return 0;\n}\n```",
+      "choices": [
+        "`7 5.5 | 7 5.5`",
+        "`7 5.5 | 2 3.5`",
+        "`5 3.5 | 7 5.5`",
+        "`7 5.5 | 5 3.5`"
+      ],
+      "answerIndex": 3,
+      "hint": "เช็กว่า `increment` รับค่าสำเนาหรือรับ pointer และ `int i = 2;` หมายถึงตัวแปรตัวไหน",
+      "solution": "ใน `increment(int m, float n)` ตัวแปร `i = 2` เป็น local ของ `increment` ไม่กระทบ `i` ใน `main()` การบวก `i` แก้เฉพาะสำเนา local `m` (`5 + 2 = 7`) และ `n` (`3.5 + 2 = 5.5`) พิมพ์ `7 5.5 | ` เพราะภาษา C ส่งค่าแบบ pass-by-value ตัวแปร `i` และ `x` ใน `main()` จึงยังคงเป็น `5` และ `3.5`",
+      "formulaIds": [
+        "f-egco-ch10-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-03",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "โปรแกรมภาษา C ด้านล่างพิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\nvoid increment(int *m, float *n) {\n    int i = 2;\n    *m = *m + i;\n    *n = *n + i;\n}\nvoid square(int *m) {\n    *m = (*m) * (*m);\n}\nint main(void) {\n    int i = 3;\n    float x = 1.5f;\n    increment(&i, &x);\n    increment(&i, &x);\n    square(&i);\n    printf(\"%d %.1f\\n\", i, x);\n    return 0;\n}\n```",
+      "choices": [
+        "`9 1.5`",
+        "`25 3.5`",
+        "`49 5.5`",
+        "`49 3.5`"
+      ],
+      "answerIndex": 2,
+      "hint": "ไล่ค่า `*m` และ `*n` ผ่านการเรียก `increment(&i, &x)` ทั้ง 2 ครั้งก่อนที่ `square(&i)` จะทำงาน",
+      "solution": "การเรียก `increment(&i, &x)` แต่ละครั้งจะบวก `2` ให้ `i` และ `x` โดยตรงผ่านการ dereference pointer: หลังรอบที่ 1 ได้ `i = 5, x = 3.5`; หลังรอบที่ 2 ได้ `i = 7, x = 5.5` จากนั้น `square(&i)` ตั้ง `i = 7 * 7 = 49` ผลลัพธ์คือ `49 5.5`",
+      "formulaIds": [
+        "f-egco-ch10-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-04",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "ผลลัพธ์ที่พิมพ์ออกมาจากโปรแกรมเรื่องขอบเขตตัวแปร global vs local ด้านล่างคืออะไร?\n```c\n#include <stdio.h>\nvoid assign(int, int);\nint a = 1, b = 1;\nint main(void) {\n    assign(a, b);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\nvoid assign(int x, int y) {\n    int a;\n    a = 5; b = 6;\n    x++;\n    printf(\"%d %d %d %d | \", a, b, x, y);\n}\n```",
+      "choices": [
+        "`5 6 2 1 | 5 6`",
+        "`5 1 2 1 | 1 1`",
+        "`5 6 2 1 | 2 6`",
+        "`5 6 2 1 | 1 6`"
+      ],
+      "answerIndex": 3,
+      "hint": "ใน `assign` คำสั่ง `int a;` ประกาศตัวแปร local `a` ตัวใหม่ ส่วน `b` ไม่ได้ประกาศเป็น local",
+      "solution": "ใน `assign` ตัวแปร `int a;` บดบัง global `a` ทำให้ `a = 5` เขียนลงเฉพาะ local `a` (global `a` ยังเป็น `1`) ส่วน `b` ไม่มี local จึงไปแก้ **global `b`** เป็น `6` พารามิเตอร์ `x` เป็นสำเนาของ `a` (`1`) ดังนั้น `x++` ทำให้ `x = 2` และ `y = 1` ฟังก์ชัน `assign` จึงพิมพ์ `5 6 2 1 | ` และ `main()` พิมพ์ `1 6`",
+      "formulaIds": [
+        "f-egco-ch10-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-05",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "โปรแกรมภาษา C ด้านล่างพิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\nint step(int n) {\n    static int s = 1;\n    int k = 1;\n    s += n;\n    k += n;\n    return s + k;\n}\nint main(void) {\n    int r1 = step(2);\n    int r2 = step(2);\n    int r3 = step(3);\n    printf(\"%d %d %d\\n\", r1, r2, r3);\n    return 0;\n}\n```",
+      "choices": [
+        "`6 6 8`",
+        "`6 8 11`",
+        "`6 8 12`",
+        "`5 7 11`"
+      ],
+      "answerIndex": 2,
+      "hint": "`static int s = 1;` จำค่าข้ามการเรียกฟังก์ชัน ส่วน `int k = 1;` รีเซ็ตเป็น 1 ใหม่ทุกรอบ",
+      "solution": "1. `step(2)`: `s` เปลี่ยน `1 -> 3`, `k` เป็น `1 -> 3`, คืนค่า `3 + 3 = 6`\n2. `step(2)`: `s` จำค่าเดิม (`3 -> 5`), `k` รีเซ็ต (`1 -> 3`), คืนค่า `5 + 3 = 8`\n3. `step(3)`: `s` จำค่าเดิม (`5 -> 8`), `k` รีเซ็ต (`1 -> 4`), คืนค่า `8 + 4 = 12`\nผลลัพธ์คือ `6 8 12`",
+      "formulaIds": [
+        "f-egco-ch10-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-06",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "โปรแกรมส่ง array เข้าฟังก์ชันด้านล่างพิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\nint tweak(int num[], int n) {\n    int sum = 0;\n    for (int i = 0; i < n; i++) {\n        if (num[i] % 2 == 0) num[i] += 5;\n        sum += num[i];\n    }\n    return sum;\n}\nint main(void) {\n    int arr[4] = {3, 4, 7, 2};\n    int s = tweak(arr, 4);\n    printf(\"%d %d %d\\n\", arr[1], arr[3], s);\n    return 0;\n}\n```",
+      "choices": [
+        "`4 2 16`",
+        "`9 7 16`",
+        "`9 7 26`",
+        "`4 2 26`"
+      ],
+      "answerIndex": 2,
+      "hint": "Array ถูกส่งด้วยแอดเดรสเริ่มต้น และ `sum += num[i]` ทำงานหลัง `num[i] += 5`",
+      "solution": "การส่ง `arr` ส่งแอดเดรสเริ่มต้นเข้าไป ดังนั้นการแก้ `num[i]` จะแก้ `arr` ใน `main()` โดยตรง สมาชิกเลขคู่ `arr[1] = 4` และ `arr[3] = 2` กลายเป็น `9` และ `7` ทำให้ `arr` เป็น `{3, 9, 7, 7}` และ `sum` สะสมได้ `3 + 9 + 7 + 7 = 26` ผลลัพธ์คือ `9 7 26`",
+      "formulaIds": [
+        "f-egco-ch10-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-07",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "27-Triangle.png",
+      "prompt": "ใน `27-Triangle.png`, `printNumTriangle(n)` พิมพ์แถว `1`, `12`, ..., `12...n` และคืนผลรวมของตัวเลขทั้งหมดที่พิมพ์ ส่วน `showResults(int a, int b, int s1, int s2)` แสดงผล `A/B` เมื่อ `a = 3, b = 2` โค้ดนี้พิมพ์อะไรออกมา?\n```c\nint printNumTriangle(int n) {\n    int sum = 0;\n    for (int i = 1; i <= n; i++)\n        for (int j = 1; j <= i; j++)\n            sum += j;\n    return sum;\n}\n/* Inside main: a = 3, b = 2 */\nprintf(\"%d %.2f %d\\n\", printNumTriangle(a) + printNumTriangle(b), (float)a / b, a / b);\n```",
+      "choices": [
+        "`14 1.50 1`",
+        "`14 1.00 1`",
+        "`10 1.50 1`",
+        "`14 1.50 2`"
+      ],
+      "answerIndex": 0,
+      "hint": "รวม `1 + (1+2) + (1+2+3)` สำหรับ `a = 3` และ `1 + (1+2)` สำหรับ `b = 2` แล้วแยกความต่างระหว่าง `(float)a / b` กับการหารจำนวนเต็ม `a / b`",
+      "solution": "`printNumTriangle(3)` รวม `1 + (1+2) + (1+2+3) = 10` และ `printNumTriangle(2)` รวม `1 + (1+2) = 4` ดังนั้น `10 + 4 = 14` ส่วน `(float)a / b` หารแบบทศนิยมได้ `1.50` ขณะที่ `a / b` หารแบบจำนวนเต็มปัดเศษ `3 / 2` เหลือ `1` ผลลัพธ์คือ `14 1.50 1`",
+      "formulaIds": [
+        "f-egco-ch10-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-08",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "28-BMI.png",
+      "prompt": "ใน `28-BMI.png`, `float calBmi(float w, float h)` รับน้ำหนัก `w` เป็น **กิโลกรัม (kg)** และส่วนสูง `h` เป็น **เซนติเมตร (cm)** แล้วคำนวณ $\\text{BMI} = \\text{weight(kg)} / \\text{height(m)}^2$ โค้ดข้อใดคืนค่า `19.53` ได้ถูกต้องสำหรับ Person 3 (`w = 50`, `h = 160`)?",
+      "choices": [
+        "`return w / (h * h);`",
+        "`float m = h / 100.0f; return w / (m * m);`",
+        "`return (w / h) * 100.0f;`",
+        "`float m = h / 100.0f; return w / m * m;`"
+      ],
+      "answerIndex": 1,
+      "hint": "แปลง `h` จากเซนติเมตรเป็นเมตรก่อน และใส่วงเล็บครอบ `m * m` ที่ตัวส่วน",
+      "solution": "160 cm เท่ากับ $160 / 100.0 = 1.60\\text{ m}$ ดังนั้น $\\text{BMI} = 50 / (1.60 \\times 1.60) = 50 / 2.56 = 19.53125 \\approx 19.53$ ตัวเลือกแรกไม่ได้แปลง cm เป็น m ตัวเลือกที่ 3 คูณ 100 แค่ครั้งเดียวแทนที่จะยกกำลังสอง และตัวเลือกที่ 4 คำนวณ `(w / m) * m = w` เพราะ `/` และ `*` ทำจากซ้ายไปขวา",
+      "formulaIds": [
+        "f-egco-ch10-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-09",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "ฟังก์ชัน recursive ด้านล่างเมื่อเรียก `f(6, 4)` จะคืนค่าเท่าไร?\n```c\nint f(int m, int n) {\n    if (n <= 1) return m;\n    return m + f(m - 1, n - 1);\n}\n```",
+      "choices": [
+        "`15`",
+        "`18`",
+        "`21`",
+        "`24`"
+      ],
+      "answerIndex": 1,
+      "hint": "ขยายการเรียกทีละชั้นจนกว่า `n <= 1`",
+      "solution": "ไล่ลำดับการเรียก recursive:\n- `f(6, 4)` = `6 + f(5, 3)`\n- `f(5, 3)` = `5 + f(4, 2)`\n- `f(4, 2)` = `4 + f(3, 1)`\n- `f(3, 1)` ชน base case `n <= 1` คืนค่า `3`\nแทนค่าย้อนกลับขึ้น: `4 + 3 = 7`, `5 + 7 = 12`, `6 + 12 = 18`",
+      "formulaIds": [
+        "f-egco-ch10-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-10",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "29-Gossip.png",
+      "prompt": "ใน `29-Gossip.png`, `gossip(0) = 1` และในแต่ละรอบทุกคนที่รู้ความลับจะบอกเพื่อนใหม่ 3 คน (`return 3 * gossip(round - 1);`) ค่าของ `gossip(5)` คือเท่าไร และในรอบใดที่มีคน **ใหม่** รู้ความลับในรอบนั้นอย่างน้อย 66 ล้านคน?",
+      "choices": [
+        "`gossip(5) = 81`, รอบที่ `16`",
+        "`gossip(5) = 243`, รอบที่ `16`",
+        "`gossip(5) = 243`, รอบที่ `17`",
+        "`gossip(5) = 729`, รอบที่ `18`"
+      ],
+      "answerIndex": 2,
+      "hint": "`gossip(r)` คำนวณ $3^r$ ลองเทียบ $3^{16}$ กับ $3^{17}$ เทียบกับ $66{,}000{,}000$",
+      "solution": "จาก recursion จะได้ `gossip(r)` เท่ากับ $3^r$: `gossip(0)=1`, `gossip(1)=3`, `gossip(2)=9`, ..., `gossip(5) = 3^5 = 243` สำหรับประชากรไทย 66 ล้านคน: $3^{16} = 43{,}046{,}721 < 66{,}000{,}000$ ส่วน $3^{17} = 129{,}140{,}163 \\ge 66{,}000{,}000$ ดังนั้นรอบที่ `17` คือรอบแรกที่มีผู้รู้ข่าวใหม่ถึง 66 ล้านคน",
+      "formulaIds": [
+        "f-egco-ch10-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-01",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "prompt": "โค้ดข้อใดประกาศ file pointer, เปิดไฟล์ `\"scores.txt\"` เพื่ออ่าน และตรวจสอบกรณีเปิดไฟล์ไม่สำเร็จได้ถูกต้อง?",
+      "choices": [
+        "`FILE *fp = fopen(\"scores.txt\", \"r\"); if (fp == NULL) return 1;`",
+        "`file *fp = fopen(\"scores.txt\", \"r\"); if (fp == EOF) return 1;`",
+        "`FILE fp = fopen(\"scores.txt\", \"r\"); if (fp == NULL) return 1;`",
+        "`FILE *fp = fopen(\"scores.txt\", \"w\"); if (fp == NULL) return 1;`"
+      ],
+      "answerIndex": 0,
+      "hint": "`FILE` ต้องเป็นตัวพิมพ์ใหญ่, `fopen` คืน `FILE *` และหากเปิดไม่สำเร็จจะคืน `NULL` (ไม่ใช่ `EOF`)",
+      "solution": "`FILE` ใน `<stdio.h>` ต้องเป็นตัวพิมพ์ใหญ่, `fp` ต้องเป็น pointer (`FILE *fp`), โหมดอ่านคือ `\"r\"` และ `fopen` จะคืน `NULL` (ไม่ใช่ `EOF`) หากไม่สามารถเปิดไฟล์ได้",
+      "formulaIds": [
+        "f-egco-ch11-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-02",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "prompt": "สมมติ `\"log.txt\"` มีอยู่แล้วและมีเนื้อหา `\"Hello\"` จะเกิดอะไรขึ้นเมื่อเรียก `fopen(\"log.txt\", \"w\")` เทียบกับ `fopen(\"log.txt\", \"a\")` เทียบกับ `fopen(\"nonexistent.txt\", \"r+\")`?",
+      "choices": [
+        "`\"w\"` ต่อท้าย `\"Hello\"`; `\"a\"` ลบ `\"Hello\"`; `\"r+\"` สร้าง `nonexistent.txt`",
+        "`\"w\"` เขียนทับ/ล้าง `\"Hello\"`; `\"a\"` เขียนต่อท้าย `\"Hello\"`; `\"r+\"` สร้าง `nonexistent.txt`",
+        "`\"w\"` ล้มเหลวคืน `NULL`; `\"a\"` เขียนทับ `\"Hello\"`; `\"r+\"` คืน `NULL`",
+        "`\"w\"` เขียนทับ/ล้าง `\"Hello\"`; `\"a\"` เขียนต่อท้าย `\"Hello\"`; `\"r+\"` คืน `NULL`"
+      ],
+      "answerIndex": 3,
+      "hint": "ดูให้ดีว่าแต่ละโหมดสร้างไฟล์ใหม่ให้หรือไม่ และเก็บเนื้อหาเดิมไว้หรือไม่",
+      "solution": "`\"w\"` ล้างไฟล์เดิมให้เหลือ 0 ไบต์ (เขียนทับ `\"Hello\"`), `\"a\"` เก็บ `\"Hello\"` ไว้แล้วเขียนต่อท้ายไฟล์ ส่วน `\"r+\"` บังคับว่าไฟล์ต้องมีอยู่แล้ว — ถ้าไม่มี `fopen` จะคืน `NULL`",
+      "formulaIds": [
+        "f-egco-ch11-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-03",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "prompt": "สมมติคำสั่ง `fopen` ทุกครั้งสำเร็จ เนื้อหาสุดท้ายใน `\"out.txt\"` หลังรันโค้ดด้านล่างคืออะไร?\n```c\nFILE *fp = fopen(\"out.txt\", \"w\");\nfprintf(fp, \"AB\");\nfclose(fp);\n\nfp = fopen(\"out.txt\", \"a\");\nfputs(\"CD\", fp);\nfclose(fp);\n\nfp = fopen(\"out.txt\", \"w\");\nfputc('E', fp);\nfclose(fp);\n```",
+      "choices": [
+        "`\"ABCDE\"`",
+        "`\"CDE\"`",
+        "`\"E\"`",
+        "`\"EBCD\"`"
+      ],
+      "answerIndex": 2,
+      "hint": "ดูผลของคำสั่ง `fopen(\"out.txt\", \"w\")` ครั้งที่สาม",
+      "solution": "เปิดรอบที่ 1 (`\"w\"`) เขียน `\"AB\"` เปิดรอบที่ 2 (`\"a\"`) ต่อท้าย `\"CD\"` เป็น `\"ABCD\"` แต่เปิดรอบที่ 3 ใช้ `\"w\"` อีกรอบ ซึ่งจะ **ล้างข้อมูลเดิมทิ้ง** (`\"ABCD\"` หายไป) ก่อนเขียน `'E'` เนื้อหาสุดท้ายจึงเป็น `\"E\"`",
+      "formulaIds": [
+        "f-egco-ch11-01",
+        "f-egco-ch11-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-04",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "prompt": "ใน `11-File.pdf` (สไลด์ 25) ลูป `fgetc` ประกาศ `int i;` แทนที่จะเป็น `char i;` ก่อนตรวจ `if (i == EOF) break;` เหตุใดจึงต้องใช้ `int`?",
+      "choices": [
+        "เพราะ `fgetc` อ่านจำนวนเต็มขนาด 4 ไบต์แทนที่จะอ่านตัวอักษร",
+        "เพราะ `fgetc` คืนรหัสเลขฐานสิบหกของ ASCII เป็น array ของจำนวนเต็ม",
+        "เพราะ `putchar(i)` รับได้เฉพาะ `int` และไม่รับอาร์กิวเมนต์ชนิด `char`",
+        "เพราะ `EOF` เป็นค่า `int` ติดลบซึ่งอยู่นอกช่วง `unsigned char` และอาจชนกับไบต์ข้อมูลปกติ `0xFF` ใน `signed char`"
+      ],
+      "answerIndex": 3,
+      "hint": "`fgetc` คืนค่าไบต์ที่เป็นไปได้ทั้ง 256 ค่า (`0..255`) บวกกับค่าพิเศษ `EOF` (ปกติ `-1`)",
+      "solution": "`fgetc(fp)` คืนค่า `unsigned char` ที่แปลงเป็น `int` (`0..255`) หรือคืน `EOF` (มักเป็น `-1`) แต่ `char` เก็บได้แค่ 256 ค่า: ถ้า `char` เป็น unsigned เงื่อนไข `i == EOF` จะไม่มีวันเป็นจริง ถ้า `char` เป็น signed ไบต์ `0xFF` จะกลายเป็น `-1` แล้วไปชน `EOF` ก่อนจบไฟล์",
+      "formulaIds": [
+        "f-egco-ch11-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-05",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "prompt": "ถ้า `\"data.txt\"` มีตัวอักษร `C10\\nOK` พอดี โค้ดด้านล่างจะพิมพ์อะไรออกมา?\n```c\nFILE *fp = fopen(\"data.txt\", \"r\");\nint ch, count = 0;\nwhile ((ch = fgetc(fp)) != EOF) {\n    if (ch >= 'A' && ch <= 'Z') count++;\n}\nfclose(fp);\nprintf(\"%d\\n\", count);\n```",
+      "choices": [
+        "`2`",
+        "`3`",
+        "`5`",
+        "`6`"
+      ],
+      "answerIndex": 1,
+      "hint": "`fgetc` อ่านทีละ 1 ไบต์รวมถึงตัวเลขและ `'\\n'` โดยมีเฉพาะ `'A'..'Z'` ที่เพิ่ม `count`",
+      "solution": "`fgetc` อ่าน `'C'`, `'1'`, `'0'`, `'\\n'`, `'O'`, `'K'` แล้วจึงเจอ `EOF` มีเพียง `'C'`, `'O'` และ `'K'` ที่เข้าเงื่อนไข `ch >= 'A' && ch <= 'Z'` ดังนั้น `count` จึงเท่ากับ `3`",
+      "formulaIds": [
+        "f-egco-ch11-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-06",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "prompt": "สมมติ `\"msg.txt\"` มี 2 บรรทัด:\n`Programming`\n`Hi`\nหลังรัน `fgets` สองบรรทัดด้านล่าง `b1` และ `b2` จะเก็บข้อความใด?\n```c\nchar b1[16], b2[16];\nfgets(b1, 6, fp);\nfgets(b2, 16, fp);\n```",
+      "choices": [
+        "`b1` = `\"Progra\"`, `b2` = `\"Hi\\n\"`",
+        "`b1` = `\"Progr\"`, `b2` = `\"Hi\\n\"`",
+        "`b1` = `\"Progr\"`, `b2` = `\"amming\\n\"`",
+        "`b1` = `\"Programming\\n\"`, `b2` = `\"Hi\\n\"`"
+      ],
+      "answerIndex": 2,
+      "hint": "`fgets(b1, 6, fp)` อ่านได้ไม่เกิน `6 - 1 = 5` ตัวอักษร ทำให้ส่วนที่เหลือของบรรทัดแรกยังค้างอยู่ในสตรีม",
+      "solution": "`fgets(str, num, fp)` อ่านได้ไม่เกิน `num - 1` ตัวอักษรและหยุดก่อนเมื่อเจอ `'\\n'` หรือ `EOF` ดังนั้น `fgets(b1, 6, fp)` อ่านแค่ 5 ตัวอักษร (`\"Progr\"` + `'\\0'`) แล้วทิ้งตัวชี้ไฟล์ไว้หน้า `'a'` ทำให้ `fgets(b2, 16, fp)` อ่านต่อจาก `'a'` จนถึง `'\\n'` ได้ `\"amming\\n\"`",
+      "formulaIds": [
+        "f-egco-ch11-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-07",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "prompt": "กำหนดไฟล์ที่มีเนื้อหา `10 20 \\n` ทำไมลูปด้านล่างจึงพิมพ์ `10 20 20` แทนที่จะเป็น `10 20`?\n```c\nwhile (!feof(fp)) {\n    fscanf(fp, \"%d\", &num);\n    printf(\"%d \", num);\n}\n```",
+      "choices": [
+        "`feof(fp)` คืนค่า `1` ก่อนการอ่านครั้งแรก ทำให้วนเกินมา 1 รอบ",
+        "`feof(fp)` เลื่อนตัวชี้ไฟล์ถอยหลัง 1 คำเมื่อเจอ newline ท้ายไฟล์",
+        "`fscanf` อ่านช่องว่างเป็น `20` เว้นแต่จะใช้ `\"%d \"`",
+        "`feof(fp)` จะเป็นจริงก็ต่อเมื่อการอ่านพยายามอ่านเลย EOF แล้ว ดังนั้นหลังอ่าน `20` ลูปยังวนอีกรอบ `fscanf` ล้มเหลวโดยไม่เปลี่ยนค่า `num` แล้วพิมพ์ `20` ซ้ำอีกครั้ง"
+      ],
+      "answerIndex": 3,
+      "hint": "ทบทวนว่าภาษา C ตั้งค่าสถานะ end-of-file เมื่อไร: ก่อนอ่านข้อมูลตัวสุดท้าย หรือหลังพยายามอ่านเลยจุดนั้น?",
+      "solution": "หลังอ่าน `20` ยังมีช่องว่างและ `'\\n'` เหลืออยู่ก่อน EOF ทำให้ `feof(fp)` ยังเป็น `0` เมื่อเข้าลูปอีกรอบ `fscanf` ข้ามช่องว่างแล้วชน EOF จึงกำหนดค่า `num` ไม่สำเร็จ (`num` คงเป็น `20`) พร้อมตั้งแฟล็ก EOF แล้ว `printf` ก็พิมพ์ `20` ซ้ำรอบสอง แก้ได้ด้วย priming read หรือใช้ `while (fscanf(fp, \"%d\", &num) == 1)`",
+      "formulaIds": [
+        "f-egco-ch11-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-08",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "prompt": "ลำดับคำสั่ง `fputs`/`fprintf`/`fscanf` ด้านล่างพิมพ์อะไรออกมา?\n```c\nFILE *fp = fopen(\"pair.txt\", \"w\");\nfputs(\"Hi\", fp);\nfputs(\"There\", fp);\nfprintf(fp, \" %d\\n\", 42);\nfclose(fp);\n\nfp = fopen(\"pair.txt\", \"r\");\nchar s[32];\nint n = 0;\nfscanf(fp, \"%s %d\", s, &n);\nfclose(fp);\nprintf(\"%s %d\\n\", s, n);\n```",
+      "choices": [
+        "`Hi 0`",
+        "`Hi 42`",
+        "`HiThere 42`",
+        "`HiThere\\n 42`"
+      ],
+      "answerIndex": 2,
+      "hint": "`fputs()` เติมขึ้นบรรทัดใหม่หรือช่องว่างระหว่างการเรียกสองครั้งหรือไม่?",
+      "solution": "ต่างจาก `puts()`, ฟังก์ชัน `fputs()` เขียนสตริงตามตรงโดยไม่เติม `'\\n'` หรือช่องว่าง ดังนั้น `pair.txt` จึงมีเนื้อหา `\"HiThere 42\\n\"` จากนั้น `fscanf(fp, \"%s %d\", s, &n)` อ่าน `\"HiThere\"` เข้า `s` และ `42` เข้า `n` จึงพิมพ์ `HiThere 42`",
+      "formulaIds": [
+        "f-egco-ch11-04",
+        "f-egco-ch11-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-09",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "prompt": "โปรแกรมเขียนข้อมูลลง `\"temp.txt\"` ผ่าน `FILE *fp` แล้วต้องการเปิดใหม่เพื่ออ่าน (`\"r\"`) หรือเปลี่ยนชื่อเป็น `\"final.txt\"` ด้วย `rename(\"temp.txt\", \"final.txt\")` ขั้นตอนใด **ต้องทำก่อน**?",
+      "choices": [
+        "เรียก `fclose(fp)` เพื่อ flush ข้อมูลที่ค้างใน buffer ลงดิสก์และปิดสตรีม",
+        "เรียก `feof(fp)` เพื่อล้างสตรีมเขียน",
+        "เรียก `remove(\"temp.txt\")` ก่อนเรียก `rename`",
+        "กำหนด `fp = NULL;` โดยไม่ต้องปิดสตรีม"
+      ],
+      "answerIndex": 0,
+      "hint": "ข้อมูลใน buffer อาจยังค้างอยู่ในหน่วยความจำจนกว่าจะปิดสตรีม",
+      "solution": "`fclose(fp)` จะ flush ข้อมูลที่ค้างใน buffer ลงดิสก์และคืน file handle หากพยายามเปิดไฟล์ใหม่ในโหมดอื่นหรือเรียก `rename`/`remove` ขณะที่ไฟล์ยังเปิดอยู่ อาจทำให้ข้อมูลหายหรือ OS ล็อกไฟล์ไม่ให้แก้ชื่อ",
+      "formulaIds": [
+        "f-egco-ch11-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-10",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "31-SecretDecoder.png",
+      "prompt": "ใน `31-SecretDecoder.png` ตัวอักษรใน `secret.txt` ถูกอ่านด้วย `fgetc` แล้วถอดรหัสย้อนกลับตามค่า `key` ส่วนอักขระที่ไม่ใช่ตัวอักษรคงเดิม:\n```c\nif (ch >= 'a' && ch <= 'z')\n    out = 'a' + (ch - 'a' - key + 26) % 26;\nelse if (ch >= 'A' && ch <= 'Z')\n    out = 'A' + (ch - 'A' - key + 26) % 26;\nelse\n    out = ch;\n```\nถ้า `secret.txt` ขึ้นต้นด้วย `\"Hnlua R, 7!\"` และ `key = 7` ข้อความใดจะถูกเขียนลงใน `plain.txt`?",
+      "choices": [
+        "`\"Agent K, 7!\"`",
+        "`\"Agent K, 0!\"`",
+        "`\"Bhotu S, 7!\"`",
+        "`\"Agent J, 7!\"`"
+      ],
+      "answerIndex": 0,
+      "hint": "เลื่อนตัวอักษรแต่ละตัวถอยหลัง 7 ตำแหน่งแบบวนรอบ (`'a'` ลบ 7 วนไปที่ `'t'`) และปล่อยตัวเลขกับเครื่องหมายวรรคตอนไว้เหมือนเดิม",
+      "solution": "ถอดรหัสด้วย `key = 7`:\n- `'H'` (7) -> `(7 - 7 + 26) % 26 = 0` -> `'A'`\n- `'n'` (13) -> `13 - 7 = 6` -> `'g'`\n- `'l'` (11) -> `11 - 7 = 4` -> `'e'`\n- `'u'` (20) -> `20 - 7 = 13` -> `'n'`\n- `'a'` (0) -> `(0 - 7 + 26) % 26 = 19` -> `'t'`\n- `'R'` (17) -> `17 - 7 = 10` -> `'K'`\nช่องว่าง, `,`, `'7'` และ `!` ไม่ใช่ตัวอักษรจึงคงเดิม ได้เป็น `\"Agent K, 7!\"`",
+      "formulaIds": [
+        "f-egco-ch11-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-01",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "`union` ต่างจาก `struct` อย่างไรเมื่อทั้งคู่ประกาศสมาชิก `int number; float price;` เหมือนกัน?",
+      "choices": [
+        "`struct` เก็บได้เฉพาะฟิลด์ชนิดเดียวกัน ส่วน `union` เก็บต่างชนิดกันได้",
+        "`union` ไม่ต้องใส่เซมิโคลอน `;` หลังปีกกาปิด",
+        "`union` ต้องใช้ `.` เข้าถึงสมาชิก ส่วน `struct` ต้องใช้ `->`",
+        "ใน `struct` สมาชิกแต่ละตัวมีหน่วยความจำแยกกัน ส่วนใน `union` สมาชิกทุกตัวใช้หน่วยความจำก้อนเดียวกัน การเขียนสมาชิกหนึ่งจะทับอีกตัว"
+      ],
+      "answerIndex": 3,
+      "hint": "ทบทวนสไลด์ 4–5 และ 13–14 ของ `12-Structure.pdf`: กล่องหน่วยความจำของ `var1` vs `var2` และ `book.number` vs `book.price`",
+      "solution": "ทั้ง `struct` และ `union` รวมข้อมูลต่างชนิดกันได้ ใช้ `.` (หรือ `->` ผ่าน pointer) และต้องมี `;` ปิดท้ายเหมือนกัน ความต่างสำคัญอยู่ที่หน่วยความจำ: `struct` แยกพื้นที่ให้แต่ละสมาชิก ส่วน `union` วางสมาชิกทุกตัวทับในตำแหน่งหน่วยความจำเดียวกัน",
+      "formulaIds": [
+        "f-egco-ch12-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-02",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "โปรแกรมภาษา C ด้านล่างพิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\nunion Pair {\n    int a;\n    int b;\n};\nint main(void) {\n    union Pair u;\n    u.a = 10;\n    u.b = 42;\n    printf(\"%d %d\\n\", u.a, u.b);\n    return 0;\n}\n```",
+      "choices": [
+        "`10 42`",
+        "`42 42`",
+        "`10 10`",
+        "เกิด compile error เพราะ `a` และ `b` มีชนิดข้อมูลเหมือนกันใน `union`"
+      ],
+      "answerIndex": 1,
+      "hint": "สมาชิกทุกตัวใน `union` อยู่ที่แอดเดรสหน่วยความจำเดียวกันเป๊ะ",
+      "solution": "ใน `union Pair` ทั้ง `u.a` และ `u.b` ใช้ไบต์ `int` ชุดเดียวกัน การกำหนด `u.b = 42` จึงเขียนทับค่า `10` ที่เคยใส่ผ่าน `u.a` เมื่ออ่านทั้งคู่จึงพิมพ์ `42 42`",
+      "formulaIds": [
+        "f-egco-ch12-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-03",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "กำหนด `typedef struct { char name[30]; float score; } Student;` และ `Student st1, st2;` คำสั่งใดจะเกิด **compile error** ในภาษา C?",
+      "choices": [
+        "`st1 = st2;`",
+        "`if (st2 > st1) printf(\"Higher\");`",
+        "`if (st1.score >= 80) st1.score = 80;`",
+        "`Student arr[40];`"
+      ],
+      "answerIndex": 1,
+      "hint": "เช็กสไลด์ 15 ของ `12-Structure.pdf` (`Operations on Structure/Union`)",
+      "solution": "ภาษา C อนุญาตให้กำหนดค่าทั้ง struct (`st1 = st2;`), ประกาศ array (`Student arr[40];`) และเทียบสมาชิกย่อย (`st1.score >= 80`) แต่ไม่อนุญาตให้ใช้ตัวดำเนินการเปรียบเทียบ (`>`, `<`, `==`) กับตัวแปร `struct` ทั้งก้อนโดยตรง",
+      "formulaIds": [
+        "f-egco-ch12-01",
+        "f-egco-ch12-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-04",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "โปรแกรม nested structure ด้านล่างพิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\nstruct Time { int hour, min, sec; };\nstruct SMS  { char sender[20]; char msg[50]; struct Time t; };\nint main(void) {\n    struct SMS s = {\"Pisut\", \"Hi\", {9, 30, 5}};\n    s.t.min += 15;\n    s.sender[0] = 'B';\n    printf(\"%s %d:%d\\n\", s.sender, s.t.hour, s.t.min);\n    return 0;\n}\n```",
+      "choices": [
+        "`Pisut 9:45`",
+        "`Bisut 9:30`",
+        "`B 9:45`",
+        "`Bisut 9:45`"
+      ],
+      "answerIndex": 3,
+      "hint": "`s.sender[0]` เปลี่ยนเฉพาะตัวอักษรแรกของ `\"Pisut\"` และ `s.t.min` เข้าถึง `min` ใน nested struct `t`",
+      "solution": "`s` เริ่มต้นให้ `sender` เป็น `\"Pisut\"` และ `t` เป็น `{9, 30, 5}` คำสั่ง `s.t.min += 15` เพิ่ม `t.min` จาก `30` เป็น `45` และ `s.sender[0] = 'B'` เปลี่ยน `'P'` เป็น `'B'` ได้ `\"Bisut\"` ผลลัพธ์คือ `Bisut 9:45`",
+      "formulaIds": [
+        "f-egco-ch12-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-05",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "จากแบบฝึกหัด pointer-to-struct ในสไลด์ 27 ของ `12-Structure.pdf` โค้ดนี้พิมพ์อะไรออกมา?\n```c\ntypedef struct { int x, y; } point;\nint main(void) {\n    point pointA = {1, 4};\n    point *pa = &pointA;\n    int a, b;\n    pa->y = 10;\n    a = pointA.y * 3;\n    b = pa->x - pa->y;\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n```",
+      "choices": [
+        "`12 -3`",
+        "`30 -3`",
+        "`30 -9`",
+        "`10 -9`"
+      ],
+      "answerIndex": 2,
+      "hint": "`pa->y = 10;` แก้ไข `pointA.y` โดยตรงผ่าน pointer `pa`",
+      "solution": "`pa` ชี้ไปที่ `pointA` (`x = 1, y = 4`) การตั้ง `pa->y = 10` เปลี่ยน `pointA.y` เป็น `10` จากนั้น `a = pointA.y * 3 = 10 * 3 = 30` และ `b = pa->x - pa->y = 1 - 10 = -9` ผลลัพธ์คือ `30 -9`",
+      "formulaIds": [
+        "f-egco-ch12-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-06",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "โปรแกรม pointer arithmetic บน array ของ struct ด้านล่างพิมพ์อะไรออกมา?\n```c\ntypedef struct { char name[10]; int a; } point;\nint main(void) {\n    point A[3] = {{\"aa\", 1}, {\"bb\", 2}, {\"cc\", 3}};\n    point *pa = &A[1];\n    printf(\"%s \", (*pa).name);\n    printf(\"%d \", (pa + 1)->a);\n    printf(\"%d\\n\", (--pa)->a);\n    return 0;\n}\n```",
+      "choices": [
+        "`bb 3 1`",
+        "`bb 2 1`",
+        "`aa 3 1`",
+        "`bb 3 2`"
+      ],
+      "answerIndex": 0,
+      "hint": "`(pa + 1)` มองไปข้างหน้าชั่วคราวโดยไม่เปลี่ยนตำแหน่ง `pa` ส่วน `--pa` ถอย `pa` กลับไป 1 สมาชิก",
+      "solution": "`pa` เริ่มชี้ที่ `A[1]`: `(*pa).name` พิมพ์ `bb` ต่อมา `(pa + 1)->a` อ่าน `A[2].a` (`3`) โดยไม่เปลี่ยน `pa` สุดท้าย `(--pa)->a` ลด `pa` ไปที่ `&A[0]` แล้วอ่าน `A[0].a` (`1`) ผลลัพธ์คือ `bb 3 1`",
+      "formulaIds": [
+        "f-egco-ch12-03",
+        "f-egco-ch12-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-07",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "กำหนด `Student *ptr = &st1;` ทำไม `*ptr.score = 95.0f;` จึงคอมไพล์ไม่ผ่าน ขณะที่ `(*ptr).score = 95.0f;` และ `ptr->score = 95.0f;` ใช้ได้ทั้งคู่?",
+      "choices": [
+        "เพราะ `.` มีลำดับความสำคัญสูงกว่า `*` ทำให้ `*ptr.score` ถูกตีความเป็น `*(ptr.score)` ซึ่งใช้ `.` กับ pointer ไม่ได้",
+        "เพราะ `*ptr` ใช้ได้เฉพาะใน `scanf` เท่านั้น ไม่สามารถอยู่ฝั่งซ้ายของ `=` ได้",
+        "เพราะ `->` ใช้ได้เฉพาะสมาชิกชนิด `float` ส่วน `.` ใช้ได้เฉพาะ `int`",
+        "เพราะ `*` มีลำดับความสำคัญสูงกว่า `.` ทำให้ dereference `ptr` ซ้ำสองครั้ง"
+      ],
+      "answerIndex": 0,
+      "hint": "เปรียบเทียบลำดับความสำคัญของตัวดำเนินการเลือกสมาชิก `.` กับตัวดำเนินการ dereference `*`",
+      "solution": "ตัวดำเนินการจุด `.` มีลำดับความสำคัญสูงกว่า unary `*` ถ้าไม่ใส่วงเล็บ `*ptr.score` จะถูกจัดกลุ่มเป็น `*(ptr.score)` ซึ่งผิดเพราะ `ptr` เป็น pointer (`Student *`) ไม่ใช่ตัวแปร `Student` จึงต้องใส่วงเล็บ `(*ptr).score` หรือใช้ `ptr->score` เพื่อ dereference ก่อน",
+      "formulaIds": [
+        "f-egco-ch12-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-08",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "โปรแกรมภาษา C ด้านล่างพิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\ntypedef struct { int r, c; } Complex;\nvoid bumpVal(Complex x)   { x.r += 5; x.c += 5; }\nvoid bumpPtr(Complex *px) { (*px).r += 3; px->c += 7; }\nint main(void) {\n    Complex z = {2, 4};\n    bumpVal(z);\n    bumpPtr(&z);\n    printf(\"%d %d\\n\", z.r, z.c);\n    return 0;\n}\n```",
+      "choices": [
+        "`10 16`",
+        "`5 11`",
+        "`7 9`",
+        "`2 4`"
+      ],
+      "answerIndex": 1,
+      "hint": "`bumpVal(z)` ได้รับสำเนา struct ส่วน `bumpPtr(&z)` ได้รับแอดเดรสของ `z`",
+      "solution": "Struct ถูกส่งแบบ pass-by-value เป็นค่าเริ่มต้น ดังนั้น `bumpVal(z)` จึงแก้เฉพาะสำเนา local `x` ปล่อยให้ `z` ยังเป็น `{2, 4}` จากนั้น `bumpPtr(&z)` รับ `&z` แล้วบวก `3` ให้ `z.r` (`2 + 3 = 5`) ผ่าน `(*px).r` และบวก `7` ให้ `z.c` (`4 + 7 = 11`) ผ่าน `px->c` ผลลัพธ์คือ `5 11`",
+      "formulaIds": [
+        "f-egco-ch12-04",
+        "f-egco-ch12-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-09",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "30-SquadMVP.png",
+      "prompt": "ใน `30-SquadMVP.png`, `points(Score s)` คำนวณ $2 \\times \\text{kills} + \\text{assists} - \\text{deaths}$, `sortPlayers(p, 3)` เรียงจากคะแนนมากไปน้อย และแท่งกราฟพิมพ์ `#` 1 ตัวต่อ 5 คะแนน (`pts / 5`) กำหนด:\n- `Rex`: `12` kills, `4` assists, `3` deaths\n- `Tony`: `25` kills, `3` assists, `10` deaths\n- `Mina`: `9` kills, `15` assists, `1` death\nหลังเรียก `sortPlayers(p, 3)` ค่า `p[1].name`, `points(p[1].stats)` และจำนวนเครื่องหมาย `#` บนแท่งของ `p[1]` คือข้อใด?",
+      "choices": [
+        "`Tony`, `43` คะแนน, `8` ตัว (`#`)",
+        "`Mina`, `32` คะแนน, `6` ตัว (`#`)",
+        "`Mina`, `32` คะแนน, `7` ตัว (`#`)",
+        "`Rex`, `25` คะแนน, `5` ตัว (`#`)"
+      ],
+      "answerIndex": 1,
+      "hint": "อย่าลืม index เริ่มที่ 0: `p[0]` คืออันดับ 1, `p[1]` คืออันดับ 2 และการหารจำนวนเต็ม `pts / 5` จะปัดเศษทิ้ง",
+      "solution": "คำนวณคะแนนของแต่ละคน:\n- Tony: $2(25) + 3 - 10 = 43$ ($43/5 = 8$ ตัว `#`) -> `p[0]`\n- Mina: $2(9) + 15 - 1 = 32$ ($32/5 = 6$ ตัว `#`) -> `p[1]`\n- Rex: $2(12) + 4 - 3 = 25$ ($25/5 = 5$ ตัว `#`) -> `p[2]`\nดังนั้น `p[1]` คือ `Mina` ได้ `32` คะแนน และมี `#` จำนวน `6` ตัว",
+      "formulaIds": [
+        "f-egco-ch12-02",
+        "f-egco-ch12-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-10",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "conceptual",
+      "sourceFile": "30-SquadMVP.png",
+      "prompt": "ใน `30-SquadMVP.png` (`Player` มี `char name[30];` และ nested `Score stats;`) โจทย์ถามว่า *\"ทำไมการเรียงลำดับจึงสลับผู้เล่นสองคนได้ด้วยคำสั่งกำหนดค่าแค่ 3 บรรทัด?\"* (`Player tmp = p[i]; p[i] = p[j]; p[j] = tmp;`) เหตุใดจึงทำได้โดยไม่ต้องเรียก `strcpy`?",
+      "choices": [
+        "เพราะการกำหนดค่า `=` บน struct ในภาษา C จะคัดลอกสมาชิกทุกตัวให้อัตโนมัติ รวมถึง array ขนาดคงที่อย่าง `char name[30]` และ nested struct ข้างใน",
+        "เพราะ `Player` เก็บ `name` เป็น pointer แทนที่จะเป็น array",
+        "เพราะ `typedef` แปลง array ใน struct ทุกตัวให้เป็น dynamic `malloc` buffer โดยอัตโนมัติ",
+        "เพราะ `p[i] = p[j]` สลับเฉพาะแอดเดรสของ pointer ภายใน array `p`"
+      ],
+      "answerIndex": 0,
+      "hint": "Array เดี่ยว ๆ กำหนดค่าด้วย `=` ไม่ได้ แต่ถ้า array นั้นอยู่ใน `struct` จะเกิดอะไรขึ้น?",
+      "solution": "แม้ว่า array เดี่ยว ๆ ในภาษา C จะใช้ `=` กำหนดค่าโดยตรงไม่ได้ แต่ `struct` เป็นข้อมูลประกอบหนึ่งก้อน: คำสั่ง `tmp = p[i]` จะคัดลอกทุกไบต์/ทุกสมาชิกของ `Player` รวมถึง `char name[30]` ทั้ง array และ nested struct `Score stats` ในคำสั่งเดียว",
+      "formulaIds": [
+        "f-egco-ch12-02",
+        "f-egco-ch12-05"
+      ]
+    }
+  ]
+}

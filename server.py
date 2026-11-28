@@ -481,7 +481,12 @@ class StudyRequestHandler(BaseHTTPRequestHandler):
                 action = raw_parts[3]
                 subject_dir = resolve_subject_dir(subject_id)
                 if action == "study":
+                    lang = urllib.parse.parse_qs(parsed.query).get("lang", ["en"])[0]
                     study_path = resolve_subject_file(subject_dir, "study.json")
+                    if lang == "th":
+                        th_path = resolve_subject_file(subject_dir, "study.th.json")
+                        if th_path.is_file():
+                            study_path = th_path
                     with WRITE_LOCK:
                         raw = read_json_safe(study_path)
                     self.send_json(HTTPStatus.OK, normalize_study(subject_dir.name, raw))

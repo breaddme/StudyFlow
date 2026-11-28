@@ -9,6 +9,7 @@ const HANDBOOK_READ_KEY = "studyflow_handbook_read_v1";
 const LETTERS = ["A", "B", "C", "D"];
 
 const state = {
+  lang: localStorage.getItem("studyflow.lang") === "th" ? "th" : "en",
   subjects: [],
   activeSubjectId: localStorage.getItem("studyflow.subject") || "",
   study: emptyStudySkeleton(""),
@@ -242,6 +243,547 @@ function slugify(str) {
     .slice(0, 48);
 }
 
+// --- i18n Dictionary & Language Toggle ---
+
+const I18N = {
+  en: {
+    "nav.dashboard": "Dashboard",
+    "nav.handbook": "Handbook",
+    "nav.quiz": "Topic Quiz",
+    "nav.exam": "Timed Mock Exam",
+    "nav.study": "Formulas & Flashcards",
+    "nav.graph": "Concept Graph",
+    "nav.mistakes": "Mistake Bank",
+    "nav.materials": "Generate & Data",
+    "sidebar.activeSubject": "Active Subject",
+    "sidebar.newSubject": "+ New Subject",
+    "sidebar.createOrSelect": "Create or select a subject",
+    "sidebar.noSubjects": "No subjects found",
+    "sidebar.miniMeta": "{topics} topics · {questions} Q · {formulas} formulas · {files} files",
+    "topbar.calcPad": "Calc & Pad",
+    "topbar.mastery": "Mastery:",
+    "topbar.noSubject": "No Subject",
+    "theme.dark": "Dark",
+    "theme.light": "Light",
+    "pomo.focusSession": "Focus Session",
+    "pomo.today": "today",
+    "pomo.start": "Start",
+    "pomo.reset": "Reset",
+    "pomo.skip": "Skip",
+    "pomo.rainNoise": "Rain Focus Noise",
+    "mbn.home": "Home",
+    "mbn.book": "Book",
+    "mbn.quiz": "Quiz",
+    "mbn.exam": "Exam",
+    "mbn.cards": "Cards",
+    "mbn.gen": "Gen",
+    "drawer.formulaTitle": "Formula Reference",
+    "drawer.formulaSub": "Quick reference during timed mock exams",
+    "drawer.formulaSearchPlaceholder": "Search formulas, symbols, topics…",
+    "drawer.toolsTitle": "Calculator & Scratchpad",
+    "drawer.sciCalc": "Scientific Calculator",
+    "drawer.scratchpad": "Scratchpad (Auto-saved)",
+    "drawer.clear": "Clear",
+    "drawer.allTopicsCount": "All Topics ({n})",
+    "drawer.noFormulas": "No formulas match your filter.",
+    "modal.newSubjectTitle": "Create New Subject",
+    "modal.subjectName": "Subject Name",
+    "modal.courseCode": "Course Code",
+    "modal.folderSlug": "Folder Slug",
+    "modal.description": "Description",
+    "modal.cancel": "Cancel",
+    "modal.createSubject": "Create Subject",
+    "dash.welcome": "Welcome to StudyFlow",
+    "dash.welcomeSub": "Create your first subject using + New Subject in the sidebar to begin.",
+    "dash.eyebrow": "{code} · Final Exam Studio",
+    "dash.defaultDesc": "Build quizzes, flashcards, and timed mock exams from your course materials.",
+    "dash.takeMockExam": "Take Timed Mock Exam",
+    "dash.topicQuiz": "Topic Quiz",
+    "dash.autoGen": "Auto-Generate Study Pack",
+    "dash.mastery": "Mastery",
+    "dash.ringMeta": "{topics} topics · {formulas} formulas",
+    "dash.examCountdown": "Exam Countdown",
+    "dash.examDate": "Exam Date:",
+    "dash.setDate": "Set Date",
+    "dash.daysLeft": "{n} days left",
+    "dash.dayLeft": "1 day left",
+    "dash.examToday": "Exam Today!",
+    "dash.completed": "Completed",
+    "dash.dailyGoal": "Daily Goal",
+    "dash.dailyComplete": "Daily target complete!",
+    "dash.solvedToday": "Questions solved today",
+    "dash.qPerDay": "{n} Q / day",
+    "dash.weakestTopic": "Weakest Topic",
+    "dash.mistakesLogged": "{n} mistake(s) logged",
+    "dash.lowestCompletion": "Lowest chapter completion",
+    "dash.practiceWeakest": "Practice Weakest Topic",
+    "dash.addQuestionsSpotlight": "Add questions to unlock topic spotlighting.",
+    "dash.overallMastery": "Overall Mastery",
+    "dash.ofQuestionsMastered": "{done} of {total} questions mastered",
+    "dash.attemptAccuracy": "Attempt Accuracy",
+    "dash.totalAttempts": "{correct} / {total} total attempts",
+    "dash.startMistakeDrill": "Start Mistake Drill",
+    "dash.zeroMistakes": "Zero pending mistakes",
+    "dash.flashcardsMastered": "Flashcards Mastered",
+    "dash.formulasInRef": "{n} formulas in reference",
+    "dash.topicsOverview": "Topics Overview",
+    "dash.pctMastered": "{pct}% mastered",
+    "dash.moreKeyPoints": "Show {n} more key points",
+    "dash.topicCounts": "{q} Q · {f} Formulas · {c} Cards",
+    "dash.readHandbook": "Read Handbook",
+    "dash.startQuiz": "Start Quiz",
+    "dash.recentMockHistory": "Recent Mock Exam History",
+    "dash.noMockHistory": "No timed mock exams completed yet.",
+    "dash.noTopicsTitle": "No topics yet for {name}",
+    "dash.noTopicsSub": "Upload source PDFs, import a Study Pack JSON, or add topics and questions manually in Generate & Data.",
+    "dash.openMaterials": "Open Generate & Data",
+    "hb.title": "Learning Handbook",
+    "hb.selectSubject": "Select or create a subject to read its chapter handbook.",
+    "hb.noChaptersTitle": "No chapters yet for {name}",
+    "hb.noChaptersSub": "Add topics or auto-generate a study pack in Generate & Data to build your interactive handbook.",
+    "hb.chapters": "Chapters",
+    "hb.readProgress": "{done} / {total} read",
+    "hb.inThisChapter": "In This Chapter",
+    "hb.chapterIndex": "Chapter ({idx}/{total})",
+    "hb.jumpToSection": "Jump to section ({n})",
+    "hb.readBadge": "Read",
+    "hb.autoGuide": "Auto-synthesized Guide",
+    "hb.markAsRead": "Mark as Read",
+    "hb.markedAsRead": "Marked as Read",
+    "hb.printChapter": "Print Chapter",
+    "hb.bigPicture": "The Big Picture",
+    "hb.keyFormulas": "Key Formulas & Syntax in This Chapter",
+    "hb.formulaCount": "{n} formula(s)",
+    "hb.workedExamples": "Worked Examples",
+    "hb.exampleNum": "Example {n}",
+    "hb.expandAll": "Expand All",
+    "hb.collapseAll": "Collapse All",
+    "hb.showSolution": "Show Solution",
+    "hb.hideSolution": "Hide Solution",
+    "hb.finalAnswer": "Final Answer:",
+    "hb.examRecognition": "Exam Recognition & Pitfalls",
+    "hb.watchForFinal": "What to Watch For on the Final",
+    "hb.practiceChapterQuiz": "Practice Chapter Quiz ({n} Q)",
+    "hb.studyChapterFlashcards": "Study Chapter Flashcards ({n})",
+    "hb.prev": "Prev:",
+    "hb.next": "Next:",
+    "hb.intuition": "Intuition",
+    "hb.coreRule": "Core Rule",
+    "hb.examTrap": "Exam Trap",
+    "hb.variables": "Variables:",
+    "hb.whenToUse": "When to use:",
+    "hb.pitfall": "Pitfall:",
+    "hb.toastMarked": "Marked \"{title}\" as read.",
+    "hb.toastUnmarked": "Unmarked \"{title}\".",
+    "quiz.subtitle": "Instant feedback, step-by-step solutions, and automatic Mistake Bank tracking",
+    "quiz.drillMistakeBank": "Drill Mistake Bank ({n})",
+    "quiz.topic": "Topic",
+    "quiz.allTopics": "All Topics",
+    "quiz.difficulty": "Difficulty",
+    "quiz.allDifficulties": "All Difficulties",
+    "quiz.easy": "Easy",
+    "quiz.medium": "Medium",
+    "quiz.hard": "Hard",
+    "quiz.category": "Category",
+    "quiz.allCategories": "All Categories",
+    "quiz.conceptual": "Conceptual",
+    "quiz.calculation": "Calculation",
+    "quiz.questions": "Questions",
+    "quiz.nQuestions": "{n} Questions",
+    "quiz.allMatching": "All Matching",
+    "quiz.shuffle": "Shuffle question order",
+    "quiz.matchingCount": "{n} matching questions",
+    "quiz.mistakeDrill": "Mistake Drill",
+    "quiz.drillComplete": "Mistake Drill Complete",
+    "quiz.quizComplete": "Quiz Complete",
+    "quiz.score": "Score: {correct} / {total} ({pct}%)",
+    "quiz.practiceAgain": "Practice Again",
+    "quiz.changeFilters": "Change Filters",
+    "quiz.graduatedCount": "Graduated {n} question(s) from Mistake Bank!",
+    "quiz.missedHeading": "Missed Questions ({n} recorded in Mistake Bank)",
+    "quiz.correctAnswer": "Correct Answer:",
+    "quiz.perfectScore": "Perfect score on this set!",
+    "quiz.questionOf": "Question {idx} of {total}",
+    "quiz.streakToGraduate": "Streak {streak}/2 to graduate",
+    "quiz.exitQuiz": "Exit Quiz",
+    "quiz.showHint": "Show Hint",
+    "quiz.hideHint": "Hide Hint",
+    "quiz.hint": "Hint",
+    "quiz.explanation": "Explanation",
+    "quiz.correct": "Correct!",
+    "quiz.notQuite": "Not quite — Correct answer is {letter}",
+    "quiz.graduatedOne": "Graduated from Mistake Bank!",
+    "quiz.addedToMistake": "Added to Mistake Bank",
+    "quiz.nextQuestion": "Next Question",
+    "quiz.finishSummary": "Finish & See Summary",
+    "quiz.linkedFormulas": "Linked Formulas ({n})",
+    "exam.subtitle": "Simulate exam pressure with a live countdown, question palette, and slide-over formula reference",
+    "exam.quickPresets": "Quick Presets",
+    "exam.topicCoverage": "Topic Coverage & Custom Setup",
+    "exam.questionCount": "Question Count (Available: {n})",
+    "exam.durationMins": "Duration (minutes)",
+    "exam.startCustom": "Start Custom Exam",
+    "exam.finalScore": "Final Score: {correct} / {total} ({pct}%)",
+    "exam.timeTaken": "Time taken: {time}",
+    "exam.syncedMistakes": "Synced {n} Missed to Mistake Bank ✓",
+    "exam.addMistakes": "Add {n} Missed to Mistake Bank",
+    "exam.newMockExam": "New Mock Exam",
+    "exam.topicBreakdown": "Topic Breakdown",
+    "exam.fullReview": "Full Answer Review",
+    "exam.allCount": "All ({n})",
+    "exam.missedCount": "Missed ({n})",
+    "exam.unanswered": "Unanswered",
+    "exam.incorrect": "Not quite",
+    "exam.noSolution": "No solution text provided.",
+    "exam.zeroMissed": "Zero missed questions!",
+    "exam.answeredOf": "Answered {answered} of {total}",
+    "exam.formulaSheet": "Formula Sheet",
+    "exam.flag": "Flag",
+    "exam.flagged": "Flagged",
+    "exam.flaggedForReview": "Flagged for review",
+    "exam.submitExam": "Submit Exam",
+    "exam.previous": "Previous",
+    "exam.next": "Next",
+    "exam.reviewSubmit": "Review / Submit",
+    "exam.palette": "Question Palette",
+    "exam.paletteAnswered": "Highlighted = Answered",
+    "exam.paletteFlagged": "Amber dot = Flagged",
+    "study.subtitle": "Printable formula crib sheet and active-recall 3D flashcards",
+    "study.formulaSheetCount": "Formula Sheet ({n})",
+    "study.flashcardsCount": "Flashcards ({n})",
+    "study.search": "Search",
+    "study.searchPlaceholder": "Name, variable, pitfall…",
+    "study.printFormulas": "Print Formula Sheet",
+    "study.deckMode": "Deck Mode",
+    "study.allCards": "All Cards",
+    "study.needReview": "Need Review (Not Mastered)",
+    "study.deckHelp": "{n} cards in deck · Space flip · 1/2/3 rate · ←/→ nav",
+    "study.unrated": "Unrated",
+    "study.showAnswer": "Show Answer",
+    "study.flipBack": "Press Space to flip back",
+    "study.answer": "Answer",
+    "study.rateConfidence": "Rate confidence below (1, 2, or 3)",
+    "study.again": "Again",
+    "study.good": "Good",
+    "study.mastered": "Mastered",
+    "study.allMastered": "All flashcards in this filter are mastered!",
+    "study.noFlashcards": "No flashcards available yet.",
+    "graph.subtitle": "{nodes} nodes · {edges} edges · {comms} communities",
+    "graph.uploadBtn": "Upload / Update graph.json",
+    "graph.topGodNodes": "Top God Nodes:",
+    "mistakes.subtitle": "Answer a missed question correctly 2 times in a row during Mistake Drill to graduate it",
+    "mistakes.startAll": "Start Mistake Drill ({n})",
+    "mistakes.missedTimes": "Missed {n}×",
+    "mistakes.drillOne": "Drill Question",
+    "mistakes.markMastered": "Mark Mastered",
+    "mistakes.emptyTitle": "Mistake Bank is empty",
+    "mistakes.emptySub": "Missed questions from Topic Quiz or Timed Mock Exam are automatically saved here for focused review.",
+    "materials.subtitle": "Auto-generate quizzes & mock exams, upload PDFs, import packs, or add items for {name}",
+  },
+  th: {
+    "nav.dashboard": "แดชบอร์ด",
+    "nav.handbook": "คู่มือเรียน",
+    "nav.quiz": "ฝึกทำโจทย์",
+    "nav.exam": "ข้อสอบจำลอง",
+    "nav.study": "สูตร & แฟลชการ์ด",
+    "nav.graph": "แผนผังแนวคิด",
+    "nav.mistakes": "คลังข้อที่ผิด",
+    "nav.materials": "สร้างชุดข้อสอบ & ข้อมูล",
+    "sidebar.activeSubject": "วิชาที่กำลังเรียน",
+    "sidebar.newSubject": "+ เพิ่มวิชา",
+    "sidebar.createOrSelect": "สร้างหรือเลือกวิชา",
+    "sidebar.noSubjects": "ไม่พบรายวิชา",
+    "sidebar.miniMeta": "{topics} บท · {questions} ข้อ · {formulas} สูตร · {files} ไฟล์",
+    "topbar.calcPad": "เครื่องคิดเลข",
+    "topbar.mastery": "ความแม่นยำ:",
+    "topbar.noSubject": "ยังไม่ได้เลือกวิชา",
+    "theme.dark": "โหมดมืด",
+    "theme.light": "โหมดสว่าง",
+    "pomo.focusSession": "โฟกัส",
+    "pomo.today": "วันนี้",
+    "pomo.start": "เริ่ม",
+    "pomo.reset": "รีเซ็ต",
+    "pomo.skip": "ข้าม",
+    "pomo.rainNoise": "เสียงฝนช่วยโฟกัส",
+    "mbn.home": "หน้าหลัก",
+    "mbn.book": "คู่มือ",
+    "mbn.quiz": "โจทย์",
+    "mbn.exam": "สอบ",
+    "mbn.cards": "สูตร",
+    "mbn.gen": "สร้าง",
+    "drawer.formulaTitle": "คลังสูตรอ้างอิง",
+    "drawer.formulaSub": "เปิดดูสูตรด่วนระหว่างทำข้อสอบจำลอง",
+    "drawer.formulaSearchPlaceholder": "ค้นหาสูตร ตัวแปร หรือบทเรียน…",
+    "drawer.toolsTitle": "เครื่องคิดเลข & กระดาษทด",
+    "drawer.sciCalc": "เครื่องคิดเลขวิทยาศาสตร์",
+    "drawer.scratchpad": "กระดาษทด (บันทึกอัตโนมัติ)",
+    "drawer.clear": "ล้าง",
+    "drawer.allTopicsCount": "ทุกบทเรียน ({n})",
+    "drawer.noFormulas": "ไม่พบสูตรที่ตรงกับคำค้นหา",
+    "modal.newSubjectTitle": "เพิ่มวิชาใหม่",
+    "modal.subjectName": "ชื่อวิชา",
+    "modal.courseCode": "รหัสวิชา",
+    "modal.folderSlug": "ชื่อโฟลเดอร์ (Slug)",
+    "modal.description": "คำอธิบายรายวิชา",
+    "modal.cancel": "ยกเลิก",
+    "modal.createSubject": "สร้างวิชา",
+    "dash.welcome": "ยินดีต้อนรับสู่ StudyFlow",
+    "dash.welcomeSub": "สร้างวิชาแรกของคุณโดยกดปุ่ม + เพิ่มวิชา ที่แถบด้านข้าง",
+    "dash.eyebrow": "{code} · สตูดิโอติวสอบปลายภาค",
+    "dash.defaultDesc": "สร้างแบบฝึกหัด แฟลชการ์ด และข้อสอบจำลองจับเวลาจากเอกสารการเรียนของคุณ",
+    "dash.takeMockExam": "ทำข้อสอบจำลอง",
+    "dash.topicQuiz": "ฝึกทำโจทย์",
+    "dash.autoGen": "สร้างชุดข้อสอบอัตโนมัติ",
+    "dash.mastery": "ความแม่นยำ",
+    "dash.ringMeta": "{topics} บท · {formulas} สูตร",
+    "dash.examCountdown": "นับถอยหลังวันสอบ",
+    "dash.examDate": "วันสอบ:",
+    "dash.setDate": "ตั้งวันสอบ",
+    "dash.daysLeft": "เหลือ {n} วัน",
+    "dash.dayLeft": "เหลือ 1 วัน",
+    "dash.examToday": "สอบวันนี้!",
+    "dash.completed": "สอบแล้ว",
+    "dash.dailyGoal": "เป้าหมายรายวัน",
+    "dash.dailyComplete": "ทำครบเป้าหมายวันนี้แล้ว!",
+    "dash.solvedToday": "จำนวนข้อที่ทำวันนี้",
+    "dash.qPerDay": "{n} ข้อ / วัน",
+    "dash.weakestTopic": "บทที่ควรเน้น",
+    "dash.mistakesLogged": "ผิดสะสม {n} ครั้ง",
+    "dash.lowestCompletion": "บทที่ยังแม่นยำน้อยที่สุด",
+    "dash.practiceWeakest": "ฝึกบทที่ยังอ่อน",
+    "dash.addQuestionsSpotlight": "เพิ่มข้อสอบเพื่อวิเคราะห์บทที่ควรเน้น",
+    "dash.overallMastery": "ความแม่นยำรวม",
+    "dash.ofQuestionsMastered": "ทำถูก {done} จาก {total} ข้อ",
+    "dash.attemptAccuracy": "อัตราตอบถูก",
+    "dash.totalAttempts": "ถูก {correct} / {total} ครั้ง",
+    "dash.startMistakeDrill": "เริ่มฝึกข้อที่ผิด",
+    "dash.zeroMistakes": "ไม่มีข้อที่ผิดค้างอยู่",
+    "dash.flashcardsMastered": "แฟลชการ์ดที่จำได้",
+    "dash.formulasInRef": "มี {n} สูตรในคลังอ้างอิง",
+    "dash.topicsOverview": "ภาพรวมบทเรียน",
+    "dash.pctMastered": "{pct}% แม่นยำ",
+    "dash.moreKeyPoints": "ดูประเด็นสำคัญเพิ่มอีก {n} ข้อ",
+    "dash.topicCounts": "{q} ข้อ · {f} สูตร · {c} การ์ด",
+    "dash.readHandbook": "อ่านคู่มือ",
+    "dash.startQuiz": "เริ่มทำโจทย์",
+    "dash.recentMockHistory": "ประวัติการสอบจำลอง",
+    "dash.noMockHistory": "ยังไม่มีประวัติการทำข้อสอบจำลอง",
+    "dash.noTopicsTitle": "ยังไม่มีบทเรียนสำหรับ {name}",
+    "dash.noTopicsSub": "อัปโหลดไฟล์ PDF นำเข้าไฟล์ Study Pack JSON หรือเพิ่มบทเรียนในหน้า สร้างชุดข้อสอบ & ข้อมูล",
+    "dash.openMaterials": "ไปที่ สร้างชุดข้อสอบ & ข้อมูล",
+    "hb.title": "คู่มือเรียน",
+    "hb.selectSubject": "เลือกหรือสร้างวิชาเพื่ออ่านคู่มือเรียนประจำบท",
+    "hb.noChaptersTitle": "ยังไม่มีบทเรียนสำหรับ {name}",
+    "hb.noChaptersSub": "เพิ่มบทเรียนหรือสร้างชุดข้อสอบอัตโนมัติในหน้า สร้างชุดข้อสอบ & ข้อมูล",
+    "hb.chapters": "บทเรียน",
+    "hb.readProgress": "อ่านแล้ว {done} / {total}",
+    "hb.inThisChapter": "หัวข้อในบทนี้",
+    "hb.chapterIndex": "บทเรียน ({idx}/{total})",
+    "hb.jumpToSection": "ข้ามไปยังหัวข้อ ({n})",
+    "hb.readBadge": "อ่านแล้ว",
+    "hb.autoGuide": "สรุปอัตโนมัติ",
+    "hb.markAsRead": "ทำเครื่องหมายว่าอ่านแล้ว",
+    "hb.markedAsRead": "อ่านแล้ว",
+    "hb.printChapter": "พิมพ์บทนี้",
+    "hb.bigPicture": "ภาพรวมสำคัญ",
+    "hb.keyFormulas": "สูตรและไวยากรณ์สำคัญในบทนี้",
+    "hb.formulaCount": "{n} สูตร",
+    "hb.workedExamples": "ตัวอย่างวิธีทำ",
+    "hb.exampleNum": "ตัวอย่างที่ {n}",
+    "hb.expandAll": "เปิดเฉลยทั้งหมด",
+    "hb.collapseAll": "ซ่อนเฉลยทั้งหมด",
+    "hb.showSolution": "ดูวิธีทำ",
+    "hb.hideSolution": "ซ่อนวิธีทำ",
+    "hb.finalAnswer": "คำตอบ:",
+    "hb.examRecognition": "จุดสังเกตและข้อควรระวังในข้อสอบ",
+    "hb.watchForFinal": "สิ่งที่ต้องระวังในห้องสอบ",
+    "hb.practiceChapterQuiz": "ฝึกทำโจทย์บทนี้ ({n} ข้อ)",
+    "hb.studyChapterFlashcards": "ทบทวนแฟลชการ์ดบทนี้ ({n})",
+    "hb.prev": "ก่อนหน้า:",
+    "hb.next": "ถัดไป:",
+    "hb.intuition": "ความเข้าใจเชิงภาพ",
+    "hb.coreRule": "หลักการสำคัญ",
+    "hb.examTrap": "กับดักข้อสอบ",
+    "hb.variables": "ตัวแปร:",
+    "hb.whenToUse": "ใช้เมื่อ:",
+    "hb.pitfall": "ข้อควรระวัง:",
+    "hb.toastMarked": "ทำเครื่องหมายว่าอ่าน \"{title}\" แล้ว",
+    "hb.toastUnmarked": "ยกเลิกเครื่องหมายอ่าน \"{title}\" แล้ว",
+    "quiz.subtitle": "ตรวจคำตอบทันที พร้อมเฉลยละเอียดและบันทึกข้อที่ผิดอัตโนมัติ",
+    "quiz.drillMistakeBank": "ฝึกคลังข้อที่ผิด ({n})",
+    "quiz.topic": "บทเรียน",
+    "quiz.allTopics": "ทุกบทเรียน",
+    "quiz.difficulty": "ระดับความยาก",
+    "quiz.allDifficulties": "ทุกระดับ",
+    "quiz.easy": "ง่าย",
+    "quiz.medium": "ปานกลาง",
+    "quiz.hard": "ยาก",
+    "quiz.category": "ประเภทโจทย์",
+    "quiz.allCategories": "ทุกประเภท",
+    "quiz.conceptual": "ความเข้าใจ/ทฤษฎี",
+    "quiz.calculation": "คำนวณ",
+    "quiz.questions": "จำนวนข้อ",
+    "quiz.nQuestions": "{n} ข้อ",
+    "quiz.allMatching": "ทุกข้อที่ตรงเงื่อนไข",
+    "quiz.shuffle": "สลับลำดับข้อสอบ",
+    "quiz.matchingCount": "พบ {n} ข้อที่ตรงเงื่อนไข",
+    "quiz.mistakeDrill": "ฝึกซ้ำข้อที่ผิด",
+    "quiz.drillComplete": "ฝึกข้อที่ผิดเสร็จสิ้น",
+    "quiz.quizComplete": "ทำโจทย์เสร็จสิ้น",
+    "quiz.score": "คะแนน: {correct} / {total} ({pct}%)",
+    "quiz.practiceAgain": "ทำใหม่อีกครั้ง",
+    "quiz.changeFilters": "เปลี่ยนตัวกรอง",
+    "quiz.graduatedCount": "ปลดล็อกออกจากคลังข้อที่ผิด {n} ข้อ!",
+    "quiz.missedHeading": "ข้อที่ตอบผิด ({n} ข้อ บันทึกในคลังข้อที่ผิดแล้ว)",
+    "quiz.correctAnswer": "คำตอบที่ถูกต้อง:",
+    "quiz.perfectScore": "ยอดเยี่ยม! ตอบถูกครบทุกข้อ",
+    "quiz.questionOf": "ข้อที่ {idx} จาก {total}",
+    "quiz.streakToGraduate": "ถูกติดกัน {streak}/2 เพื่อปลดล็อก",
+    "quiz.exitQuiz": "ออกจากแบบฝึกหัด",
+    "quiz.showHint": "ดูคำใบ้",
+    "quiz.hideHint": "ซ่อนคำใบ้",
+    "quiz.hint": "คำใบ้",
+    "quiz.explanation": "คำอธิบาย",
+    "quiz.correct": "ถูกต้อง!",
+    "quiz.notQuite": "ยังไม่ถูก — คำตอบที่ถูกคือข้อ {letter}",
+    "quiz.graduatedOne": "ปลดล็อกออกจากคลังข้อที่ผิดแล้ว!",
+    "quiz.addedToMistake": "เพิ่มเข้าคลังข้อที่ผิดแล้ว",
+    "quiz.nextQuestion": "ข้อถัดไป",
+    "quiz.finishSummary": "จบชุดและดูสรุปผล",
+    "quiz.linkedFormulas": "สูตรที่เกี่ยวข้อง ({n})",
+    "exam.subtitle": "จำลองบรรยากาศห้องสอบจริง พร้อมจับเวลาถอยหลัง แผงเลือกข้อ และคลังสูตรอ้างอิง",
+    "exam.quickPresets": "ชุดสอบด่วน",
+    "exam.topicCoverage": "เลือกบทเรียนและกำหนดเอง",
+    "exam.questionCount": "จำนวนข้อสอบ (มีทั้งหมด: {n})",
+    "exam.durationMins": "เวลาสอบ (นาที)",
+    "exam.startCustom": "เริ่มสอบแบบกำหนดเอง",
+    "exam.finalScore": "คะแนนรวม: {correct} / {total} ({pct}%)",
+    "exam.timeTaken": "เวลาที่ใช้: {time}",
+    "exam.syncedMistakes": "บันทึกข้อที่ผิด {n} ข้อเข้าคลังแล้ว ✓",
+    "exam.addMistakes": "เพิ่มข้อที่ผิด {n} ข้อเข้าคลัง",
+    "exam.newMockExam": "ทำข้อสอบจำลองใหม่",
+    "exam.topicBreakdown": "คะแนนแยกตามบทเรียน",
+    "exam.fullReview": "เฉลยละเอียดทุกข้อ",
+    "exam.allCount": "ทั้งหมด ({n})",
+    "exam.missedCount": "ข้อที่ผิด ({n})",
+    "exam.unanswered": "ไม่ได้ตอบ",
+    "exam.incorrect": "ยังไม่ถูก",
+    "exam.noSolution": "ไม่มีคำอธิบายเฉลย",
+    "exam.zeroMissed": "ไม่มีข้อที่ตอบผิดเลย!",
+    "exam.answeredOf": "ตอบแล้ว {answered} จาก {total} ข้อ",
+    "exam.formulaSheet": "แผ่นสูตร",
+    "exam.flag": "ปักธง",
+    "exam.flagged": "ปักธงไว้",
+    "exam.flaggedForReview": "ปักธงไว้ทบทวน",
+    "exam.submitExam": "ส่งข้อสอบ",
+    "exam.previous": "ข้อก่อนหน้า",
+    "exam.next": "ข้อถัดไป",
+    "exam.reviewSubmit": "ตรวจทาน / ส่งข้อสอบ",
+    "exam.palette": "แผงเลือกข้อสอบ",
+    "exam.paletteAnswered": "แถบสี = ตอบแล้ว",
+    "exam.paletteFlagged": "จุดส้ม = ปักธงไว้",
+    "study.subtitle": "แผ่นสรุปสูตรพร้อมพิมพ์ และแฟลชการ์ดทบทวนความจำแบบ 3 มิติ",
+    "study.formulaSheetCount": "แผ่นสูตร ({n})",
+    "study.flashcardsCount": "แฟลชการ์ด ({n})",
+    "study.search": "ค้นหา",
+    "study.searchPlaceholder": "ชื่อสูตร ตัวแปร ข้อควรระวัง…",
+    "study.printFormulas": "พิมพ์แผ่นสูตร",
+    "study.deckMode": "โหมดการ์ด",
+    "study.allCards": "การ์ดทั้งหมด",
+    "study.needReview": "ต้องทบทวน (ยังไม่แม่น)",
+    "study.deckHelp": "{n} ใบในชุด · Space พลิกการ์ด · 1/2/3 ประเมิน · ←/→ เปลี่ยนใบ",
+    "study.unrated": "ยังไม่ประเมิน",
+    "study.showAnswer": "ดูคำตอบ",
+    "study.flipBack": "กด Space เพื่อพลิกกลับ",
+    "study.answer": "คำตอบ",
+    "study.rateConfidence": "ประเมินความจำด้านล่าง (1, 2 หรือ 3)",
+    "study.again": "ทวนใหม่",
+    "study.good": "พอจำได้",
+    "study.mastered": "จำได้แม่น",
+    "study.allMastered": "จำแฟลชการ์ดในตัวกรองนี้ได้แม่นครบแล้ว!",
+    "study.noFlashcards": "ยังไม่มีแฟลชการ์ด",
+    "graph.subtitle": "{nodes} โหนด · {edges} เส้นเชื่อม · {comms} กลุ่มแนวคิด",
+    "graph.uploadBtn": "อัปโหลด / อัปเดต graph.json",
+    "graph.topGodNodes": "แนวคิดแกนหลัก (God Nodes):",
+    "mistakes.subtitle": "ตอบข้อที่เคยผิดให้ถูกติดกัน 2 ครั้งในโหมดฝึกซ้ำเพื่อปลดล็อกออกจากคลัง",
+    "mistakes.startAll": "เริ่มฝึกคลังข้อที่ผิด ({n})",
+    "mistakes.missedTimes": "ผิด {n} ครั้ง",
+    "mistakes.drillOne": "ฝึกข้อนี้",
+    "mistakes.markMastered": "จำได้แม่นแล้ว",
+    "mistakes.emptyTitle": "คลังข้อที่ผิดว่างอยู่",
+    "mistakes.emptySub": "ข้อที่ตอบผิดจากการฝึกทำโจทย์หรือข้อสอบจำลองจะถูกบันทึกไว้ที่นี่อัตโนมัติ",
+    "materials.subtitle": "สร้างโจทย์และข้อสอบจำลองอัตโนมัติ อัปโหลด PDF นำเข้าชุดข้อสอบ หรือเพิ่มข้อมูลสำหรับ {name}",
+  },
+};
+
+function t(key, vars) {
+  const dict = I18N[state.lang] || I18N.en;
+  let str = dict[key] ?? I18N.en[key] ?? key;
+  if (vars && typeof vars === "object") {
+    str = str.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : `{${k}}`));
+  }
+  return str;
+}
+
+function studyApiUrl(subjectId) {
+  return `/api/subjects/${encodeURIComponent(subjectId)}/study?lang=${encodeURIComponent(state.lang)}`;
+}
+
+function applyI18nChrome() {
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (key) el.textContent = t(key);
+  });
+
+  const drawerSearch = document.getElementById("drawerSearchInput");
+  if (drawerSearch) drawerSearch.placeholder = t("drawer.formulaSearchPlaceholder");
+
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const themeLabel = document.getElementById("themeLabel");
+  if (themeLabel) themeLabel.textContent = t(isDark ? "theme.light" : "theme.dark");
+
+  const langBtn = document.getElementById("langToggleBtn");
+  if (langBtn) {
+    langBtn.innerHTML = `<span class="lang-opt ${state.lang === "en" ? "active" : ""}">EN</span><span class="lang-sep">/</span><span class="lang-opt ${state.lang === "th" ? "active" : ""}">ไทย</span>`;
+  }
+}
+
+function applyLanguage(lang) {
+  state.lang = lang === "th" ? "th" : "en";
+  localStorage.setItem("studyflow.lang", state.lang);
+  document.documentElement.dataset.lang = state.lang;
+  document.documentElement.lang = state.lang;
+  applyI18nChrome();
+}
+
+async function switchLanguage(nextLang) {
+  const normalized = nextLang === "th" ? "th" : "en";
+  if (normalized === state.lang) return;
+  applyLanguage(normalized);
+
+  if (state.activeSubjectId) {
+    try {
+      state.study = await apiJson(studyApiUrl(state.activeSubjectId));
+    } catch (err) {
+      showToast(`Could not load study data: ${err.message}`, "error");
+    }
+
+    // Keep any active quiz or exam session intact by refreshing question text by ID
+    const qById = new Map((state.study.questions || []).map((q) => [q.id, q]));
+    if (state.quiz.session?.questions) {
+      state.quiz.session.questions = state.quiz.session.questions.map((q) => qById.get(q.id) || q);
+    }
+    if (state.exam.session?.questions) {
+      state.exam.session.questions = state.exam.session.questions.map((q) => qById.get(q.id) || q);
+    }
+  }
+
+  updateHeaderAndBadges();
+  populateDrawerTopicOptions();
+  renderFormulaDrawerBody();
+  renderCurrentView();
+}
+
 // --- Toast & Theme ---
 
 function showToast(message, kind = "info") {
@@ -265,7 +807,7 @@ function applyTheme(theme) {
   const icon = document.getElementById("themeIcon");
   const label = document.getElementById("themeLabel");
   if (icon) icon.innerHTML = isDark ? "&#9728;" : "&#9790;";
-  if (label) label.textContent = isDark ? "Light" : "Dark";
+  if (label) label.textContent = t(isDark ? "theme.light" : "theme.dark");
 }
 
 // --- API Layer (with automatic GitHub Pages / static-host localStorage fallback) ---
@@ -393,6 +935,15 @@ async function staticApiDispatch(url, options = {}) {
     const action = m[2];
     if (action === "study") {
       if (method === "GET") {
+        const reqLang = u.searchParams.get("lang") || state.lang || "en";
+        if (reqLang === "th") {
+          try {
+            const rTh = await fetch(`./${encodeURIComponent(id)}/study.th.json`, { cache: "no-store" });
+            if (rTh.ok) return rTh.json();
+          } catch {
+            // Fall back to default study.json below
+          }
+        }
         const ls = readLsJson(STATIC_KEYS.studyPrefix + id, null);
         if (ls) return ls;
         const r = await fetch(`./${encodeURIComponent(id)}/study.json`, { cache: "no-store" });
@@ -592,7 +1143,7 @@ function computeMasteryStats() {
 function updateHeaderAndBadges() {
   const summary = activeSubjectSummary();
   const code = state.study.code || summary?.code || state.activeSubjectId.toUpperCase() || "—";
-  const name = state.study.name || summary?.name || state.activeSubjectId || "No Subject";
+  const name = state.study.name || summary?.name || state.activeSubjectId || t("topbar.noSubject");
 
   document.getElementById("topSubjectCode").textContent = code;
   document.getElementById("topSubjectName").textContent = name;
@@ -600,14 +1151,19 @@ function updateHeaderAndBadges() {
   const mini = document.getElementById("subjectMiniMeta");
   if (summary) {
     const c = summary.counts;
-    mini.textContent = `${c.topics} topics · ${c.questions} Q · ${c.formulas} formulas · ${c.files ?? summary.files.length} files`;
+    mini.textContent = t("sidebar.miniMeta", {
+      topics: c.topics,
+      questions: c.questions,
+      formulas: c.formulas,
+      files: c.files ?? summary.files.length,
+    });
   } else {
-    mini.textContent = "Create or select a subject";
+    mini.textContent = t("sidebar.createOrSelect");
   }
 
   const stats = computeMasteryStats();
   const pill = document.getElementById("topMasteryPill");
-  pill.innerHTML = `Mastery: <strong>${stats.masteryPct}%</strong> &middot; ${stats.masteredCount}/${stats.totalQ} Q`;
+  pill.innerHTML = `${escapeHtml(t("topbar.mastery"))} <strong class="notranslate" translate="no">${stats.masteryPct}%</strong> &middot; <span class="notranslate" translate="no">${stats.masteredCount}/${stats.totalQ}</span>`;
 
   const mistakeCount = activeMistakeQuestions().length;
   const badge = document.getElementById("mistakeBadge");
@@ -626,7 +1182,7 @@ async function refreshSubjectsList() {
 function renderSubjectSelect() {
   const select = document.getElementById("subjectSelect");
   if (!state.subjects.length) {
-    select.innerHTML = `<option value="">No subjects found</option>`;
+    select.innerHTML = `<option value="">${escapeHtml(t("sidebar.noSubjects"))}</option>`;
     return;
   }
   select.innerHTML = state.subjects
@@ -656,7 +1212,7 @@ async function selectSubject(subjectId) {
   }
 
   try {
-    state.study = await apiJson(`/api/subjects/${encodeURIComponent(subjectId)}/study`);
+    state.study = await apiJson(studyApiUrl(subjectId));
   } catch (err) {
     state.study = emptyStudySkeleton(subjectId);
     showToast(`Could not load study data: ${err.message}`, "error");
@@ -679,8 +1235,8 @@ function populateDrawerTopicOptions() {
   const sel = document.getElementById("drawerTopicSelect");
   if (!sel) return;
   const cur = sel.value;
-  sel.innerHTML = `<option value="all">All Topics (${state.study.formulas.length})</option>` +
-    state.study.topics.map((t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.code || t.id)} — ${escapeHtml(t.title)}</option>`).join("");
+  sel.innerHTML = `<option value="all">${escapeHtml(t("drawer.allTopicsCount", { n: state.study.formulas.length }))}</option>` +
+    state.study.topics.map((tItem) => `<option value="${escapeHtml(tItem.id)}">${escapeHtml(tItem.code || tItem.id)} — ${escapeHtml(tItem.title)}</option>`).join("");
   if ([...sel.options].some((o) => o.value === cur)) sel.value = cur;
 }
 
@@ -698,7 +1254,7 @@ function renderFormulaDrawerBody() {
   });
 
   if (!items.length) {
-    body.innerHTML = `<div class="empty-state">No formulas match your filter.</div>`;
+    body.innerHTML = `<div class="empty-state">${escapeHtml(t("drawer.noFormulas"))}</div>`;
     return;
   }
 
@@ -711,8 +1267,8 @@ function renderFormulaDrawerBody() {
           <strong>${escapeHtml(f.name)}</strong>
         </div>
         ${renderFormulaMain(f)}
-        ${f.variables ? `<p class="formula-detail"><strong>Variables:</strong> ${renderMathText(f.variables)}</p>` : ""}
-        ${f.whenToUse ? `<p class="formula-detail"><strong>Use:</strong> ${renderMathText(f.whenToUse)}</p>` : ""}
+        ${f.variables ? `<p class="formula-detail"><strong>${escapeHtml(t("hb.variables"))}</strong> ${renderMathText(f.variables)}</p>` : ""}
+        ${f.whenToUse ? `<p class="formula-detail"><strong>${escapeHtml(t("hb.whenToUse"))}</strong> ${renderMathText(f.whenToUse)}</p>` : ""}
       </div>
     `;
   }).join("");
@@ -775,14 +1331,14 @@ function renderLinkedFormulasHtml(formulaIds) {
   if (!found.length) return "";
   return `
     <details style="margin-top:10px;">
-      <summary style="cursor:pointer; font-weight:600; font-size:13.5px;">Linked Formulas (${found.length})</summary>
+      <summary style="cursor:pointer; font-weight:600; font-size:13.5px;">${escapeHtml(t("quiz.linkedFormulas", { n: found.length }))}</summary>
       <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
         ${found.map((f) => `
           <div class="card card-compact formula-card">
             <strong>${escapeHtml(f.name)}</strong>
             ${renderFormulaMain(f)}
-            ${f.variables ? `<p class="formula-detail"><strong>Variables:</strong> ${renderMathText(f.variables)}</p>` : ""}
-            ${f.pitfall ? `<div class="formula-pitfall"><strong>Pitfall:</strong> ${renderMathText(f.pitfall)}</div>` : ""}
+            ${f.variables ? `<p class="formula-detail"><strong>${escapeHtml(t("hb.variables"))}</strong> ${renderMathText(f.variables)}</p>` : ""}
+            ${f.pitfall ? `<div class="formula-pitfall"><strong>${escapeHtml(t("hb.pitfall"))}</strong> ${renderMathText(f.pitfall)}</div>` : ""}
           </div>
         `).join("")}
       </div>
@@ -796,8 +1352,8 @@ function renderDashboard(main) {
   if (!state.activeSubjectId) {
     main.innerHTML = `
       <div class="card empty-state">
-        <h2>Welcome to StudyFlow</h2>
-        <p>Create your first subject using <strong>+ New Subject</strong> in the sidebar to begin.</p>
+        <h2>${escapeHtml(t("dash.welcome"))}</h2>
+        <p>${escapeHtml(t("dash.welcomeSub"))}</p>
       </div>
     `;
     return;
@@ -811,31 +1367,31 @@ function renderDashboard(main) {
 
   const topics = state.study.topics || [];
   const topicCardsHtml = topics.length
-    ? topics.map((t) => {
-        const tQuestions = state.study.questions.filter((q) => q.topicId === t.id);
-        const tFormulas = state.study.formulas.filter((f) => f.topicId === t.id);
-        const tCards = state.study.flashcards.filter((fc) => fc.topicId === t.id);
+    ? topics.map((topicItem) => {
+        const tQuestions = state.study.questions.filter((q) => q.topicId === topicItem.id);
+        const tFormulas = state.study.formulas.filter((f) => f.topicId === topicItem.id);
+        const tCards = state.study.flashcards.filter((fc) => fc.topicId === topicItem.id);
         const tDone = tQuestions.filter((q) => sp.questionStats[q.id]?.lastCorrect).length;
         const accPct = tQuestions.length ? Math.round((tDone / tQuestions.length) * 100) : 0;
         const fillClass = accPct >= 80 ? "good" : accPct >= 45 ? "warn" : "";
-        const kps = Array.isArray(t.keyPoints) ? t.keyPoints : [];
+        const kps = Array.isArray(topicItem.keyPoints) ? topicItem.keyPoints : [];
         const previewKps = kps.slice(0, 3);
         const extraKps = kps.slice(3);
-        const srcFiles = Array.isArray(t.sourceFiles) ? t.sourceFiles : [];
+        const srcFiles = Array.isArray(topicItem.sourceFiles) ? topicItem.sourceFiles : [];
 
         return `
           <article class="card topic-card">
             <div class="topic-card-head">
               <div>
-                <span class="pill pill-primary">${escapeHtml(t.code || t.id)}</span>
-                <h3 class="topic-title">${renderMathText(t.title)}</h3>
+                <span class="pill pill-primary">${escapeHtml(topicItem.code || topicItem.id)}</span>
+                <h3 class="topic-title">${renderMathText(topicItem.title)}</h3>
               </div>
-              <span class="pill ${accPct >= 80 ? "pill-success" : ""}">${accPct}% mastered</span>
+              <span class="pill ${accPct >= 80 ? "pill-success" : ""}">${escapeHtml(t("dash.pctMastered", { pct: accPct }))}</span>
             </div>
             <div class="progress-track" aria-label="Topic mastery ${accPct}%">
               <div class="progress-fill ${fillClass}" style="width:${accPct}%"></div>
             </div>
-            ${t.summary ? `<p class="muted" style="margin:0; font-size:14px;">${renderMathText(t.summary)}</p>` : ""}
+            ${topicItem.summary ? `<p class="muted" style="margin:0; font-size:14px;">${renderMathText(topicItem.summary)}</p>` : ""}
             ${previewKps.length ? `
               <ul class="keypoints-list">
                 ${previewKps.map((kp) => `<li>${renderMathText(kp)}</li>`).join("")}
@@ -843,7 +1399,7 @@ function renderDashboard(main) {
             ` : ""}
             ${extraKps.length ? `
               <details>
-                <summary class="muted-xs" style="cursor:pointer; font-weight:600;">Show ${extraKps.length} more key points</summary>
+                <summary class="muted-xs" style="cursor:pointer; font-weight:600;">${escapeHtml(t("dash.moreKeyPoints", { n: extraKps.length }))}</summary>
                 <ul class="keypoints-list" style="margin-top:6px;">
                   ${extraKps.map((kp) => `<li>${renderMathText(kp)}</li>`).join("")}
                 </ul>
@@ -855,10 +1411,10 @@ function renderDashboard(main) {
               </div>
             ` : ""}
             <div style="margin-top:auto; padding-top:8px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-              <span class="muted-xs">${tQuestions.length} Q &middot; ${tFormulas.length} Formulas &middot; ${tCards.length} Cards</span>
+              <span class="muted-xs">${escapeHtml(t("dash.topicCounts", { q: tQuestions.length, f: tFormulas.length, c: tCards.length }))}</span>
               <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-outline btn-sm" data-open-handbook="${escapeHtml(t.id)}">Read Handbook</button>
-                <button type="button" class="btn btn-primary btn-sm" data-action="topic-quiz" data-topic-id="${escapeHtml(t.id)}">Start Quiz</button>
+                <button type="button" class="btn btn-outline btn-sm" data-open-handbook="${escapeHtml(topicItem.id)}">${escapeHtml(t("dash.readHandbook"))}</button>
+                <button type="button" class="btn btn-primary btn-sm" data-action="topic-quiz" data-topic-id="${escapeHtml(topicItem.id)}">${escapeHtml(t("dash.startQuiz"))}</button>
               </div>
             </div>
           </article>
@@ -866,9 +1422,9 @@ function renderDashboard(main) {
       }).join("")
     : `
       <div class="card empty-state" style="grid-column:1/-1;">
-        <h3 style="margin-top:0;">No topics yet for ${escapeHtml(state.study.name)}</h3>
-        <p>Upload source PDFs, import a Study Pack JSON, or add topics and questions manually in Materials &amp; Data.</p>
-        <button type="button" class="btn btn-primary" data-action="go-materials">Open Materials &amp; Data</button>
+        <h3 style="margin-top:0;">${escapeHtml(t("dash.noTopicsTitle", { name: state.study.name }))}</h3>
+        <p>${escapeHtml(t("dash.noTopicsSub"))}</p>
+        <button type="button" class="btn btn-primary" data-action="go-materials">${escapeHtml(t("dash.openMaterials"))}</button>
       </div>
     `;
 
@@ -878,7 +1434,7 @@ function renderDashboard(main) {
         ${history.map((h) => `
           <div class="list-row">
             <div>
-              <strong>${escapeHtml(h.label || "Mock Exam")}</strong>
+              <strong>${escapeHtml(h.label || t("nav.exam"))}</strong>
               <p class="muted-xs">${escapeHtml(new Date(h.date).toLocaleString())} &middot; ${formatDuration(h.durationSec || 0)}</p>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
@@ -889,7 +1445,7 @@ function renderDashboard(main) {
           </div>
         `).join("")}
       </div>`
-    : `<p class="muted" style="margin:0;">No timed mock exams completed yet.</p>`;
+    : `<p class="muted" style="margin:0;">${escapeHtml(t("dash.noMockHistory"))}</p>`;
 
   const ringRadius = 38;
   const ringCircumference = 2 * Math.PI * ringRadius;
@@ -897,7 +1453,7 @@ function renderDashboard(main) {
   const needsStarterBanner = state.study.questions.length === 0;
 
   // Exam countdown, daily target & weakest topic calculations
-  let daysLeftText = "Set Date";
+  let daysLeftText = t("dash.setDate");
   let daysLeftPillClass = "";
   if (sp.examDate) {
     const [ey, em, ed] = sp.examDate.split("-").map(Number);
@@ -906,13 +1462,13 @@ function renderDashboard(main) {
     const examMid = new Date(ey, (em || 1) - 1, ed || 1).getTime();
     const diffDays = Math.round((examMid - todayMid) / 86400000);
     if (diffDays > 0) {
-      daysLeftText = `${diffDays} day${diffDays === 1 ? "" : "s"} left`;
+      daysLeftText = diffDays === 1 ? t("dash.dayLeft") : t("dash.daysLeft", { n: diffDays });
       daysLeftPillClass = diffDays <= 3 ? "pill-danger" : diffDays <= 10 ? "pill-warning" : "pill-primary";
     } else if (diffDays === 0) {
-      daysLeftText = "Exam Today!";
+      daysLeftText = t("dash.examToday");
       daysLeftPillClass = "pill-danger";
     } else {
-      daysLeftText = "Completed";
+      daysLeftText = t("dash.completed");
       daysLeftPillClass = "pill-success";
     }
   }
@@ -924,12 +1480,12 @@ function renderDashboard(main) {
 
   let weakestTopic = null;
   if (topics.length && state.study.questions.length) {
-    const scoredTopics = topics.map((t) => {
-      const tQs = state.study.questions.filter((q) => q.topicId === t.id);
+    const scoredTopics = topics.map((topicItem) => {
+      const tQs = state.study.questions.filter((q) => q.topicId === topicItem.id);
       const tDone = tQs.filter((q) => sp.questionStats[q.id]?.lastCorrect).length;
       const tMistakes = tQs.reduce((acc, q) => acc + (sp.mistakes[q.id]?.missCount || 0), 0);
       const pct = tQs.length ? Math.round((tDone / tQs.length) * 100) : 100;
-      return { topic: t, qCount: tQs.length, pct, tMistakes };
+      return { topic: topicItem, qCount: tQs.length, pct, tMistakes };
     }).filter((x) => x.qCount > 0);
     scoredTopics.sort((a, b) => (b.tMistakes - a.tMistakes) || (a.pct - b.pct));
     weakestTopic = scoredTopics[0] || null;
@@ -938,13 +1494,13 @@ function renderDashboard(main) {
   main.innerHTML = `
     <section class="hero-banner" aria-label="Course study overview">
       <div>
-        <span class="hero-eyebrow">${escapeHtml(state.study.code || state.activeSubjectId.toUpperCase())} &middot; Final Exam Studio</span>
+        <span class="hero-eyebrow">${escapeHtml(t("dash.eyebrow", { code: state.study.code || state.activeSubjectId.toUpperCase() }))}</span>
         <h1 class="hero-title">${escapeHtml(state.study.name || state.activeSubjectId)}</h1>
-        ${state.study.description ? `<p class="hero-desc">${escapeHtml(state.study.description)}</p>` : `<p class="hero-desc">Build quizzes, flashcards, and timed mock exams from your course materials.</p>`}
+        ${state.study.description ? `<p class="hero-desc">${escapeHtml(state.study.description)}</p>` : `<p class="hero-desc">${escapeHtml(t("dash.defaultDesc"))}</p>`}
         <div class="hero-actions">
-          <button type="button" class="btn btn-primary" data-action="go-exam" ${state.study.questions.length === 0 ? "disabled" : ""}>&#9201; Start Mock Exam</button>
-          <button type="button" class="btn btn-outline" data-action="go-quiz" ${state.study.questions.length === 0 ? "disabled" : ""}>&#10003; Topic Quiz</button>
-          <button type="button" class="btn btn-ghost" data-action="go-materials">&#10022; Auto-Generate Study Pack</button>
+          <button type="button" class="btn btn-primary" data-action="go-exam" ${state.study.questions.length === 0 ? "disabled" : ""}>&#9201; ${escapeHtml(t("dash.takeMockExam"))}</button>
+          <button type="button" class="btn btn-outline" data-action="go-quiz" ${state.study.questions.length === 0 ? "disabled" : ""}>&#10003; ${escapeHtml(t("dash.topicQuiz"))}</button>
+          <button type="button" class="btn btn-ghost" data-action="go-materials">&#10022; ${escapeHtml(t("dash.autoGen"))}</button>
         </div>
       </div>
 
@@ -958,12 +1514,12 @@ function renderDashboard(main) {
           </svg>
           <div class="mastery-ring-label">
             <span class="mastery-ring-pct">${stats.masteryPct}%</span>
-            <span class="mastery-ring-sub">Mastery</span>
+            <span class="mastery-ring-sub">${escapeHtml(t("dash.mastery"))}</span>
           </div>
         </div>
         <div style="text-align:center;">
           <div style="font-weight:700; font-size:13px;">${stats.masteredCount}/${stats.totalQ} Q</div>
-          <div class="muted-xs">${topics.length} topics &middot; ${state.study.formulas.length} formulas</div>
+          <div class="muted-xs">${escapeHtml(t("dash.ringMeta", { topics: topics.length, formulas: state.study.formulas.length }))}</div>
         </div>
       </div>
     </section>
@@ -971,45 +1527,45 @@ function renderDashboard(main) {
     <section class="focus-strip" aria-label="Exam countdown and daily focus">
       <div class="card card-compact focus-card">
         <div class="focus-card-row">
-          <span class="stat-label">Final Exam Countdown</span>
+          <span class="stat-label">${escapeHtml(t("dash.examCountdown"))}</span>
           <span class="pill ${daysLeftPillClass}" id="examDaysBadge">${escapeHtml(daysLeftText)}</span>
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
-          <label for="examDateInput" class="muted-xs" style="white-space:nowrap;">Exam Date:</label>
+          <label for="examDateInput" class="muted-xs" style="white-space:nowrap;">${escapeHtml(t("dash.examDate"))}</label>
           <input type="date" id="examDateInput" class="input" value="${escapeHtml(sp.examDate)}" style="padding:5px 8px; font-size:13px;">
         </div>
       </div>
 
       <div class="card card-compact focus-card">
         <div class="focus-card-row">
-          <span class="stat-label">Daily Goal</span>
+          <span class="stat-label">${escapeHtml(t("dash.dailyGoal"))}</span>
           <span class="muted-xs"><strong>${todayCount}/${dailyGoal}</strong> Q &middot; <strong>${pomosToday}</strong> Pomos</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill ${dailyPct >= 100 ? "good" : ""}" style="width:${dailyPct}%"></div>
         </div>
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-          <span class="muted-xs">${dailyPct >= 100 ? "Daily target complete!" : "Questions solved today"}</span>
+          <span class="muted-xs">${escapeHtml(dailyPct >= 100 ? t("dash.dailyComplete") : t("dash.solvedToday"))}</span>
           <select id="dailyGoalSel" class="input-select" aria-label="Daily question goal" style="width:auto; padding:3px 8px; font-size:12px;">
-            ${[10, 15, 25, 40].map((g) => `<option value="${g}" ${dailyGoal === g ? "selected" : ""}>${g} Q / day</option>`).join("")}
+            ${[10, 15, 25, 40].map((g) => `<option value="${g}" ${dailyGoal === g ? "selected" : ""}>${escapeHtml(t("dash.qPerDay", { n: g }))}</option>`).join("")}
           </select>
         </div>
       </div>
 
       <div class="card card-compact focus-card">
         <div class="focus-card-row">
-          <span class="stat-label">Weakest-Topic Spotlight</span>
-          ${weakestTopic ? `<span class="pill pill-warning">${weakestTopic.pct}% mastered</span>` : ""}
+          <span class="stat-label">${escapeHtml(t("dash.weakestTopic"))}</span>
+          ${weakestTopic ? `<span class="pill pill-warning">${escapeHtml(t("dash.pctMastered", { pct: weakestTopic.pct }))}</span>` : ""}
         </div>
         ${weakestTopic ? `
           <div style="font-weight:700; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
             ${escapeHtml(weakestTopic.topic.code || weakestTopic.topic.id)} &mdash; ${escapeHtml(weakestTopic.topic.title)}
           </div>
           <div class="focus-card-row" style="margin-top:auto;">
-            <span class="muted-xs">${weakestTopic.tMistakes ? `${weakestTopic.tMistakes} mistake(s) logged` : "Lowest chapter completion"}</span>
-            <button type="button" class="btn btn-primary btn-sm" id="fixWeakSpotBtn" data-topic-id="${escapeHtml(weakestTopic.topic.id)}">Fix Weak Spot &rarr;</button>
+            <span class="muted-xs">${escapeHtml(weakestTopic.tMistakes ? t("dash.mistakesLogged", { n: weakestTopic.tMistakes }) : t("dash.lowestCompletion"))}</span>
+            <button type="button" class="btn btn-primary btn-sm" id="fixWeakSpotBtn" data-topic-id="${escapeHtml(weakestTopic.topic.id)}">${escapeHtml(t("dash.practiceWeakest"))} &rarr;</button>
           </div>
-        ` : `<p class="muted-xs">Add questions to unlock topic spotlighting.</p>`}
+        ` : `<p class="muted-xs">${escapeHtml(t("dash.addQuestionsSpotlight"))}</p>`}
       </div>
     </section>
 
@@ -1019,40 +1575,40 @@ function renderDashboard(main) {
           <strong style="font-size:16px;">New subject ready! Auto-generate your exam bank in seconds.</strong>
           <p class="muted-xs" style="margin-top:4px;">Drop PDFs/images with a free Gemini key or paste lecture notes for instant offline quiz &amp; mock exam generation.</p>
         </div>
-        <button type="button" class="btn btn-primary" data-action="go-materials">Open Auto-Generator &rarr;</button>
+        <button type="button" class="btn btn-primary" data-action="go-materials">${escapeHtml(t("dash.openMaterials"))} &rarr;</button>
       </div>
     ` : ""}
 
     <section class="stats-grid" aria-label="Study summary">
       <div class="card stat-card">
-        <span class="stat-label">Overall Mastery</span>
+        <span class="stat-label">${escapeHtml(t("dash.overallMastery"))}</span>
         <span class="stat-value">${stats.masteryPct}%</span>
-        <span class="stat-sub">${stats.masteredCount} of ${stats.totalQ} questions mastered</span>
+        <span class="stat-sub">${escapeHtml(t("dash.ofQuestionsMastered", { done: stats.masteredCount, total: stats.totalQ }))}</span>
       </div>
       <div class="card stat-card">
-        <span class="stat-label">Attempt Accuracy</span>
+        <span class="stat-label">${escapeHtml(t("dash.attemptAccuracy"))}</span>
         <span class="stat-value">${stats.accuracyPct}%</span>
-        <span class="stat-sub">${stats.totalCorrect} / ${stats.totalAttempts} total attempts</span>
+        <span class="stat-sub">${escapeHtml(t("dash.totalAttempts", { correct: stats.totalCorrect, total: stats.totalAttempts }))}</span>
       </div>
       <div class="card stat-card">
-        <span class="stat-label">Mistake Bank</span>
+        <span class="stat-label">${escapeHtml(t("nav.mistakes"))}</span>
         <span class="stat-value">${mistakes.length}</span>
-        <span class="stat-sub">${mistakes.length ? `<button type="button" class="btn btn-sm btn-ghost" data-action="start-drill" style="padding:0;">Start Mistake Drill &rarr;</button>` : "Zero pending mistakes"}</span>
+        <span class="stat-sub">${mistakes.length ? `<button type="button" class="btn btn-sm btn-ghost" data-action="start-drill" style="padding:0;">${escapeHtml(t("dash.startMistakeDrill"))} &rarr;</button>` : escapeHtml(t("dash.zeroMistakes"))}</span>
       </div>
       <div class="card stat-card">
-        <span class="stat-label">Flashcards Mastered</span>
+        <span class="stat-label">${escapeHtml(t("dash.flashcardsMastered"))}</span>
         <span class="stat-value">${fcMastered} / ${state.study.flashcards.length}</span>
-        <span class="stat-sub">${state.study.formulas.length} formulas in reference</span>
+        <span class="stat-sub">${escapeHtml(t("dash.formulasInRef", { n: state.study.formulas.length }))}</span>
       </div>
     </section>
 
     <div class="section-head" style="margin-bottom:12px;">
-      <h2 class="page-title" style="font-size:24px;">Topics Overview</h2>
+      <h2 class="page-title" style="font-size:24px;">${escapeHtml(t("dash.topicsOverview"))}</h2>
     </div>
     <section class="topics-grid">${topicCardsHtml}</section>
 
     <section class="card">
-      <h2 class="page-title" style="font-size:22px; margin-bottom:12px;">Recent Mock Exam History</h2>
+      <h2 class="page-title" style="font-size:22px; margin-bottom:12px;">${escapeHtml(t("dash.recentMockHistory"))}</h2>
       ${historyHtml}
     </section>
   `;
@@ -1266,8 +1822,8 @@ function renderHandbook(main) {
     main.innerHTML = `
       <section id="tab-handbook" class="tab-panel">
         <div class="card empty-state">
-          <h2>Learning Handbook</h2>
-          <p>Select or create a subject to read its chapter handbook.</p>
+          <h2>${escapeHtml(t("hb.title"))}</h2>
+          <p>${escapeHtml(t("hb.selectSubject"))}</p>
         </div>
       </section>
     `;
@@ -1279,9 +1835,9 @@ function renderHandbook(main) {
     main.innerHTML = `
       <section id="tab-handbook" class="tab-panel">
         <div class="card empty-state">
-          <h2 style="margin-top:0;">No chapters yet for ${escapeHtml(state.study.name || state.activeSubjectId)}</h2>
-          <p>Add topics or auto-generate a study pack in Generate &amp; Data to build your interactive handbook.</p>
-          <button type="button" class="btn btn-primary" id="hbGoMaterialsBtn">Open Generate &amp; Data</button>
+          <h2 style="margin-top:0;">${escapeHtml(t("hb.noChaptersTitle", { name: state.study.name || state.activeSubjectId }))}</h2>
+          <p>${escapeHtml(t("hb.noChaptersSub"))}</p>
+          <button type="button" class="btn btn-primary" id="hbGoMaterialsBtn">${escapeHtml(t("dash.openMaterials"))}</button>
         </div>
       </section>
     `;
@@ -1289,7 +1845,7 @@ function renderHandbook(main) {
     return;
   }
 
-  const activeIdx = Math.max(0, topics.findIndex((t) => t.id === state.handbook.topicId));
+  const activeIdx = Math.max(0, topics.findIndex((topicItem) => topicItem.id === state.handbook.topicId));
   const topic = topics[activeIdx] || topics[0];
   state.handbook.topicId = topic.id;
 
@@ -1300,7 +1856,7 @@ function renderHandbook(main) {
   const chapterQuestions = state.study.questions.filter((q) => q.topicId === topic.id);
   const chapterCards = state.study.flashcards.filter((fc) => fc.topicId === topic.id);
 
-  const readCount = topics.filter((t) => isHandbookTopicRead(state.activeSubjectId, t.id)).length;
+  const readCount = topics.filter((topicItem) => isHandbookTopicRead(state.activeSubjectId, topicItem.id)).length;
   const readPct = topics.length ? Math.round((readCount / topics.length) * 100) : 0;
   const isCurrentRead = isHandbookTopicRead(state.activeSubjectId, topic.id);
 
@@ -1308,23 +1864,23 @@ function renderHandbook(main) {
   const nextTopic = activeIdx + 1 < topics.length ? topics[activeIdx + 1] : null;
 
   const jumpLinks = [];
-  if (hb.bigPicture) jumpLinks.push({ href: "#hb-big-picture", label: "Big Picture" });
+  if (hb.bigPicture) jumpLinks.push({ href: "#hb-big-picture", label: t("hb.bigPicture") });
   if (hb.sections.length) {
     hb.sections.forEach((sec, idx) => {
       jumpLinks.push({ href: `#hb-section-${idx}`, label: `${String(idx + 1).padStart(2, "0")}. ${sec.heading || `Section ${idx + 1}`}` });
     });
   }
-  if (chapterFormulas.length) jumpLinks.push({ href: "#hb-formulas", label: `Key Formulas (${chapterFormulas.length})` });
-  if (hb.workedExamples.length) jumpLinks.push({ href: "#hb-examples", label: `Worked Examples (${hb.workedExamples.length})` });
-  if (hb.examTips.length) jumpLinks.push({ href: "#hb-tips", label: "Exam Recognition & Pitfalls" });
+  if (chapterFormulas.length) jumpLinks.push({ href: "#hb-formulas", label: `${t("hb.keyFormulas")} (${chapterFormulas.length})` });
+  if (hb.workedExamples.length) jumpLinks.push({ href: "#hb-examples", label: `${t("hb.workedExamples")} (${hb.workedExamples.length})` });
+  if (hb.examTips.length) jumpLinks.push({ href: "#hb-tips", label: t("hb.examRecognition") });
 
   const allExamplesExpanded = hb.workedExamples.length > 0 &&
     hb.workedExamples.every((_, idx) => state.handbook.expandedExamples.has(`${topic.id}:${idx}`));
 
   const calloutMeta = {
-    intuition: { cls: "hb-callout-intuition", badge: "Intuition" },
-    rule: { cls: "hb-callout-rule", badge: "Core Rule" },
-    warning: { cls: "hb-callout-warning", badge: "Exam Trap" },
+    intuition: { cls: "hb-callout-intuition", badge: t("hb.intuition") },
+    rule: { cls: "hb-callout-rule", badge: t("hb.coreRule") },
+    warning: { cls: "hb-callout-warning", badge: t("hb.examTrap") },
   };
 
   main.innerHTML = `
@@ -1334,8 +1890,8 @@ function renderHandbook(main) {
         <aside class="card handbook-toc no-print" aria-label="Handbook table of contents">
           <div class="hb-toc-head">
             <div class="hb-toc-title-row">
-              <span class="hb-toc-label">Chapters</span>
-              <span class="pill ${readCount === topics.length ? "pill-success" : "pill-primary"}">${readCount} / ${topics.length} read</span>
+              <span class="hb-toc-label">${escapeHtml(t("hb.chapters"))}</span>
+              <span class="pill ${readCount === topics.length ? "pill-success" : "pill-primary"}">${escapeHtml(t("hb.readProgress", { done: readCount, total: topics.length }))}</span>
             </div>
             <div class="progress-track" aria-label="${readCount} of ${topics.length} chapters read">
               <div class="progress-fill ${readPct === 100 ? "good" : ""}" style="width:${readPct}%"></div>
@@ -1343,15 +1899,15 @@ function renderHandbook(main) {
           </div>
 
           <div class="hb-chapter-list" role="navigation" aria-label="Subject chapters">
-            ${topics.map((t, i) => {
-              const read = isHandbookTopicRead(state.activeSubjectId, t.id);
-              const active = t.id === topic.id;
+            ${topics.map((topicItem, i) => {
+              const read = isHandbookTopicRead(state.activeSubjectId, topicItem.id);
+              const active = topicItem.id === topic.id;
               return `
-                <button type="button" class="hb-chapter-btn ${active ? "active" : ""} ${read ? "is-read" : ""}" data-hb-chapter="${escapeHtml(t.id)}" aria-current="${active ? "page" : "false"}">
+                <button type="button" class="hb-chapter-btn ${active ? "active" : ""} ${read ? "is-read" : ""}" data-hb-chapter="${escapeHtml(topicItem.id)}" aria-current="${active ? "page" : "false"}">
                   <span class="hb-chapter-check" aria-hidden="true">${read ? "&#10003;" : ""}</span>
                   <span class="hb-chapter-meta">
-                    <span class="hb-chapter-code">${escapeHtml(t.code || `CH ${i + 1}`)}</span>
-                    <span class="hb-chapter-name">${renderMathText(t.title)}</span>
+                    <span class="hb-chapter-code">${escapeHtml(topicItem.code || `CH ${i + 1}`)}</span>
+                    <span class="hb-chapter-name">${renderMathText(topicItem.title)}</span>
                   </span>
                 </button>
               `;
@@ -1360,7 +1916,7 @@ function renderHandbook(main) {
 
           ${jumpLinks.length ? `
             <div class="hb-jump-block">
-              <span class="hb-toc-label">In This Chapter</span>
+              <span class="hb-toc-label">${escapeHtml(t("hb.inThisChapter"))}</span>
               <div class="hb-jump-list">
                 ${jumpLinks.map((lnk) => `<a class="hb-jump-link" href="${lnk.href}">${renderMathText(lnk.label)}</a>`).join("")}
               </div>
@@ -1371,18 +1927,18 @@ function renderHandbook(main) {
         <!-- Mobile Stacked Chapter Picker -->
         <div class="card hb-mobile-bar no-print">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-            <label for="hbMobileChapterSelect" class="hb-toc-label" style="margin:0;">Chapter (${activeIdx + 1}/${topics.length})</label>
-            <span class="pill ${readCount === topics.length ? "pill-success" : "pill-primary"}">${readCount}/${topics.length} read</span>
+            <label for="hbMobileChapterSelect" class="hb-toc-label" style="margin:0;">${escapeHtml(t("hb.chapterIndex", { idx: activeIdx + 1, total: topics.length }))}</label>
+            <span class="pill ${readCount === topics.length ? "pill-success" : "pill-primary"}">${escapeHtml(t("hb.readProgress", { done: readCount, total: topics.length }))}</span>
           </div>
           <select id="hbMobileChapterSelect" class="input-select" aria-label="Select handbook chapter">
-            ${topics.map((t, i) => {
-              const read = isHandbookTopicRead(state.activeSubjectId, t.id);
-              return `<option value="${escapeHtml(t.id)}" ${t.id === topic.id ? "selected" : ""}>${read ? "✓ " : ""}${escapeHtml(t.code || `Ch ${i + 1}`)} — ${escapeHtml(t.title)}</option>`;
+            ${topics.map((topicItem, i) => {
+              const read = isHandbookTopicRead(state.activeSubjectId, topicItem.id);
+              return `<option value="${escapeHtml(topicItem.id)}" ${topicItem.id === topic.id ? "selected" : ""}>${read ? "✓ " : ""}${escapeHtml(topicItem.code || `Ch ${i + 1}`)} — ${escapeHtml(topicItem.title)}</option>`;
             }).join("")}
           </select>
           ${jumpLinks.length ? `
             <details>
-              <summary class="muted-xs" style="cursor:pointer; font-weight:600;">Jump to section (${jumpLinks.length})</summary>
+              <summary class="muted-xs" style="cursor:pointer; font-weight:600;">${escapeHtml(t("hb.jumpToSection", { n: jumpLinks.length }))}</summary>
               <div class="hb-jump-list" style="margin-top:6px;">
                 ${jumpLinks.map((lnk) => `<a class="hb-jump-link" href="${lnk.href}">${renderMathText(lnk.label)}</a>`).join("")}
               </div>
@@ -1396,8 +1952,8 @@ function renderHandbook(main) {
             <div class="hb-eyebrow-row">
               <span class="pill pill-primary">${escapeHtml(topic.code || `Chapter ${activeIdx + 1}`)}</span>
               <span class="pill">${escapeHtml(hb.readTime)}</span>
-              ${isCurrentRead ? `<span class="pill pill-success">&#10003; Read</span>` : ""}
-              ${hb.isFallback ? `<span class="pill">Auto-synthesized Guide</span>` : ""}
+              ${isCurrentRead ? `<span class="pill pill-success">&#10003; ${escapeHtml(t("hb.readBadge"))}</span>` : ""}
+              ${hb.isFallback ? `<span class="pill">${escapeHtml(t("hb.autoGuide"))}</span>` : ""}
             </div>
             <h1 class="hb-title">${renderMathText(topic.title)}</h1>
             ${hb.subtitle ? `<p class="hb-subtitle">${renderMathText(hb.subtitle)}</p>` : ""}
@@ -1408,15 +1964,15 @@ function renderHandbook(main) {
             ` : ""}
             <div class="hb-header-actions no-print">
               <button type="button" id="hbToggleReadBtn" class="btn btn-sm ${isCurrentRead ? "btn-success" : "btn-outline"}">
-                ${isCurrentRead ? "&#10003; Marked as Read" : "Mark as Read"}
+                ${isCurrentRead ? `&#10003; ${escapeHtml(t("hb.markedAsRead"))}` : escapeHtml(t("hb.markAsRead"))}
               </button>
-              <button type="button" id="hbPrintBtn" class="btn btn-sm btn-outline">Print Chapter</button>
+              <button type="button" id="hbPrintBtn" class="btn btn-sm btn-outline">${escapeHtml(t("hb.printChapter"))}</button>
             </div>
           </header>
 
           ${hb.bigPicture ? `
             <section id="hb-big-picture" class="hb-big-picture" aria-label="The Big Picture">
-              <div class="hb-section-eyebrow">The Big Picture</div>
+              <div class="hb-section-eyebrow">${escapeHtml(t("hb.bigPicture"))}</div>
               <div class="hb-prose">${renderHandbookProse(hb.bigPicture)}</div>
             </section>
           ` : ""}
@@ -1448,17 +2004,17 @@ function renderHandbook(main) {
           ${chapterFormulas.length ? `
             <section id="hb-formulas" class="hb-block" aria-label="Key Formulas and Syntax">
               <div class="hb-block-head">
-                <h2 class="hb-block-title">Key Formulas &amp; Syntax in This Chapter</h2>
-                <span class="pill pill-primary">${chapterFormulas.length} formula${chapterFormulas.length === 1 ? "" : "s"}</span>
+                <h2 class="hb-block-title">${escapeHtml(t("hb.keyFormulas"))}</h2>
+                <span class="pill pill-primary">${escapeHtml(t("hb.formulaCount", { n: chapterFormulas.length }))}</span>
               </div>
               <div class="hb-formula-list">
                 ${chapterFormulas.map((f) => `
                   <div class="card card-compact formula-card hb-formula-item">
                     <strong style="font-size:14.5px;">${renderMathText(f.name)}</strong>
                     ${renderFormulaMain(f)}
-                    ${f.variables ? `<p class="formula-detail"><strong>Variables:</strong> ${renderMathText(f.variables)}</p>` : ""}
-                    ${f.whenToUse ? `<p class="formula-detail"><strong>When to use:</strong> ${renderMathText(f.whenToUse)}</p>` : ""}
-                    ${f.pitfall ? `<div class="formula-pitfall"><strong>Pitfall:</strong> ${renderMathText(f.pitfall)}</div>` : ""}
+                    ${f.variables ? `<p class="formula-detail"><strong>${escapeHtml(t("hb.variables"))}</strong> ${renderMathText(f.variables)}</p>` : ""}
+                    ${f.whenToUse ? `<p class="formula-detail"><strong>${escapeHtml(t("hb.whenToUse"))}</strong> ${renderMathText(f.whenToUse)}</p>` : ""}
+                    ${f.pitfall ? `<div class="formula-pitfall"><strong>${escapeHtml(t("hb.pitfall"))}</strong> ${renderMathText(f.pitfall)}</div>` : ""}
                   </div>
                 `).join("")}
               </div>
@@ -1468,9 +2024,9 @@ function renderHandbook(main) {
           ${hb.workedExamples.length ? `
             <section id="hb-examples" class="hb-block" aria-label="Worked Examples">
               <div class="hb-block-head">
-                <h2 class="hb-block-title">Worked Examples</h2>
+                <h2 class="hb-block-title">${escapeHtml(t("hb.workedExamples"))}</h2>
                 <button type="button" id="hbToggleAllExamplesBtn" class="btn btn-sm btn-outline no-print">
-                  ${allExamplesExpanded ? "Collapse All" : "Expand All"}
+                  ${escapeHtml(allExamplesExpanded ? t("hb.collapseAll") : t("hb.expandAll"))}
                 </button>
               </div>
               <div class="hb-examples-list">
@@ -1482,15 +2038,15 @@ function renderHandbook(main) {
                     <article class="card hb-example-card">
                       <div class="hb-example-head">
                         <h3 class="hb-example-title">
-                          <span class="pill pill-primary">Example ${idx + 1}</span>
-                          <span>${renderMathText(ex.title || `Worked Example ${idx + 1}`)}</span>
+                          <span class="pill pill-primary">${escapeHtml(t("hb.exampleNum", { n: idx + 1 }))}</span>
+                          <span>${renderMathText(ex.title || t("hb.exampleNum", { n: idx + 1 }))}</span>
                         </h3>
                         ${ex.source ? `<span class="pill">${escapeHtml(ex.source)}</span>` : ""}
                       </div>
                       <div class="hb-example-problem">${renderHandbookProse(ex.problem || "")}</div>
                       <div class="no-print">
                         <button type="button" class="btn btn-sm ${isOpen ? "btn-outline" : "btn-primary"}" data-hb-example-toggle="${idx}" aria-expanded="${isOpen ? "true" : "false"}">
-                          ${isOpen ? "Hide Solution" : "Show Solution"}
+                          ${escapeHtml(isOpen ? t("hb.hideSolution") : t("hb.showSolution"))}
                         </button>
                       </div>
                       <div class="hb-example-solution" ${isOpen ? "" : "hidden"}>
@@ -1501,7 +2057,7 @@ function renderHandbook(main) {
                         ` : ""}
                         ${ex.answer ? `
                           <div class="hb-final-answer">
-                            <strong>Final Answer:</strong> ${renderMathText(ex.answer)}
+                            <strong>${escapeHtml(t("hb.finalAnswer"))}</strong> ${renderMathText(ex.answer)}
                           </div>
                         ` : ""}
                       </div>
@@ -1514,8 +2070,8 @@ function renderHandbook(main) {
 
           ${hb.examTips.length ? `
             <section id="hb-tips" class="hb-tips-card" aria-label="Exam Recognition and Pitfalls">
-              <div class="hb-section-eyebrow" style="color:var(--accent-amber); margin-bottom:0;">Exam Recognition &amp; Pitfalls</div>
-              <h2 class="hb-block-title" style="font-size:23px;">What to Watch For on the Final</h2>
+              <div class="hb-section-eyebrow" style="color:var(--accent-amber); margin-bottom:0;">${escapeHtml(t("hb.examRecognition"))}</div>
+              <h2 class="hb-block-title" style="font-size:23px;">${escapeHtml(t("hb.watchForFinal"))}</h2>
               <ul class="hb-tips-list">
                 ${hb.examTips.map((tip) => `<li>${renderMathText(tip)}</li>`).join("")}
               </ul>
@@ -1525,19 +2081,19 @@ function renderHandbook(main) {
           <footer class="card hb-footer no-print">
             <div class="hb-footer-actions">
               <button type="button" id="hbPracticeQuizBtn" class="btn btn-primary" ${chapterQuestions.length === 0 ? "disabled" : ""}>
-                Practice Chapter Quiz (${chapterQuestions.length} Q) &rarr;
+                ${escapeHtml(t("hb.practiceChapterQuiz", { n: chapterQuestions.length }))} &rarr;
               </button>
               <button type="button" id="hbStudyCardsBtn" class="btn btn-outline" ${chapterCards.length === 0 && chapterFormulas.length === 0 ? "disabled" : ""}>
-                Study Chapter Flashcards (${chapterCards.length}) &rarr;
+                ${escapeHtml(t("hb.studyChapterFlashcards", { n: chapterCards.length }))} &rarr;
               </button>
             </div>
             <div class="hb-footer-nav">
               ${prevTopic
-                ? `<button type="button" class="btn btn-outline btn-sm" data-hb-chapter="${escapeHtml(prevTopic.id)}">&larr; Prev: ${escapeHtml(prevTopic.code || prevTopic.title)}</button>`
+                ? `<button type="button" class="btn btn-outline btn-sm" data-hb-chapter="${escapeHtml(prevTopic.id)}">&larr; ${escapeHtml(t("hb.prev"))} ${escapeHtml(prevTopic.code || prevTopic.title)}</button>`
                 : `<span></span>`
               }
               ${nextTopic
-                ? `<button type="button" class="btn btn-outline btn-sm" data-hb-chapter="${escapeHtml(nextTopic.id)}">Next: ${escapeHtml(nextTopic.code || nextTopic.title)} &rarr;</button>`
+                ? `<button type="button" class="btn btn-outline btn-sm" data-hb-chapter="${escapeHtml(nextTopic.id)}">${escapeHtml(t("hb.next"))} ${escapeHtml(nextTopic.code || nextTopic.title)} &rarr;</button>`
                 : `<span></span>`
               }
             </div>
@@ -1565,7 +2121,7 @@ function renderHandbook(main) {
   // Mark as Read toggle
   document.getElementById("hbToggleReadBtn")?.addEventListener("click", () => {
     const nowRead = toggleHandbookTopicRead(state.activeSubjectId, topic.id);
-    showToast(nowRead ? `Marked "${topic.title}" as read.` : `Unmarked "${topic.title}".`, nowRead ? "success" : "info");
+    showToast(t(nowRead ? "hb.toastMarked" : "hb.toastUnmarked", { title: topic.title }), nowRead ? "success" : "info");
     renderCurrentView();
   });
 
@@ -1671,57 +2227,57 @@ function renderQuiz(main) {
     main.innerHTML = `
       <div class="section-head">
         <div>
-          <h1 class="page-title">Topic Quiz</h1>
-          <p class="page-subtitle">Instant feedback, step-by-step solutions, and automatic Mistake Bank tracking</p>
+          <h1 class="page-title">${escapeHtml(t("nav.quiz"))}</h1>
+          <p class="page-subtitle">${escapeHtml(t("quiz.subtitle"))}</p>
         </div>
-        ${mistakeCount ? `<button type="button" id="launchDrillBtn" class="btn btn-warning">Drill Mistake Bank (${mistakeCount})</button>` : ""}
+        ${mistakeCount ? `<button type="button" id="launchDrillBtn" class="btn btn-warning">${escapeHtml(t("quiz.drillMistakeBank", { n: mistakeCount }))}</button>` : ""}
       </div>
 
       <div class="card" style="margin-bottom:18px;">
         <div class="filter-bar">
           <div>
-            <label for="quizTopicSel" class="field-label">Topic</label>
+            <label for="quizTopicSel" class="field-label">${escapeHtml(t("quiz.topic"))}</label>
             <select id="quizTopicSel" class="input-select">
-              <option value="all">All Topics</option>
-              ${state.study.topics.map((t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.code || t.id)} — ${escapeHtml(t.title)}</option>`).join("")}
+              <option value="all">${escapeHtml(t("quiz.allTopics"))}</option>
+              ${state.study.topics.map((topicItem) => `<option value="${escapeHtml(topicItem.id)}">${escapeHtml(topicItem.code || topicItem.id)} — ${escapeHtml(topicItem.title)}</option>`).join("")}
             </select>
           </div>
           <div>
-            <label for="quizDiffSel" class="field-label">Difficulty</label>
+            <label for="quizDiffSel" class="field-label">${escapeHtml(t("quiz.difficulty"))}</label>
             <select id="quizDiffSel" class="input-select">
-              <option value="all">All Difficulties</option>
-              <option value="easy">Easy</option>
-              <option value="medium">Medium</option>
-              <option value="hard">Hard</option>
+              <option value="all">${escapeHtml(t("quiz.allDifficulties"))}</option>
+              <option value="easy">${escapeHtml(t("quiz.easy"))}</option>
+              <option value="medium">${escapeHtml(t("quiz.medium"))}</option>
+              <option value="hard">${escapeHtml(t("quiz.hard"))}</option>
             </select>
           </div>
           <div>
-            <label for="quizCatSel" class="field-label">Category</label>
+            <label for="quizCatSel" class="field-label">${escapeHtml(t("quiz.category"))}</label>
             <select id="quizCatSel" class="input-select">
-              <option value="all">All Categories</option>
-              <option value="conceptual">Conceptual</option>
-              <option value="calculation">Calculation</option>
+              <option value="all">${escapeHtml(t("quiz.allCategories"))}</option>
+              <option value="conceptual">${escapeHtml(t("quiz.conceptual"))}</option>
+              <option value="calculation">${escapeHtml(t("quiz.calculation"))}</option>
             </select>
           </div>
           <div>
-            <label for="quizCountSel" class="field-label">Questions</label>
+            <label for="quizCountSel" class="field-label">${escapeHtml(t("quiz.questions"))}</label>
             <select id="quizCountSel" class="input-select">
-              <option value="5">5 Questions</option>
-              <option value="10">10 Questions</option>
-              <option value="15">15 Questions</option>
-              <option value="20">20 Questions</option>
-              <option value="all">All Matching</option>
+              <option value="5">${escapeHtml(t("quiz.nQuestions", { n: 5 }))}</option>
+              <option value="10">${escapeHtml(t("quiz.nQuestions", { n: 10 }))}</option>
+              <option value="15">${escapeHtml(t("quiz.nQuestions", { n: 15 }))}</option>
+              <option value="20">${escapeHtml(t("quiz.nQuestions", { n: 20 }))}</option>
+              <option value="all">${escapeHtml(t("quiz.allMatching"))}</option>
             </select>
           </div>
         </div>
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
           <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer;">
             <input type="checkbox" id="quizShuffleChk" ${f.shuffle ? "checked" : ""}>
-            <span>Shuffle question order</span>
+            <span>${escapeHtml(t("quiz.shuffle"))}</span>
           </label>
           <div style="display:flex; align-items:center; gap:12px;">
-            <span class="muted-xs" id="quizMatchCount">${poolCount} matching questions</span>
-            <button type="button" id="startQuizBtn" class="btn btn-primary" ${poolCount === 0 ? "disabled" : ""}>Start Quiz</button>
+            <span class="muted-xs" id="quizMatchCount">${escapeHtml(t("quiz.matchingCount", { n: poolCount }))}</span>
+            <button type="button" id="startQuizBtn" class="btn btn-primary" ${poolCount === 0 ? "disabled" : ""}>${escapeHtml(t("dash.startQuiz"))}</button>
           </div>
         </div>
       </div>
@@ -1745,7 +2301,7 @@ function renderQuiz(main) {
       f.count = countSel.value;
       f.shuffle = shuffleChk.checked;
       const count = filteredQuizPool().length;
-      document.getElementById("quizMatchCount").textContent = `${count} matching questions`;
+      document.getElementById("quizMatchCount").textContent = t("quiz.matchingCount", { n: count });
       document.getElementById("startQuizBtn").disabled = count === 0;
     };
 
@@ -1765,28 +2321,28 @@ function renderQuiz(main) {
       <div class="card" style="margin-bottom:18px;">
         <div class="section-head" style="margin-bottom:10px;">
           <div>
-            <span class="pill pill-primary">${session.mode === "drill" ? "Mistake Drill Complete" : "Quiz Complete"}</span>
-            <h1 class="page-title" style="margin-top:6px;">Score: ${correct} / ${total} (${pct}%)</h1>
+            <span class="pill pill-primary">${escapeHtml(session.mode === "drill" ? t("quiz.drillComplete") : t("quiz.quizComplete"))}</span>
+            <h1 class="page-title" style="margin-top:6px;">${escapeHtml(t("quiz.score", { correct, total, pct }))}</h1>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" id="quizRetryBtn" class="btn btn-primary">Practice Again</button>
-            <button type="button" id="quizBackBtn" class="btn btn-outline">Change Filters</button>
+            <button type="button" id="quizRetryBtn" class="btn btn-primary">${escapeHtml(t("quiz.practiceAgain"))}</button>
+            <button type="button" id="quizBackBtn" class="btn btn-outline">${escapeHtml(t("quiz.changeFilters"))}</button>
           </div>
         </div>
-        ${session.graduatedIds.length ? `<p class="pill pill-success">Graduated ${session.graduatedIds.length} question(s) from Mistake Bank!</p>` : ""}
+        ${session.graduatedIds.length ? `<p class="pill pill-success">${escapeHtml(t("quiz.graduatedCount", { n: session.graduatedIds.length }))}</p>` : ""}
         ${missed.length ? `
           <div style="margin-top:16px;">
-            <h3 style="margin:0 0 10px; font-size:16px;">Missed Questions (${missed.length} recorded in Mistake Bank)</h3>
+            <h3 style="margin:0 0 10px; font-size:16px;">${escapeHtml(t("quiz.missedHeading", { n: missed.length }))}</h3>
             <div class="table-list">
               ${missed.map((q) => `
                 <div class="list-row" style="align-items:flex-start; flex-direction:column;">
                   <strong>${renderMathText(q.prompt)}</strong>
-                  <span class="muted-xs">Correct Answer: ${LETTERS[q.answerIndex]}. ${renderMathText(q.choices?.[q.answerIndex] || "")}</span>
+                  <span class="muted-xs">${escapeHtml(t("quiz.correctAnswer"))} ${LETTERS[q.answerIndex]}. ${renderMathText(q.choices?.[q.answerIndex] || "")}</span>
                 </div>
               `).join("")}
             </div>
           </div>
-        ` : `<p class="muted" style="margin:8px 0 0;">Perfect score on this set!</p>`}
+        ` : `<p class="muted" style="margin:8px 0 0;">${escapeHtml(t("quiz.perfectScore"))}</p>`}
       </div>
     `;
     document.getElementById("quizRetryBtn").addEventListener("click", () => startQuizSession(session.mode));
@@ -1810,12 +2366,12 @@ function renderQuiz(main) {
     <div class="section-head" style="margin-bottom:12px;">
       <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
         <span class="pill ${session.mode === "drill" ? "pill-warning" : "pill-primary"}">
-          ${session.mode === "drill" ? "Mistake Drill" : "Topic Quiz"}
+          ${escapeHtml(session.mode === "drill" ? t("quiz.mistakeDrill") : t("nav.quiz"))}
         </span>
-        <strong>Question ${session.index + 1} of ${session.questions.length}</strong>
-        ${session.mode === "drill" && mistakeInfo ? `<span class="pill">Streak ${mistakeInfo.streak || 0}/2 to graduate</span>` : ""}
+        <strong>${escapeHtml(t("quiz.questionOf", { idx: session.index + 1, total: session.questions.length }))}</strong>
+        ${session.mode === "drill" && mistakeInfo ? `<span class="pill">${escapeHtml(t("quiz.streakToGraduate", { streak: mistakeInfo.streak || 0 }))}</span>` : ""}
       </div>
-      <button type="button" id="endQuizBtn" class="btn btn-sm btn-outline">Exit Quiz</button>
+      <button type="button" id="endQuizBtn" class="btn btn-sm btn-outline">${escapeHtml(t("quiz.exitQuiz"))}</button>
     </div>
 
     <div class="progress-track" style="margin-bottom:16px;">
@@ -1834,8 +2390,8 @@ function renderQuiz(main) {
 
       ${q.hint ? `
         <div>
-          <button type="button" id="toggleHintBtn" class="btn btn-sm btn-ghost">${session.hintOpen ? "Hide Hint" : "Show Hint"}</button>
-          ${session.hintOpen ? `<div class="hint-box" style="margin-top:8px;"><strong>Hint:</strong> ${renderMathText(q.hint)}</div>` : ""}
+          <button type="button" id="toggleHintBtn" class="btn btn-sm btn-ghost">${escapeHtml(session.hintOpen ? t("quiz.hideHint") : t("quiz.showHint"))}</button>
+          ${session.hintOpen ? `<div class="hint-box" style="margin-top:8px;"><strong>${escapeHtml(t("quiz.hint"))}:</strong> ${renderMathText(q.hint)}</div>` : ""}
         </div>
       ` : ""}
 
@@ -1858,15 +2414,15 @@ function renderQuiz(main) {
       ${isAnswered ? `
         <div class="solution-box ${graded.isCorrect ? "is-correct" : "is-wrong"}">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
-            <strong>${graded.isCorrect ? "Correct!" : `Incorrect — Correct answer is ${LETTERS[q.answerIndex]}`}</strong>
-            ${graded.graduated ? `<span class="pill pill-success">Graduated from Mistake Bank!</span>` : !graded.isCorrect ? `<span class="pill pill-danger">Added to Mistake Bank</span>` : ""}
+            <strong>${escapeHtml(graded.isCorrect ? t("quiz.correct") : t("quiz.notQuite", { letter: LETTERS[q.answerIndex] }))}</strong>
+            ${graded.graduated ? `<span class="pill pill-success">${escapeHtml(t("quiz.graduatedOne"))}</span>` : !graded.isCorrect ? `<span class="pill pill-danger">${escapeHtml(t("quiz.addedToMistake"))}</span>` : ""}
           </div>
-          ${q.solution ? `<div>${renderMathText(q.solution)}</div>` : ""}
+          ${q.solution ? `<div><strong class="muted-xs" style="display:block; margin-bottom:4px;">${escapeHtml(t("quiz.explanation"))}:</strong>${renderMathText(q.solution)}</div>` : ""}
           ${renderLinkedFormulasHtml(q.formulaIds)}
         </div>
         <div style="display:flex; justify-content:flex-end;">
           <button type="button" id="nextQuizBtn" class="btn btn-primary">
-            ${session.index + 1 < session.questions.length ? "Next Question &rarr;" : "Finish &amp; See Summary"}
+            ${session.index + 1 < session.questions.length ? `${escapeHtml(t("quiz.nextQuestion"))} &rarr;` : escapeHtml(t("quiz.finishSummary"))}
           </button>
         </div>
       ` : ""}
@@ -2056,13 +2612,13 @@ function renderExam(main) {
     main.innerHTML = `
       <div class="section-head">
         <div>
-          <h1 class="page-title">Timed Mock Exam</h1>
-          <p class="page-subtitle">Simulate exam pressure with a live countdown, question palette, and slide-over formula reference</p>
+          <h1 class="page-title">${escapeHtml(t("nav.exam"))}</h1>
+          <p class="page-subtitle">${escapeHtml(t("exam.subtitle"))}</p>
         </div>
       </div>
 
       <div class="card" style="margin-bottom:18px;">
-        <h2 style="margin:0 0 12px; font-size:16px;">Quick Presets</h2>
+        <h2 style="margin:0 0 12px; font-size:16px;">${escapeHtml(t("exam.quickPresets"))}</h2>
         <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px;">
           <button type="button" class="btn btn-outline" data-preset="15,20,Quick 15Q / 20m" ${poolSize === 0 ? "disabled" : ""}>Quick 15Q / 20m</button>
           <button type="button" class="btn btn-outline" data-preset="25,45,Standard 25Q / 45m" ${poolSize === 0 ? "disabled" : ""}>Standard 25Q / 45m</button>
@@ -2071,13 +2627,13 @@ function renderExam(main) {
           </button>
         </div>
 
-        <h3 style="margin:0 0 10px; font-size:15px;">Topic Coverage &amp; Custom Setup</h3>
+        <h3 style="margin:0 0 10px; font-size:15px;">${escapeHtml(t("exam.topicCoverage"))}</h3>
         ${state.study.topics.length ? `
           <div class="chip-row" style="margin-bottom:14px;">
-            ${state.study.topics.map((t) => `
+            ${state.study.topics.map((topicItem) => `
               <label class="file-chip" style="cursor:pointer;">
-                <input type="checkbox" class="exam-topic-chk" value="${escapeHtml(t.id)}" ${selected.has(t.id) ? "checked" : ""}>
-                <span>${escapeHtml(t.code || t.id)} · ${escapeHtml(t.title)}</span>
+                <input type="checkbox" class="exam-topic-chk" value="${escapeHtml(topicItem.id)}" ${selected.has(topicItem.id) ? "checked" : ""}>
+                <span>${escapeHtml(topicItem.code || topicItem.id)} · ${escapeHtml(topicItem.title)}</span>
               </label>
             `).join("")}
           </div>
@@ -2085,15 +2641,15 @@ function renderExam(main) {
 
         <div class="filter-bar">
           <div>
-            <label for="examCustomCount" class="field-label">Question Count (Available: <span id="examAvailCount">${poolSize}</span>)</label>
+            <label for="examCustomCount" class="field-label">${escapeHtml(t("exam.questionCount", { n: poolSize }))}</label>
             <input id="examCustomCount" type="number" min="1" max="${Math.max(1, poolSize)}" value="${Math.min(state.study.questions.length || 25, state.exam.filters.count)}" class="input">
           </div>
           <div>
-            <label for="examCustomMins" class="field-label">Duration (minutes)</label>
+            <label for="examCustomMins" class="field-label">${escapeHtml(t("exam.durationMins"))}</label>
             <input id="examCustomMins" type="number" min="1" max="240" value="${state.exam.filters.minutes}" class="input">
           </div>
           <div>
-            <button type="button" id="startCustomExamBtn" class="btn btn-primary" ${poolSize === 0 ? "disabled" : ""} style="width:100%;">Start Custom Exam</button>
+            <button type="button" id="startCustomExamBtn" class="btn btn-primary" ${poolSize === 0 ? "disabled" : ""} style="width:100%;">${escapeHtml(t("exam.startCustom"))}</button>
           </div>
         </div>
       </div>
@@ -2104,7 +2660,8 @@ function renderExam(main) {
         if (chk.checked) selected.add(chk.value);
         else selected.delete(chk.value);
         const avail = filteredExamPool().length;
-        document.getElementById("examAvailCount").textContent = String(avail);
+        const lbl = main.querySelector("label[for='examCustomCount']");
+        if (lbl) lbl.textContent = t("exam.questionCount", { n: avail });
         main.querySelectorAll("[data-preset], #startCustomExamBtn").forEach((b) => {
           b.disabled = avail === 0;
         });
@@ -2140,25 +2697,25 @@ function renderExam(main) {
         <div class="section-head">
           <div>
             <span class="pill pill-primary">${escapeHtml(session.label)}</span>
-            <h1 class="page-title" style="margin-top:6px;">Final Score: ${r.correct} / ${r.total} (${r.percent}%)</h1>
-            <p class="page-subtitle">Time taken: ${formatDuration(r.durationSec)}</p>
+            <h1 class="page-title" style="margin-top:6px;">${escapeHtml(t("exam.finalScore", { correct: r.correct, total: r.total, pct: r.percent }))}</h1>
+            <p class="page-subtitle">${escapeHtml(t("exam.timeTaken", { time: formatDuration(r.durationSec) }))}</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            ${r.missedCount ? `<button type="button" id="syncMistakesBtn" class="btn btn-warning">${r.syncedToMistakes ? `Synced ${r.missedCount} Missed to Mistake Bank ✓` : `Add ${r.missedCount} Missed to Mistake Bank`}</button>` : ""}
-            <button type="button" id="newExamBtn" class="btn btn-primary">New Mock Exam</button>
+            ${r.missedCount ? `<button type="button" id="syncMistakesBtn" class="btn btn-warning">${escapeHtml(r.syncedToMistakes ? t("exam.syncedMistakes", { n: r.missedCount }) : t("exam.addMistakes", { n: r.missedCount }))}</button>` : ""}
+            <button type="button" id="newExamBtn" class="btn btn-primary">${escapeHtml(t("exam.newMockExam"))}</button>
           </div>
         </div>
 
-        <h3 style="margin:8px 0 12px; font-size:16px;">Topic Breakdown</h3>
+        <h3 style="margin:8px 0 12px; font-size:16px;">${escapeHtml(t("exam.topicBreakdown"))}</h3>
         <div style="display:flex; flex-direction:column; gap:10px;">
           ${Object.entries(r.topicBreakdown).map(([tId, info]) => {
-            const t = getTopicById(tId);
+            const topicItem = getTopicById(tId);
             const pct = info.total ? Math.round((info.correct / info.total) * 100) : 0;
             const cls = pct >= 80 ? "good" : pct >= 50 ? "warn" : "";
             return `
               <div>
                 <div style="display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:4px;">
-                  <strong>${escapeHtml(t ? `${t.code} — ${t.title}` : tId)}</strong>
+                  <strong>${escapeHtml(topicItem ? `${topicItem.code} — ${topicItem.title}` : tId)}</strong>
                   <span>${info.correct}/${info.total} (${pct}%)</span>
                 </div>
                 <div class="progress-track"><div class="progress-fill ${cls}" style="width:${pct}%"></div></div>
@@ -2169,22 +2726,22 @@ function renderExam(main) {
       </div>
 
       <div class="section-head" style="margin-bottom:12px;">
-        <h2 style="margin:0; font-size:18px;">Full Answer Review</h2>
+        <h2 style="margin:0; font-size:18px;">${escapeHtml(t("exam.fullReview"))}</h2>
         <div class="subtabs">
-          <button type="button" class="subtab-btn ${session.reviewFilter === "all" ? "active" : ""}" data-rev-filter="all">All (${session.questions.length})</button>
-          <button type="button" class="subtab-btn ${session.reviewFilter === "missed" ? "active" : ""}" data-rev-filter="missed">Missed (${r.missedCount})</button>
+          <button type="button" class="subtab-btn ${session.reviewFilter === "all" ? "active" : ""}" data-rev-filter="all">${escapeHtml(t("exam.allCount", { n: session.questions.length }))}</button>
+          <button type="button" class="subtab-btn ${session.reviewFilter === "missed" ? "active" : ""}" data-rev-filter="missed">${escapeHtml(t("exam.missedCount", { n: r.missedCount }))}</button>
         </div>
       </div>
 
       <div style="display:flex; flex-direction:column; gap:14px;">
         ${reviewItems.length ? reviewItems.map(({ q, idx, chosen, correct }) => {
-          const t = getTopicById(q.topicId);
+          const topicItem = getTopicById(q.topicId);
           return `
             <div class="card question-card">
               <div class="question-meta">
                 <strong>Q${idx + 1}</strong>
-                <span class="pill pill-primary">${escapeHtml(t?.code || q.topicId)}</span>
-                <span class="pill ${correct ? "pill-success" : "pill-danger"}">${correct ? "Correct" : chosen === undefined ? "Unanswered" : "Incorrect"}</span>
+                <span class="pill pill-primary">${escapeHtml(topicItem?.code || q.topicId)}</span>
+                <span class="pill ${correct ? "pill-success" : "pill-danger"}">${escapeHtml(correct ? t("quiz.correct") : chosen === undefined ? t("exam.unanswered") : t("exam.incorrect"))}</span>
               </div>
               <div class="question-prompt">${renderMathText(q.prompt)}</div>
               <div class="choices-list">
@@ -2201,12 +2758,12 @@ function renderExam(main) {
                 }).join("")}
               </div>
               <div class="solution-box ${correct ? "is-correct" : "is-wrong"}">
-                ${q.solution ? renderMathText(q.solution) : `<span class="muted-xs">No solution text provided.</span>`}
+                ${q.solution ? renderMathText(q.solution) : `<span class="muted-xs">${escapeHtml(t("exam.noSolution"))}</span>`}
                 ${renderLinkedFormulasHtml(q.formulaIds)}
               </div>
             </div>
           `;
-        }).join("") : `<div class="card empty-state">Zero missed questions!</div>`}
+        }).join("") : `<div class="card empty-state">${escapeHtml(t("exam.zeroMissed"))}</div>`}
       </div>
     `;
 
@@ -2239,26 +2796,26 @@ function renderExam(main) {
         <span id="examTimerDisplay" class="exam-timer ${session.remainingSec <= 60 ? "danger" : session.remainingSec <= 300 ? "warn" : ""}">${formatDuration(session.remainingSec)}</span>
         <div>
           <strong style="font-size:14px;">${escapeHtml(session.label)}</strong>
-          <div class="muted-xs">Answered ${answeredCount} of ${session.questions.length}</div>
+          <div class="muted-xs">${escapeHtml(t("exam.answeredOf", { answered: answeredCount, total: session.questions.length }))}</div>
         </div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" id="openDrawerBtn" class="btn btn-outline btn-sm">Formula Sheet</button>
-        <button type="button" id="examToolsBtn" class="btn btn-outline btn-sm">Calc &amp; Pad</button>
+        <button type="button" id="openDrawerBtn" class="btn btn-outline btn-sm">${escapeHtml(t("exam.formulaSheet"))}</button>
+        <button type="button" id="examToolsBtn" class="btn btn-outline btn-sm">${escapeHtml(t("topbar.calcPad"))}</button>
         <button type="button" id="toggleFlagBtn" class="btn btn-sm ${isFlagged ? "btn-warning" : "btn-outline"}">
-          ${isFlagged ? "&#9873; Flagged" : "&#9872; Flag"}
+          ${isFlagged ? `&#9873; ${escapeHtml(t("exam.flagged"))}` : `&#9872; ${escapeHtml(t("exam.flag"))}`}
         </button>
-        <button type="button" id="submitExamBtn" class="btn btn-primary btn-sm">Submit Exam</button>
+        <button type="button" id="submitExamBtn" class="btn btn-primary btn-sm">${escapeHtml(t("exam.submitExam"))}</button>
       </div>
     </div>
 
     <div class="exam-layout">
       <div class="card question-card">
         <div class="question-meta">
-          <strong>Question ${session.index + 1} of ${session.questions.length}</strong>
+          <strong>${escapeHtml(t("quiz.questionOf", { idx: session.index + 1, total: session.questions.length }))}</strong>
           <span class="pill pill-primary">${escapeHtml(topic?.code || q.topicId)}</span>
           ${q.difficulty ? `<span class="pill">${escapeHtml(q.difficulty)}</span>` : ""}
-          ${isFlagged ? `<span class="pill pill-warning">Flagged for review</span>` : ""}
+          ${isFlagged ? `<span class="pill pill-warning">${escapeHtml(t("exam.flaggedForReview"))}</span>` : ""}
         </div>
 
         <div class="question-prompt">${renderMathText(q.prompt)}</div>
@@ -2273,15 +2830,15 @@ function renderExam(main) {
         </div>
 
         <div style="display:flex; justify-content:space-between; gap:10px; padding-top:8px; border-top:1px solid var(--border);">
-          <button type="button" id="examPrevBtn" class="btn btn-outline" ${session.index === 0 ? "disabled" : ""}>&larr; Previous</button>
+          <button type="button" id="examPrevBtn" class="btn btn-outline" ${session.index === 0 ? "disabled" : ""}>&larr; ${escapeHtml(t("exam.previous"))}</button>
           <button type="button" id="examNextBtn" class="btn btn-primary">
-            ${session.index + 1 < session.questions.length ? "Next &rarr;" : "Review / Submit"}
+            ${session.index + 1 < session.questions.length ? `${escapeHtml(t("exam.next"))} &rarr;` : escapeHtml(t("exam.reviewSubmit"))}
           </button>
         </div>
       </div>
 
       <aside class="card card-compact">
-        <strong style="font-size:14px;">Question Palette</strong>
+        <strong style="font-size:14px;">${escapeHtml(t("exam.palette"))}</strong>
         <div class="palette-grid">
           ${session.questions.map((pq, i) => {
             const cls = [
@@ -2294,8 +2851,8 @@ function renderExam(main) {
           }).join("")}
         </div>
         <div class="muted-xs" style="margin-top:12px; display:flex; flex-direction:column; gap:3px;">
-          <span>Purple = Answered</span>
-          <span>Orange dot = Flagged</span>
+          <span>${escapeHtml(t("exam.paletteAnswered"))}</span>
+          <span>${escapeHtml(t("exam.paletteFlagged"))}</span>
         </div>
       </aside>
     </div>
@@ -2374,12 +2931,12 @@ function renderStudyView(main) {
   const headerHtml = `
     <div class="section-head no-print">
       <div>
-        <h1 class="page-title">Formulas &amp; Flashcards</h1>
-        <p class="page-subtitle">Printable formula crib sheet and active-recall 3D flashcards</p>
+        <h1 class="page-title">${escapeHtml(t("nav.study"))}</h1>
+        <p class="page-subtitle">${escapeHtml(t("study.subtitle"))}</p>
       </div>
       <div class="subtabs">
-        <button type="button" class="subtab-btn ${sub === "formulas" ? "active" : ""}" data-subtab="formulas">Formula Sheet (${state.study.formulas.length})</button>
-        <button type="button" class="subtab-btn ${sub === "flashcards" ? "active" : ""}" data-subtab="flashcards">Flashcards (${state.study.flashcards.length})</button>
+        <button type="button" class="subtab-btn ${sub === "formulas" ? "active" : ""}" data-subtab="formulas">${escapeHtml(t("study.formulaSheetCount", { n: state.study.formulas.length }))}</button>
+        <button type="button" class="subtab-btn ${sub === "flashcards" ? "active" : ""}" data-subtab="flashcards">${escapeHtml(t("study.flashcardsCount", { n: state.study.flashcards.length }))}</button>
       </div>
     </div>
   `;
@@ -2391,18 +2948,18 @@ function renderStudyView(main) {
       <div class="card card-compact no-print" style="margin-bottom:16px;">
         <div class="filter-bar">
           <div>
-            <label for="formulaSearch" class="field-label">Search</label>
-            <input id="formulaSearch" class="input" type="search" value="${escapeHtml(state.formulas.search)}" placeholder="Name, variable, pitfall…">
+            <label for="formulaSearch" class="field-label">${escapeHtml(t("study.search"))}</label>
+            <input id="formulaSearch" class="input" type="search" value="${escapeHtml(state.formulas.search)}" placeholder="${escapeHtml(t("study.searchPlaceholder"))}">
           </div>
           <div>
-            <label for="formulaTopicSel" class="field-label">Topic</label>
+            <label for="formulaTopicSel" class="field-label">${escapeHtml(t("quiz.topic"))}</label>
             <select id="formulaTopicSel" class="input-select">
-              <option value="all">All Topics</option>
-              ${state.study.topics.map((t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.code || t.id)} — ${escapeHtml(t.title)}</option>`).join("")}
+              <option value="all">${escapeHtml(t("quiz.allTopics"))}</option>
+              ${state.study.topics.map((topicItem) => `<option value="${escapeHtml(topicItem.id)}">${escapeHtml(topicItem.code || topicItem.id)} — ${escapeHtml(topicItem.title)}</option>`).join("")}
             </select>
           </div>
           <div style="display:flex; justify-content:flex-end;">
-            <button type="button" id="printFormulasBtn" class="btn btn-outline">Print Formula Sheet</button>
+            <button type="button" id="printFormulasBtn" class="btn btn-outline">${escapeHtml(t("study.printFormulas"))}</button>
           </div>
         </div>
       </div>
@@ -2428,7 +2985,7 @@ function renderStudyView(main) {
     const fc = deck[state.flashcards.index] || null;
     const sp = getSubjectProgress();
     const rating = fc ? sp.flashcards[fc.id]?.rating : null;
-    const ratingLabels = { 1: ["Again / Hard", "pill-danger"], 2: ["Good", "pill-warning"], 3: ["Mastered", "pill-success"] };
+    const ratingLabels = { 1: [t("study.again"), "pill-danger"], 2: [t("study.good"), "pill-warning"], 3: [t("study.mastered"), "pill-success"] };
     const topic = fc ? getTopicById(fc.topicId) : null;
 
     main.innerHTML = `
@@ -2436,21 +2993,21 @@ function renderStudyView(main) {
       <div class="card card-compact" style="margin-bottom:18px;">
         <div class="filter-bar">
           <div>
-            <label for="fcTopicSel" class="field-label">Topic</label>
+            <label for="fcTopicSel" class="field-label">${escapeHtml(t("quiz.topic"))}</label>
             <select id="fcTopicSel" class="input-select">
-              <option value="all">All Topics</option>
-              ${state.study.topics.map((t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.code || t.id)} — ${escapeHtml(t.title)}</option>`).join("")}
+              <option value="all">${escapeHtml(t("quiz.allTopics"))}</option>
+              ${state.study.topics.map((topicItem) => `<option value="${escapeHtml(topicItem.id)}">${escapeHtml(topicItem.code || topicItem.id)} — ${escapeHtml(topicItem.title)}</option>`).join("")}
             </select>
           </div>
           <div>
-            <label for="fcModeSel" class="field-label">Deck Mode</label>
+            <label for="fcModeSel" class="field-label">${escapeHtml(t("study.deckMode"))}</label>
             <select id="fcModeSel" class="input-select">
-              <option value="all">All Cards</option>
-              <option value="review">Need Review (Not Mastered)</option>
+              <option value="all">${escapeHtml(t("study.allCards"))}</option>
+              <option value="review">${escapeHtml(t("study.needReview"))}</option>
             </select>
           </div>
           <div style="display:flex; justify-content:flex-end; align-items:end;">
-            <span class="muted-xs">${deck.length} cards in deck · Space flip · 1/2/3 rate · &larr;/&rarr; nav</span>
+            <span class="muted-xs">${escapeHtml(t("study.deckHelp", { n: deck.length }))}</span>
           </div>
         </div>
       </div>
@@ -2462,41 +3019,41 @@ function renderStudyView(main) {
               <div class="flashcard-face flashcard-front">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                   <span class="pill pill-primary">${escapeHtml(topic?.code || fc.topicId)}</span>
-                  ${rating && ratingLabels[rating] ? `<span class="pill ${ratingLabels[rating][1]}">${ratingLabels[rating][0]}</span>` : `<span class="pill">Unrated</span>`}
+                  ${rating && ratingLabels[rating] ? `<span class="pill ${ratingLabels[rating][1]}">${escapeHtml(ratingLabels[rating][0])}</span>` : `<span class="pill">${escapeHtml(t("study.unrated"))}</span>`}
                 </div>
                 <div class="flashcard-body">${renderMathText(fc.front)}</div>
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                  ${fc.hint ? `<button type="button" id="fcHintBtn" class="btn btn-sm btn-ghost">${state.flashcards.hintOpen ? "Hide Hint" : "Show Hint"}</button>` : `<span></span>`}
-                  <span class="muted-xs">Click or press Space to flip</span>
+                  ${fc.hint ? `<button type="button" id="fcHintBtn" class="btn btn-sm btn-ghost">${escapeHtml(state.flashcards.hintOpen ? t("quiz.hideHint") : t("quiz.showHint"))}</button>` : `<span></span>`}
+                  <span class="muted-xs">${escapeHtml(t("study.showAnswer"))}</span>
                 </div>
                 ${state.flashcards.hintOpen && fc.hint ? `<div class="hint-box" style="margin-top:8px;">${renderMathText(fc.hint)}</div>` : ""}
               </div>
 
               <div class="flashcard-face flashcard-back">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <span class="pill pill-primary">${escapeHtml(topic?.code || fc.topicId)} &middot; Answer</span>
-                  <span class="muted-xs">Press Space to flip back</span>
+                  <span class="pill pill-primary">${escapeHtml(topic?.code || fc.topicId)} &middot; ${escapeHtml(t("study.answer"))}</span>
+                  <span class="muted-xs">${escapeHtml(t("study.flipBack"))}</span>
                 </div>
                 <div class="flashcard-body">${renderMathText(fc.back)}</div>
-                <div class="muted-xs" style="text-align:center;">Rate confidence below (1, 2, or 3)</div>
+                <div class="muted-xs" style="text-align:center;">${escapeHtml(t("study.rateConfidence"))}</div>
               </div>
             </div>
           </div>
 
           <div class="flashcard-controls">
             <div style="display:flex; align-items:center; gap:8px;">
-              <button type="button" id="fcPrevBtn" class="btn btn-outline btn-sm">&larr; Prev</button>
+              <button type="button" id="fcPrevBtn" class="btn btn-outline btn-sm">&larr; ${escapeHtml(t("exam.previous"))}</button>
               <span class="pill">${state.flashcards.index + 1} / ${deck.length}</span>
-              <button type="button" id="fcNextBtn" class="btn btn-outline btn-sm">Next &rarr;</button>
+              <button type="button" id="fcNextBtn" class="btn btn-outline btn-sm">${escapeHtml(t("exam.next"))} &rarr;</button>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-sm btn-danger" data-fc-rate="1">1 · Again / Hard</button>
-              <button type="button" class="btn btn-sm btn-warning" data-fc-rate="2">2 · Good</button>
-              <button type="button" class="btn btn-sm btn-success" data-fc-rate="3">3 · Mastered</button>
+              <button type="button" class="btn btn-sm btn-danger" data-fc-rate="1">1 · ${escapeHtml(t("study.again"))}</button>
+              <button type="button" class="btn btn-sm btn-warning" data-fc-rate="2">2 · ${escapeHtml(t("study.good"))}</button>
+              <button type="button" class="btn btn-sm btn-success" data-fc-rate="3">3 · ${escapeHtml(t("study.mastered"))}</button>
             </div>
           </div>
         </div>
-      ` : `<div class="card empty-state">${state.flashcards.mode === "review" ? "All flashcards in this filter are mastered!" : "No flashcards available yet."}</div>`}
+      ` : `<div class="card empty-state">${escapeHtml(state.flashcards.mode === "review" ? t("study.allMastered") : t("study.noFlashcards"))}</div>`}
     `;
 
     document.getElementById("fcTopicSel").value = state.flashcards.topicId;
@@ -2544,7 +3101,7 @@ function renderStudyView(main) {
 
 function renderFormulaCardsHtml(items) {
   if (!items.length) {
-    return `<div class="card empty-state" style="grid-column:1/-1;">No formulas match your filter.</div>`;
+    return `<div class="card empty-state" style="grid-column:1/-1;">${escapeHtml(t("drawer.noFormulas"))}</div>`;
   }
   return items.map((f) => {
     const topic = getTopicById(f.topicId);
@@ -2555,9 +3112,9 @@ function renderFormulaCardsHtml(items) {
           <strong style="font-size:16px;">${escapeHtml(f.name)}</strong>
         </div>
         ${renderFormulaMain(f)}
-        ${f.variables ? `<p class="formula-detail"><strong>Variables:</strong> ${renderMathText(f.variables)}</p>` : ""}
-        ${f.whenToUse ? `<p class="formula-detail"><strong>When to use:</strong> ${renderMathText(f.whenToUse)}</p>` : ""}
-        ${f.pitfall ? `<div class="formula-pitfall"><strong>Exam Pitfall:</strong> ${renderMathText(f.pitfall)}</div>` : ""}
+        ${f.variables ? `<p class="formula-detail"><strong>${escapeHtml(t("hb.variables"))}</strong> ${renderMathText(f.variables)}</p>` : ""}
+        ${f.whenToUse ? `<p class="formula-detail"><strong>${escapeHtml(t("hb.whenToUse"))}</strong> ${renderMathText(f.whenToUse)}</p>` : ""}
+        ${f.pitfall ? `<div class="formula-pitfall"><strong>${escapeHtml(t("hb.pitfall"))}</strong> ${renderMathText(f.pitfall)}</div>` : ""}
       </article>
     `;
   }).join("");
@@ -2635,12 +3192,12 @@ async function renderGraphView(main) {
   main.innerHTML = `
     <div class="section-head" style="margin-bottom:14px;">
       <div>
-        <h1 class="page-title">Concept Graph</h1>
-        <p class="page-subtitle">${nodes.length} nodes &middot; ${edges.length} edges &middot; ${commSet.size} communities</p>
+        <h1 class="page-title">${escapeHtml(t("nav.graph"))}</h1>
+        <p class="page-subtitle">${escapeHtml(t("graph.subtitle", { nodes: nodes.length, edges: edges.length, comms: commSet.size }))}</p>
       </div>
       <div style="display:flex; gap:8px; align-items:center;">
         <label class="btn btn-outline btn-sm" style="cursor:pointer;">
-          Upload / Update graph.json
+          ${escapeHtml(t("graph.uploadBtn"))}
           <input type="file" id="quickGraphUpload" accept=".json,application/json" hidden>
         </label>
       </div>
@@ -2648,7 +3205,7 @@ async function renderGraphView(main) {
 
     ${topGods.length ? `
       <div class="chip-row" style="margin-bottom:14px; align-items:center;">
-        <span class="muted-xs" style="font-weight:700;">Top God Nodes:</span>
+        <span class="muted-xs" style="font-weight:700;">${escapeHtml(t("graph.topGodNodes"))}</span>
         ${topGods.map((g) => `
           <button type="button" class="file-chip" data-god-id="${escapeHtml(g.id)}" style="cursor:pointer;">
             ${escapeHtml(g.label || g.id)} (${degreeMap.get(String(g.id)) || 0})
@@ -2706,11 +3263,11 @@ function renderMistakeBank(main) {
   main.innerHTML = `
     <div class="section-head">
       <div>
-        <h1 class="page-title">Mistake Bank</h1>
-        <p class="page-subtitle">Answer a missed question correctly 2 times in a row during Mistake Drill to graduate it</p>
+        <h1 class="page-title">${escapeHtml(t("nav.mistakes"))}</h1>
+        <p class="page-subtitle">${escapeHtml(t("mistakes.subtitle"))}</p>
       </div>
       <button type="button" id="startAllDrillBtn" class="btn btn-warning" ${mistakes.length === 0 ? "disabled" : ""}>
-        Start Mistake Drill (${mistakes.length})
+        ${escapeHtml(t("mistakes.startAll", { n: mistakes.length }))}
       </button>
     </div>
 
@@ -2724,13 +3281,13 @@ function renderMistakeBank(main) {
               <div class="question-meta" style="margin-bottom:8px;">
                 <span class="pill pill-primary">${escapeHtml(topic?.code || q.topicId)}</span>
                 ${q.difficulty ? `<span class="pill">${escapeHtml(q.difficulty)}</span>` : ""}
-                <span class="pill pill-danger">Missed ${info.missCount || 1}&times;</span>
-                <span class="pill pill-warning">Streak ${info.streak || 0}/2</span>
+                <span class="pill pill-danger">${escapeHtml(t("mistakes.missedTimes", { n: info.missCount || 1 }))}</span>
+                <span class="pill pill-warning">${escapeHtml(t("quiz.streakToGraduate", { streak: info.streak || 0 }))}</span>
               </div>
               <div style="margin-bottom:10px;">${renderMathText(q.prompt)}</div>
               <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
-                <button type="button" class="btn btn-sm btn-outline" data-drill-one="${escapeHtml(q.id)}">Drill Question</button>
-                <button type="button" class="btn btn-sm btn-success" data-graduate="${escapeHtml(q.id)}">Mark Mastered</button>
+                <button type="button" class="btn btn-sm btn-outline" data-drill-one="${escapeHtml(q.id)}">${escapeHtml(t("mistakes.drillOne"))}</button>
+                <button type="button" class="btn btn-sm btn-success" data-graduate="${escapeHtml(q.id)}">${escapeHtml(t("mistakes.markMastered"))}</button>
               </div>
             </div>
           `;
@@ -2738,8 +3295,8 @@ function renderMistakeBank(main) {
       </div>
     ` : `
       <div class="card empty-state">
-        <h3 style="margin-top:0;">Mistake Bank is empty</h3>
-        <p>Missed questions from Topic Quiz or Timed Mock Exam are automatically saved here for focused review.</p>
+        <h3 style="margin-top:0;">${escapeHtml(t("mistakes.emptyTitle"))}</h3>
+        <p>${escapeHtml(t("mistakes.emptySub"))}</p>
       </div>
     `}
   `;
@@ -2829,7 +3386,7 @@ async function importStudyJsonFile(file, mode) {
       body: JSON.stringify({ mode, data: parsed }),
     });
     await refreshSubjectsList();
-    state.study = await apiJson(`/api/subjects/${encodeURIComponent(state.activeSubjectId)}/study`);
+    state.study = await apiJson(studyApiUrl(state.activeSubjectId));
     updateHeaderAndBadges();
     renderCurrentView();
     showToast(`Imported study data (${mode} mode).`, "success");
@@ -3201,7 +3758,7 @@ async function applyGeneratedPack(launchTarget = "stay") {
     body: JSON.stringify({ mode, data: payload }),
   });
   await refreshSubjectsList();
-  state.study = await apiJson(`/api/subjects/${encodeURIComponent(state.activeSubjectId)}/study`);
+  state.study = await apiJson(studyApiUrl(state.activeSubjectId));
   state.generator.preview = null;
   state.generator.error = "";
   updateHeaderAndBadges();
@@ -3240,10 +3797,10 @@ function renderMaterials(main) {
   main.innerHTML = `
     <div class="section-head">
       <div>
-        <h1 class="page-title">Generate &amp; Data</h1>
-        <p class="page-subtitle">Auto-generate quizzes &amp; mock exams, upload PDFs, import packs, or add items for ${escapeHtml(state.study.name)}</p>
+        <h1 class="page-title">${escapeHtml(t("nav.materials"))}</h1>
+        <p class="page-subtitle">${escapeHtml(t("materials.subtitle", { name: state.study.name }))}</p>
       </div>
-      <button type="button" id="matNewSubjBtn" class="btn btn-outline">+ New Subject</button>
+      <button type="button" id="matNewSubjBtn" class="btn btn-outline">${escapeHtml(t("sidebar.newSubject"))}</button>
     </div>
 
     ${renderGeneratorSection()}
@@ -3595,6 +4152,11 @@ function renderCurrentView() {
 
 async function boot() {
   applyTheme(localStorage.getItem("studyflow.theme") || "light");
+  applyLanguage(state.lang);
+
+  document.getElementById("langToggleBtn")?.addEventListener("click", () => {
+    switchLanguage(state.lang === "en" ? "th" : "en");
+  });
 
   document.getElementById("themeToggleBtn").addEventListener("click", () => {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";

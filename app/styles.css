@@ -38,8 +38,8 @@
   --radius-sm: 7px;
   --sidebar-w: 272px;
   --topbar-h: 62px;
-  --font-display: "Instrument Serif", "IBM Plex Sans Thai", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Instrument Serif", "Noto Sans Thai", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -95,8 +95,8 @@ html, body {
   background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.58;
+  font-size: 15.5px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1764,6 +1764,11 @@ button, input, select, textarea {
   .mastery-pill, #themeLabel, .tools-btn-label {
     display: none;
   }
+  .lang-toggle {
+    padding: 5px 7px;
+    font-size: 11.5px;
+    gap: 3px;
+  }
   .pomo-popover {
     right: -44px;
   }
@@ -2100,8 +2105,8 @@ button, input, select, textarea {
 }
 
 .hb-prose {
-  font-size: 15.5px;
-  line-height: 1.75;
+  font-size: 16px;
+  line-height: 1.82;
   color: var(--text);
   overflow-wrap: anywhere;
 }
@@ -2442,6 +2447,62 @@ button, input, select, textarea {
 
 .math-keep {
   display: inline;
+  margin: 0 0.16em;
+}
+
+/* Segmented EN / ไทย Language Toggle */
+.lang-toggle {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  gap: 4px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  padding-inline: 10px;
+}
+
+.lang-toggle .lang-opt.active {
+  color: var(--primary-text);
+  font-weight: 700;
+}
+
+.lang-toggle .lang-sep {
+  opacity: 0.45;
+}
+
+/* Thai Typography & Generous Vertical Breathing Room */
+[data-lang="th"] {
+  --font-display: "Noto Sans Thai", "Plus Jakarta Sans", sans-serif;
+}
+
+[data-lang="th"],
+[data-lang="th"] body {
+  line-height: 1.78;
+}
+
+[data-lang="th"] .hero-title,
+[data-lang="th"] .page-title,
+[data-lang="th"] .hb-title,
+[data-lang="th"] .hb-block-title,
+[data-lang="th"] .hb-section-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.005em;
+}
+
+[data-lang="th"] .hb-prose {
+  line-height: 1.92;
+}
+
+[data-lang="th"] .hb-example-problem,
+[data-lang="th"] .hb-steps,
+[data-lang="th"] .hb-tips-list,
+[data-lang="th"] .hb-callout-body,
+[data-lang="th"] .hb-final-answer,
+[data-lang="th"] .question-prompt,
+[data-lang="th"] .choice-text {
+  line-height: 1.84;
 }
 
 .math-keep-block {
@@ -2491,4 +2552,23 @@ button, input, select, textarea {
   width: 100%;
   max-width: 100%;
   min-width: 0;
+}
+
+/* Keep topbar controls compact on medium/150%-scaled widths (especially in Thai) */
+@media (max-width: 1120px) {
+  .topbar {
+    padding: 0 14px;
+    gap: 8px;
+  }
+  .topbar-right {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .topbar-right .btn-sm {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+  .mastery-pill {
+    display: none;
+  }
 }

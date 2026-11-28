@@ -10,7 +10,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c2410c'/%3E%3Cpath d='M9 22L16 8l7 14h-3.2l-1.4-3h-4.8l-1.4 3H9zm5.4-5.5h3.2L16 13l-1.6 3.5z' fill='%23fffdf9'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="./app/styles.css">
@@ -30,8 +30,8 @@
 
       <section class="subject-panel" aria-label="Subject switcher">
         <div class="subject-panel-head">
-          <label for="subjectSelect" class="field-label">Active Subject</label>
-          <button id="openNewSubjectBtn" class="btn btn-sm btn-ghost" type="button">+ New Subject</button>
+          <label for="subjectSelect" class="field-label" data-i18n="sidebar.activeSubject">Active Subject</label>
+          <button id="openNewSubjectBtn" class="btn btn-sm btn-ghost" type="button" data-i18n="sidebar.newSubject">+ New Subject</button>
         </div>
         <select id="subjectSelect" class="input-select" aria-label="Select subject"></select>
         <div id="subjectMiniMeta" class="subject-mini-meta">Loading subjects…</div>
@@ -40,36 +40,36 @@
       <nav class="nav-list" role="tablist" aria-label="Study views">
         <button class="nav-item active" type="button" data-tab="dashboard" role="tab" aria-selected="true">
           <span class="nav-icon" aria-hidden="true">&#9635;</span>
-          <span class="nav-label">Dashboard</span>
+          <span class="nav-label" data-i18n="nav.dashboard">Dashboard</span>
         </button>
         <button class="nav-item" type="button" data-tab="handbook" role="tab" aria-selected="false">
           <span class="nav-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block; margin:auto;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
-          <span class="nav-label">Handbook</span>
+          <span class="nav-label" data-i18n="nav.handbook">Handbook</span>
         </button>
         <button class="nav-item" type="button" data-tab="quiz" role="tab" aria-selected="false">
           <span class="nav-icon" aria-hidden="true">&#10003;</span>
-          <span class="nav-label">Topic Quiz</span>
+          <span class="nav-label" data-i18n="nav.quiz">Topic Quiz</span>
         </button>
         <button class="nav-item" type="button" data-tab="exam" role="tab" aria-selected="false">
           <span class="nav-icon" aria-hidden="true">&#9201;</span>
-          <span class="nav-label">Timed Mock Exam</span>
+          <span class="nav-label" data-i18n="nav.exam">Timed Mock Exam</span>
         </button>
         <button class="nav-item" type="button" data-tab="study" role="tab" aria-selected="false">
           <span class="nav-icon" aria-hidden="true">&sum;</span>
-          <span class="nav-label">Formulas &amp; Flashcards</span>
+          <span class="nav-label" data-i18n="nav.study">Formulas &amp; Flashcards</span>
         </button>
         <button class="nav-item" type="button" data-tab="graph" role="tab" aria-selected="false">
           <span class="nav-icon" aria-hidden="true">&#9673;</span>
-          <span class="nav-label">Concept Graph</span>
+          <span class="nav-label" data-i18n="nav.graph">Concept Graph</span>
         </button>
         <button class="nav-item" type="button" data-tab="mistakes" role="tab" aria-selected="false">
           <span class="nav-icon" aria-hidden="true">&#9873;</span>
-          <span class="nav-label">Mistake Bank</span>
+          <span class="nav-label" data-i18n="nav.mistakes">Mistake Bank</span>
           <span id="mistakeBadge" class="nav-badge" hidden>0</span>
         </button>
         <button class="nav-item" type="button" data-tab="materials" role="tab" aria-selected="false">
           <span class="nav-icon" aria-hidden="true">&#10022;</span>
-          <span class="nav-label">Generate &amp; Data</span>
+          <span class="nav-label" data-i18n="nav.materials">Generate &amp; Data</span>
         </button>
       </nav>
 
@@ -100,14 +100,14 @@
             </button>
             <div id="pomoPopover" class="card pomo-popover" hidden>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-                <span id="pomoPhasePill" class="pill pill-primary">Focus Session</span>
-                <span class="muted-xs"><strong id="pomoTodayCount">0</strong> today</span>
+                <span id="pomoPhasePill" class="pill pill-primary" data-i18n="pomo.focusSession">Focus Session</span>
+                <span class="muted-xs"><strong id="pomoTodayCount">0</strong> <span data-i18n="pomo.today">today</span></span>
               </div>
               <div id="pomoBigTime" class="pomo-time-big notranslate" translate="no">25:00</div>
               <div style="display:flex; gap:8px;">
-                <button id="pomoStartBtn" class="btn btn-primary btn-sm" type="button" style="flex:1;">Start</button>
-                <button id="pomoResetBtn" class="btn btn-outline btn-sm" type="button">Reset</button>
-                <button id="pomoSkipBtn" class="btn btn-ghost btn-sm" type="button">Skip</button>
+                <button id="pomoStartBtn" class="btn btn-primary btn-sm" type="button" style="flex:1;" data-i18n="pomo.start">Start</button>
+                <button id="pomoResetBtn" class="btn btn-outline btn-sm" type="button" data-i18n="pomo.reset">Reset</button>
+                <button id="pomoSkipBtn" class="btn btn-ghost btn-sm" type="button" data-i18n="pomo.skip">Skip</button>
               </div>
               <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                 <button type="button" class="btn btn-sm btn-outline notranslate" translate="no" data-pomo-preset="25/5">25/5</button>
@@ -121,7 +121,7 @@
               <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:8px; border-top:1px solid var(--border);">
                 <label style="display:flex; align-items:center; gap:6px; font-size:12.5px; cursor:pointer;">
                   <input id="pomoNoiseToggle" type="checkbox">
-                  <span>Rain Focus Noise</span>
+                  <span data-i18n="pomo.rainNoise">Rain Focus Noise</span>
                 </label>
                 <input id="pomoNoiseVol" type="range" min="0.05" max="0.8" step="0.05" value="0.25" aria-label="Focus noise volume" style="width:90px;">
               </div>
@@ -129,8 +129,9 @@
           </div>
           <button id="toolsDrawerBtn" class="btn btn-sm btn-outline" type="button" aria-label="Open Scientific Calculator and Scratchpad">
             <span aria-hidden="true">&#9998;</span>
-            <span class="tools-btn-label">Calc &amp; Pad</span>
+            <span class="tools-btn-label" data-i18n="topbar.calcPad">Calc &amp; Pad</span>
           </button>
+          <button id="langToggleBtn" class="btn btn-sm btn-outline lang-toggle notranslate" translate="no" type="button" aria-label="Switch language (English / Thai)"><span class="lang-opt active">EN</span><span class="lang-sep">/</span><span class="lang-opt">ไทย</span></button>
           <button id="themeToggleBtn" class="btn btn-sm btn-outline" type="button" aria-label="Toggle light or dark theme">
             <span id="themeIcon" aria-hidden="true">&#9790;</span>
             <span id="themeLabel">Dark</span>
@@ -149,27 +150,27 @@
   <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Mobile quick navigation">
     <button class="mbn-item active" type="button" data-tab="dashboard">
       <span class="mbn-icon" aria-hidden="true">&#9635;</span>
-      <span class="mbn-label">Home</span>
+      <span class="mbn-label" data-i18n="mbn.home">Home</span>
     </button>
     <button class="mbn-item" type="button" data-tab="handbook">
       <span class="mbn-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
-      <span class="mbn-label">Book</span>
+      <span class="mbn-label" data-i18n="mbn.book">Book</span>
     </button>
     <button class="mbn-item" type="button" data-tab="quiz">
       <span class="mbn-icon" aria-hidden="true">&#10003;</span>
-      <span class="mbn-label">Quiz</span>
+      <span class="mbn-label" data-i18n="mbn.quiz">Quiz</span>
     </button>
     <button class="mbn-item" type="button" data-tab="exam">
       <span class="mbn-icon" aria-hidden="true">&#9201;</span>
-      <span class="mbn-label">Exam</span>
+      <span class="mbn-label" data-i18n="mbn.exam">Exam</span>
     </button>
     <button class="mbn-item" type="button" data-tab="study">
       <span class="mbn-icon" aria-hidden="true">&sum;</span>
-      <span class="mbn-label">Cards</span>
+      <span class="mbn-label" data-i18n="mbn.cards">Cards</span>
     </button>
     <button class="mbn-item" type="button" data-tab="materials">
       <span class="mbn-icon" aria-hidden="true">&#10022;</span>
-      <span class="mbn-label">Gen</span>
+      <span class="mbn-label" data-i18n="mbn.gen">Gen</span>
     </button>
   </nav>
 
@@ -177,8 +178,8 @@
   <aside id="formulaDrawer" class="formula-drawer" aria-label="Formula reference drawer" hidden>
     <div class="drawer-head">
       <div>
-        <h2 class="drawer-title">Formula Reference</h2>
-        <p class="muted-xs">Quick reference during timed mock exams</p>
+        <h2 class="drawer-title" data-i18n="drawer.formulaTitle">Formula Reference</h2>
+        <p class="muted-xs" data-i18n="drawer.formulaSub">Quick reference during timed mock exams</p>
       </div>
       <button id="closeDrawerBtn" class="icon-btn" type="button" aria-label="Close formula drawer">&times;</button>
     </div>
@@ -194,7 +195,7 @@
   <aside id="toolsDrawer" class="formula-drawer" aria-label="Scientific calculator and scratchpad" hidden>
     <div class="drawer-head">
       <div>
-        <h2 class="drawer-title">Calculator &amp; Scratchpad</h2>
+        <h2 class="drawer-title" data-i18n="drawer.toolsTitle">Calculator &amp; Scratchpad</h2>
         <p id="toolsSubjectLabel" class="muted-xs">Subject Scratchpad</p>
       </div>
       <button id="closeToolsDrawerBtn" class="icon-btn" type="button" aria-label="Close calculator and scratchpad">&times;</button>
@@ -202,7 +203,7 @@
     <div class="drawer-body">
       <section class="card card-compact">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
-          <strong style="font-size:14px;">Scientific Calculator</strong>
+          <strong style="font-size:14px;" data-i18n="drawer.sciCalc">Scientific Calculator</strong>
           <button id="calcAngleToggle" class="btn btn-sm btn-outline notranslate" translate="no" type="button" title="Toggle Degrees / Radians">DEG</button>
         </div>
         <div style="display:flex; gap:6px; margin-bottom:8px;">
@@ -227,8 +228,8 @@
 
       <section class="card card-compact" style="display:flex; flex-direction:column; gap:8px; flex:1;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-          <strong style="font-size:14px;">Scratchpad (Auto-saved)</strong>
-          <button id="clearScratchBtn" class="btn btn-sm btn-ghost" type="button">Clear</button>
+          <strong style="font-size:14px;" data-i18n="drawer.scratchpad">Scratchpad (Auto-saved)</strong>
+          <button id="clearScratchBtn" class="btn btn-sm btn-ghost" type="button" data-i18n="drawer.clear">Clear</button>
         </div>
         <textarea id="scratchpadArea" class="textarea scratchpad-area" rows="10" placeholder="Jot down variable trace tables, C pointer addresses, unit conversions, or formulas..."></textarea>
       </section>
@@ -240,33 +241,33 @@
   <dialog id="newSubjectDialog" class="modal-dialog" aria-labelledby="newSubjectHeading">
     <form id="newSubjectForm" class="modal-form" method="dialog">
       <div class="modal-head">
-        <h2 id="newSubjectHeading">Create New Subject</h2>
+        <h2 id="newSubjectHeading" data-i18n="modal.newSubjectTitle">Create New Subject</h2>
         <button id="cancelNewSubjectX" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
       </div>
       <div class="form-grid">
         <div class="form-field">
-          <label for="newSubjName" class="field-label">Subject Name <span class="req">*</span></label>
+          <label for="newSubjName" class="field-label"><span data-i18n="modal.subjectName">Subject Name</span> <span class="req">*</span></label>
           <input id="newSubjName" name="name" class="input" type="text" required placeholder="e.g. Organic Chemistry 1">
         </div>
         <div class="form-row-2">
           <div class="form-field">
-            <label for="newSubjCode" class="field-label">Course Code</label>
+            <label for="newSubjCode" class="field-label" data-i18n="modal.courseCode">Course Code</label>
             <input id="newSubjCode" name="code" class="input" type="text" placeholder="e.g. CHEM201">
           </div>
           <div class="form-field">
-            <label for="newSubjId" class="field-label">Folder Slug</label>
+            <label for="newSubjId" class="field-label" data-i18n="modal.folderSlug">Folder Slug</label>
             <input id="newSubjId" name="id" class="input" type="text" pattern="[A-Za-z0-9\-_]{1,48}" placeholder="auto-generated">
           </div>
         </div>
         <div class="form-field">
-          <label for="newSubjDesc" class="field-label">Description</label>
+          <label for="newSubjDesc" class="field-label" data-i18n="modal.description">Description</label>
           <textarea id="newSubjDesc" name="description" class="input textarea" rows="2" placeholder="Exam coverage, textbook, or notes…"></textarea>
         </div>
         <p id="newSubjError" class="form-error" hidden></p>
       </div>
       <div class="modal-actions">
-        <button id="cancelNewSubjectBtn" class="btn btn-outline" type="button">Cancel</button>
-        <button class="btn btn-primary" type="submit">Create Subject</button>
+        <button id="cancelNewSubjectBtn" class="btn btn-outline" type="button" data-i18n="modal.cancel">Cancel</button>
+        <button class="btn btn-primary" type="submit" data-i18n="modal.createSubject">Create Subject</button>
       </div>
     </form>
   </dialog>

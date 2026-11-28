@@ -11,7 +11,8 @@
       "summary": "Covers periodic motion and simple harmonic motion (SHM), where restoring force and acceleration are proportional and opposite to displacement. Encompasses kinematics and phase of mass-spring systems, mechanical energy conservation between kinetic and elastic potential energy, small-angle simple and physical pendulums (including tuned mass dampers), damped oscillations across underdamped, critically damped, and overdamped regimes, and forced oscillations with resonance.",
       "sourceFiles": [
         "SCPY130 EP7-part1.pdf",
-        "SCPY130 EP7-part2.pdf"
+        "SCPY130 EP7-part2.pdf",
+        "scpy130 Exercise 07-Oscillations.pdf"
       ],
       "keyPoints": [
         "Period $T$ and frequency $f = 1/T$ describe repetitive motion, with $1\\text{ Hz} = 1\\text{ cycle/s} = 1\\text{ s}^{-1}$ and angular frequency $\\omega = 2\\pi f = 2\\pi/T$.",
@@ -103,6 +104,32 @@
               "Step 5: At resonance ($\\omega = \\omega_0$), the term $m^2(\\omega^2 - \\omega_0^2)^2 = 0$, so the steady-state amplitude simplifies to $A = \\frac{F_0}{b\\omega_0} = \\frac{6.4}{(1.60)(20.0)} = \\frac{6.4}{32.0} = 0.200\\text{ m}$."
             ],
             "answer": "(a) $\\omega_0 = 20.0\\text{ rad/s}$, $\\omega = 19.90\\text{ rad/s}$; (b) $t_{1/2} = 0.347\\text{ s}$; (c) $b_{\\text{crit}} = 16.0\\text{ kg/s}$; (d) $A = 0.200\\text{ m}$."
+          },
+          {
+            "title": "Worked Example 4: Determining Spring Constant and Unloaded Length from Two Hanging Masses",
+            "source": "Exercise 07",
+            "problem": "A vertical spring has a length of $0.200\\text{ m}$ when a $0.300\\text{ kg}$ mass hangs from it at equilibrium, and a length of $0.750\\text{ m}$ when a $1.95\\text{ kg}$ mass hangs from it (use $g = 9.80\\text{ m/s}^2$). (a) What is the force constant $k$ of the spring? (b) What is the unloaded length $L_0$ of the spring?",
+            "steps": [
+              "Step 1: Relate the equilibrium length $L$ to the unloaded length $L_0$ using Hooke's law. At equilibrium, the upward spring force balances the hanging weight: $k(L - L_0) = mg$, so $L = L_0 + \\frac{mg}{k}$.",
+              "Step 2: Write this equation for both masses and subtract to eliminate the unknown $L_0$: $k(L_2 - L_1) = (m_2 - m_1)g$.",
+              "Step 3: Solve for the force constant $k$: $k = \\frac{(m_2 - m_1)g}{L_2 - L_1} = \\frac{(1.95 - 0.300)(9.80)}{0.750 - 0.200} = \\frac{(1.65)(9.80)}{0.550} = \\frac{16.17}{0.550} = 29.4\\text{ N/m}$.",
+              "Step 4: Substitute $k = 29.4\\text{ N/m}$ back into the first equilibrium condition to find $L_0$: $L_0 = L_1 - \\frac{m_1 g}{k} = 0.200 - \\frac{(0.300)(9.80)}{29.4} = 0.200 - 0.100 = 0.100\\text{ m}$.",
+              "Step 5: Cross-check with the second mass: $L_0 + \\frac{m_2 g}{k} = 0.100 + \\frac{(1.95)(9.80)}{29.4} = 0.100 + 0.650 = 0.750\\text{ m}$, which matches the given length exactly."
+            ],
+            "answer": "(a) $k = 29.4\\text{ N/m}$; (b) $L_0 = 0.100\\text{ m}$."
+          },
+          {
+            "title": "Worked Example 5: Equations of Motion and State at $t = 3.00\\text{ s}$ for a Horizontal Mass-Spring System",
+            "source": "Exercise 07",
+            "problem": "A $5.00\\text{ kg}$ mass rests on a frictionless, horizontal table attached to a spring with $k = 100\\text{ N/m}$, whose other end is anchored to a wall. The equilibrium position is $x = 0$. A student pulls the mass to $x = 4.00\\text{ cm}$ and releases it from rest at $t = 0$. (a) Determine the equations of motion $x(t)$, $v(t)$, and $a(t)$. (b) Find the position, velocity, and acceleration of the mass at $t = 3.00\\text{ s}$.",
+            "steps": [
+              "Step 1: Identify the amplitude and initial phase. Because the mass is released from rest ($v_0 = 0$) at $x_0 = +0.0400\\text{ m}$, the amplitude is $A = 0.0400\\text{ m}$ and the phase constant is $\\phi = 0$ (using cosine form).",
+              "Step 2: Compute the angular frequency: $\\omega = \\sqrt{\\frac{k}{m}} = \\sqrt{\\frac{100}{5.00}} = \\sqrt{20.0} \\approx 4.47\\text{ rad/s}$ (keeping $4.4721\\text{ rad/s}$ for intermediate steps).",
+              "Step 3: Write the equations of motion by differentiating $x(t) = A\\cos(\\omega t)$: $x(t) = (0.0400\\text{ m})\\cos(4.47\\,t)$, $v(t) = -A\\omega\\sin(\\omega t) = -(0.179\\text{ m/s})\\sin(4.47\\,t)$, and $a(t) = -A\\omega^2\\cos(\\omega t) = -(0.800\\text{ m/s}^2)\\cos(4.47\\,t)$.",
+              "Step 4: Evaluate the phase angle at $t = 3.00\\text{ s}$ (in radians!): $\\omega t = \\sqrt{20.0}\\times 3.00 = 13.4164\\text{ rad}$, giving $\\cos(13.4164) = +0.6600$ and $\\sin(13.4164) = +0.7513$.",
+              "Step 5: Compute $x$, $v$, and $a$ at $t = 3.00\\text{ s}$: $x(3.00) = (0.0400)(0.6600) = +0.0264\\text{ m}$ ($+2.64\\text{ cm}$), $v(3.00) = -(0.1789)(0.7513) = -0.134\\text{ m/s}$, and $a(3.00) = -\\omega^2 x = -(20.0)(0.02640) = -0.528\\text{ m/s}^2$."
+            ],
+            "answer": "(a) $x(t) = (0.0400\\text{ m})\\cos(4.47\\,t)$, $v(t) = -(0.179\\text{ m/s})\\sin(4.47\\,t)$, $a(t) = -(0.800\\text{ m/s}^2)\\cos(4.47\\,t)$; (b) $x = +0.0264\\text{ m}$, $v = -0.134\\text{ m/s}$, $a = -0.528\\text{ m/s}^2$."
           }
         ],
         "examTips": [
@@ -122,7 +149,8 @@
       "sourceFiles": [
         "SCPY130 EP8-part1.pdf",
         "SCPY130 EP8-part2.pdf",
-        "SCPY130 EP8-part3.pdf"
+        "SCPY130 EP8-part3.pdf",
+        "scpy130 Exercise 08-Waves.pdf"
       ],
       "keyPoints": [
         "Wave speed $v = \\lambda / T = \\lambda f = \\omega / k$ is set by the medium ($v = \\sqrt{F_T/\\mu}$ on a string; $v = \\sqrt{B/\\rho}$ in a fluid), whereas frequency $f$ is set by the wave source.",
@@ -213,6 +241,32 @@
               "Step 3: For the Mach $2.0$ jet, $M = v_s/v = 2.0$, so $\\sin\\theta = \\frac{1}{M} = \\frac{1}{2.0} = 0.500$, giving $\\theta = \\arcsin(0.500) = 30.0^\\circ$."
             ],
             "answer": "(a) $563.5\\text{ Hz}$ approaching, $445.2\\text{ Hz}$ receding; (b) $\\theta = 30.0^\\circ$."
+          },
+          {
+            "title": "Worked Example 4: Standing Wave Resonance on a Weighted String and Emitted Sound Wavelength",
+            "source": "Exercise 08",
+            "problem": "A string of linear mass density $\\mu = 0.006\\text{ kg/m}$ runs horizontally for $L = 1.20\\text{ m}$ between a string vibrator and a frictionless pulley, where a $2.00\\text{ kg}$ mass hangs vertically (use $g = 9.80\\text{ m/s}^2$). (a) Find the wavelength and frequency of the $n = 6$ standing wave mode. (b) The vibrating string radiates sound into air where the speed of sound is $v_s = 343.00\\text{ m/s}$. What is the wavelength of that sound wave?",
+            "steps": [
+              "Step 1: Find the tension in the string from the hanging mass: $T = mg = (2.00\\text{ kg})(9.80\\text{ m/s}^2) = 19.6\\text{ N}$.",
+              "Step 2: Calculate the transverse wave speed on the string: $v = \\sqrt{\\frac{T}{\\mu}} = \\sqrt{\\frac{19.6}{0.006}} = \\sqrt{3266.7} = 57.15\\text{ m/s}$.",
+              "Step 3: For a string fixed at both ends (vibrator and pulley), the $n = 6$ mode wavelength is $\\lambda_6 = \\frac{2L}{n} = \\frac{2(1.20\\text{ m})}{6} = 0.400\\text{ m}$.",
+              "Step 4: Find the oscillation frequency of the $n = 6$ mode: $f_6 = \\frac{v}{\\lambda_6} = \\frac{57.15\\text{ m/s}}{0.400\\text{ m}} = 142.9\\text{ Hz}$ ($\\approx 143\\text{ Hz}$).",
+              "Step 5: The frequency of the sound wave in air equals the driving frequency of the string ($f_6 = 142.9\\text{ Hz}$), while its speed changes to $v_s = 343.00\\text{ m/s}$. Therefore, $\\lambda_{\\text{sound}} = \\frac{v_s}{f_6} = \\frac{343.00}{142.89} = 2.40\\text{ m}$."
+            ],
+            "answer": "(a) $\\lambda_6 = 0.400\\text{ m}$, $f_6 = 143\\text{ Hz}$; (b) $\\lambda_{\\text{sound}} = 2.40\\text{ m}$."
+          },
+          {
+            "title": "Worked Example 5: Double Doppler Shift and Beat Frequency from a Reflecting Wall",
+            "source": "Exercise 08",
+            "problem": "Student $A$ runs down a school hallway at $v_o = 5.00\\text{ m/s}$ toward a concrete wall while carrying a ringing $1024.00\\text{ Hz}$ tuning fork. Student $B$ stands at rest right at the wall. Take the speed of sound to be $v = 343.00\\text{ m/s}$. (a) What frequency is heard by Student $B$? (b) What beat frequency is heard by Student $A$ from the interference of the direct sound and the echo reflected by the wall?",
+            "steps": [
+              "Step 1: Find the frequency arriving at the stationary wall (and Student $B$). Here the source moves toward the stationary observer at $v_s = 5.00\\text{ m/s}$, so $f_B = f_0 \\left(\\frac{v}{v - v_s}\\right) = 1024.00\\left(\\frac{343.00}{343.00 - 5.00}\\right) = 1024.00\\left(\\frac{343.00}{338.00}\\right) = 1039.15\\text{ Hz}$.",
+              "Step 2: Model the wall as a stationary secondary source re-emitting sound at frequency $f_B = 1039.15\\text{ Hz}$ back toward Student $A$, who now acts as an observer moving toward the wall at $v_o = 5.00\\text{ m/s}$.",
+              "Step 3: Compute the reflected frequency heard by Student $A$: $f_{\\text{refl}} = f_B\\left(\\frac{v + v_o}{v}\\right) = f_0\\left(\\frac{v + v_o}{v - v_o}\\right) = 1024.00\\left(\\frac{348.00}{338.00}\\right) = 1054.30\\text{ Hz}$.",
+              "Step 4: Student $A$ is at rest relative to the tuning fork in their hand, so they hear the direct sound at $f_{\\text{direct}} = 1024.00\\text{ Hz}$ simultaneously with the reflected echo at $f_{\\text{refl}} = 1054.30\\text{ Hz}$.",
+              "Step 5: Compute the beat frequency: $f_{\\text{beat}} = |f_{\\text{refl}} - f_{\\text{direct}}| = |1054.30 - 1024.00| = 30.30\\text{ Hz}$."
+            ],
+            "answer": "(a) $f_B = 1039.15\\text{ Hz}$; (b) $f_{\\text{beat}} = 30.30\\text{ Hz}$."
           }
         ],
         "examTips": [
@@ -231,7 +285,8 @@
       "summary": "Covers Chapter 14 fluid statics and fluid dynamics: density, hydrostatic pressure with depth, gauge vs. absolute pressure, barometers and manometers, Pascal's principle in hydraulics, Archimedes' principle and buoyancy, ideal fluid continuity, Bernoulli's equation and Prandtl/Pitot velocity measurement, viscosity, and Poiseuille's law for laminar pipe flow.",
       "sourceFiles": [
         "SCPY130 EP9-part1.pdf",
-        "SCPY130 EP9-part2.pdf"
+        "SCPY130 EP9-part2.pdf",
+        "scpy130 Exercise 09.pdf"
       ],
       "keyPoints": [
         "Pressure is normal force per unit area ($p = F/A$, SI unit $1\\text{ Pa} = 1\\text{ N/m}^2$) and acts perpendicular to any submerged surface in all directions.",
@@ -321,6 +376,31 @@
               "Step 4: For Poiseuille laminar flow at fixed $\\Delta p$, $\\eta$, and $l$, $Q \\propto r^4$: $\\frac{Q_{\\text{new}}}{Q_{\\text{old}}} = \\left(\\frac{0.80r}{r}\\right)^4 = (0.80)^4 = 0.4096 \\approx 41.0\\%$ (flow drops by $59\\%$, and resistance $R$ rises by $1/0.4096 = 2.44\\times$)."
             ],
             "answer": "(a) $Q = 0.0226\\text{ m}^3/\\text{s}$ ($22.6\\text{ L/s}$), $v_2 = 8.0\\text{ m/s}$, $p_2 = 2.20 \\times 10^5\\text{ Pa}$; (b) Flow rate drops to $41.0\\%$ of original ($R$ increases by $2.44\\times$)."
+          },
+          {
+            "title": "Worked Example 4: Determining Rock Volume and Density Using Archimedes' Principle",
+            "source": "Exercise 09",
+            "problem": "A rock has a mass of $540\\text{ g}$ in air and an apparent mass of $342\\text{ g}$ when completely submerged in water ($\\rho_w = 1.00\\text{ g/cm}^3$). (a) What mass of water is displaced? (b) What is the volume of the rock? (c) What is the rock's average density, and is it consistent with granite ($\\approx 2.7\\text{ g/cm}^3$)?",
+            "steps": [
+              "Step 1: Apply Archimedes' principle. The buoyant force equals the apparent loss of weight: $F_B = (m_{\\text{air}} - m_{\\text{app}})g = m_w g$. Thus, the mass of displaced water is $m_w = m_{\\text{air}} - m_{\\text{app}} = 540\\text{ g} - 342\\text{ g} = 198\\text{ g}$.",
+              "Step 2: Since the rock is completely submerged, its volume equals the volume of displaced water: $V_{\\text{rock}} = V_w = \\frac{m_w}{\\rho_w} = \\frac{198\\text{ g}}{1.00\\text{ g/cm}^3} = 198\\text{ cm}^3$.",
+              "Step 3: Compute the average density of the rock using its true mass in air and its volume: $\\rho_{\\text{rock}} = \\frac{m_{\\text{air}}}{V_{\\text{rock}}} = \\frac{540\\text{ g}}{198\\text{ cm}^3} = 2.73\\text{ g/cm}^3$ (or $2.73 \\times 10^3\\text{ kg/m}^3$).",
+              "Step 4: Compare with the standard density of granite ($2.65\\text{–}2.75\\text{ g/cm}^3$, typically $\\approx 2.7\\text{ g/cm}^3$). The measured value of $2.73\\text{ g/cm}^3$ is indeed consistent with granite."
+            ],
+            "answer": "(a) $m_w = 198\\text{ g}$; (b) $V = 198\\text{ cm}^3$; (c) $\\rho = 2.73\\text{ g/cm}^3$, consistent with granite."
+          },
+          {
+            "title": "Worked Example 5: Pressure Change Across a Horizontal Pipe Reduction (Venturi Effect)",
+            "source": "Exercise 09",
+            "problem": "An incompressible, non-viscous fluid of constant density $\\rho$ flows steadily through a horizontal reduction in a pipe from cross-sectional area $A_1$ (where the speed is $v_1$ and pressure is $p_1$) to a narrower cross-sectional area $A_2 < A_1$ (where the speed is $v_2$ and pressure is $p_2$). Derive an equation for the change in pressure $\\Delta p = p_2 - p_1$ in terms of $v_1$, $A_1$, $A_2$, and $\\rho$.",
+            "steps": [
+              "Step 1: Apply the equation of continuity for an incompressible fluid: $A_1 v_1 = A_2 v_2$, which gives the downstream speed $v_2 = \\left(\\frac{A_1}{A_2}\\right)v_1$.",
+              "Step 2: Apply Bernoulli's equation along a horizontal streamline ($y_1 = y_2$): $p_1 + \\frac{1}{2}\\rho v_1^2 = p_2 + \\frac{1}{2}\\rho v_2^2$.",
+              "Step 3: Rearrange for the pressure change $\\Delta p = p_2 - p_1$: $\\Delta p = \\frac{1}{2}\\rho (v_1^2 - v_2^2)$.",
+              "Step 4: Substitute $v_2 = (A_1/A_2)v_1$ and factor out $\\frac{1}{2}\\rho v_1^2$: $\\Delta p = \\frac{1}{2}\\rho v_1^2 \\left[1 - \\left(\\frac{A_1}{A_2}\\right)^2\\right]$.",
+              "Step 5: Check physical sign: because the pipe narrows ($A_1 > A_2$), $(A_1/A_2)^2 > 1$, so $\\Delta p = p_2 - p_1 < 0$. The fluid speeds up and the pressure drops in the constriction (the Venturi effect)."
+            ],
+            "answer": "$\\Delta p = p_2 - p_1 = \\frac{1}{2}\\rho v_1^2 \\left[1 - \\left(\\frac{A_1}{A_2}\\right)^2\\right]$ (a pressure drop of $p_1 - p_2 = \\frac{1}{2}\\rho v_1^2\\left[\\left(\\frac{A_1}{A_2}\\right)^2 - 1\\right]$)."
           }
         ],
         "examTips": [
@@ -338,7 +418,8 @@
       "summary": "Covers thermodynamic systems (open, closed, isolated), ideal gas laws and kinetic molecular theory (average kinetic energy, rms speed, monatomic internal energy), mechanical work on p-V diagrams, the First Law of Thermodynamics (ΔE_int = Q - W), the four fundamental gas processes (isochoric, isobaric, isothermal, adiabatic), molar heat capacities (C_V, C_P, γ), heat engines, and the Carnot cycle and efficiency limit.",
       "sourceFiles": [
         "SCPY130 EP10-part1.pdf",
-        "SCPY130 EP10-part2.pdf"
+        "SCPY130 EP10-part2.pdf",
+        "scpy130 Exercise 10.pdf"
       ],
       "keyPoints": [
         "Ideal gas law: $pV = N k_{\\mathrm{B}} T = nRT$, where $p$ is absolute pressure (Pa), $V$ is volume ($\\mathrm{m^3}$), and $T$ MUST be absolute temperature in Kelvin ($\\mathrm{K} = ^\\circ\\mathrm{C} + 273$).",
@@ -429,6 +510,32 @@
               "Step 4: For a Carnot engine absorbing $Q_{\\mathrm{h}} = 1200\\text{ J}$: $W_{\\max} = e_{\\mathrm{Carnot}} Q_{\\mathrm{h}} = (0.500)(1200) = 600\\text{ J}$, and $Q_{\\mathrm{c,min}} = Q_{\\mathrm{h}} - W_{\\max} = 1200 - 600 = 600\\text{ J}$."
             ],
             "answer": "(a) $W = 420\\text{ J}$, $Q_{\\mathrm{c}} = 780\\text{ J}$; (b) $e_{\\mathrm{Carnot}} = 50.0\\%$; (c) $W_{\\max} = 600\\text{ J}$, $Q_{\\mathrm{c,min}} = 600\\text{ J}$."
+          },
+          {
+            "title": "Worked Example 4: Isobaric Doubling of a Monatomic Ideal Gas",
+            "source": "Exercise 10",
+            "problem": "Four moles ($n = 4.0\\text{ mol}$) of a monatomic ideal gas in a cylinder at $T_1 = 27^\\circ\\text{C}$ ($300\\text{ K}$) expand at a constant pressure of $1\\text{ atm}$ until the volume doubles ($V_2 = 2V_1$). Find (a) the change in internal energy $\\Delta E_{\\text{int}}$, (b) the work $W$ done by the gas, and (c) the heat $Q$ transferred to the gas.",
+            "steps": [
+              "Step 1: Find the final temperature using the ideal gas law at constant pressure ($V/T = \\text{const}$): since $V_2 = 2V_1$, we have $T_2 = 2T_1 = 2(300\\text{ K}) = 600\\text{ K}$, so $\\Delta T = 600 - 300 = 300\\text{ K}$.",
+              "Step 2: Calculate the internal energy change for a monatomic ideal gas ($C_V = \\frac{3}{2}R$): $\\Delta E_{\\text{int}} = \\frac{3}{2}nR\\Delta T = \\frac{3}{2}(4.0)(8.314)(300) = 1.50 \\times 10^4\\text{ J} = 15.0\\text{ kJ}$ (exact: $14.97\\text{ kJ}$).",
+              "Step 3: Calculate the work done by the gas during isobaric expansion: $W = p\\Delta V = nR\\Delta T = (4.0)(8.314)(300) = 9.98 \\times 10^3\\text{ J} = 9.98\\text{ kJ}$.",
+              "Step 4: Apply the First Law of Thermodynamics to find the heat transferred to the gas: $Q = \\Delta E_{\\text{int}} + W = 14.97\\text{ kJ} + 9.98\\text{ kJ} = 24.9\\text{ kJ}$.",
+              "Step 5: Cross-check using $Q = nC_P\\Delta T$ with $C_P = \\frac{5}{2}R$: $Q = \\frac{5}{2}(4.0)(8.314)(300) = 24.94\\text{ kJ}$, matching perfectly."
+            ],
+            "answer": "(a) $\\Delta E_{\\text{int}} = 15.0\\text{ kJ}$; (b) $W = 9.98\\text{ kJ}$; (c) $Q = 24.9\\text{ kJ}$."
+          },
+          {
+            "title": "Worked Example 5: Energy Accounting Around a Three-Step Closed Cycle",
+            "source": "Exercise 10",
+            "problem": "An ideal gas undergoes a closed cycle $ABCA$: it expands isothermally along $AB$ and does $700\\text{ J}$ of work, then expands adiabatically along $BC$ and does $400\\text{ J}$ of work. Finally, it returns to state $A$ along path $CA$, exhausting $100\\text{ J}$ of heat to its surroundings. (a) How much heat does the gas exchange along $AB$? (b) How much work is done on the gas along path $CA$?",
+            "steps": [
+              "Step 1: Analyze the isothermal expansion $AB$. For an ideal gas at constant temperature, $\\Delta E_{\\text{int},AB} = 0$. By the First Law ($Q = \\Delta E_{\\text{int}} + W$), $Q_{AB} = W_{AB} = +700\\text{ J}$ (the gas absorbs $700\\text{ J}$ of heat).",
+              "Step 2: Analyze the adiabatic expansion $BC$. By definition, no heat is exchanged ($Q_{BC} = 0$), while $W_{BC} = +400\\text{ J}$, so $\\Delta E_{\\text{int},BC} = -400\\text{ J}$.",
+              "Step 3: Use the cyclic property of internal energy: for any complete cycle $ABCA$, $\\Delta E_{\\text{int,cycle}} = 0$, which means $Q_{\\text{net}} = W_{\\text{net}}$.",
+              "Step 4: Compute $Q_{\\text{net}}$: since the gas exhausts $100\\text{ J}$ along $CA$, $Q_{CA} = -100\\text{ J}$. Thus $Q_{\\text{net}} = Q_{AB} + Q_{BC} + Q_{CA} = 700 + 0 - 100 = +600\\text{ J}$.",
+              "Step 5: Solve for the work along $CA$: $W_{\\text{net}} = W_{AB} + W_{BC} + W_{CA} = 600\\text{ J} \\implies 700 + 400 + W_{CA} = 600 \\implies W_{CA} = -500\\text{ J}$ (work done by the gas). Therefore, the work done ON the gas along $CA$ is $W_{\\text{on},CA} = -W_{CA} = +500\\text{ J}$."
+            ],
+            "answer": "(a) $Q_{AB} = +700\\text{ J}$ (absorbed); (b) $W_{\\text{on},CA} = +500\\text{ J}$ (work done on the gas)."
           }
         ],
         "examTips": [
@@ -2928,6 +3035,350 @@
       "solution": "**Carnot's Principle** states that no heat engine working between two reservoirs at constant temperatures can have a greater efficiency than a reversible (Carnot) engine, whose cycle consists of two isothermal and two adiabatic steps and achieves $e = 1 - T_{\\mathrm{c}}/T_{\\mathrm{h}}$. Increasing $T_{\\mathrm{c}}$ lowers efficiency.",
       "formulaIds": [
         "f-ep10-14"
+      ]
+    },
+    {
+      "id": "ep7-ex01",
+      "topicId": "ep7",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 07-Oscillations.pdf",
+      "prompt": "A $0.500\\text{ kg}$ mass suspended from a spring oscillates in simple harmonic motion with a period of $1.50\\text{ s}$. How much additional mass $\\Delta m$ must be added to the object to increase the period to $2.00\\text{ s}$?",
+      "choices": [
+        "$0.167\\text{ kg}$",
+        "$0.389\\text{ kg}$",
+        "$0.667\\text{ kg}$",
+        "$0.889\\text{ kg}$"
+      ],
+      "answerIndex": 1,
+      "hint": "Since $T = 2\\pi\\sqrt{m/k}$, the ratio of periods satisfies $\\frac{T_2}{T_1} = \\sqrt{\\frac{m + \\Delta m}{m}}$.",
+      "solution": "Because the spring constant $k$ is unchanged, $T \\propto \\sqrt{m}$, so $\\frac{m + \\Delta m}{m} = \\left(\\frac{T_2}{T_1}\\right)^2 = \\left(\\frac{2.00}{1.50}\\right)^2 = \\frac{16}{9}$. Thus $m + \\Delta m = 0.500 \\times \\frac{16}{9} = 0.889\\text{ kg}$, and the added mass is $\\Delta m = 0.889 - 0.500 = 0.389\\text{ kg}$.",
+      "formulaIds": [
+        "f-ep7-05"
+      ]
+    },
+    {
+      "id": "ep7-ex02",
+      "topicId": "ep7",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 07-Oscillations.pdf",
+      "prompt": "What is the effect on the period of a simple pendulum if you decrease its length by $5.00\\%$?",
+      "choices": [
+        "The period decreases by $5.00\\%$",
+        "The period decreases by $10.0\\%$",
+        "The period decreases by $2.53\\%$",
+        "The period increases by $2.53\\%$"
+      ],
+      "answerIndex": 2,
+      "hint": "Use $T = 2\\pi\\sqrt{L/g}$ with $L_2 = 0.950\\,L_1$.",
+      "solution": "For a simple pendulum, $T \\propto \\sqrt{L}$. Decreasing the length by $5.00\\%$ gives $L_2 = 0.950\\,L_1$, so $\\frac{T_2}{T_1} = \\sqrt{0.950} = 0.9747$. The percentage change is $(0.9747 - 1) \\times 100\\% = -2.53\\%$, meaning the period decreases by $2.53\\%$.",
+      "formulaIds": [
+        "f-ep7-08"
+      ]
+    },
+    {
+      "id": "ep7-ex03",
+      "topicId": "ep7",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 07-Oscillations.pdf",
+      "prompt": "A diving board with no one on it bounces up and down in simple harmonic motion at $4.00\\text{ Hz}$ and has an effective mass of $10.0\\text{ kg}$. What is the oscillation frequency when a $75.0\\text{ kg}$ diver stands on the end of the board?",
+      "choices": [
+        "$1.37\\text{ Hz}$",
+        "$1.46\\text{ Hz}$",
+        "$0.471\\text{ Hz}$",
+        "$2.12\\text{ Hz}$"
+      ],
+      "answerIndex": 0,
+      "hint": "Remember that the total oscillating mass includes both the board and the diver: $m_{\\text{total}} = m_{\\text{board}} + m_{\\text{diver}}$.",
+      "solution": "Because $f = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}$ and the board's stiffness $k$ is constant, $f_2 = f_1\\sqrt{\\frac{m_1}{m_1 + m_{\\text{diver}}}} = (4.00\\text{ Hz})\\sqrt{\\frac{10.0}{10.0 + 75.0}} = 4.00\\sqrt{\\frac{10.0}{85.0}} = 1.37\\text{ Hz}$.",
+      "formulaIds": [
+        "f-ep7-05"
+      ]
+    },
+    {
+      "id": "ep7-ex04",
+      "topicId": "ep7",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 07-Oscillations.pdf",
+      "prompt": "Near the top of the Citigroup Center building in New York City, a tuned mass damper of mass $4.00 \\times 10^5\\text{ kg}$ oscillates on springs with a period of $2.00\\text{ s}$. What is the effective spring constant $k$, and how much elastic energy $E$ is stored in the springs for a $2.00\\text{ m}$ displacement from equilibrium?",
+      "choices": [
+        "$k = 1.97 \\times 10^6\\text{ N/m}$ and $E = 3.95 \\times 10^6\\text{ J}$",
+        "$k = 3.95 \\times 10^6\\text{ N/m}$ and $E = 3.95 \\times 10^6\\text{ J}$",
+        "$k = 6.28 \\times 10^5\\text{ N/m}$ and $E = 1.26 \\times 10^6\\text{ J}$",
+        "$k = 3.95 \\times 10^6\\text{ N/m}$ and $E = 7.90 \\times 10^6\\text{ J}$"
+      ],
+      "answerIndex": 3,
+      "hint": "Solve $T = 2\\pi\\sqrt{m/k}$ for $k = m(2\\pi/T)^2$, then evaluate $U = \\frac{1}{2}kx^2$.",
+      "solution": "From $T = 2\\pi\\sqrt{m/k}$, we obtain $k = m\\left(\\frac{2\\pi}{T}\\right)^2 = (4.00 \\times 10^5)\\left(\\frac{2\\pi}{2.00}\\right)^2 = (4.00 \\times 10^5)\\pi^2 = 3.95 \\times 10^6\\text{ N/m}$. At $x = 2.00\\text{ m}$, the stored energy is $E = \\frac{1}{2}kx^2 = \\frac{1}{2}(3.948 \\times 10^6)(2.00)^2 = 7.90 \\times 10^6\\text{ J}$.",
+      "formulaIds": [
+        "f-ep7-05",
+        "f-ep7-06"
+      ]
+    },
+    {
+      "id": "ep8-ex01",
+      "topicId": "ep8",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 08-Waves.pdf",
+      "prompt": "A traveling wave is modeled by $y(x,t) = (0.25\\text{ m})\\cos\\left(0.30\\text{ m}^{-1}\\,x - 0.90\\text{ s}^{-1}\\,t + \\frac{\\pi}{3}\\right)$. What are the wave speed $v$ and wavelength $\\lambda$?",
+      "choices": [
+        "$v = 3.00\\text{ m/s}$ and $\\lambda = 20.9\\text{ m}$",
+        "$v = 0.333\\text{ m/s}$ and $\\lambda = 20.9\\text{ m}$",
+        "$v = 3.00\\text{ m/s}$ and $\\lambda = 6.98\\text{ m}$",
+        "$v = 0.270\\text{ m/s}$ and $\\lambda = 3.33\\text{ m}$"
+      ],
+      "answerIndex": 0,
+      "hint": "Read $k = 0.30\\text{ m}^{-1}$ and $\\omega = 0.90\\text{ s}^{-1}$ directly from $kx - \\omega t + \\phi$, then use $v = \\omega/k$ and $\\lambda = 2\\pi/k$.",
+      "solution": "Comparing with $y(x,t) = A\\cos(kx - \\omega t + \\phi)$ gives $k = 0.30\\text{ m}^{-1}$ and $\\omega = 0.90\\text{ rad/s}$. Therefore, the wave speed is $v = \\frac{\\omega}{k} = \\frac{0.90}{0.30} = 3.00\\text{ m/s}$ and the wavelength is $\\lambda = \\frac{2\\pi}{k} = \\frac{2\\pi}{0.30} = 20.9\\text{ m}$.",
+      "formulaIds": [
+        "f-ep8-02",
+        "f-ep8-03"
+      ]
+    },
+    {
+      "id": "ep8-ex02",
+      "topicId": "ep8",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 08-Waves.pdf",
+      "prompt": "A $250\\text{ Hz}$ tuning fork radiates sound uniformly in all directions with intensity $I_1$ at a distance of $1.00\\text{ m}$. What is the intensity at $4.00\\text{ m}$, and at what distance is the intensity equal to $0.10\\,I_1$?",
+      "choices": [
+        "$I = \\frac{1}{4}I_1$ at $4.00\\text{ m}$, and $r = 10.0\\text{ m}$",
+        "$I = \\frac{1}{16}I_1$ at $4.00\\text{ m}$, and $r = 10.0\\text{ m}$",
+        "$I = \\frac{1}{16}I_1$ at $4.00\\text{ m}$, and $r = 3.16\\text{ m}$",
+        "$I = \\frac{1}{8}I_1$ at $4.00\\text{ m}$, and $r = 3.16\\text{ m}$"
+      ],
+      "answerIndex": 2,
+      "hint": "For spherical waves, intensity obeys the inverse-square law: $\\frac{I_2}{I_1} = \\left(\\frac{r_1}{r_2}\\right)^2$.",
+      "solution": "By the inverse-square law $I \\propto 1/r^2$, at $r_2 = 4.00\\text{ m}$ we have $I = I_1\\left(\\frac{1.00}{4.00}\\right)^2 = \\frac{1}{16}I_1$. Setting $\\frac{I}{I_1} = \\frac{1}{10} = \\left(\\frac{1.00}{r}\\right)^2$ yields $r = \\sqrt{10.0} = 3.16\\text{ m}$.",
+      "formulaIds": [
+        "f-ep8-09"
+      ]
+    },
+    {
+      "id": "ep8-ex03",
+      "topicId": "ep8",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 08-Waves.pdf",
+      "prompt": "A $2.40\\text{ m}$ wire has a mass of $7.50\\text{ g}$ and is held rigidly at both ends under a tension of $160\\text{ N}$. It is driven into resonance to form a standing wave with wavelength $\\lambda = 1.20\\text{ m}$. What are the wave speed $v$ on the wire and the driving frequency $f$?",
+      "choices": [
+        "$v = 146\\text{ m/s}$ and $f = 122\\text{ Hz}$",
+        "$v = 226\\text{ m/s}$ and $f = 189\\text{ Hz}$",
+        "$v = 226\\text{ m/s}$ and $f = 94.3\\text{ Hz}$",
+        "$v = 7.16\\text{ m/s}$ and $f = 5.96\\text{ Hz}$"
+      ],
+      "answerIndex": 1,
+      "hint": "Convert $7.50\\text{ g}$ to kilograms before computing $\\mu = m/L$, then find $v = \\sqrt{T/\\mu}$ and $f = v/\\lambda$.",
+      "solution": "The linear mass density is $\\mu = \\frac{7.50 \\times 10^{-3}\\text{ kg}}{2.40\\text{ m}} = 3.125 \\times 10^{-3}\\text{ kg/m}$. The wave speed is $v = \\sqrt{\\frac{T}{\\mu}} = \\sqrt{\\frac{160}{3.125 \\times 10^{-3}}} = \\sqrt{51200} = 226.3\\text{ m/s}$. The driving frequency is $f = \\frac{v}{\\lambda} = \\frac{226.3}{1.20} = 188.6\\text{ Hz} \\approx 189\\text{ Hz}$.",
+      "formulaIds": [
+        "f-ep8-01",
+        "f-ep8-04",
+        "f-ep8-05"
+      ]
+    },
+    {
+      "id": "ep8-ex04",
+      "topicId": "ep8",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 08-Waves.pdf",
+      "prompt": "A commuter train blows its $200\\text{ Hz}$ horn as it approaches a crossing where the speed of sound is $335\\text{ m/s}$. A stationary observer at the crossing hears $208\\text{ Hz}$. What is the speed of the train, and what frequency does the observer hear as the train moves away?",
+      "choices": [
+        "$v_s = 13.4\\text{ m/s}$ and $f_{\\text{away}} = 192\\text{ Hz}$",
+        "$v_s = 12.9\\text{ m/s}$ and $f_{\\text{away}} = 196\\text{ Hz}$",
+        "$v_s = 6.70\\text{ m/s}$ and $f_{\\text{away}} = 196\\text{ Hz}$",
+        "$v_s = 12.9\\text{ m/s}$ and $f_{\\text{away}} = 193\\text{ Hz}$"
+      ],
+      "answerIndex": 3,
+      "hint": "For an approaching source, $f_{\\text{app}} = f_s\\frac{v}{v - v_s}$. Once you find $v_s$, evaluate $f_{\\text{away}} = f_s\\frac{v}{v + v_s}$.",
+      "solution": "When approaching, $208 = 200\\left(\\frac{335}{335 - v_s}\\right) \\implies 335 - v_s = 335\\left(\\frac{200}{208}\\right) = 322.12\\text{ m/s}$, so $v_s = 12.88\\text{ m/s} \\approx 12.9\\text{ m/s}$. As the train moves away, $f_{\\text{away}} = 200\\left(\\frac{335}{335 + 12.88}\\right) = 192.6\\text{ Hz} \\approx 193\\text{ Hz}$.",
+      "formulaIds": [
+        "f-ep8-14"
+      ]
+    },
+    {
+      "id": "ep9-ex01",
+      "topicId": "ep9",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 09.pdf",
+      "prompt": "What force must be exerted on the master cylinder of a hydraulic lift to support the weight of a $2000\\text{ kg}$ car resting on a second cylinder? The master cylinder has a diameter of $2.00\\text{ cm}$ and the second cylinder has a diameter of $24.0\\text{ cm}$ (use $g = 9.80\\text{ m/s}^2$).",
+      "choices": [
+        "$1633\\text{ N}$",
+        "$136\\text{ N}$",
+        "$272\\text{ N}$",
+        "$1.96 \\times 10^4\\text{ N}$"
+      ],
+      "answerIndex": 1,
+      "hint": "By Pascal's principle, $\\frac{F_1}{A_1} = \\frac{F_2}{A_2}$, and circular area scales with diameter squared ($A \\propto d^2$).",
+      "solution": "From Pascal's principle, $F_1 = F_2\\frac{A_1}{A_2} = mg\\left(\\frac{d_1}{d_2}\\right)^2 = (2000)(9.80)\\left(\\frac{2.00}{24.0}\\right)^2 = 19600\\left(\\frac{1}{12}\\right)^2 = \\frac{19600}{144} = 136\\text{ N}$.",
+      "formulaIds": [
+        "f-ep9-06"
+      ]
+    },
+    {
+      "id": "ep9-ex02",
+      "topicId": "ep9",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 09.pdf",
+      "prompt": "Water flows at $2.00\\text{ m/s}$ through a garden hose with an inside diameter of $1.60\\text{ cm}$, then exits through a nozzle at $15.0\\text{ m/s}$. What are the volume flow rate $Q$ (in $\\text{L/s}$) and the nozzle's inside diameter $d_2$?",
+      "choices": [
+        "$Q = 0.402\\text{ L/s}$ and $d_2 = 0.584\\text{ cm}$",
+        "$Q = 1.61\\text{ L/s}$ and $d_2 = 0.584\\text{ cm}$",
+        "$Q = 0.402\\text{ L/s}$ and $d_2 = 0.213\\text{ cm}$",
+        "$Q = 0.201\\text{ L/s}$ and $d_2 = 0.826\\text{ cm}$"
+      ],
+      "answerIndex": 0,
+      "hint": "Use $Q = A_1 v_1 = \\pi (d_1/2)^2 v_1$ (with $1\\text{ m}^3 = 1000\\text{ L}$) and $d_2 = d_1\\sqrt{v_1/v_2}$.",
+      "solution": "The radius of the hose is $r_1 = 0.800\\text{ cm} = 0.00800\\text{ m}$, so $Q = \\pi r_1^2 v_1 = \\pi (0.00800)^2 (2.00) = 4.021 \\times 10^{-4}\\text{ m}^3/\\text{s} = 0.402\\text{ L/s}$. By continuity ($d_1^2 v_1 = d_2^2 v_2$), the nozzle diameter is $d_2 = d_1\\sqrt{\\frac{v_1}{v_2}} = (1.60\\text{ cm})\\sqrt{\\frac{2.00}{15.0}} = 0.584\\text{ cm}$.",
+      "formulaIds": [
+        "f-ep9-08",
+        "f-ep9-09"
+      ]
+    },
+    {
+      "id": "ep9-ex03",
+      "topicId": "ep9",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 09.pdf",
+      "prompt": "Arterioles leading to an organ constrict to reduce blood flow to $1.00\\%$ of its original value (assuming constant pressure difference, length, and viscosity). By what factor $\\frac{r_2}{r_1}$ do the radii of the arterioles constrict?",
+      "choices": [
+        "$0.0100$",
+        "$0.100$",
+        "$0.500$",
+        "$0.316$"
+      ],
+      "answerIndex": 3,
+      "hint": "Poiseuille's law states that laminar flow rate scales with the fourth power of the tube radius: $Q \\propto r^4$.",
+      "solution": "From Poiseuille's law, $Q = \\frac{\\pi \\Delta p\\, r^4}{8\\eta L} \\propto r^4$. Setting $\\frac{Q_2}{Q_1} = 0.0100 = \\left(\\frac{r_2}{r_1}\\right)^4$ gives $\\frac{r_2}{r_1} = (0.0100)^{1/4} = \\frac{1}{\\sqrt{10}} = 0.316$ (about $31.6\\%$ of the original radius).",
+      "formulaIds": [
+        "f-ep9-13"
+      ]
+    },
+    {
+      "id": "ep9-ex04",
+      "topicId": "ep9",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 09.pdf",
+      "prompt": "The flow rate of blood through a single capillary of radius $2.00 \\times 10^{-6}\\text{ m}$ is $3.80 \\times 10^{-9}\\text{ cm}^3/\\text{s}$. What is the blood speed $v$ inside this capillary, and how many identical capillaries are needed to carry a total blood flow of $90.0\\text{ cm}^3/\\text{s}$?",
+      "choices": [
+        "$v = 3.02 \\times 10^{-2}\\text{ m/s}$ and $N = 2.37 \\times 10^{10}$",
+        "$v = 3.02 \\times 10^{-4}\\text{ m/s}$ and $N = 2.37 \\times 10^{8}$",
+        "$v = 3.02 \\times 10^{-4}\\text{ m/s}$ and $N = 2.37 \\times 10^{10}$",
+        "$v = 6.05 \\times 10^{-4}\\text{ m/s}$ and $N = 3.42 \\times 10^{9}$"
+      ],
+      "answerIndex": 2,
+      "hint": "Convert $Q_1 = 3.80 \\times 10^{-9}\\text{ cm}^3/\\text{s}$ to $\\text{m}^3/\\text{s}$ (multiply by $10^{-6}$) before dividing by $A = \\pi r^2$, then find $N = Q_{\\text{total}}/Q_1$.",
+      "solution": "Converting units gives $Q_1 = 3.80 \\times 10^{-9}\\text{ cm}^3/\\text{s} = 3.80 \\times 10^{-15}\\text{ m}^3/\\text{s}$. The cross-sectional area is $A = \\pi (2.00 \\times 10^{-6}\\text{ m})^2 = 1.257 \\times 10^{-11}\\text{ m}^2$, so $v = \\frac{Q_1}{A} = \\frac{3.80 \\times 10^{-15}}{1.257 \\times 10^{-11}} = 3.02 \\times 10^{-4}\\text{ m/s}$ ($0.302\\text{ mm/s}$). The number of capillaries required is $N = \\frac{90.0\\text{ cm}^3/\\text{s}}{3.80 \\times 10^{-9}\\text{ cm}^3/\\text{s}} = 2.37 \\times 10^{10}$.",
+      "formulaIds": [
+        "f-ep9-08"
+      ]
+    },
+    {
+      "id": "ep10-ex01",
+      "topicId": "ep10",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 10.pdf",
+      "prompt": "A gas at a constant pressure of $2.00\\text{ atm}$ undergoes a quasi-static isobaric expansion from $3.00\\text{ L}$ to $5.00\\text{ L}$ (use $1\\text{ atm} = 1.013 \\times 10^5\\text{ Pa}$). How much work is done by the gas?",
+      "choices": [
+        "$4.00\\text{ J}$",
+        "$203\\text{ J}$",
+        "$405\\text{ J}$",
+        "$1013\\text{ J}$"
+      ],
+      "answerIndex": 2,
+      "hint": "Convert pressure to $\\text{Pa}$ and volume change to $\\text{m}^3$ ($1\\text{ L} = 10^{-3}\\text{ m}^3$), then use $W = p\\Delta V$.",
+      "solution": "For an isobaric process, $W = p(V_2 - V_1)$. Converting to SI units: $p = 2.00 \\times 1.013 \\times 10^5\\text{ Pa} = 2.026 \\times 10^5\\text{ Pa}$ and $\\Delta V = (5.00 - 3.00) \\times 10^{-3}\\text{ m}^3 = 2.00 \\times 10^{-3}\\text{ m}^3$. Thus $W = (2.026 \\times 10^5)(2.00 \\times 10^{-3}) = 405\\text{ J}$.",
+      "formulaIds": [
+        "f-ep10-05",
+        "f-ep10-08"
+      ]
+    },
+    {
+      "id": "ep10-ex02",
+      "topicId": "ep10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 10.pdf",
+      "prompt": "It takes $500\\text{ J}$ of work from an external agent to compress $0.50\\text{ mol}$ of an ideal gas quasi-statically and isothermally to one-fifth of its original volume. What is the temperature of the gas?",
+      "choices": [
+        "$172\\text{ K}$",
+        "$74.7\\text{ K}$",
+        "$37.4\\text{ K}$",
+        "$301\\text{ K}$"
+      ],
+      "answerIndex": 1,
+      "hint": "In an isothermal compression, work done BY the gas is $W = nRT\\ln(V_f/V_i) = -500\\text{ J}$, where $V_f/V_i = 1/5$.",
+      "solution": "Since $500\\text{ J}$ of work is done ON the gas, the work done BY the gas is $W = -500\\text{ J}$. Using $W = nRT\\ln(V_f/V_i)$ with $V_f/V_i = 1/5$: $-500 = (0.50)(8.314)T\\ln(1/5) = -(0.50)(8.314)T\\ln 5$. Solving gives $T = \\frac{500}{(0.50)(8.314)(1.6094)} = 74.7\\text{ K}$.",
+      "formulaIds": [
+        "f-ep10-10"
+      ]
+    },
+    {
+      "id": "ep10-ex03",
+      "topicId": "ep10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 10.pdf",
+      "prompt": "When a gas expands along path $AB$, it does $20\\text{ J}$ of work and absorbs $30\\text{ J}$ of heat. Along path $AC$, it does $40\\text{ J}$ of work and absorbs $70\\text{ J}$ of heat, where $BC$ is an isochoric step. When the gas returns from $C$ to $A$ along $CDA$ ($CD$ isobaric compression with $60\\text{ J}$ of work done on the gas, $DA$ isochoric), what are the heat exchanged $Q_{BC}$ along $BC$ and $Q_{CDA}$ along $CDA$?",
+      "choices": [
+        "$Q_{BC} = +40\\text{ J}$ and $Q_{CDA} = -30\\text{ J}$",
+        "$Q_{BC} = +20\\text{ J}$ and $Q_{CDA} = +30\\text{ J}$",
+        "$Q_{BC} = +30\\text{ J}$ and $Q_{CDA} = -90\\text{ J}$",
+        "$Q_{BC} = +20\\text{ J}$ and $Q_{CDA} = -90\\text{ J}$"
+      ],
+      "answerIndex": 3,
+      "hint": "Internal energy is a state function: $\\Delta E_{\\text{int},AC} = \\Delta E_{\\text{int},AB} + \\Delta E_{\\text{int},BC}$, and $\\Delta E_{\\text{int},CDA} = -\\Delta E_{\\text{int},AC}$.",
+      "solution": "First find internal energy changes: $\\Delta E_{\\text{int},AB} = Q_{AB} - W_{AB} = 30 - 20 = +10\\text{ J}$, and $\\Delta E_{\\text{int},AC} = Q_{AC} - W_{AC} = 70 - 40 = +30\\text{ J}$. Therefore $\\Delta E_{\\text{int},BC} = 30 - 10 = +20\\text{ J}$. Since $BC$ is isochoric ($W_{BC} = 0$), $Q_{BC} = \\Delta E_{\\text{int},BC} = +20\\text{ J}$. Along $CDA$, $\\Delta E_{\\text{int},CDA} = -30\\text{ J}$ and $W_{CDA} = -60\\text{ J}$ ($60\\text{ J}$ done on the gas along $CD$, $0$ along $DA$), so $Q_{CDA} = \\Delta E_{\\text{int},CDA} + W_{CDA} = -30 + (-60) = -90\\text{ J}$.",
+      "formulaIds": [
+        "f-ep10-06",
+        "f-ep10-07"
+      ]
+    },
+    {
+      "id": "ep10-ex04",
+      "topicId": "ep10",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 10.pdf",
+      "prompt": "Two moles ($n = 2.0\\text{ mol}$) of helium gas at $25^\\circ\\text{C}$ ($298.15\\text{ K}$) and $3.0 \\times 10^5\\text{ Pa}$ expand isothermally until the volume doubles. What is the work $W_{\\text{on}}$ done on the gas by the external agent, and how much heat $Q$ is exchanged by the gas?",
+      "choices": [
+        "$W_{\\text{on}} = -3.44\\text{ kJ}$ and $Q = +3.44\\text{ kJ}$ (gas absorbs heat)",
+        "$W_{\\text{on}} = +3.44\\text{ kJ}$ and $Q = -3.44\\text{ kJ}$ (gas releases heat)",
+        "$W_{\\text{on}} = -3.44\\text{ kJ}$ and $Q = 0\\text{ J}$ (no heat exchanged)",
+        "$W_{\\text{on}} = -4.96\\text{ kJ}$ and $Q = +4.96\\text{ kJ}$ (gas absorbs heat)"
+      ],
+      "answerIndex": 0,
+      "hint": "For an isothermal expansion of an ideal gas, $\\Delta E_{\\text{int}} = 0$, $W_{\\text{by}} = nRT\\ln(V_2/V_1) = Q$, and $W_{\\text{on}} = -W_{\\text{by}}$.",
+      "solution": "The work done BY the gas during isothermal expansion is $W_{\\text{by}} = nRT\\ln(V_2/V_1) = (2.0)(8.314)(298.15)\\ln 2 = 3436\\text{ J} = +3.44\\text{ kJ}$. Thus the work done ON the gas by the external agent is $W_{\\text{on}} = -W_{\\text{by}} = -3.44\\text{ kJ}$. Because $\\Delta E_{\\text{int}} = 0$ at constant temperature, $Q = W_{\\text{by}} = +3.44\\text{ kJ}$, meaning the gas absorbs $3.44\\text{ kJ}$ of heat.",
+      "formulaIds": [
+        "f-ep10-06",
+        "f-ep10-10"
       ]
     }
   ]
