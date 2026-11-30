@@ -2370,6 +2370,697 @@
         "f-egco-ch12-02",
         "f-egco-ch12-05"
       ]
+    },
+    {
+      "id": "q-egco-ch08-15",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "prompt": "What is the exact output of the following C program?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[12] = \"EGCO2026\";\n    s[4] = '\\0';\n    printf(\"%zu %zu %s\", strlen(s), sizeof(s), s);\n    return 0;\n}\n```",
+      "choices": [
+        "`4 12 EGCO`",
+        "`8 12 EGCO`",
+        "`4 5 EGCO`",
+        "`4 9 EGCO2026`"
+      ],
+      "answerIndex": 0,
+      "hint": "`strlen()` stops at the first `'\\0'`, whereas `sizeof(s)` returns the total allocated array size in bytes.",
+      "solution": "Setting `s[4] = '\\0'` places a null terminator right after `'O'` (`s[0..3]` = `'E','G','C','O'`).\n- `strlen(s)` scans until the first `'\\0'`, returning `4`.\n- `sizeof(s)` is evaluated at compile time as the full array capacity, `12` bytes.\n- `printf(\"%s\", s)` stops at `s[4]`, printing `EGCO`.\nOutput: `4 12 EGCO`.",
+      "formulaIds": [
+        "f-egco-ch08-01",
+        "f-egco-ch08-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-16",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "prompt": "What is printed by the following `<string.h>` comparison program?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    int a = strncmp(\"Computer\", \"ComputeX\", 7);\n    int b = strcmp(\"Apple\", \"apple\");\n    printf(\"%d %d\", a == 0, b < 0);\n    return 0;\n}\n```",
+      "choices": [
+        "`0 1`",
+        "`1 0`",
+        "`1 1`",
+        "`0 0`"
+      ],
+      "answerIndex": 2,
+      "hint": "Check the first 7 characters of `\"Computer\"` and `\"ComputeX\"`, and recall ASCII order: uppercase `'A'` (65) vs. lowercase `'a'` (97).",
+      "solution": "- `strncmp(\"Computer\", \"ComputeX\", 7)` compares only the first 7 characters (`\"Compute\"` vs. `\"Compute\"`), which are identical, so `a == 0` is `1` (true).\n- `strcmp(\"Apple\", \"apple\")` compares `'A'` (ASCII 65) against `'a'` (ASCII 97). Since $65 < 97$, `b` is negative, so `b < 0` is `1` (true).\nOutput: `1 1`.",
+      "formulaIds": [
+        "f-egco-ch08-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-17",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "prompt": "Trace the `strcat` and `strcpy` calls below. What does the program print?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char a[20] = \"C\";\n    char b[] = \"Lang\";\n    strcat(a, b);\n    strcpy(a + 1, \"++\");\n    printf(\"%s %zu\", a, strlen(a));\n    return 0;\n}\n```",
+      "choices": [
+        "`C++ng 5`",
+        "`C++ 3`",
+        "`++ 2`",
+        "`CLang++ 7`"
+      ],
+      "answerIndex": 1,
+      "hint": "`strcpy(a + 1, \"++\")` copies `'+'`, `'+'`, AND the null terminator `'\\0'` starting at index 1.",
+      "solution": "1. After `strcat(a, b)`, `a` holds `\"CLang\"` (`'C','L','a','n','g','\\0'`).\n2. `strcpy(a + 1, \"++\")` writes `'+'` to `a[1]`, `'+'` to `a[2]`, and `'\\0'` to `a[3]`.\n3. Even though `'n'` and `'g'` remain in memory at `a[4]` and `a[5]`, the string now ends at `a[3]`, so `a` is `\"C++\"` and `strlen(a)` is `3`.\nOutput: `C++ 3`.",
+      "formulaIds": [
+        "f-egco-ch08-03",
+        "f-egco-ch08-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-18",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "22-Palindrome.png",
+      "prompt": "What is the exact output of this `<ctype.h>` string-processing loop?\n```c\n#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n    char s[] = \"C99-Lab2!\";\n    int digits = 0, uppers = 0;\n    for (int i = 0; s[i] != '\\0'; i++) {\n        if (isdigit((unsigned char)s[i])) digits++;\n        else if (isupper((unsigned char)s[i])) {\n            uppers++;\n            s[i] = (char)tolower((unsigned char)s[i]);\n        }\n    }\n    printf(\"%d %d %s\", digits, uppers, s);\n    return 0;\n}\n```",
+      "choices": [
+        "`2 2 c99-lab2!`",
+        "`3 2 C99-Lab2!`",
+        "`3 1 c99-Lab2!`",
+        "`3 2 c99-lab2!`"
+      ],
+      "answerIndex": 3,
+      "hint": "Count every digit (`'9'`, `'9'`, `'2'`) and every uppercase letter (`'C'`, `'L'`); only uppercase letters are modified in place.",
+      "solution": "Scanning `\"C99-Lab2!\"` character by character:\n- Digits: `'9'`, `'9'`, `'2'` $\\Rightarrow$ `digits = 3`.\n- Uppercase letters: `'C'` (converted to `'c'`) and `'L'` (converted to `'l'`) $\\Rightarrow$ `uppers = 2`.\n- All other characters (`'-'`, `'a'`, `'b'`, `'!'`) are untouched, so `s` becomes `\"c99-lab2!\"`.\nOutput: `3 2 c99-lab2!`.",
+      "formulaIds": [
+        "f-egco-ch08-03",
+        "f-egco-ch08-07"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-15",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "Trace the double-pointer (`int **pp`) assignments below. What does this C program print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int x = 5, y = 20;\n    int *p = &x;\n    int **pp = &p;\n    **pp = 12;\n    *pp = &y;\n    *p += 3;\n    printf(\"%d %d %d\", x, y, **pp);\n    return 0;\n}\n```",
+      "choices": [
+        "`15 20 15`",
+        "`12 23 23`",
+        "`5 23 23`",
+        "`12 20 23`"
+      ],
+      "answerIndex": 1,
+      "hint": "`*pp` is an alias for `p`, so `*pp = &y` retargets `p` to point to `y`.",
+      "solution": "1. Initially `p` points to `x` (`5`) and `pp` points to `p`.\n2. `**pp = 12;` modifies `x` to `12`.\n3. `*pp = &y;` changes `p` itself to point to `y` (`20`).\n4. `*p += 3;` adds `3` to `y`, making `y = 23`.\n5. `**pp` dereferences `p`, which points to `y` (`23`).\nOutput: `12 23 23`.",
+      "formulaIds": [
+        "f-egco-ch09-01",
+        "f-egco-ch09-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-16",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "What is the exact output of this array-of-string-pointers snippet?\n```c\n#include <stdio.h>\n\nint main(void) {\n    char *words[3] = {\"cat\", \"dog\", \"bird\"};\n    printf(\"%c %s\", *(words[2] + 1), *(words + 1));\n    return 0;\n}\n```",
+      "choices": [
+        "`i dog`",
+        "`b dog`",
+        "`i bird`",
+        "`o cat`"
+      ],
+      "answerIndex": 0,
+      "hint": "`words[2]` points to `'b'` in `\"bird\"`, so `words[2] + 1` points to the next character; `*(words + 1)` equals `words[1]`.",
+      "solution": "- `words[2]` is a `char *` pointing to `\"bird\"`. Adding `1` moves to index 1 (`'i'`), so `*(words[2] + 1)` is `'i'`.\n- `*(words + 1)` is equivalent to `words[1]`, which is the `char *` pointing to `\"dog\"`.\nOutput: `i dog`.",
+      "formulaIds": [
+        "f-egco-ch09-06",
+        "f-egco-ch09-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-17",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "25-molloc.png",
+      "prompt": "Assuming `malloc` and `realloc` both succeed, what does this dynamic memory program print?\n```c\n#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *a = (int *)malloc(3 * sizeof(int));\n    for (int i = 0; i < 3; i++) a[i] = (i + 1) * 10;\n    int *b = (int *)realloc(a, 5 * sizeof(int));\n    if (b != NULL) a = b;\n    a[3] = a[0] + a[2];\n    a[4] = a[1] / 2;\n    int sum = 0;\n    for (int i = 0; i < 5; i++) sum += *(a + i);\n    printf(\"%d %d\", a[3], sum);\n    free(a);\n    return 0;\n}\n```",
+      "choices": [
+        "`30 100`",
+        "`40 100`",
+        "`40 110`",
+        "`50 120`"
+      ],
+      "answerIndex": 2,
+      "hint": "`realloc` preserves the existing elements `a[0..2]` (`10, 20, 30`) when growing the block to 5 `int`s.",
+      "solution": "1. First loop fills `a[0] = 10`, `a[1] = 20`, `a[2] = 30`.\n2. `realloc(a, 5 * sizeof(int))` expands the array while keeping `10, 20, 30` intact.\n3. `a[3] = a[0] + a[2] = 10 + 30 = 40`, and `a[4] = a[1] / 2 = 20 / 2 = 10`.\n4. `sum = 10 + 20 + 30 + 40 + 10 = 110`.\nOutput: `40 110`.",
+      "formulaIds": [
+        "f-egco-ch09-08",
+        "f-egco-ch09-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-18",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "25-molloc.png",
+      "prompt": "Consider the following C snippet using heap memory:\n```c\nint *p = (int *)malloc(10 * sizeof(int));\np = (int *)malloc(20 * sizeof(int));\nfree(p);\n```\nWhat bug occurs in this code, and what is a good practice right after `free(p);`?",
+      "choices": [
+        "Double-free error; set `p = 0x1;` after `free(p)`.",
+        "Compile-time error because `p` cannot be reassigned; declare `p` as `const`.",
+        "Buffer overflow; call `calloc` instead of `malloc`.",
+        "Memory leak of the first 10-`int` block because `p` was overwritten before freeing it; set `p = NULL;` after `free(p);` to avoid a dangling pointer."
+      ],
+      "answerIndex": 3,
+      "hint": "Once `p` is overwritten with the address of the second `malloc`, can you still reach the first block to `free` it?",
+      "solution": "Reassigning `p` before calling `free(p)` loses the only pointer to the first 10-`int` allocation, causing a **memory leak** (only the second block is freed later). After calling `free(p);`, setting `p = NULL;` ensures `p` is no longer a **dangling pointer** (and accidental `free(NULL)` is safe).",
+      "formulaIds": [
+        "f-egco-ch09-08",
+        "f-egco-ch09-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-11",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "In C, a function can directly `return` at most one value. Which function prototype is the standard idiomatic way to compute and send back **both** the quotient and remainder of `a / b` to the caller?",
+      "choices": [
+        "`void divMod(int a, int b, int *q, int *r);`",
+        "`int, int divMod(int a, int b);`",
+        "`void divMod(int a, int b, int q, int r);`",
+        "`int divMod(int *a, int *b);`"
+      ],
+      "answerIndex": 0,
+      "hint": "To modify caller variables from inside a function, pass their addresses into pointer parameters.",
+      "solution": "C does not support tuple return syntax (`int, int`), and passing `int q, int r` by value only modifies local copies. Passing output pointer parameters (`int *q, int *r`) lets the function write `*q = a / b;` and `*r = a % b;` directly into the caller's variables.",
+      "formulaIds": [
+        "f-egco-ch10-01",
+        "f-egco-ch10-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-12",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "What is the exact output of this pass-by-value vs. pass-by-pointer swap program?\n```c\n#include <stdio.h>\n\nvoid swapVal(int x, int y) { int t = x; x = y; y = t; }\nvoid swapPtr(int *x, int *y) { int t = *x; *x = *y; *y = t; }\n\nint main(void) {\n    int a = 3, b = 8;\n    swapVal(a, b);\n    printf(\"%d %d | \", a, b);\n    swapPtr(&a, &b);\n    printf(\"%d %d\", a, b);\n    return 0;\n}\n```",
+      "choices": [
+        "`8 3 | 3 8`",
+        "`3 8 | 8 3`",
+        "`3 8 | 3 8`",
+        "`8 3 | 8 3`"
+      ],
+      "answerIndex": 1,
+      "hint": "`swapVal` swaps only its local parameter copies, whereas `swapPtr` dereferences `&a` and `&b`.",
+      "solution": "- `swapVal(a, b)` receives copies of `3` and `8`; `a` and `b` in `main` remain `3` and `8` (`3 8 | `).\n- `swapPtr(&a, &b)` swaps `*x` and `*y` in place, so `a` becomes `8` and `b` becomes `3` (`8 3`).\nOutput: `3 8 | 8 3`.",
+      "formulaIds": [
+        "f-egco-ch10-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-13",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "Assume a 64-bit platform (`sizeof(int) == 4`, `sizeof(int *) == 8`). What does the following C program print?\n```c\n#include <stdio.h>\n\nvoid check(int arr[]) {\n    printf(\"%zu\", sizeof(arr) / sizeof(arr[0]));\n}\n\nint main(void) {\n    int nums[10] = {0};\n    printf(\"%zu \", sizeof(nums) / sizeof(nums[0]));\n    check(nums);\n    return 0;\n}\n```",
+      "choices": [
+        "`10 10`",
+        "`40 8`",
+        "`10 2`",
+        "`10 1`"
+      ],
+      "answerIndex": 2,
+      "hint": "In a function parameter list, `int arr[]` decays to `int *arr`, so `sizeof(arr)` is the size of a pointer, not the array!",
+      "solution": "- Inside `main`, `nums` is a true array of 10 `int`s: `sizeof(nums) / sizeof(nums[0]) = 40 / 4 = 10`.\n- Inside `check(int arr[])`, `arr` has type `int *` (8 bytes on 64-bit): `sizeof(arr) / sizeof(arr[0]) = 8 / 4 = 2`.\nThis is why C functions taking arrays must also receive the array length `n` as a separate parameter. Output: `10 2`.",
+      "formulaIds": [
+        "f-egco-ch10-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-14",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "Trace variable shadowing across global, parameter, and inner-block scopes. What does this program print?\n```c\n#include <stdio.h>\n\nint x = 10;\n\nvoid show(int x) {\n    x += 5;\n    {\n        int x = 100;\n        x += 1;\n    }\n    printf(\"%d \", x);\n}\n\nint main(void) {\n    show(x);\n    printf(\"%d\", x);\n    return 0;\n}\n```",
+      "choices": [
+        "`101 10`",
+        "`15 15`",
+        "`101 101`",
+        "`15 10`"
+      ],
+      "answerIndex": 3,
+      "hint": "The inner `{ int x = 100; ... }` creates a separate local variable that vanishes at `}`, and the parameter `x` shadows the global `x`.",
+      "solution": "1. `show(x)` passes the global `x` (`10`) by value into the parameter `x`.\n2. `x += 5` updates the parameter `x` to `15`.\n3. The inner block declares a brand-new `int x = 100;`, increments it to `101`, and destroys it upon exiting `}`.\n4. `printf(\"%d \", x)` prints the parameter `x` (`15`).\n5. Back in `main`, the global `x` was never modified, so it prints `10`.\nOutput: `15 10`.",
+      "formulaIds": [
+        "f-egco-ch10-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-15",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "What is the exact output of this recursive digit-sum program?\n```c\n#include <stdio.h>\n\nint calls = 0;\n\nint sumDigits(int n) {\n    calls++;\n    if (n == 0) return 0;\n    return (n % 10) + sumDigits(n / 10);\n}\n\nint main(void) {\n    int ans = sumDigits(4729);\n    printf(\"%d %d\", ans, calls);\n    return 0;\n}\n```",
+      "choices": [
+        "`22 5`",
+        "`22 4`",
+        "`13 5`",
+        "`22 3`"
+      ],
+      "answerIndex": 0,
+      "hint": "Don't forget to count the base-case call `sumDigits(0)` in `calls`!",
+      "solution": "Call chain:\n1. `sumDigits(4729)` (`calls=1`) $\\to 9 +$ `sumDigits(472)`\n2. `sumDigits(472)` (`calls=2`) $\\to 2 +$ `sumDigits(47)`\n3. `sumDigits(47)` (`calls=3`) $\\to 7 +$ `sumDigits(4)`\n4. `sumDigits(4)` (`calls=4`) $\\to 4 +$ `sumDigits(0)`\n5. `sumDigits(0)` (`calls=5`) returns `0`.\nTotal sum $= 9 + 2 + 7 + 4 + 0 = 22$, and `calls = 5`. Output: `22 5`.",
+      "formulaIds": [
+        "f-egco-ch10-05",
+        "f-egco-ch10-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-16",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "In the classic Towers of Hanoi recursive function below, what number is printed for `n = 4`?\n```c\n#include <stdio.h>\n\nint moves = 0;\n\nvoid hanoi(int n, char from, char to, char aux) {\n    if (n == 0) return;\n    hanoi(n - 1, from, aux, to);\n    moves++;\n    hanoi(n - 1, aux, to, from);\n}\n\nint main(void) {\n    hanoi(4, 'A', 'C', 'B');\n    printf(\"%d\", moves);\n    return 0;\n}\n```",
+      "choices": [
+        "`8`",
+        "`15`",
+        "`16`",
+        "`31`"
+      ],
+      "answerIndex": 1,
+      "hint": "The recurrence is $M(n) = 2M(n - 1) + 1$ with $M(0) = 0$, which simplifies to $2^n - 1$.",
+      "solution": "Each call to `hanoi(n, ...)` makes two calls of size `n - 1` plus 1 disk move:\n- $M(1) = 1$, $M(2) = 3$, $M(3) = 7$, $M(4) = 2(7) + 1 = 2^4 - 1 = 15$.\nOutput: `15`.",
+      "formulaIds": [
+        "f-egco-ch10-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-17",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "Notice that `printf` is placed **after** the recursive call. What does this C program print?\n```c\n#include <stdio.h>\n\nvoid toBin(int n) {\n    if (n == 0) return;\n    toBin(n / 2);\n    printf(\"%d\", n % 2);\n}\n\nint main(void) {\n    toBin(13);\n    return 0;\n}\n```",
+      "choices": [
+        "`1011`",
+        "`01101`",
+        "`1101`",
+        "`1100`"
+      ],
+      "answerIndex": 2,
+      "hint": "Because `printf` runs while unwinding the call stack, the deepest call (`n = 1`) prints first.",
+      "solution": "Call stack pushes: `toBin(13)` $\\to$ `toBin(6)` $\\to$ `toBin(3)` $\\to$ `toBin(1)` $\\to$ `toBin(0)` (returns).\nUnwinding prints `n % 2` in reverse order of calls:\n- `n = 1`: prints `1`\n- `n = 3`: prints `1`\n- `n = 6`: prints `0`\n- `n = 13`: prints `1`\nOutput: `1101` (the binary representation of $13$).",
+      "formulaIds": [
+        "f-egco-ch10-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-18",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "27-Triangle.png",
+      "prompt": "Trace this function that combines array passing with pointer output parameters. What is printed?\n```c\n#include <stdio.h>\n\nvoid stats(const int a[], int n, int *sum, int *evens) {\n    *sum = 0;\n    *evens = 0;\n    for (int i = 0; i < n; i++) {\n        *sum += a[i];\n        if (a[i] % 2 == 0) (*evens)++;\n    }\n}\n\nint main(void) {\n    int arr[] = {3, 4, 7, 10, 6};\n    int s = 99, e = 99;\n    stats(arr, 5, &s, &e);\n    printf(\"%d %d\", s, e);\n    return 0;\n}\n```",
+      "choices": [
+        "`99 99`",
+        "`129 102`",
+        "`30 2`",
+        "`30 3`"
+      ],
+      "answerIndex": 3,
+      "hint": "`stats` resets `*sum` and `*evens` to `0` at the start, then sums all 5 elements and counts how many are even (`(*evens)++`).",
+      "solution": "1. `*sum = 0;` and `*evens = 0;` overwrite the initial `99` values in `s` and `e`.\n2. Sum of `{3, 4, 7, 10, 6}` is $3 + 4 + 7 + 10 + 6 = 30$.\n3. Even elements are `4`, `10`, and `6` (3 total); `(*evens)++` properly increments the pointed-to `int`.\nOutput: `30 3`.",
+      "formulaIds": [
+        "f-egco-ch10-02",
+        "f-egco-ch10-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-11",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "prompt": "Which statement accurately compares the `fopen()` update modes `\"r+\"`, `\"w+\"`, and `\"a+\"`?",
+      "choices": [
+        "`\"r+\"` requires the file to exist (returns `NULL` otherwise) and preserves its contents; `\"w+\"` creates or truncates the file to 0 bytes; `\"a+\"` creates if needed and always appends writes to the end.",
+        "`\"r+\"` creates a new file if missing; `\"w+\"` preserves existing contents; `\"a+\"` deletes the file before writing.",
+        "All three modes (`\"r+\"`, `\"w+\"`, `\"a+\"`) create a new empty file if it does not exist and allow overwriting any byte.",
+        "`\"r+\"` is read-only; `\"w+\"` is write-only; `\"a+\"` is append-only."
+      ],
+      "answerIndex": 0,
+      "hint": "The `+` adds both reading and writing, while the base letter (`r`, `w`, `a`) still governs creation and truncation.",
+      "solution": "- `\"r+\"`: open existing file for read & write without truncating; fails (`NULL`) if the file does not exist.\n- `\"w+\"`: open for read & write, creating the file if missing or erasing (truncating) existing contents.\n- `\"a+\"`: open for read & append, creating if missing; all write operations occur at the end of the file.",
+      "formulaIds": [
+        "f-egco-ch11-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-12",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "prompt": "In `<stdio.h>`, which pre-opened `FILE *` streams are automatically available without calling `fopen()`, and which equivalence is TRUE?",
+      "choices": [
+        "`in`, `out`, `err`; `fprintf(out, \"%d\", x)` is equivalent to `scanf(\"%d\", &x)`.",
+        "`stdin`, `stdout`, `stderr`; `fprintf(stdout, \"%d\", x)` is equivalent to `printf(\"%d\", x)`.",
+        "`stdin`, `stdout` only; `stderr` must be opened with `fopen(\"stderr\", \"w\")`.",
+        "`stdin`, `stdout`, `stderr`; you must call `fclose(stdout)` before `return 0;` or nothing compiles."
+      ],
+      "answerIndex": 1,
+      "hint": "C starts every program with three standard streams: standard input, standard output, and standard error.",
+      "solution": "`<stdio.h>` provides three standard `FILE *` streams: `stdin` (keyboard), `stdout` (screen), and `stderr` (error output). `printf(...)` is literally shorthand for `fprintf(stdout, ...)`, and `scanf(...)` is shorthand for `fscanf(stdin, ...)`.",
+      "formulaIds": [
+        "f-egco-ch11-01",
+        "f-egco-ch11-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-13",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "prompt": "Suppose `\"nums.txt\"` contains the exact text `10 20 abc 30`. What does the following C code print?\n```c\nFILE *fp = fopen(\"nums.txt\", \"r\");\nint x, sum = 0, cnt = 0;\nwhile (fscanf(fp, \"%d\", &x) == 1) {\n    sum += x;\n    cnt++;\n}\nfclose(fp);\nprintf(\"%d %d\", cnt, sum);\n```",
+      "choices": [
+        "`3 60`",
+        "`4 60`",
+        "`2 30`",
+        "`1 10`"
+      ],
+      "answerIndex": 2,
+      "hint": "What does `fscanf(fp, \"%d\", &x)` return when the next token in the file is `\"abc\"`?",
+      "solution": "- Iteration 1: reads `10`, `fscanf` returns `1` $\\Rightarrow$ `sum = 10, cnt = 1`.\n- Iteration 2: reads `20`, `fscanf` returns `1` $\\Rightarrow$ `sum = 30, cnt = 2`.\n- Iteration 3: encounters `\"abc\"`, which does not match `%d`; `fscanf` returns `0` (not `1`), so the `while` loop terminates immediately without ever reading `30`.\nOutput: `2 30`.",
+      "formulaIds": [
+        "f-egco-ch11-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-14",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "prompt": "Suppose `\"note.txt\"` contains the exact characters `Hi\\nEGCO\\n1` (no trailing newline after `1`). What does this `fgetc` loop print?\n```c\nFILE *fp = fopen(\"note.txt\", \"r\");\nint ch, lines = 0, uppers = 0;\nwhile ((ch = fgetc(fp)) != EOF) {\n    if (ch == '\\n') lines++;\n    if (isupper(ch)) uppers++;\n}\nfclose(fp);\nprintf(\"%d %d\", lines, uppers);\n```",
+      "choices": [
+        "`3 5`",
+        "`2 4`",
+        "`3 4`",
+        "`2 5`"
+      ],
+      "answerIndex": 3,
+      "hint": "Count the literal `'\\n'` characters (not visual lines!) and every uppercase letter (`'H'`, `'E'`, `'G'`, `'C'`, `'O'`).",
+      "solution": "The file contains 9 characters: `'H','i','\\n','E','G','C','O','\\n','1'`.\n- `'\\n'` appears `2` times $\\Rightarrow$ `lines = 2`.\n- Uppercase letters are `'H'`, `'E'`, `'G'`, `'C'`, `'O'` $\\Rightarrow$ `uppers = 5`.\nOutput: `2 5`.",
+      "formulaIds": [
+        "f-egco-ch11-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-15",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "prompt": "What is the exact value of `strlen(buf)` and the string stored in `buf` after this `fputs`/`fgets` sequence runs?\n```c\nFILE *fp = fopen(\"lines.txt\", \"w\");\nfputs(\"AB\", fp);\nfputs(\"CD\\n\", fp);\nfputs(\"EF\", fp);\nfclose(fp);\n\nfp = fopen(\"lines.txt\", \"r\");\nchar buf[20];\nfgets(buf, sizeof(buf), fp);\nfclose(fp);\nprintf(\"%zu %s\", strlen(buf), buf);\n```",
+      "choices": [
+        "`5` and `\"ABCD\\n\"`",
+        "`2` and `\"AB\"`",
+        "`4` and `\"ABCD\"`",
+        "`7` and `\"ABCD\\nEF\"`"
+      ],
+      "answerIndex": 0,
+      "hint": "Unlike `puts()`, `fputs()` does NOT automatically append `'\\n'`, while `fgets()` stops after reading and keeping the first `'\\n'`.",
+      "solution": "1. `fputs(\"AB\", fp)` writes `AB` (no newline); `fputs(\"CD\\n\", fp)` writes `CD\\n` on the same line, forming `ABCD\\n` as line 1.\n2. `fgets(buf, sizeof(buf), fp)` reads through the first `'\\n'` and stores `'A','B','C','D','\\n','\\0'`.\n3. Therefore `buf` is `\"ABCD\\n\"` and `strlen(buf)` is `5`.",
+      "formulaIds": [
+        "f-egco-ch11-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-16",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "prompt": "On Windows, a student writes `FILE *fp = fopen(\"C:\\new\\test.txt\", \"r\");` and `fopen` unexpectedly returns `NULL` even though `C:\\new\\test.txt` exists. Why?",
+      "choices": [
+        "`fopen()` only supports relative paths and cannot accept drive letters like `C:`.",
+        "In C string literals, `\\n` and `\\t` are parsed as newline and tab escape sequences; backslashes must be escaped as `\"C:\\\\new\\\\test.txt\"` (or written with forward slashes `\"C:/new/test.txt\"`).",
+        "`\"r\"` mode cannot open `.txt` files on Windows; `\"rt+\"` is required.",
+        "File paths in C must be passed as a `char` array, never as a string literal."
+      ],
+      "answerIndex": 1,
+      "hint": "Look closely at `\\n` and `\\t` inside the double-quoted C string literal!",
+      "solution": "The C compiler interprets `\\n` as a newline character and `\\t` as a horizontal tab before `fopen()` ever sees the path! Always double backslashes (`\"C:\\\\new\\\\test.txt\"`) or use forward slashes (`\"C:/new/test.txt\"`).",
+      "formulaIds": [
+        "f-egco-ch11-01",
+        "f-egco-ch11-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-17",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "prompt": "Suppose `\"scores.txt\"` contains:\n`Ann 78`\n`Ben 92`\n`Cat 85`\nWhat does this `fscanf` record-processing program print?\n```c\nFILE *fp = fopen(\"scores.txt\", \"r\");\nchar name[20], best[20] = \"\";\nint score, maxS = -1, total = 0, n = 0;\nwhile (fscanf(fp, \"%19s %d\", name, &score) == 2) {\n    total += score;\n    n++;\n    if (score > maxS) {\n        maxS = score;\n        strcpy(best, name);\n    }\n}\nfclose(fp);\nprintf(\"%s %d %.1f\", best, maxS, (double)total / n);\n```",
+      "choices": [
+        "`Cat 85 85.0`",
+        "`Ben 92 84.0`",
+        "`Ben 92 85.0`",
+        "`Ann 78 85.0`"
+      ],
+      "answerIndex": 2,
+      "hint": "Check how many records match `== 2`, track `maxS` and `best`, and compute `(78 + 92 + 85) / 3.0`.",
+      "solution": "All 3 lines match `%19s %d` (returning `2` each time):\n- `Ann 78`: `total = 78`, `maxS = 78`, `best = \"Ann\"`.\n- `Ben 92`: `total = 170`, `maxS = 92`, `best = \"Ben\"`.\n- `Cat 85`: `total = 255`, `85 > 92` is false, so `best` stays `\"Ben\"`.\n- Average $= 255 / 3.0 = 85.0$.\nOutput: `Ben 92 85.0`.",
+      "formulaIds": [
+        "f-egco-ch11-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-18",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "31-SecretDecoder.png",
+      "prompt": "Inspired by `31-SecretDecoder.png`, this decoder shifts letters backward by `key = 3` with wrap-around past `'A'`/`'a'` while leaving non-letters unchanged. What does it print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    const char *cipher = \"B c! A\";\n    int key = 3;\n    for (int i = 0; cipher[i] != '\\0'; i++) {\n        char c = cipher[i];\n        if (c >= 'A' && c <= 'Z') c = (char)('A' + (c - 'A' - key + 26) % 26);\n        else if (c >= 'a' && c <= 'z') c = (char)('a' + (c - 'a' - key + 26) % 26);\n        putchar(c);\n    }\n    return 0;\n}\n```",
+      "choices": [
+        "`E f! D`",
+        "`Z a! Y`",
+        "`Y a! X`",
+        "`Y z! X`"
+      ],
+      "answerIndex": 3,
+      "hint": "Count 3 letters backward with wrap-around: `'B'` $\\to$ `'A'` $\\to$ `'Z'` $\\to$ `'Y'`, `'c'` $\\to$ `'b'` $\\to$ `'a'` $\\to$ `'z'`, `'A'` $\\to$ `'Z'` $\\to$ `'Y'` $\\to$ `'X'`.",
+      "solution": "Adding `+ 26` before `% 26` prevents negative remainders in C:\n- `'B'` (index 1): `(1 - 3 + 26) % 26 = 24` $\\to$ `'Y'`.\n- `' '` and `'!'`: unchanged.\n- `'c'` (index 2): `(2 - 3 + 26) % 26 = 25` $\\to$ `'z'`.\n- `'A'` (index 0): `(0 - 3 + 26) % 26 = 23` $\\to$ `'X'`.\nOutput: `Y z! X`.",
+      "formulaIds": [
+        "f-egco-ch11-03",
+        "f-egco-ch11-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-11",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "A student defines a structure **without** `typedef`:\n```c\nstruct Book {\n    char title[40];\n    int pages;\n};\n```\nIn standard C, which declaration inside `main()` is valid?",
+      "choices": [
+        "`struct Book b1;`",
+        "`Book b1;`",
+        "`new struct Book b1;`",
+        "`typedef Book b1;`"
+      ],
+      "answerIndex": 0,
+      "hint": "Without `typedef`, `Book` is only a struct tag, not a standalone type name in C.",
+      "solution": "In C (unlike C++), a struct tag requires the `struct` keyword when declaring variables (`struct Book b1;`) unless you create a type alias using `typedef struct { ... } Book;`.",
+      "formulaIds": [
+        "f-egco-ch12-01",
+        "f-egco-ch12-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-12",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "Given `typedef struct { int id; char name[20]; } User;` and `User u1 = {1, \"Ann\"}, u2 = {1, \"Ann\"};`, which statement about C structs is TRUE?",
+      "choices": [
+        "`if (u1 == u2)` is valid and returns `1` because all members match.",
+        "`u1 = u2;` is valid (whole-struct copy), but `if (u1 == u2)` is a compile error; you must compare members individually (e.g., `u1.id == u2.id && strcmp(u1.name, u2.name) == 0`).",
+        "Neither `u1 = u2;` nor `if (u1 == u2)` is allowed in C.",
+        "`if (u1 == u2)` compiles, but it only compares the first member `id`."
+      ],
+      "answerIndex": 1,
+      "hint": "C allows assigning one struct to another of the same type, but does NOT define `==` or `!=` on structs (padding bytes could differ).",
+      "solution": "C supports whole-struct assignment (`u1 = u2;`), which copies every member. However, C does **not** allow `u1 == u2` (compile error), because structs may contain padding bytes or strings; you must compare fields explicitly.",
+      "formulaIds": [
+        "f-egco-ch12-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-13",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "What is the exact output when a struct containing arrays is copied via whole-struct assignment?\n```c\n#include <stdio.h>\n#include <string.h>\n\ntypedef struct {\n    char name[16];\n    int scores[2];\n} Student;\n\nint main(void) {\n    Student p1 = {\"Ann\", {80, 90}};\n    Student p2 = p1;\n    strcpy(p2.name, \"Bob\");\n    p2.scores[0] = 99;\n    printf(\"%s %d | %s %d\", p1.name, p1.scores[0], p2.name, p2.scores[0]);\n    return 0;\n}\n```",
+      "choices": [
+        "`Bob 99 | Bob 99`",
+        "`Ann 99 | Bob 99`",
+        "`Ann 80 | Bob 99`",
+        "`Bob 80 | Bob 99`"
+      ],
+      "answerIndex": 2,
+      "hint": "Arrays stored directly inside a `struct` are copied element-by-element during `p2 = p1`, so `p1` and `p2` are completely independent.",
+      "solution": "`Student p2 = p1;` performs a byte-for-byte copy of the entire struct, including the `name` and `scores` arrays inside it. Modifying `p2.name` and `p2.scores[0]` does not affect `p1` at all.\nOutput: `Ann 80 | Bob 99`.",
+      "formulaIds": [
+        "f-egco-ch12-02",
+        "f-egco-ch12-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-14",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "Trace this program that returns a `struct` by value and then modifies it via a pointer. What is printed?\n```c\n#include <stdio.h>\n\ntypedef struct { int x, y; } Vec;\n\nVec add(Vec a, Vec b) {\n    Vec r = {a.x + b.x, a.y + b.y};\n    return r;\n}\n\nvoid scale(Vec *v, int k) {\n    v->x *= k;\n    v->y *= k;\n}\n\nint main(void) {\n    Vec u = {2, 3}, v = {4, -1};\n    Vec w = add(u, v);\n    scale(&w, 2);\n    printf(\"%d %d\", w.x, w.y);\n    return 0;\n}\n```",
+      "choices": [
+        "`6 2`",
+        "`12 8`",
+        "`8 4`",
+        "`12 4`"
+      ],
+      "answerIndex": 3,
+      "hint": "Compute `w = add(u, v)` first, then multiply both `w.x` and `w.y` by `2` via `scale(&w, 2)`.",
+      "solution": "1. `add(u, v)` returns `Vec {2 + 4, 3 + (-1)} = {6, 2}` and assigns it to `w`.\n2. `scale(&w, 2)` multiplies `w.x` (`6 * 2 = 12`) and `w.y` (`2 * 2 = 4`) through the arrow operator `->`.\nOutput: `12 4`.",
+      "formulaIds": [
+        "f-egco-ch12-04",
+        "f-egco-ch12-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-15",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "What does this array-of-structures function trace print?\n```c\n#include <stdio.h>\n\ntypedef struct { int price, qty; } Item;\n\nvoid adjust(Item arr[], int n) {\n    arr[0].price += 5;\n    (arr + 1)->qty *= 2;\n}\n\nint main(void) {\n    Item list[2] = {{20, 3}, {15, 4}};\n    adjust(list, 2);\n    int total = list[0].price * list[0].qty + list[1].price * list[1].qty;\n    printf(\"%d %d %d\", list[0].price, list[1].qty, total);\n    return 0;\n}\n```",
+      "choices": [
+        "`25 8 195`",
+        "`20 4 120`",
+        "`25 8 180`",
+        "`25 4 135`"
+      ],
+      "answerIndex": 0,
+      "hint": "Arrays of structs decay to pointers when passed to functions, so `(arr + 1)->qty` directly modifies `list[1].qty`.",
+      "solution": "1. `arr[0].price += 5` updates `list[0].price` from `20` to `25` (`list[0].qty` stays `3`).\n2. `(arr + 1)->qty *= 2` updates `list[1].qty` from `4` to `8` (`list[1].price` stays `15`).\n3. `total = 25 * 3 + 15 * 8 = 75 + 120 = 195`.\nOutput: `25 8 195`.",
+      "formulaIds": [
+        "f-egco-ch12-03",
+        "f-egco-ch12-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-16",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "On a standard 32/64-bit platform (`sizeof(char) == 1`, `sizeof(int) == 4` with 4-byte alignment), compare:\n```c\nstruct S { char c; int x; };\nunion U  { char c; int x; };\n```\nWhat are the typical values of `sizeof(struct S)` and `sizeof(union U)`?",
+      "choices": [
+        "`sizeof(struct S) == 5` and `sizeof(union U) == 5`",
+        "`sizeof(struct S) == 8` (due to 3 bytes of alignment padding) and `sizeof(union U) == 4` (size of largest member)",
+        "`sizeof(struct S) == 4` and `sizeof(union U) == 8`",
+        "`sizeof(struct S) == 5` and `sizeof(union U) == 4`"
+      ],
+      "answerIndex": 1,
+      "hint": "A `struct` aligns `int x` to a 4-byte boundary (inserting padding after `char c`), while a `union` overlaps all members in the same memory.",
+      "solution": "- In `struct S`, `char c` takes byte 0, the compiler inserts 3 padding bytes (bytes 1–3) so `int x` starts at a 4-byte-aligned offset (bytes 4–7), giving `sizeof(struct S) == 8`.\n- In `union U`, `c` and `x` share the same starting address, so `sizeof(union U) == max(1, 4) == 4`.",
+      "formulaIds": [
+        "f-egco-ch12-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-17",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "Trace this dynamic array of structures allocated on the heap with `malloc`. What does it print?\n```c\n#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct { int id; int pts; } Node;\n\nint main(void) {\n    Node *p = (Node *)malloc(3 * sizeof(Node));\n    for (int i = 0; i < 3; i++) {\n        p[i].id = i + 1;\n        (p + i)->pts = (i + 1) * 5;\n    }\n    Node *q = p + 1;\n    q->pts += p[2].pts;\n    printf(\"%d %d\", q->id, q->pts);\n    free(p);\n    return 0;\n}\n```",
+      "choices": [
+        "`1 20`",
+        "`2 20`",
+        "`2 25`",
+        "`3 25`"
+      ],
+      "answerIndex": 2,
+      "hint": "`p + 1` points to `p[1]` (the second `Node`), whose initial `id` is `2` and `pts` is `10`.",
+      "solution": "1. The loop initializes:\n   - `p[0] = {id: 1, pts: 5}`\n   - `p[1] = {id: 2, pts: 10}`\n   - `p[2] = {id: 3, pts: 15}`\n2. `Node *q = p + 1;` points `q` to `p[1]` (`q->id == 2`, `q->pts == 10`).\n3. `q->pts += p[2].pts;` computes `10 + 15 = 25`.\nOutput: `2 25`.",
+      "formulaIds": [
+        "f-egco-ch12-03",
+        "f-egco-ch12-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-18",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "30-SquadMVP.png",
+      "prompt": "Based on `30-SquadMVP.png`, this program computes each player's score (`2*kills + assists - deaths`) and sorts the `Player` array in **descending** order. What does it print?\n```c\n#include <stdio.h>\n\ntypedef struct { int kills, assists, deaths; } Score;\ntypedef struct { char name[16]; Score st; } Player;\n\nint pts(Score s) { return 2 * s.kills + s.assists - s.deaths; }\n\nint main(void) {\n    Player team[3] = {\n        {\"Neo\",  {3, 2, 4}},\n        {\"Kai\",  {5, 1, 2}},\n        {\"Mina\", {4, 4, 1}}\n    };\n    for (int i = 0; i < 2; i++) {\n        for (int j = i + 1; j < 3; j++) {\n            if (pts(team[j].st) > pts(team[i].st)) {\n                Player tmp = team[i];\n                team[i] = team[j];\n                team[j] = tmp;\n            }\n        }\n    }\n    printf(\"%s %d | %s %d\", team[0].name, pts(team[0].st), team[2].name, pts(team[2].st));\n    return 0;\n}\n```",
+      "choices": [
+        "`Kai 9 | Neo 4`",
+        "`Mina 11 | Kai 9`",
+        "`Neo 4 | Mina 11`",
+        "`Mina 11 | Neo 4`"
+      ],
+      "answerIndex": 3,
+      "hint": "Compute `2*kills + assists - deaths` for Neo, Kai, and Mina, then pick the highest (`team[0]`) and lowest (`team[2]`).",
+      "solution": "Compute `pts` for each player:\n- Neo: $2(3) + 2 - 4 = 4$\n- Kai: $2(5) + 1 - 2 = 9$\n- Mina: $2(4) + 4 - 1 = 11$\nAfter sorting descending: `team[0]` is `Mina` (`11`), `team[1]` is `Kai` (`9`), and `team[2]` is `Neo` (`4`).\nOutput: `Mina 11 | Neo 4`.",
+      "formulaIds": [
+        "f-egco-ch12-03",
+        "f-egco-ch12-05"
+      ]
     }
   ]
 }

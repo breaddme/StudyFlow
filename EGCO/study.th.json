@@ -2370,6 +2370,697 @@
         "f-egco-ch12-02",
         "f-egco-ch12-05"
       ]
+    },
+    {
+      "id": "q-egco-ch08-15",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "prompt": "โปรแกรมภาษา C ต่อไปนี้พิมพ์ผลลัพธ์อะไรออกมา?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[12] = \"EGCO2026\";\n    s[4] = '\\0';\n    printf(\"%zu %zu %s\", strlen(s), sizeof(s), s);\n    return 0;\n}\n```",
+      "choices": [
+        "`4 12 EGCO`",
+        "`8 12 EGCO`",
+        "`4 5 EGCO`",
+        "`4 9 EGCO2026`"
+      ],
+      "answerIndex": 0,
+      "hint": "`strlen()` นับจนเจอ `'\\0'` ตัวแรก ส่วน `sizeof(s)` คืนขนาดทั้งหมดของอาเรย์ที่จองไว้เป็นไบต์",
+      "solution": "การกำหนด `s[4] = '\\0'` วาง null terminator ไว้หลัง `'O'` ทันที (`s[0..3]` = `'E','G','C','O'`)\n- `strlen(s)` หยุดนับเมื่อเจอ `'\\0'` ตัวแรก จึงได้ `4`\n- `sizeof(s)` คำนวณตั้งแต่ตอนคอมไพล์จากขนาดอาเรย์ทั้งหมดคือ `12` ไบต์\n- `printf(\"%s\", s)` พิมพ์จนถึง `s[4]` จึงได้ `EGCO`\nผลลัพธ์: `4 12 EGCO`",
+      "formulaIds": [
+        "f-egco-ch08-01",
+        "f-egco-ch08-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-16",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "prompt": "โปรแกรมเปรียบเทียบสตริงจาก `<string.h>` ต่อไปนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    int a = strncmp(\"Computer\", \"ComputeX\", 7);\n    int b = strcmp(\"Apple\", \"apple\");\n    printf(\"%d %d\", a == 0, b < 0);\n    return 0;\n}\n```",
+      "choices": [
+        "`0 1`",
+        "`1 0`",
+        "`1 1`",
+        "`0 0`"
+      ],
+      "answerIndex": 2,
+      "hint": "ดูอักขระ 7 ตัวแรกของ `\"Computer\"` กับ `\"ComputeX\"` และจำลำดับ ASCII: พิมพ์ใหญ่ `'A'` (65) น้อยกว่าพิมพ์เล็ก `'a'` (97)",
+      "solution": "- `strncmp(\"Computer\", \"ComputeX\", 7)` เทียบเฉพาะ 7 ตัวแรก (`\"Compute\"` กับ `\"Compute\"`) ซึ่งเหมือนกันทุกตัว ดังนั้น `a == 0` เป็น `1` (จริง)\n- `strcmp(\"Apple\", \"apple\")` เทียบ `'A'` (ASCII 65) กับ `'a'` (ASCII 97) เนื่องจาก $65 < 97$ ค่า `b` จึงเป็นลบ ทำให้ `b < 0` เป็น `1` (จริง)\nผลลัพธ์: `1 1`",
+      "formulaIds": [
+        "f-egco-ch08-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-17",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "prompt": "ไล่การทำงานของ `strcat` และ `strcpy` ด้านล่าง โปรแกรมนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char a[20] = \"C\";\n    char b[] = \"Lang\";\n    strcat(a, b);\n    strcpy(a + 1, \"++\");\n    printf(\"%s %zu\", a, strlen(a));\n    return 0;\n}\n```",
+      "choices": [
+        "`C++ng 5`",
+        "`C++ 3`",
+        "`++ 2`",
+        "`CLang++ 7`"
+      ],
+      "answerIndex": 1,
+      "hint": "`strcpy(a + 1, \"++\")` คัดลอกทั้ง `'+'`, `'+'` และ `'\\0'` ปิดท้ายลงไปเริ่มที่ index 1",
+      "solution": "1. หลัง `strcat(a, b)` ตัวแปร `a` เก็บ `\"CLang\"` (`'C','L','a','n','g','\\0'`)\n2. `strcpy(a + 1, \"++\")` เขียน `'+'` ที่ `a[1]`, `'+'` ที่ `a[2]` และเขียน `'\\0'` ทับที่ `a[3]`\n3. แม้ `'n'` และ `'g'` ยังค้างอยู่ในหน่วยความจำที่ `a[4]`, `a[5]` แต่สตริงจบที่ `a[3]` แล้ว จึงได้ `\"C++\"` และ `strlen(a)` เท่ากับ `3`\nผลลัพธ์: `C++ 3`",
+      "formulaIds": [
+        "f-egco-ch08-03",
+        "f-egco-ch08-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch08-18",
+      "topicId": "ch08",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "22-Palindrome.png",
+      "prompt": "ลูปประมวลผลสตริงด้วย `<ctype.h>` ต่อไปนี้พิมพ์ผลลัพธ์อะไรออกมา?\n```c\n#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n    char s[] = \"C99-Lab2!\";\n    int digits = 0, uppers = 0;\n    for (int i = 0; s[i] != '\\0'; i++) {\n        if (isdigit((unsigned char)s[i])) digits++;\n        else if (isupper((unsigned char)s[i])) {\n            uppers++;\n            s[i] = (char)tolower((unsigned char)s[i]);\n        }\n    }\n    printf(\"%d %d %s\", digits, uppers, s);\n    return 0;\n}\n```",
+      "choices": [
+        "`2 2 c99-lab2!`",
+        "`3 2 C99-Lab2!`",
+        "`3 1 c99-Lab2!`",
+        "`3 2 c99-lab2!`"
+      ],
+      "answerIndex": 3,
+      "hint": "นับตัวเลขทุกตัว (`'9'`, `'9'`, `'2'`) และตัวพิมพ์ใหญ่ทุกตัว (`'C'`, `'L'`) โดยเฉพาะตัวพิมพ์ใหญ่เท่านั้นที่จะถูกเปลี่ยนเป็นตัวพิมพ์เล็ก",
+      "solution": "ไล่ทีละอักขระใน `\"C99-Lab2!\"`:\n- ตัวเลข: `'9'`, `'9'`, `'2'` $\\Rightarrow$ `digits = 3`\n- ตัวพิมพ์ใหญ่: `'C'` (แปลงเป็น `'c'`) และ `'L'` (แปลงเป็น `'l'`) $\\Rightarrow$ `uppers = 2`\n- อักขระอื่น (`'-'`, `'a'`, `'b'`, `'!'`) ไม่เปลี่ยนแปลง ทำให้ `s` กลายเป็น `\"c99-lab2!\"`\nผลลัพธ์: `3 2 c99-lab2!`",
+      "formulaIds": [
+        "f-egco-ch08-03",
+        "f-egco-ch08-07"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-15",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "ไล่การทำงานของ double pointer (`int **pp`) ด้านล่าง โปรแกรมนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int x = 5, y = 20;\n    int *p = &x;\n    int **pp = &p;\n    **pp = 12;\n    *pp = &y;\n    *p += 3;\n    printf(\"%d %d %d\", x, y, **pp);\n    return 0;\n}\n```",
+      "choices": [
+        "`15 20 15`",
+        "`12 23 23`",
+        "`5 23 23`",
+        "`12 20 23`"
+      ],
+      "answerIndex": 1,
+      "hint": "`*pp` คือตัวเดียวกับ `p` ดังนั้น `*pp = &y` จะเปลี่ยนให้ `p` หันไปชี้ที่ `y` แทน",
+      "solution": "1. เริ่มต้น `p` ชี้ไปที่ `x` (`5`) และ `pp` ชี้ไปที่ `p`\n2. `**pp = 12;` เปลี่ยนค่า `x` เป็น `12`\n3. `*pp = &y;` เปลี่ยนตัว `p` เองให้ชี้ไปที่ `y` (`20`)\n4. `*p += 3;` บวก `3` ให้ `y` ทำให้ `y = 23`\n5. `**pp` dereference ผ่าน `p` ไปที่ `y` จึงได้ `23`\nผลลัพธ์: `12 23 23`",
+      "formulaIds": [
+        "f-egco-ch09-01",
+        "f-egco-ch09-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-16",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "prompt": "โค้ดอาเรย์ของพอยน์เตอร์สตริงต่อไปนี้พิมพ์ผลลัพธ์อะไรออกมา?\n```c\n#include <stdio.h>\n\nint main(void) {\n    char *words[3] = {\"cat\", \"dog\", \"bird\"};\n    printf(\"%c %s\", *(words[2] + 1), *(words + 1));\n    return 0;\n}\n```",
+      "choices": [
+        "`i dog`",
+        "`b dog`",
+        "`i bird`",
+        "`o cat`"
+      ],
+      "answerIndex": 0,
+      "hint": "`words[2]` ชี้ไปที่ `'b'` ของ `\"bird\"` ดังนั้น `words[2] + 1` ชี้ไปที่อักขระถัดไป ส่วน `*(words + 1)` คือ `words[1]`",
+      "solution": "- `words[2]` เป็น `char *` ที่ชี้ไปยัง `\"bird\"` การบวก `1` เลื่อนไปที่ index 1 (`'i'`) ดังนั้น `*(words[2] + 1)` คือ `'i'`\n- `*(words + 1)` เทียบเท่า `words[1]` ซึ่งเป็น `char *` ที่ชี้ไปยัง `\"dog\"`\nผลลัพธ์: `i dog`",
+      "formulaIds": [
+        "f-egco-ch09-06",
+        "f-egco-ch09-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-17",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "25-molloc.png",
+      "prompt": "สมมติว่า `malloc` และ `realloc` สำเร็จทั้งคู่ โปรแกรมจองหน่วยความจำแบบไดนามิกนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *a = (int *)malloc(3 * sizeof(int));\n    for (int i = 0; i < 3; i++) a[i] = (i + 1) * 10;\n    int *b = (int *)realloc(a, 5 * sizeof(int));\n    if (b != NULL) a = b;\n    a[3] = a[0] + a[2];\n    a[4] = a[1] / 2;\n    int sum = 0;\n    for (int i = 0; i < 5; i++) sum += *(a + i);\n    printf(\"%d %d\", a[3], sum);\n    free(a);\n    return 0;\n}\n```",
+      "choices": [
+        "`30 100`",
+        "`40 100`",
+        "`40 110`",
+        "`50 120`"
+      ],
+      "answerIndex": 2,
+      "hint": "`realloc` จะยังคงรักษาข้อมูลเดิมใน `a[0..2]` (`10, 20, 30`) เอาไว้เมื่อขยายขนาดเป็น 5 `int`",
+      "solution": "1. ลูปแรกกำหนด `a[0] = 10`, `a[1] = 20`, `a[2] = 30`\n2. `realloc(a, 5 * sizeof(int))` ขยายพื้นที่เป็น 5 ช่องโดยคงค่า `10, 20, 30` ไว้เหมือนเดิม\n3. `a[3] = a[0] + a[2] = 10 + 30 = 40` และ `a[4] = a[1] / 2 = 20 / 2 = 10`\n4. `sum = 10 + 20 + 30 + 40 + 10 = 110`\nผลลัพธ์: `40 110`",
+      "formulaIds": [
+        "f-egco-ch09-08",
+        "f-egco-ch09-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch09-18",
+      "topicId": "ch09",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "25-molloc.png",
+      "prompt": "พิจารณาโค้ดภาษา C ที่จองหน่วยความจำบน heap ต่อไปนี้:\n```c\nint *p = (int *)malloc(10 * sizeof(int));\np = (int *)malloc(20 * sizeof(int));\nfree(p);\n```\nโค้ดนี้เกิดบั๊กแบบใด และแนวปฏิบัติที่ดีหลังเรียก `free(p);` คืออะไร?",
+      "choices": [
+        "เกิด double-free error; ควรตั้ง `p = 0x1;` หลัง `free(p)`",
+        "เกิด compile-time error เพราะ `p` เปลี่ยนค่าไม่ได้; ควรประกาศ `p` เป็น `const`",
+        "เกิด buffer overflow; ควรใช้ `calloc` แทน `malloc`",
+        "เกิด memory leak ของก้อนแรกขนาด 10 `int` เพราะเขียนทับ `p` ก่อน `free`; ควรตั้ง `p = NULL;` หลัง `free(p);` เพื่อป้องกัน dangling pointer"
+      ],
+      "answerIndex": 3,
+      "hint": "เมื่อ `p` ถูกเขียนทับด้วยแอดเดรสของ `malloc` ก้อนที่สองแล้ว เรายังสามารถเข้าถึงก้อนแรกเพื่อ `free` ได้อีกหรือไม่?",
+      "solution": "การเขียนทับ `p` ก่อนเรียก `free(p)` ทำให้สูญเสียพอยน์เตอร์เดียวที่ชี้ไปยังหน่วยความจำก้อนแรกขนาด 10 `int` เกิดเป็น **memory leak** (คำสั่ง `free(p)` ภายหลังจะคืนเฉพาะก้อนที่สอง) และหลัง `free(p);` ควรกำหนด `p = NULL;` เพื่อไม่ให้ `p` กลายเป็น **dangling pointer**",
+      "formulaIds": [
+        "f-egco-ch09-08",
+        "f-egco-ch09-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-11",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "ในภาษา C ฟังก์ชันสามารถ `return` ค่าโดยตรงได้มากสุดเพียง 1 ค่า ฟังก์ชันต้นแบบ (prototype) ใดคือวิธีมาตรฐานในการคำนวณและส่งกลับทั้ง **ผลหาร** และ **เศษเหลือ** ของ `a / b` ให้ผู้เรียก?",
+      "choices": [
+        "`void divMod(int a, int b, int *q, int *r);`",
+        "`int, int divMod(int a, int b);`",
+        "`void divMod(int a, int b, int q, int r);`",
+        "`int divMod(int *a, int *b);`"
+      ],
+      "answerIndex": 0,
+      "hint": "หากต้องการแก้ไขตัวแปรของผู้เรียกจากภายในฟังก์ชัน ต้องส่งแอดเดรสเข้าไปในพารามิเตอร์แบบพอยน์เตอร์",
+      "solution": "ภาษา C ไม่รองรับการคืนค่าแบบ tuple (`int, int`) และการส่ง `int q, int r` แบบ pass-by-value จะแก้ได้แค่ตัวแปรสำเนาในฟังก์ชัน วิธีมาตรฐานคือรับพอยน์เตอร์ผลลัพธ์ (`int *q, int *r`) เพื่อให้ฟังก์ชันเขียน `*q = a / b;` และ `*r = a % b;` ลงตัวแปรของผู้เรียกได้โดยตรง",
+      "formulaIds": [
+        "f-egco-ch10-01",
+        "f-egco-ch10-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-12",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "โปรแกรมสลับค่าแบบ pass-by-value เทียบกับ pass-by-pointer ต่อไปนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n\nvoid swapVal(int x, int y) { int t = x; x = y; y = t; }\nvoid swapPtr(int *x, int *y) { int t = *x; *x = *y; *y = t; }\n\nint main(void) {\n    int a = 3, b = 8;\n    swapVal(a, b);\n    printf(\"%d %d | \", a, b);\n    swapPtr(&a, &b);\n    printf(\"%d %d\", a, b);\n    return 0;\n}\n```",
+      "choices": [
+        "`8 3 | 3 8`",
+        "`3 8 | 8 3`",
+        "`3 8 | 3 8`",
+        "`8 3 | 8 3`"
+      ],
+      "answerIndex": 1,
+      "hint": "`swapVal` สลับเฉพาะสำเนาพารามิเตอร์ภายในฟังก์ชัน ส่วน `swapPtr` dereference `&a` และ `&b` เพื่อสลับตัวจริง",
+      "solution": "- `swapVal(a, b)` รับสำเนาของ `3` และ `8` ดังนั้น `a` และ `b` ใน `main` ยังคงเป็น `3` และ `8` (`3 8 | `)\n- `swapPtr(&a, &b)` สลับค่า `*x` และ `*y` โดยตรง ทำให้ `a` เป็น `8` และ `b` เป็น `3` (`8 3`)\nผลลัพธ์: `3 8 | 8 3`",
+      "formulaIds": [
+        "f-egco-ch10-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-13",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "สมมติระบบ 64-bit (`sizeof(int) == 4`, `sizeof(int *) == 8`) โปรแกรมภาษา C ต่อไปนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n\nvoid check(int arr[]) {\n    printf(\"%zu\", sizeof(arr) / sizeof(arr[0]));\n}\n\nint main(void) {\n    int nums[10] = {0};\n    printf(\"%zu \", sizeof(nums) / sizeof(nums[0]));\n    check(nums);\n    return 0;\n}\n```",
+      "choices": [
+        "`10 10`",
+        "`40 8`",
+        "`10 2`",
+        "`10 1`"
+      ],
+      "answerIndex": 2,
+      "hint": "ในรายการพารามิเตอร์ของฟังก์ชัน `int arr[]` จะ decay เป็น `int *arr` ดังนั้น `sizeof(arr)` คือขนาดของพอยน์เตอร์ ไม่ใช่ขนาดของอาเรย์!",
+      "solution": "- ใน `main` ตัวแปร `nums` เป็นอาเรย์ขนาด 10 `int` จริง ๆ: `sizeof(nums) / sizeof(nums[0]) = 40 / 4 = 10`\n- ใน `check(int arr[])` ตัวแปร `arr` มีชนิดเป็น `int *` (8 ไบต์บนระบบ 64-bit): `sizeof(arr) / sizeof(arr[0]) = 8 / 4 = 2`\nนี่คือเหตุผลที่ฟังก์ชันรับอาเรย์ใน C ต้องส่งขนาด `n` แยกเข้าไปด้วยเสมอ ผลลัพธ์: `10 2`",
+      "formulaIds": [
+        "f-egco-ch10-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-14",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "ไล่การบังชื่อตัวแปร (variable shadowing) ระหว่าง global, พารามิเตอร์ และบล็อกภายใน โปรแกรมนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n\nint x = 10;\n\nvoid show(int x) {\n    x += 5;\n    {\n        int x = 100;\n        x += 1;\n    }\n    printf(\"%d \", x);\n}\n\nint main(void) {\n    show(x);\n    printf(\"%d\", x);\n    return 0;\n}\n```",
+      "choices": [
+        "`101 10`",
+        "`15 15`",
+        "`101 101`",
+        "`15 10`"
+      ],
+      "answerIndex": 3,
+      "hint": "บล็อก `{ int x = 100; ... }` สร้างตัวแปรท้องถิ่นอีกตัวที่หายไปทันทีเมื่อจบ `}` และพารามิเตอร์ `x` บังตัวแปร global `x` เอาไว้",
+      "solution": "1. `show(x)` ส่งค่า global `x` (`10`) แบบ pass-by-value ไปยังพารามิเตอร์ `x`\n2. `x += 5` ทำให้พารามิเตอร์ `x` กลายเป็น `15`\n3. บล็อกด้านในประกาศ `int x = 100;` ตัวใหม่ บวกเป็น `101` แล้วถูกทำลายเมื่อพ้น `}`\n4. `printf(\"%d \", x)` จึงพิมพ์ค่าพารามิเตอร์ `x` คือ `15`\n5. กลับมาที่ `main` ตัวแปร global `x` ไม่เคยถูกแก้ จึงพิมพ์ `10`\nผลลัพธ์: `15 10`",
+      "formulaIds": [
+        "f-egco-ch10-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-15",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "โปรแกรมฟังก์ชันเรียกซ้ำ (recursion) หาผลรวมเลขโดดต่อไปนี้พิมพ์ผลลัพธ์อะไรออกมา?\n```c\n#include <stdio.h>\n\nint calls = 0;\n\nint sumDigits(int n) {\n    calls++;\n    if (n == 0) return 0;\n    return (n % 10) + sumDigits(n / 10);\n}\n\nint main(void) {\n    int ans = sumDigits(4729);\n    printf(\"%d %d\", ans, calls);\n    return 0;\n}\n```",
+      "choices": [
+        "`22 5`",
+        "`22 4`",
+        "`13 5`",
+        "`22 3`"
+      ],
+      "answerIndex": 0,
+      "hint": "อย่าลืมนับรอบ base case `sumDigits(0)` รวมเข้าไปในตัวแปร `calls` ด้วย!",
+      "solution": "ลำดับการเรียกฟังก์ชัน:\n1. `sumDigits(4729)` (`calls=1`) $\\to 9 +$ `sumDigits(472)`\n2. `sumDigits(472)` (`calls=2`) $\\to 2 +$ `sumDigits(47)`\n3. `sumDigits(47)` (`calls=3`) $\\to 7 +$ `sumDigits(4)`\n4. `sumDigits(4)` (`calls=4`) $\\to 4 +$ `sumDigits(0)`\n5. `sumDigits(0)` (`calls=5`) คืนค่า `0`\nผลรวม $= 9 + 2 + 7 + 4 + 0 = 22$ และ `calls = 5` ผลลัพธ์: `22 5`",
+      "formulaIds": [
+        "f-egco-ch10-05",
+        "f-egco-ch10-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-16",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "จากฟังก์ชันเรียกซ้ำ Towers of Hanoi ด้านล่าง เมื่อเรียกด้วย `n = 4` โปรแกรมจะพิมพ์ตัวเลขใดออกมา?\n```c\n#include <stdio.h>\n\nint moves = 0;\n\nvoid hanoi(int n, char from, char to, char aux) {\n    if (n == 0) return;\n    hanoi(n - 1, from, aux, to);\n    moves++;\n    hanoi(n - 1, aux, to, from);\n}\n\nint main(void) {\n    hanoi(4, 'A', 'C', 'B');\n    printf(\"%d\", moves);\n    return 0;\n}\n```",
+      "choices": [
+        "`8`",
+        "`15`",
+        "`16`",
+        "`31`"
+      ],
+      "answerIndex": 1,
+      "hint": "ความสัมพันธ์เวียนเกิดคือ $M(n) = 2M(n - 1) + 1$ โดย $M(0) = 0$ ซึ่งมีรูปปิดเป็น $2^n - 1$",
+      "solution": "การเรียก `hanoi(n, ...)` แต่ละครั้งจะเรียกขนาด `n - 1` สองครั้ง บวกการย้ายจาน 1 ครั้ง:\n- $M(1) = 1$, $M(2) = 3$, $M(3) = 7$, $M(4) = 2(7) + 1 = 2^4 - 1 = 15$\nผลลัพธ์: `15`",
+      "formulaIds": [
+        "f-egco-ch10-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-17",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "prompt": "สังเกตว่า `printf` ถูกวางไว้ **หลัง** การเรียกฟังก์ชันซ้ำ (recursive call) โปรแกรมนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n\nvoid toBin(int n) {\n    if (n == 0) return;\n    toBin(n / 2);\n    printf(\"%d\", n % 2);\n}\n\nint main(void) {\n    toBin(13);\n    return 0;\n}\n```",
+      "choices": [
+        "`1011`",
+        "`01101`",
+        "`1101`",
+        "`1100`"
+      ],
+      "answerIndex": 2,
+      "hint": "เพราะ `printf` ทำงานตอนคลาย call stack รอบที่ลึกที่สุด (`n = 1`) จึงพิมพ์ออกมาก่อน",
+      "solution": "ลำดับการซ้อน call stack: `toBin(13)` $\\to$ `toBin(6)` $\\to$ `toBin(3)` $\\to$ `toBin(1)` $\\to$ `toBin(0)` (หยุดและคืนกลับ)\nตอนคลายสแต็กจะพิมพ์ `n % 2` ย้อนลำดับการเรียก:\n- `n = 1`: พิมพ์ `1`\n- `n = 3`: พิมพ์ `1`\n- `n = 6`: พิมพ์ `0`\n- `n = 13`: พิมพ์ `1`\nผลลัพธ์: `1101` (เลขฐานสองของ $13$)",
+      "formulaIds": [
+        "f-egco-ch10-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch10-18",
+      "topicId": "ch10",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "27-Triangle.png",
+      "prompt": "ไล่การทำงานของฟังก์ชันที่รับทั้งอาเรย์และพอยน์เตอร์ผลลัพธ์ด้านล่าง โปรแกรมนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n\nvoid stats(const int a[], int n, int *sum, int *evens) {\n    *sum = 0;\n    *evens = 0;\n    for (int i = 0; i < n; i++) {\n        *sum += a[i];\n        if (a[i] % 2 == 0) (*evens)++;\n    }\n}\n\nint main(void) {\n    int arr[] = {3, 4, 7, 10, 6};\n    int s = 99, e = 99;\n    stats(arr, 5, &s, &e);\n    printf(\"%d %d\", s, e);\n    return 0;\n}\n```",
+      "choices": [
+        "`99 99`",
+        "`129 102`",
+        "`30 2`",
+        "`30 3`"
+      ],
+      "answerIndex": 3,
+      "hint": "`stats` รีเซ็ต `*sum` และ `*evens` เป็น `0` ตอนเริ่ม จากนั้นบวกสมาชิกทั้ง 5 ตัวและนับจำนวนเลขคู่ด้วย `(*evens)++`",
+      "solution": "1. `*sum = 0;` และ `*evens = 0;` เขียนทับค่าเริ่มต้น `99` ของ `s` และ `e`\n2. ผลรวมของ `{3, 4, 7, 10, 6}` คือ $3 + 4 + 7 + 10 + 6 = 30$\n3. เลขคู่มี 3 ตัวคือ `4`, `10`, `6` โดย `(*evens)++` เพิ่มค่า `int` ที่ชี้ได้อย่างถูกต้อง\nผลลัพธ์: `30 3`",
+      "formulaIds": [
+        "f-egco-ch10-02",
+        "f-egco-ch10-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-11",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "prompt": "ข้อใดเปรียบเทียบโหมดเปิดไฟล์แบบอัปเดต `\"r+\"`, `\"w+\"` และ `\"a+\"` ของ `fopen()` ได้ถูกต้องที่สุด?",
+      "choices": [
+        "`\"r+\"` ต้องมีไฟล์อยู่แล้ว (ถ้าไม่มีจะได้ `NULL`) และคงข้อมูลเดิม; `\"w+\"` สร้างใหม่หรือล้างข้อมูลเดิมเป็น 0 ไบต์; `\"a+\"` สร้างใหม่ถ้าไม่มีและเขียนต่อท้ายไฟล์เสมอ",
+        "`\"r+\"` สร้างไฟล์ใหม่ถ้าไม่มี; `\"w+\"` คงข้อมูลเดิมไว้; `\"a+\"` ลบไฟล์ก่อนเขียน",
+        "ทั้งสามโหมด (`\"r+\"`, `\"w+\"`, `\"a+\"`) สร้างไฟล์เปล่าใหม่ถ้าไม่มี และเขียนทับตำแหน่งใดก็ได้",
+        "`\"r+\"` อ่านอย่างเดียว; `\"w+\"` เขียนอย่างเดียว; `\"a+\"` ต่อท้ายอย่างเดียว"
+      ],
+      "answerIndex": 0,
+      "hint": "เครื่องหมาย `+` เพิ่มสิทธิ์ให้อ่านและเขียนได้ทั้งคู่ ส่วนตัวอักษรหลัก (`r`, `w`, `a`) ยังคงกำหนดเรื่องการสร้างไฟล์และล้างข้อมูล",
+      "solution": "- `\"r+\"`: เปิดไฟล์ที่มีอยู่แล้วเพื่ออ่านและเขียนโดยไม่ล้างข้อมูล หากไม่มีไฟล์จะคืน `NULL`\n- `\"w+\"`: เปิดเพื่ออ่านและเขียน สร้างไฟล์ใหม่หากยังไม่มี หรือล้างข้อมูลเดิมทิ้ง (truncate)\n- `\"a+\"`: เปิดเพื่ออ่านและเขียนต่อท้าย สร้างไฟล์ใหม่หากยังไม่มี โดยทุกการเขียนจะต่อท้ายไฟล์เสมอ",
+      "formulaIds": [
+        "f-egco-ch11-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-12",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "prompt": "ใน `<stdio.h>` มีสตรีม `FILE *` มาตรฐานใดบ้างที่ถูกเปิดให้อัตโนมัติโดยไม่ต้องเรียก `fopen()` และข้อใดกล่าวถูกต้อง?",
+      "choices": [
+        "`in`, `out`, `err`; โดย `fprintf(out, \"%d\", x)` เทียบเท่า `scanf(\"%d\", &x)`",
+        "`stdin`, `stdout`, `stderr`; โดย `fprintf(stdout, \"%d\", x)` เทียบเท่า `printf(\"%d\", x)`",
+        "`stdin`, `stdout` เท่านั้น; ส่วน `stderr` ต้องเปิดเองด้วย `fopen(\"stderr\", \"w\")`",
+        "`stdin`, `stdout`, `stderr`; ต้องเรียก `fclose(stdout)` ก่อน `return 0;` มิฉะนั้นจะคอมไพล์ไม่ผ่าน"
+      ],
+      "answerIndex": 1,
+      "hint": "ภาษา C เปิดสตรีมมาตรฐาน 3 ตัวตั้งแต่เริ่มโปรแกรม ได้แก่ อินพุตมาตรฐาน เอาต์พุตมาตรฐาน และเอาต์พุตข้อผิดพลาด",
+      "solution": "`<stdio.h>` มี `FILE *` มาตรฐาน 3 ตัวคือ `stdin` (คีย์บอร์ด), `stdout` (หน้าจอ) และ `stderr` (ข้อความ error) โดย `printf(...)` ก็คือรูปย่อของ `fprintf(stdout, ...)` และ `scanf(...)` คือรูปย่อของ `fscanf(stdin, ...)`",
+      "formulaIds": [
+        "f-egco-ch11-01",
+        "f-egco-ch11-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-13",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "prompt": "สมมติไฟล์ `\"nums.txt\"` มีข้อความ `10 20 abc 30` โค้ดภาษา C ต่อไปนี้พิมพ์อะไรออกมา?\n```c\nFILE *fp = fopen(\"nums.txt\", \"r\");\nint x, sum = 0, cnt = 0;\nwhile (fscanf(fp, \"%d\", &x) == 1) {\n    sum += x;\n    cnt++;\n}\nfclose(fp);\nprintf(\"%d %d\", cnt, sum);\n```",
+      "choices": [
+        "`3 60`",
+        "`4 60`",
+        "`2 30`",
+        "`1 10`"
+      ],
+      "answerIndex": 2,
+      "hint": "`fscanf(fp, \"%d\", &x)` จะคืนค่าอะไรเมื่อคำถัดไปในไฟล์คือ `\"abc\"`?",
+      "solution": "- รอบที่ 1: อ่าน `10` สำเร็จ `fscanf` คืน `1` $\\Rightarrow$ `sum = 10, cnt = 1`\n- รอบที่ 2: อ่าน `20` สำเร็จ `fscanf` คืน `1` $\\Rightarrow$ `sum = 30, cnt = 2`\n- รอบที่ 3: เจอ `\"abc\"` ซึ่งไม่ตรงกับ `%d` ทำให้ `fscanf` คืน `0` (ไม่เท่ากับ `1`) ลูป `while` จึงหยุดทันทีโดยไม่ได้อ่าน `30`\nผลลัพธ์: `2 30`",
+      "formulaIds": [
+        "f-egco-ch11-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-14",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "prompt": "สมมติไฟล์ `\"note.txt\"` เก็บอักขระ `Hi\\nEGCO\\n1` (ไม่มี newline ต่อท้ายเลข `1`) ลูป `fgetc` ต่อไปนี้พิมพ์อะไรออกมา?\n```c\nFILE *fp = fopen(\"note.txt\", \"r\");\nint ch, lines = 0, uppers = 0;\nwhile ((ch = fgetc(fp)) != EOF) {\n    if (ch == '\\n') lines++;\n    if (isupper(ch)) uppers++;\n}\nfclose(fp);\nprintf(\"%d %d\", lines, uppers);\n```",
+      "choices": [
+        "`3 5`",
+        "`2 4`",
+        "`3 4`",
+        "`2 5`"
+      ],
+      "answerIndex": 3,
+      "hint": "นับจำนวนอักขระ `'\\n'` ที่มีจริง (ไม่ใช่จำนวนบรรทัดที่มองเห็น) และนับอักษรพิมพ์ใหญ่ทุกตัว (`'H'`, `'E'`, `'G'`, `'C'`, `'O'`)",
+      "solution": "ในไฟล์มีทั้งหมด 9 อักขระ: `'H','i','\\n','E','G','C','O','\\n','1'`\n- พบ `'\\n'` ทั้งหมด `2` ตัว $\\Rightarrow$ `lines = 2`\n- อักษรพิมพ์ใหญ่มี `'H'`, `'E'`, `'G'`, `'C'`, `'O'` $\\Rightarrow$ `uppers = 5`\nผลลัพธ์: `2 5`",
+      "formulaIds": [
+        "f-egco-ch11-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-15",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "prompt": "หลังรันชุดคำสั่ง `fputs`/`fgets` ต่อไปนี้ ค่าของ `strlen(buf)` และสตริงที่เก็บใน `buf` คือข้อใด?\n```c\nFILE *fp = fopen(\"lines.txt\", \"w\");\nfputs(\"AB\", fp);\nfputs(\"CD\\n\", fp);\nfputs(\"EF\", fp);\nfclose(fp);\n\nfp = fopen(\"lines.txt\", \"r\");\nchar buf[20];\nfgets(buf, sizeof(buf), fp);\nfclose(fp);\nprintf(\"%zu %s\", strlen(buf), buf);\n```",
+      "choices": [
+        "`5` และ `\"ABCD\\n\"`",
+        "`2` และ `\"AB\"`",
+        "`4` และ `\"ABCD\"`",
+        "`7` และ `\"ABCD\\nEF\"`"
+      ],
+      "answerIndex": 0,
+      "hint": "ต่างจาก `puts()` ตรงที่ `fputs()` ไม่เติม `'\\n'` ให้อัตโนมัติ ส่วน `fgets()` อ่านจนเจอ `'\\n'` ตัวแรกและเก็บ `'\\n'` ไว้ในบัฟเฟอร์ด้วย",
+      "solution": "1. `fputs(\"AB\", fp)` เขียน `AB` (ไม่มีขึ้นบรรทัดใหม่) จากนั้น `fputs(\"CD\\n\", fp)` เขียนต่อในบรรทัดเดียวกัน กลายเป็น `ABCD\\n` เป็นบรรทัดที่ 1\n2. `fgets(buf, sizeof(buf), fp)` อ่านจนถึง `'\\n'` ตัวแรก ได้ `'A','B','C','D','\\n','\\0'`\n3. ดังนั้น `buf` คือ `\"ABCD\\n\"` และ `strlen(buf)` เท่ากับ `5`",
+      "formulaIds": [
+        "f-egco-ch11-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-16",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "prompt": "บน Windows นักศึกษาเขียน `FILE *fp = fopen(\"C:\\new\\test.txt\", \"r\");` แล้ว `fopen` คืนค่า `NULL` ทั้งที่มีไฟล์ `C:\\new\\test.txt` อยู่จริง เหตุใดจึงเป็นเช่นนั้น?",
+      "choices": [
+        "`fopen()` รองรับเฉพาะ relative path เท่านั้น ไม่สามารถใส่ชื่อไดรฟ์อย่าง `C:` ได้",
+        "ใน string literal ของ C ตัว `\\n` และ `\\t` ถูกตีความเป็นอักขระขึ้นบรรทัดใหม่และแท็บ ต้อง escape เป็น `\"C:\\\\new\\\\test.txt\"` (หรือใช้เครื่องหมาย `/` เป็น `\"C:/new/test.txt\"`)",
+        "โหมด `\"r\"` เปิดไฟล์ `.txt` บน Windows ไม่ได้ ต้องใช้ `\"rt+\"`",
+        "พาธไฟล์ในภาษา C ต้องส่งเป็นอาเรย์ `char` ห้ามส่งเป็น string literal"
+      ],
+      "answerIndex": 1,
+      "hint": "สังเกต `\\n` และ `\\t` ภายในเครื่องหมายคำพูดคู่ของภาษา C!",
+      "solution": "คอมไพเลอร์ภาษา C จะตีความ `\\n` เป็น newline และ `\\t` เป็นแท็บตั้งแต่ก่อนส่งสตริงให้ `fopen()`! จึงต้องใส่ backslash สองตัว (`\"C:\\\\new\\\\test.txt\"`) หรือใช้ forward slash (`\"C:/new/test.txt\"`)",
+      "formulaIds": [
+        "f-egco-ch11-01",
+        "f-egco-ch11-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-17",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "prompt": "สมมติไฟล์ `\"scores.txt\"` มีข้อมูล:\n`Ann 78`\n`Ben 92`\n`Cat 85`\nโปรแกรมอ่านข้อมูลด้วย `fscanf` ต่อไปนี้พิมพ์อะไรออกมา?\n```c\nFILE *fp = fopen(\"scores.txt\", \"r\");\nchar name[20], best[20] = \"\";\nint score, maxS = -1, total = 0, n = 0;\nwhile (fscanf(fp, \"%19s %d\", name, &score) == 2) {\n    total += score;\n    n++;\n    if (score > maxS) {\n        maxS = score;\n        strcpy(best, name);\n    }\n}\nfclose(fp);\nprintf(\"%s %d %.1f\", best, maxS, (double)total / n);\n```",
+      "choices": [
+        "`Cat 85 85.0`",
+        "`Ben 92 84.0`",
+        "`Ben 92 85.0`",
+        "`Ann 78 85.0`"
+      ],
+      "answerIndex": 2,
+      "hint": "ดูว่ากี่บรรทัดที่อ่านตรงเงื่อนไข `== 2` ติดตามค่า `maxS` กับ `best` แล้วหาค่าเฉลี่ย `(78 + 92 + 85) / 3.0`",
+      "solution": "ทั้ง 3 บรรทัดอ่านตรงรูปแบบ `%19s %d` (คืนค่า `2` ทุกรอบ):\n- `Ann 78`: `total = 78`, `maxS = 78`, `best = \"Ann\"`\n- `Ben 92`: `total = 170`, `maxS = 92`, `best = \"Ben\"`\n- `Cat 85`: `total = 255`, `85 > 92` เป็นเท็จ `best` จึงยังคงเป็น `\"Ben\"`\n- ค่าเฉลี่ย $= 255 / 3.0 = 85.0$\nผลลัพธ์: `Ben 92 85.0`",
+      "formulaIds": [
+        "f-egco-ch11-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch11-18",
+      "topicId": "ch11",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "31-SecretDecoder.png",
+      "prompt": "จากแนวคิดใน `31-SecretDecoder.png` โค้ดถอดรหัสนี้เลื่อนตัวอักษรถอยหลัง `key = 3` แบบวนรอบเมื่อเลย `'A'`/`'a'` ส่วนอักขระที่ไม่ใช่ตัวอักษรคงเดิม โปรแกรมนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n\nint main(void) {\n    const char *cipher = \"B c! A\";\n    int key = 3;\n    for (int i = 0; cipher[i] != '\\0'; i++) {\n        char c = cipher[i];\n        if (c >= 'A' && c <= 'Z') c = (char)('A' + (c - 'A' - key + 26) % 26);\n        else if (c >= 'a' && c <= 'z') c = (char)('a' + (c - 'a' - key + 26) % 26);\n        putchar(c);\n    }\n    return 0;\n}\n```",
+      "choices": [
+        "`E f! D`",
+        "`Z a! Y`",
+        "`Y a! X`",
+        "`Y z! X`"
+      ],
+      "answerIndex": 3,
+      "hint": "นับถอยหลัง 3 ตัวแบบวนรอบ: `'B'` $\\to$ `'A'` $\\to$ `'Z'` $\\to$ `'Y'`, `'c'` $\\to$ `'b'` $\\to$ `'a'` $\\to$ `'z'`, `'A'` $\\to$ `'Z'` $\\to$ `'Y'` $\\to$ `'X'`",
+      "solution": "การบวก `+ 26` ก่อน `% 26` ช่วยป้องกันเศษติดลบในภาษา C:\n- `'B'` (ลำดับ 1): `(1 - 3 + 26) % 26 = 24` $\\to$ `'Y'`\n- `' '` และ `'!'`: คงเดิม\n- `'c'` (ลำดับ 2): `(2 - 3 + 26) % 26 = 25` $\\to$ `'z'`\n- `'A'` (ลำดับ 0): `(0 - 3 + 26) % 26 = 23` $\\to$ `'X'`\nผลลัพธ์: `Y z! X`",
+      "formulaIds": [
+        "f-egco-ch11-03",
+        "f-egco-ch11-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-11",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "นักศึกษาประกาศ structure โดย **ไม่ใช้** `typedef`:\n```c\nstruct Book {\n    char title[40];\n    int pages;\n};\n```\nในภาษา C มาตรฐาน การประกาศตัวแปรใดใน `main()` ที่ถูกต้อง?",
+      "choices": [
+        "`struct Book b1;`",
+        "`Book b1;`",
+        "`new struct Book b1;`",
+        "`typedef Book b1;`"
+      ],
+      "answerIndex": 0,
+      "hint": "เมื่อไม่ใช้ `typedef` ชื่อ `Book` เป็นเพียง struct tag ไม่ใช่ชื่อชนิดข้อมูลแบบเดี่ยวในภาษา C",
+      "solution": "ในภาษา C (ต่างจาก C++) หากไม่ได้สร้างชื่อแทนด้วย `typedef struct { ... } Book;` เวลาประกาศตัวแปรต้องมีคีย์เวิร์ด `struct` นำหน้าเสมอเป็น `struct Book b1;`",
+      "formulaIds": [
+        "f-egco-ch12-01",
+        "f-egco-ch12-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-12",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "กำหนด `typedef struct { int id; char name[20]; } User;` และ `User u1 = {1, \"Ann\"}, u2 = {1, \"Ann\"};` ข้อใดกล่าวเกี่ยวกับ `struct` ในภาษา C ได้ถูกต้อง?",
+      "choices": [
+        "`if (u1 == u2)` ใช้งานได้และคืนค่า `1` เพราะสมาชิกทุกตัวเท่ากัน",
+        "`u1 = u2;` ใช้งานได้ (คัดลอกทั้ง struct) แต่ `if (u1 == u2)` จะคอมไพล์ไม่ผ่าน ต้องเปรียบเทียบทีละฟิลด์ (เช่น `u1.id == u2.id && strcmp(u1.name, u2.name) == 0`)",
+        "ทั้ง `u1 = u2;` และ `if (u1 == u2)` ใช้ไม่ได้ในภาษา C",
+        "`if (u1 == u2)` คอมไพล์ผ่าน แต่จะเทียบเฉพาะฟิลด์แรกคือ `id`"
+      ],
+      "answerIndex": 1,
+      "hint": "ภาษา C อนุญาตให้คัดลอก struct ชนิดเดียวกันด้วย `=` แต่ไม่มีตัวดำเนินการ `==` หรือ `!=` สำหรับ struct",
+      "solution": "ภาษา C รองรับการคัดลอกทั้งโครงสร้างด้วย `u1 = u2;` ซึ่งจะคัดลอกทุกสมาชิกให้ แต่ **ไม่อนุญาต** ให้เขียน `u1 == u2` (คอมไพล์ error) เพราะ struct อาจมี padding bytes หรือสตริง จึงต้องเทียบทีละสมาชิกเอง",
+      "formulaIds": [
+        "f-egco-ch12-02"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-13",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "เมื่อคัดลอก `struct` ที่มีอาเรย์อยู่ข้างในด้วยการกำหนดค่าทั้งก้อน โปรแกรมนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n#include <string.h>\n\ntypedef struct {\n    char name[16];\n    int scores[2];\n} Student;\n\nint main(void) {\n    Student p1 = {\"Ann\", {80, 90}};\n    Student p2 = p1;\n    strcpy(p2.name, \"Bob\");\n    p2.scores[0] = 99;\n    printf(\"%s %d | %s %d\", p1.name, p1.scores[0], p2.name, p2.scores[0]);\n    return 0;\n}\n```",
+      "choices": [
+        "`Bob 99 | Bob 99`",
+        "`Ann 99 | Bob 99`",
+        "`Ann 80 | Bob 99`",
+        "`Bob 80 | Bob 99`"
+      ],
+      "answerIndex": 2,
+      "hint": "อาเรย์ที่อยู่ภายใน `struct` จะถูกคัดลอกค่าทีละช่องไปด้วยเมื่อทำ `p2 = p1` ทำให้ `p1` และ `p2` แยกอิสระจากกันโดยสิ้นเชิง",
+      "solution": "`Student p2 = p1;` คัดลอกข้อมูลทั้งก้อนของ struct รวมถึงอาเรย์ `name` และ `scores` ที่อยู่ภายใน ดังนั้นการแก้ `p2.name` และ `p2.scores[0]` ไม่กระทบกับ `p1` เลย\nผลลัพธ์: `Ann 80 | Bob 99`",
+      "formulaIds": [
+        "f-egco-ch12-02",
+        "f-egco-ch12-03"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-14",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "ไล่การทำงานของโปรแกรมที่คืนค่า `struct` แบบ by-value แล้วแก้ไขต่อด้วยพอยน์เตอร์ โค้ดนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n\ntypedef struct { int x, y; } Vec;\n\nVec add(Vec a, Vec b) {\n    Vec r = {a.x + b.x, a.y + b.y};\n    return r;\n}\n\nvoid scale(Vec *v, int k) {\n    v->x *= k;\n    v->y *= k;\n}\n\nint main(void) {\n    Vec u = {2, 3}, v = {4, -1};\n    Vec w = add(u, v);\n    scale(&w, 2);\n    printf(\"%d %d\", w.x, w.y);\n    return 0;\n}\n```",
+      "choices": [
+        "`6 2`",
+        "`12 8`",
+        "`8 4`",
+        "`12 4`"
+      ],
+      "answerIndex": 3,
+      "hint": "หา `w = add(u, v)` ก่อน จากนั้นคูณทั้ง `w.x` และ `w.y` ด้วย `2` ผ่าน `scale(&w, 2)`",
+      "solution": "1. `add(u, v)` คืนค่า `Vec {2 + 4, 3 + (-1)} = {6, 2}` แล้วเก็บลง `w`\n2. `scale(&w, 2)` คูณ `w.x` (`6 * 2 = 12`) และ `w.y` (`2 * 2 = 4`) ผ่านตัวดำเนินการลูกศร `->`\nผลลัพธ์: `12 4`",
+      "formulaIds": [
+        "f-egco-ch12-04",
+        "f-egco-ch12-05"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-15",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "โปรแกรมส่งอาเรย์ของโครงสร้างเข้าฟังก์ชันต่อไปนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n\ntypedef struct { int price, qty; } Item;\n\nvoid adjust(Item arr[], int n) {\n    arr[0].price += 5;\n    (arr + 1)->qty *= 2;\n}\n\nint main(void) {\n    Item list[2] = {{20, 3}, {15, 4}};\n    adjust(list, 2);\n    int total = list[0].price * list[0].qty + list[1].price * list[1].qty;\n    printf(\"%d %d %d\", list[0].price, list[1].qty, total);\n    return 0;\n}\n```",
+      "choices": [
+        "`25 8 195`",
+        "`20 4 120`",
+        "`25 8 180`",
+        "`25 4 135`"
+      ],
+      "answerIndex": 0,
+      "hint": "อาเรย์ของ struct จะ decay เป็นพอยน์เตอร์เมื่อส่งเข้าฟังก์ชัน ดังนั้น `(arr + 1)->qty` แก้ไข `list[1].qty` โดยตรง",
+      "solution": "1. `arr[0].price += 5` เปลี่ยน `list[0].price` จาก `20` เป็น `25` (`list[0].qty` คงเป็น `3`)\n2. `(arr + 1)->qty *= 2` เปลี่ยน `list[1].qty` จาก `4` เป็น `8` (`list[1].price` คงเป็น `15`)\n3. `total = 25 * 3 + 15 * 8 = 75 + 120 = 195`\nผลลัพธ์: `25 8 195`",
+      "formulaIds": [
+        "f-egco-ch12-03",
+        "f-egco-ch12-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-16",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "บนระบบ 32/64-bit มาตรฐาน (`sizeof(char) == 1`, `sizeof(int) == 4` จัดแนว 4 ไบต์) เปรียบเทียบ:\n```c\nstruct S { char c; int x; };\nunion U  { char c; int x; };\n```\nค่าปกติของ `sizeof(struct S)` และ `sizeof(union U)` คือข้อใด?",
+      "choices": [
+        "`sizeof(struct S) == 5` และ `sizeof(union U) == 5`",
+        "`sizeof(struct S) == 8` (มี padding 3 ไบต์เพื่อจัดแนว) และ `sizeof(union U) == 4` (เท่ากับสมาชิกที่ใหญ่ที่สุด)",
+        "`sizeof(struct S) == 4` และ `sizeof(union U) == 8`",
+        "`sizeof(struct S) == 5` และ `sizeof(union U) == 4`"
+      ],
+      "answerIndex": 1,
+      "hint": "`struct` ต้องจัดแนว `int x` ให้เริ่มที่ตำแหน่งหารด้วย 4 ลงตัว (แทรก padding หลัง `char c`) ส่วน `union` ใช้พื้นที่ทับซ้อนกัน",
+      "solution": "- ใน `struct S` ตัว `char c` อยู่ที่ไบต์ 0 คอมไพเลอร์แทรก padding 3 ไบต์ (ไบต์ 1–3) เพื่อให้ `int x` เริ่มที่ไบต์ 4–7 จึงได้ `sizeof(struct S) == 8`\n- ใน `union U` ทั้ง `c` และ `x` ใช้ตำแหน่งเริ่มต้นเดียวกัน จึงได้ `sizeof(union U) == max(1, 4) == 4`",
+      "formulaIds": [
+        "f-egco-ch12-01"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-17",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "prompt": "ไล่โค้ดอาเรย์ของโครงสร้างที่จองบน heap ด้วย `malloc` ต่อไปนี้ โปรแกรมพิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct { int id; int pts; } Node;\n\nint main(void) {\n    Node *p = (Node *)malloc(3 * sizeof(Node));\n    for (int i = 0; i < 3; i++) {\n        p[i].id = i + 1;\n        (p + i)->pts = (i + 1) * 5;\n    }\n    Node *q = p + 1;\n    q->pts += p[2].pts;\n    printf(\"%d %d\", q->id, q->pts);\n    free(p);\n    return 0;\n}\n```",
+      "choices": [
+        "`1 20`",
+        "`2 20`",
+        "`2 25`",
+        "`3 25`"
+      ],
+      "answerIndex": 2,
+      "hint": "`p + 1` ชี้ไปที่ `p[1]` (`Node` ตัวที่สอง) ซึ่งเริ่มต้นมี `id = 2` และ `pts = 10`",
+      "solution": "1. หลังจบลูปจะได้:\n   - `p[0] = {id: 1, pts: 5}`\n   - `p[1] = {id: 2, pts: 10}`\n   - `p[2] = {id: 3, pts: 15}`\n2. `Node *q = p + 1;` ทำให้ `q` ชี้ที่ `p[1]` (`q->id == 2`, `q->pts == 10`)\n3. `q->pts += p[2].pts;` คำนวณ `10 + 15 = 25`\nผลลัพธ์: `2 25`",
+      "formulaIds": [
+        "f-egco-ch12-03",
+        "f-egco-ch12-04"
+      ]
+    },
+    {
+      "id": "q-egco-ch12-18",
+      "topicId": "ch12",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "30-SquadMVP.png",
+      "prompt": "จากแนวคิดใน `30-SquadMVP.png` โปรแกรมนี้คำนวณคะแนนผู้เล่นแต่ละคน (`2*kills + assists - deaths`) แล้วเรียงอาเรย์ `Player` จาก **มากไปน้อย** โปรแกรมนี้พิมพ์อะไรออกมา?\n```c\n#include <stdio.h>\n\ntypedef struct { int kills, assists, deaths; } Score;\ntypedef struct { char name[16]; Score st; } Player;\n\nint pts(Score s) { return 2 * s.kills + s.assists - s.deaths; }\n\nint main(void) {\n    Player team[3] = {\n        {\"Neo\",  {3, 2, 4}},\n        {\"Kai\",  {5, 1, 2}},\n        {\"Mina\", {4, 4, 1}}\n    };\n    for (int i = 0; i < 2; i++) {\n        for (int j = i + 1; j < 3; j++) {\n            if (pts(team[j].st) > pts(team[i].st)) {\n                Player tmp = team[i];\n                team[i] = team[j];\n                team[j] = tmp;\n            }\n        }\n    }\n    printf(\"%s %d | %s %d\", team[0].name, pts(team[0].st), team[2].name, pts(team[2].st));\n    return 0;\n}\n```",
+      "choices": [
+        "`Kai 9 | Neo 4`",
+        "`Mina 11 | Kai 9`",
+        "`Neo 4 | Mina 11`",
+        "`Mina 11 | Neo 4`"
+      ],
+      "answerIndex": 3,
+      "hint": "คำนวณ `2*kills + assists - deaths` ของ Neo, Kai และ Mina แล้วเลือกคนที่คะแนนสูงสุด (`team[0]`) และต่ำสุด (`team[2]`)",
+      "solution": "คำนวณ `pts` ของผู้เล่นแต่ละคน:\n- Neo: $2(3) + 2 - 4 = 4$\n- Kai: $2(5) + 1 - 2 = 9$\n- Mina: $2(4) + 4 - 1 = 11$\nหลังเรียงจากมากไปน้อย: `team[0]` คือ `Mina` (`11`), `team[1]` คือ `Kai` (`9`) และ `team[2]` คือ `Neo` (`4`)\nผลลัพธ์: `Mina 11 | Neo 4`",
+      "formulaIds": [
+        "f-egco-ch12-03",
+        "f-egco-ch12-05"
+      ]
     }
   ]
 }

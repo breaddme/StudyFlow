@@ -3475,6 +3475,722 @@
         "f-ep10-10"
       ],
       "visual": "./physic/diagrams/pv-processes.svg"
+    },
+    {
+      "id": "q-ep7-19",
+      "topicId": "ep7",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "SCPY130 EP7-part1.pdf",
+      "prompt": "For a particle undergoing simple harmonic motion described by $x(t) = A\\cos(\\omega t + \\phi)$, what are the phase relationships between displacement $x(t)$, velocity $v(t)$, and acceleration $a(t)$?",
+      "choices": [
+        "$v(t)$ and $a(t)$ are both in phase with $x(t)$.",
+        "$v(t)$ leads $x(t)$ by $\\pi/2\\text{ rad}$ ($90^\\circ$), and $a(t)$ is $\\pi\\text{ rad}$ ($180^\\circ$) out of phase with $x(t)$.",
+        "$v(t)$ lags $x(t)$ by $\\pi/2\\text{ rad}$ ($90^\\circ$), and $a(t)$ leads $x(t)$ by $\\pi/2\\text{ rad}$ ($90^\\circ$).",
+        "$v(t)$ is $\\pi\\text{ rad}$ ($180^\\circ$) out of phase with $x(t)$, and $a(t)$ leads $x(t)$ by $\\pi/2\\text{ rad}$ ($90^\\circ$)."
+      ],
+      "answerIndex": 1,
+      "hint": "Differentiate $x(t) = A\\cos(\\omega t + \\phi)$ twice using $-\\sin\\theta = \\cos(\\theta + \\pi/2)$ and $-\\cos\\theta = \\cos(\\theta + \\pi)$.",
+      "solution": "Taking time derivatives gives $v(t) = -\\omega A\\sin(\\omega t + \\phi) = \\omega A\\cos(\\omega t + \\phi + \\pi/2)$, so velocity leads displacement by $\\pi/2\\text{ rad}$. Differentiating again gives $a(t) = -\\omega^2 A\\cos(\\omega t + \\phi) = \\omega^2 A\\cos(\\omega t + \\phi + \\pi)$, so acceleration is $\\pi\\text{ rad}$ ($180^\\circ$) out of phase with displacement.",
+      "formulaIds": [
+        "f-ep7-03",
+        "f-ep7-04"
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
+    },
+    {
+      "id": "q-ep7-20",
+      "topicId": "ep7",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP7-part1.pdf",
+      "prompt": "A horizontal mass-spring oscillator with angular frequency $\\omega = 5.0\\text{ rad/s}$ has initial position $x_0 = +0.060\\text{ m}$ and initial velocity $v_0 = +0.40\\text{ m/s}$ at $t = 0$. What is the amplitude $A$ of its simple harmonic motion?",
+      "choices": [
+        "$0.060\\text{ m}$",
+        "$0.080\\text{ m}$",
+        "$0.14\\text{ m}$",
+        "$0.10\\text{ m}$"
+      ],
+      "answerIndex": 3,
+      "hint": "From $x_0 = A\\cos\\phi$ and $v_0 = -\\omega A\\sin\\phi$, eliminate $\\phi$ using $\\cos^2\\phi + \\sin^2\\phi = 1$.",
+      "solution": "Using $A = \\sqrt{x_0^2 + (v_0/\\omega)^2}$, we compute $v_0/\\omega = 0.40/5.0 = 0.080\\text{ m}$. Therefore $A = \\sqrt{(0.060)^2 + (0.080)^2} = \\sqrt{0.0036 + 0.0064} = \\sqrt{0.0100} = 0.10\\text{ m}$.",
+      "formulaIds": [
+        "f-ep7-03",
+        "f-ep7-07"
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
+    },
+    {
+      "id": "q-ep7-21",
+      "topicId": "ep7",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP7-part1.pdf",
+      "prompt": "Two identical ideal springs, each with force constant $k = 200\\text{ N/m}$, are connected in parallel to a $4.0\\text{ kg}$ block on a frictionless horizontal surface. What is the angular frequency $\\omega$ of the block's simple harmonic oscillations?",
+      "choices": [
+        "$5.0\\text{ rad/s}$",
+        "$7.07\\text{ rad/s}$",
+        "$10.0\\text{ rad/s}$",
+        "$14.1\\text{ rad/s}$"
+      ],
+      "answerIndex": 2,
+      "hint": "For springs in parallel, both stretch by the same $x$, so the total restoring force is $F = -(k_1 + k_2)x$, giving $k_{\\text{eff}} = k_1 + k_2$.",
+      "solution": "In parallel, the effective spring constant is $k_{\\text{eff}} = k + k = 2(200) = 400\\text{ N/m}$. Thus $\\omega = \\sqrt{k_{\\text{eff}}/m} = \\sqrt{400 / 4.0} = \\sqrt{100} = 10.0\\text{ rad/s}$.",
+      "formulaIds": [
+        "f-ep7-02",
+        "f-ep7-05"
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
+    },
+    {
+      "id": "q-ep7-22",
+      "topicId": "ep7",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP7-part1.pdf",
+      "prompt": "A horizontal ideal mass-spring oscillator has amplitude $A$ and total mechanical energy $E = 2.00\\text{ J}$. At the instant the block passes through $x = A/2$, what are its elastic potential energy $U$ and kinetic energy $K$?",
+      "choices": [
+        "$U = 0.50\\text{ J}$ and $K = 1.50\\text{ J}$",
+        "$U = 1.00\\text{ J}$ and $K = 1.00\\text{ J}$",
+        "$U = 1.50\\text{ J}$ and $K = 0.50\\text{ J}$",
+        "$U = 0.25\\text{ J}$ and $K = 1.75\\text{ J}$"
+      ],
+      "answerIndex": 0,
+      "hint": "Potential energy is proportional to $x^2$: $U/E = (x/A)^2$, and $K = E - U$.",
+      "solution": "Since $E = \\frac{1}{2}kA^2$, at $x = A/2$ we have $U = \\frac{1}{2}k(A/2)^2 = \\frac{1}{4}\\left(\\frac{1}{2}kA^2\\right) = \\frac{1}{4}E = 0.50\\text{ J}$. By energy conservation, $K = E - U = 2.00 - 0.50 = 1.50\\text{ J}$.",
+      "formulaIds": [
+        "f-ep7-06"
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
+    },
+    {
+      "id": "q-ep7-23",
+      "topicId": "ep7",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP7-part2.pdf",
+      "prompt": "A simple pendulum has a period of $T_E = 2.00\\text{ s}$ on Earth ($g_E = 9.80\\text{ m/s}^2$). If the same pendulum is transported to the Moon where $g_M = 1.63\\text{ m/s}^2$, what is its new small-angle period $T_M$?",
+      "choices": [
+        "$0.82\\text{ s}$",
+        "$2.00\\text{ s}$",
+        "$12.0\\text{ s}$",
+        "$4.90\\text{ s}$"
+      ],
+      "answerIndex": 3,
+      "hint": "Use $T = 2\\pi\\sqrt{L/g}$, so $T_M / T_E = \\sqrt{g_E / g_M}$.",
+      "solution": "Because $T \\propto 1/\\sqrt{g}$ for a fixed length $L$, $T_M = T_E\\sqrt{g_E/g_M} = 2.00\\sqrt{9.80/1.63} = 2.00\\sqrt{6.012} \\approx 4.90\\text{ s}$.",
+      "formulaIds": [
+        "f-ep7-08"
+      ],
+      "visual": "./physic/diagrams/pendulum-fbd.svg"
+    },
+    {
+      "id": "q-ep7-24",
+      "topicId": "ep7",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP7-part2.pdf",
+      "prompt": "A uniform solid disk of radius $R = 0.40\\text{ m}$ and mass $M$ is pivoted to swing as a physical pendulum about a frictionless horizontal axis perpendicular to the disk at its outer rim ($I_{\\text{cm}} = \\frac{1}{2}MR^2$, $g = 9.80\\text{ m/s}^2$). What is its period $T$ for small oscillations?",
+      "choices": [
+        "$1.55\\text{ s}$",
+        "$1.27\\text{ s}$",
+        "$0.90\\text{ s}$",
+        "$1.80\\text{ s}$"
+      ],
+      "answerIndex": 0,
+      "hint": "Apply the parallel-axis theorem $I = I_{\\text{cm}} + Md^2$ with $d = R$, then substitute into $T = 2\\pi\\sqrt{I/(Mgd)}$.",
+      "solution": "By the parallel-axis theorem, $I = \\frac{1}{2}MR^2 + MR^2 = \\frac{3}{2}MR^2$ with $d = R$. Therefore $T = 2\\pi\\sqrt{\\frac{I}{Mgd}} = 2\\pi\\sqrt{\\frac{\\frac{3}{2}MR^2}{MgR}} = 2\\pi\\sqrt{\\frac{3R}{2g}} = 2\\pi\\sqrt{\\frac{3(0.40)}{2(9.80)}} = 2\\pi\\sqrt{0.06122} \\approx 1.55\\text{ s}$.",
+      "formulaIds": [
+        "f-ep7-09"
+      ],
+      "visual": "./physic/diagrams/pendulum-fbd.svg"
+    },
+    {
+      "id": "q-ep7-25",
+      "topicId": "ep7",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 07-Oscillations.pdf",
+      "prompt": "An underdamped harmonic oscillator has mass $m = 0.40\\text{ kg}$ and linear damping constant $b = 0.080\\text{ kg/s}$. How long does it take for its oscillation amplitude envelope $A(t) = A_0 e^{-(b/2m)t}$ to decrease to $1/e$ (approximately $36.8\\%$) of its initial value $A_0$?",
+      "choices": [
+        "$2.5\\text{ s}$",
+        "$5.0\\text{ s}$",
+        "$10.0\\text{ s}$",
+        "$20.0\\text{ s}$"
+      ],
+      "answerIndex": 2,
+      "hint": "Set $e^{-(b/2m)t} = e^{-1}$ and solve for $t = 2m/b$.",
+      "solution": "The amplitude drops to $A_0/e$ when the exponent equals $-1$: $\\frac{b}{2m}t = 1 \\implies t = \\frac{2m}{b} = \\frac{2(0.40\\text{ kg})}{0.080\\text{ kg/s}} = 10.0\\text{ s}$.",
+      "formulaIds": [
+        "f-ep7-10",
+        "f-ep7-11"
+      ]
+    },
+    {
+      "id": "q-ep7-26",
+      "topicId": "ep7",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "SCPY130 EP7-part2.pdf",
+      "prompt": "A damped mass-spring oscillator with natural angular frequency $\\omega_0 = \\sqrt{k/m}$ is driven by a sinusoidal external force $F_0\\cos(\\omega_d t)$. If the damping constant $b$ is gradually reduced toward zero, how does the steady-state resonance curve $A(\\omega_d)$ change?",
+      "choices": [
+        "The resonance peak becomes shorter and broader, shifting far below $\\omega_0$.",
+        "The resonance peak becomes taller and narrower, with its maximum approaching $\\omega_d = \\omega_0$.",
+        "The resonance peak stays the same height while shifting to higher frequencies above $\\omega_0$.",
+        "The resonance peak disappears completely because damping is required for resonance."
+      ],
+      "answerIndex": 1,
+      "hint": "Inspect the denominator $\\sqrt{(\\omega_0^2 - \\omega_d^2)^2 + (b\\omega_d/m)^2}$ in the steady-state amplitude formula as $b \\to 0$.",
+      "solution": "In $A = \\frac{F_0/m}{\\sqrt{(\\omega_0^2 - \\omega_d^2)^2 + (b\\omega_d/m)^2}}$, reducing $b$ shrinks the damping term at $\\omega_d \\approx \\omega_0$, making the peak much taller and sharper while its peak frequency approaches $\\omega_0$.",
+      "formulaIds": [
+        "f-ep7-12",
+        "f-ep7-13"
+      ]
+    },
+    {
+      "id": "q-ep8-21",
+      "topicId": "ep8",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "SCPY130 EP8-part1.pdf",
+      "prompt": "A sinusoidal transverse wave on a taut string is given by $y(x,t) = A\\sin(kx - \\omega t)$. Which statement correctly distinguishes the wave propagation speed $v$ from the maximum transverse speed $v_{y,\\max}$ of a particle on the string?",
+      "choices": [
+        "The wave travels in the $+x$ direction at constant speed $v = \\omega/k$, while each string element oscillates perpendicular to $x$ with $v_{y,\\max} = \\omega A$.",
+        "The wave travels in the $-x$ direction at speed $v = \\omega A$, while each string element moves along $x$ at $v_{y,\\max} = \\omega/k$.",
+        "Both speeds are always equal: $v = v_{y,\\max} = \\omega/k$.",
+        "The wave speed depends on the amplitude $A$, whereas $v_{y,\\max}$ depends only on the string tension."
+      ],
+      "answerIndex": 0,
+      "hint": "Phase $(kx - \\omega t)$ moves in the $+x$ direction at $dx/dt = \\omega/k$; transverse velocity is $\\partial y/\\partial t$.",
+      "solution": "A constant phase $kx - \\omega t = \\text{const}$ yields $v = dx/dt = +\\omega/k$ (in the $+x$ direction). Meanwhile, each string element moves vertically with $v_y = \\partial y/\\partial t = -\\omega A\\cos(kx - \\omega t)$, so its maximum transverse speed is $v_{y,\\max} = \\omega A$.",
+      "formulaIds": [
+        "f-ep8-02",
+        "f-ep8-03"
+      ],
+      "visual": "./physic/diagrams/traveling-wave.svg"
+    },
+    {
+      "id": "q-ep8-22",
+      "topicId": "ep8",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP8-part1.pdf",
+      "prompt": "A uniform steel cable of length $L = 12.0\\text{ m}$ and total mass $m = 0.60\\text{ kg}$ is stretched horizontally under a tension $T = 180\\text{ N}$. How long does a transverse wave pulse take to travel from one end of the cable to the other?",
+      "choices": [
+        "$0.10\\text{ s}$",
+        "$0.40\\text{ s}$",
+        "$0.20\\text{ s}$",
+        "$0.60\\text{ s}$"
+      ],
+      "answerIndex": 2,
+      "hint": "First find linear mass density $\\mu = m/L$, then wave speed $v = \\sqrt{T/\\mu}$, and finally $t = L/v$.",
+      "solution": "The linear mass density is $\\mu = m/L = 0.60/12.0 = 0.050\\text{ kg/m}$. The transverse wave speed is $v = \\sqrt{T/\\mu} = \\sqrt{180/0.050} = \\sqrt{3600} = 60.0\\text{ m/s}$. Thus the travel time is $t = L/v = 12.0/60.0 = 0.20\\text{ s}$.",
+      "formulaIds": [
+        "f-ep8-04",
+        "f-ep8-05"
+      ],
+      "visual": "./physic/diagrams/traveling-wave.svg"
+    },
+    {
+      "id": "q-ep8-23",
+      "topicId": "ep8",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP8-part1.pdf",
+      "prompt": "Fluid A has bulk modulus $B_A$ and mass density $\\rho_A$. Fluid B has bulk modulus $B_B = 4 B_A$ and density $\\rho_B = 9 \\rho_A$. What is the ratio of the speed of longitudinal compression waves in Fluid B to that in Fluid A, $v_B / v_A$?",
+      "choices": [
+        "$4/9$",
+        "$9/4$",
+        "$3/2$",
+        "$2/3$"
+      ],
+      "answerIndex": 3,
+      "hint": "Use $v = \\sqrt{B/\\rho}$ and take the ratio $v_B/v_A$.",
+      "solution": "Since $v = \\sqrt{B/\\rho}$, we have $\\frac{v_B}{v_A} = \\sqrt{\\frac{B_B / \\rho_B}{B_A / \\rho_A}} = \\sqrt{\\frac{4}{9}} = \\frac{2}{3}$.",
+      "formulaIds": [
+        "f-ep8-06"
+      ]
+    },
+    {
+      "id": "q-ep8-24",
+      "topicId": "ep8",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP8-part2.pdf",
+      "prompt": "A continuous sinusoidal wave on a taut string transmits an average power of $P_1 = 12.0\\text{ W}$. Keeping the same string and tension, the wave's amplitude is halved ($A_2 = A_1/2$) while its frequency is doubled ($f_2 = 2f_1$). What is the new average transmitted power $P_2$?",
+      "choices": [
+        "$6.0\\text{ W}$",
+        "$12.0\\text{ W}$",
+        "$24.0\\text{ W}$",
+        "$48.0\\text{ W}$"
+      ],
+      "answerIndex": 1,
+      "hint": "Average power on a string is $P_{\\text{avg}} = \\frac{1}{2}\\mu v \\omega^2 A^2$, which scales as $f^2 A^2$ when $\\mu$ and $v$ are unchanged.",
+      "solution": "With $\\mu$ and $v = \\sqrt{T/\\mu}$ constant, $P_{\\text{avg}} \\propto \\omega^2 A^2 \\propto f^2 A^2$. Therefore $P_2 = P_1 \\left(\\frac{f_2}{f_1}\\right)^2 \\left(\\frac{A_2}{A_1}\\right)^2 = 12.0 \\times (2)^2 \\times \\left(\\frac{1}{2}\\right)^2 = 12.0 \\times 4 \\times \\frac{1}{4} = 12.0\\text{ W}$.",
+      "formulaIds": [
+        "f-ep8-07",
+        "f-ep8-08"
+      ]
+    },
+    {
+      "id": "q-ep8-25",
+      "topicId": "ep8",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP8-part2.pdf",
+      "prompt": "An isotropic point source emits sound waves uniformly in all directions. At a distance $r_1 = 5.0\\text{ m}$ from the source, the sound intensity is $I_1 = 4.0 \\times 10^{-4}\\text{ W/m}^2$. What is the total acoustic power $P$ of the source, and what is the intensity $I_2$ at $r_2 = 10.0\\text{ m}$?",
+      "choices": [
+        "$P = 0.251\\text{ W}$ and $I_2 = 2.0 \\times 10^{-4}\\text{ W/m}^2$",
+        "$P = 0.126\\text{ W}$ and $I_2 = 2.0 \\times 10^{-4}\\text{ W/m}^2$",
+        "$P = 0.031\\text{ W}$ and $I_2 = 1.0 \\times 10^{-4}\\text{ W/m}^2$",
+        "$P = 0.126\\text{ W}$ and $I_2 = 1.0 \\times 10^{-4}\\text{ W/m}^2$"
+      ],
+      "answerIndex": 3,
+      "hint": "For spherical waves, $I = P / (4\\pi r^2)$, so $P = 4\\pi r_1^2 I_1$ and $I_2/I_1 = (r_1/r_2)^2$.",
+      "solution": "The total power is $P = 4\\pi r_1^2 I_1 = 4\\pi (5.0)^2 (4.0 \\times 10^{-4}) = 0.04\\pi \\approx 0.126\\text{ W}$. Doubling the distance reduces intensity by $2^2 = 4$, so $I_2 = I_1 (5.0/10.0)^2 = 1.0 \\times 10^{-4}\\text{ W/m}^2$.",
+      "formulaIds": [
+        "f-ep8-09"
+      ]
+    },
+    {
+      "id": "q-ep8-26",
+      "topicId": "ep8",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 08-Waves.pdf",
+      "prompt": "A stretched string fixed at both ends resonates at two consecutive harmonic frequencies of $360\\text{ Hz}$ and $450\\text{ Hz}$. What is the fundamental frequency $f_1$ of the string, and which harmonic corresponds to $360\\text{ Hz}$?",
+      "choices": [
+        "$f_1 = 45\\text{ Hz}$, 8th harmonic",
+        "$f_1 = 90\\text{ Hz}$, 4th harmonic",
+        "$f_1 = 90\\text{ Hz}$, 5th harmonic",
+        "$f_1 = 180\\text{ Hz}$, 2nd harmonic"
+      ],
+      "answerIndex": 1,
+      "hint": "For a string fixed at both ends, $f_n = n f_1$, so consecutive harmonics differ by $f_{n+1} - f_n = f_1$.",
+      "solution": "The spacing between consecutive harmonics gives the fundamental frequency: $f_1 = f_{n+1} - f_n = 450 - 360 = 90\\text{ Hz}$. Dividing $360\\text{ Hz}$ by $90\\text{ Hz}$ yields $n = 4$ (the 4th harmonic).",
+      "formulaIds": [
+        "f-ep8-11",
+        "f-ep8-12"
+      ],
+      "visual": "./physic/diagrams/standing-waves.svg"
+    },
+    {
+      "id": "q-ep8-27",
+      "topicId": "ep8",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP8-part3.pdf",
+      "prompt": "An ambulance sounding a $700\\text{ Hz}$ siren drives straight past a stationary pedestrian at $v_S = 34.0\\text{ m/s}$ (speed of sound $v = 340\\text{ m/s}$). What is the total frequency drop $\\Delta f = f_{\\text{approach}} - f_{\\text{recede}}$ heard by the pedestrian as the ambulance passes?",
+      "choices": [
+        "$70\\text{ Hz}$",
+        "$127\\text{ Hz}$",
+        "$141\\text{ Hz}$",
+        "$156\\text{ Hz}$"
+      ],
+      "answerIndex": 2,
+      "hint": "Compute $f_{\\text{approach}} = f_S \\frac{v}{v - v_S}$ and $f_{\\text{recede}} = f_S \\frac{v}{v + v_S}$, then subtract.",
+      "solution": "Approaching: $f_{\\text{approach}} = 700\\left(\\frac{340}{340 - 34}\\right) = 700\\left(\\frac{10}{9}\\right) = 777.8\\text{ Hz}$. Receding: $f_{\\text{recede}} = 700\\left(\\frac{340}{340 + 34}\\right) = 700\\left(\\frac{10}{11}\\right) = 636.4\\text{ Hz}$. Thus $\\Delta f = 777.8 - 636.4 = 141.4\\text{ Hz} \\approx 141\\text{ Hz}$.",
+      "formulaIds": [
+        "f-ep8-14"
+      ],
+      "visual": "./physic/diagrams/doppler-wavefronts.svg"
+    },
+    {
+      "id": "q-ep8-28",
+      "topicId": "ep8",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP8-part3.pdf",
+      "prompt": "A supersonic jet flies horizontally through still air at Mach number $M = 2.00$. What is the half-angle $\\theta$ of the resulting conical shock wave (Mach cone)?",
+      "choices": [
+        "$30.0^\\circ$",
+        "$15.0^\\circ$",
+        "$45.0^\\circ$",
+        "$60.0^\\circ$"
+      ],
+      "answerIndex": 0,
+      "hint": "Use $\\sin\\theta = v/v_S = 1/M$.",
+      "solution": "For a shock wave cone, $\\sin\\theta = \\frac{1}{M} = \\frac{1}{2.00} = 0.500$, which gives $\\theta = \\arcsin(0.500) = 30.0^\\circ$.",
+      "formulaIds": [
+        "f-ep8-15"
+      ],
+      "visual": "./physic/diagrams/doppler-wavefronts.svg"
+    },
+    {
+      "id": "q-ep9-19",
+      "topicId": "ep9",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "SCPY130 EP9-part1.pdf",
+      "prompt": "A completely filled, sealed cylindrical tank contains an incompressible liquid at rest. An external piston pushes on the top surface, increasing the pressure there by $\\Delta p = 50\\text{ kPa}$. According to Pascal's principle, how does the pressure at the bottom of the tank change?",
+      "choices": [
+        "It remains unchanged because the liquid is incompressible.",
+        "It increases by more than $50\\text{ kPa}$ because the hydrostatic term $\\rho gh$ amplifies the pressure change.",
+        "It increases by less than $50\\text{ kPa}$ because the fluid absorbs part of the pressure change.",
+        "It increases by exactly $50\\text{ kPa}$, regardless of the tank's depth or cross-sectional area."
+      ],
+      "answerIndex": 3,
+      "hint": "Pascal's principle states that any pressure change applied to an enclosed, incompressible fluid is transmitted undiminished to every point in the fluid.",
+      "solution": "By Pascal's principle, an external pressure increase $\\Delta p = 50\\text{ kPa}$ applied to an enclosed incompressible fluid is transmitted equally and undiminished to every point in the fluid and to the walls of the container, so the bottom pressure increases by exactly $50\\text{ kPa}$.",
+      "formulaIds": [
+        "f-ep9-04",
+        "f-ep9-06"
+      ]
+    },
+    {
+      "id": "q-ep9-20",
+      "topicId": "ep9",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP9-part1.pdf",
+      "prompt": "An open-top tank holds a $0.50\\text{ m}$ layer of oil ($\\rho_{\\text{oil}} = 800\\text{ kg/m}^3$) floating on top of a $1.20\\text{ m}$ layer of water ($\\rho_w = 1000\\text{ kg/m}^3$). Taking $g = 9.80\\text{ m/s}^2$, what is the gauge pressure $p_g$ at the bottom of the tank?",
+      "choices": [
+        "$11.8\\text{ kPa}$",
+        "$13.3\\text{ kPa}$",
+        "$15.7\\text{ kPa}$",
+        "$16.7\\text{ kPa}$"
+      ],
+      "answerIndex": 2,
+      "hint": "Sum the hydrostatic pressure contributions of each layer: $p_g = \\rho_{\\text{oil}} g h_{\\text{oil}} + \\rho_w g h_w$.",
+      "solution": "Gauge pressure omits $p_0$, so $p_g = \\rho_{\\text{oil}} g h_{\\text{oil}} + \\rho_w g h_w = (800)(9.80)(0.50) + (1000)(9.80)(1.20) = 3920 + 11760 = 15680\\text{ Pa} \\approx 15.7\\text{ kPa}$.",
+      "formulaIds": [
+        "f-ep9-04",
+        "f-ep9-05"
+      ],
+      "visual": "./physic/diagrams/utube-manometer.svg"
+    },
+    {
+      "id": "q-ep9-21",
+      "topicId": "ep9",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP9-part1.pdf",
+      "prompt": "In an ideal hydraulic press, the small input piston has radius $r_1 = 2.0\\text{ cm}$ and the large output piston has radius $r_2 = 10.0\\text{ cm}$. If the input piston is pushed downward a distance $d_1 = 25\\text{ cm}$ with a force $F_1 = 120\\text{ N}$, what upward force $F_2$ is exerted by the output piston and how far $d_2$ does it rise?",
+      "choices": [
+        "$F_2 = 600\\text{ N}$ and $d_2 = 5.0\\text{ cm}$",
+        "$F_2 = 3000\\text{ N}$ and $d_2 = 1.0\\text{ cm}$",
+        "$F_2 = 3000\\text{ N}$ and $d_2 = 5.0\\text{ cm}$",
+        "$F_2 = 600\\text{ N}$ and $d_2 = 1.0\\text{ cm}$"
+      ],
+      "answerIndex": 1,
+      "hint": "Force scales with area ratio $A_2/A_1 = (r_2/r_1)^2$, while incompressible volume conservation $A_1 d_1 = A_2 d_2$ reduces the distance by the same factor.",
+      "solution": "The area ratio is $A_2/A_1 = (r_2/r_1)^2 = (10.0/2.0)^2 = 25$. By Pascal's principle, $F_2 = F_1 (A_2/A_1) = 120 \\times 25 = 3000\\text{ N}$. By volume conservation, $d_2 = d_1 (A_1/A_2) = 25/25 = 1.0\\text{ cm}$.",
+      "formulaIds": [
+        "f-ep9-06"
+      ]
+    },
+    {
+      "id": "q-ep9-22",
+      "topicId": "ep9",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP9-part1.pdf",
+      "prompt": "A solid metal ornament weighs $24.5\\text{ N}$ in air. When completely submerged in fresh water ($\\rho_w = 1000\\text{ kg/m}^3$), the tension in the supporting string reads $22.05\\text{ N}$. What is the density $\\rho_{\\text{metal}}$ of the ornament?",
+      "choices": [
+        "$10{,}000\\text{ kg/m}^3$",
+        "$8900\\text{ kg/m}^3$",
+        "$5000\\text{ kg/m}^3$",
+        "$11{,}100\\text{ kg/m}^3$"
+      ],
+      "answerIndex": 0,
+      "hint": "The buoyant force equals the apparent weight loss: $F_B = W_{\\text{air}} - T_{\\text{sub}}$. Then $\\rho_{\\text{metal}} / \\rho_w = W_{\\text{air}} / F_B$.",
+      "solution": "The buoyant force is $F_B = 24.5 - 22.05 = 2.45\\text{ N}$. Since $W_{\\text{air}} = \\rho_{\\text{metal}} V g$ and $F_B = \\rho_w V g$, taking the ratio gives $\\rho_{\\text{metal}} = \\rho_w \\frac{W_{\\text{air}}}{F_B} = 1000 \\times \\frac{24.5}{2.45} = 10{,}000\\text{ kg/m}^3$.",
+      "formulaIds": [
+        "f-ep9-01",
+        "f-ep9-07"
+      ],
+      "visual": "./physic/diagrams/buoyancy-block.svg"
+    },
+    {
+      "id": "q-ep9-23",
+      "topicId": "ep9",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "SCPY130 EP9-part2.pdf",
+      "prompt": "An ideal incompressible fluid flows steadily through a horizontal pipe that narrows smoothly from cross-sectional area $A_1$ to $A_2 < A_1$. How do the fluid speed $v_2$ and static pressure $p_2$ in the narrow section compare to $v_1$ and $p_1$ in the wide section?",
+      "choices": [
+        "$v_2 > v_1$ and $p_2 < p_1$",
+        "$v_2 > v_1$ and $p_2 > p_1$",
+        "$v_2 < v_1$ and $p_2 < p_1$",
+        "$v_2 < v_1$ and $p_2 > p_1$"
+      ],
+      "answerIndex": 0,
+      "hint": "Apply continuity ($A_1 v_1 = A_2 v_2$) first, then Bernoulli's equation ($p + \\frac{1}{2}\\rho v^2 = \\text{const}$ at constant elevation).",
+      "solution": "By the continuity equation $A_1 v_1 = A_2 v_2$, a smaller area $A_2 < A_1$ forces a higher speed $v_2 > v_1$. In a horizontal pipe, Bernoulli's equation $p_1 + \\frac{1}{2}\\rho v_1^2 = p_2 + \\frac{1}{2}\\rho v_2^2$ then requires $p_2 < p_1$.",
+      "formulaIds": [
+        "f-ep9-09",
+        "f-ep9-11"
+      ],
+      "visual": "./physic/diagrams/venturi-bernoulli.svg"
+    },
+    {
+      "id": "q-ep9-24",
+      "topicId": "ep9",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP9-part2.pdf",
+      "prompt": "A large sealed tank holds water ($\\rho = 1000\\text{ kg/m}^3$) with air pressurized to a gauge pressure of $p_g = 2.0 \\times 10^4\\text{ Pa}$ above the water surface. A small drain hole ($A_{\\text{hole}} \\ll A_{\\text{tank}}$) is opened $h = 3.0\\text{ m}$ below the water surface, venting to atmospheric pressure ($g = 9.80\\text{ m/s}^2$). Assuming ideal flow, what is the efflux speed $v$ of the water exiting the hole?",
+      "choices": [
+        "$6.32\\text{ m/s}$",
+        "$7.67\\text{ m/s}$",
+        "$14.0\\text{ m/s}$",
+        "$9.94\\text{ m/s}$"
+      ],
+      "answerIndex": 3,
+      "hint": "Apply Bernoulli's equation between the top surface ($v_1 \\approx 0$, $p_1 = p_0 + p_g$, $y_1 = h$) and the hole ($p_2 = p_0$, $y_2 = 0$).",
+      "solution": "Bernoulli's equation gives $(p_0 + p_g) + \\rho g h = p_0 + \\frac{1}{2}\\rho v^2$. Canceling $p_0$ yields $v = \\sqrt{\\frac{2p_g}{\\rho} + 2gh} = \\sqrt{\\frac{2(2.0 \\times 10^4)}{1000} + 2(9.80)(3.0)} = \\sqrt{40.0 + 58.8} = \\sqrt{98.8} \\approx 9.94\\text{ m/s}$.",
+      "formulaIds": [
+        "f-ep9-05",
+        "f-ep9-11"
+      ],
+      "visual": "./physic/diagrams/venturi-bernoulli.svg"
+    },
+    {
+      "id": "q-ep9-25",
+      "topicId": "ep9",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP9-part2.pdf",
+      "prompt": "A flat horizontal plate of area $A = 0.20\\text{ m}^2$ rests on a $2.0\\text{ mm}$-thick uniform layer of lubricating oil ($\\eta = 0.15\\text{ Pa}\\cdot\\text{s}$) covering a fixed tabletop. What horizontal force $F$ is required to pull the plate at a steady speed of $v = 0.40\\text{ m/s}$?",
+      "choices": [
+        "$1.5\\text{ N}$",
+        "$3.0\\text{ N}$",
+        "$6.0\\text{ N}$",
+        "$12.0\\text{ N}$"
+      ],
+      "answerIndex": 2,
+      "hint": "Use the viscous shear force formula $F = \\eta A (v / y)$, converting $y = 2.0\\text{ mm}$ to meters.",
+      "solution": "Converting $y = 2.0\\text{ mm} = 2.0 \\times 10^{-3}\\text{ m}$, we get $F = \\eta A \\frac{v}{y} = (0.15)(0.20)\\frac{0.40}{2.0 \\times 10^{-3}} = (0.030)(200) = 6.0\\text{ N}$.",
+      "formulaIds": [
+        "f-ep9-12"
+      ]
+    },
+    {
+      "id": "q-ep9-26",
+      "topicId": "ep9",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "scpy130 Exercise 09.pdf",
+      "prompt": "For steady laminar flow of a viscous liquid through a cylindrical tube of length $L$ and inner radius $r$, if the radius is halved ($r \\to r/2$) while the length is doubled ($L \\to 2L$), by what factor does the hydraulic resistance $R$ increase?",
+      "choices": [
+        "$8$",
+        "$32$",
+        "$16$",
+        "$64$"
+      ],
+      "answerIndex": 1,
+      "hint": "From Poiseuille's law for resistance, $R = \\frac{8\\eta L}{\\pi r^4} \\propto \\frac{L}{r^4}$.",
+      "solution": "Because $R = \\frac{8\\eta L}{\\pi r^4}$, replacing $L \\to 2L$ and $r \\to r/2$ gives $R' = \\frac{2}{(1/2)^4} R = 2 \\times 16\\,R = 32\\,R$.",
+      "formulaIds": [
+        "f-ep9-13",
+        "f-ep9-14"
+      ]
+    },
+    {
+      "id": "q-ep10-19",
+      "topicId": "ep10",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP10-part1.pdf",
+      "prompt": "A sealed $1.00\\text{ L}$ ($1.00 \\times 10^{-3}\\text{ m}^3$) flask holds an ideal gas at temperature $T = 300\\text{ K}$ and pressure $p = 1.38 \\times 10^5\\text{ Pa}$. Taking Boltzmann's constant as $k_B = 1.38 \\times 10^{-23}\\text{ J/K}$, how many gas molecules $N$ are inside the flask?",
+      "choices": [
+        "$3.33 \\times 10^{21}$",
+        "$3.33 \\times 10^{22}$",
+        "$3.33 \\times 10^{25}$",
+        "$1.00 \\times 10^{23}$"
+      ],
+      "answerIndex": 1,
+      "hint": "Use the molecular ideal gas law $pV = N k_B T$ and solve for $N = pV/(k_B T)$.",
+      "solution": "Substituting into $N = \\frac{pV}{k_B T}$ gives $N = \\frac{(1.38 \\times 10^5)(1.00 \\times 10^{-3})}{(1.38 \\times 10^{-23})(300)} = \\frac{100}{300} \\times 10^{23} = 3.33 \\times 10^{22}\\text{ molecules}$.",
+      "formulaIds": [
+        "f-ep10-01"
+      ]
+    },
+    {
+      "id": "q-ep10-20",
+      "topicId": "ep10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP10-part1.pdf",
+      "prompt": "Helium gas ($M_{\\text{He}} = 4.0\\text{ g/mol}$) is kept at $T_{\\text{He}} = 300\\text{ K}$, while oxygen gas ($M_{\\text{O}_2} = 32.0\\text{ g/mol}$) is kept at $T_{\\text{O}_2} = 600\\text{ K}$. What is the ratio of their root-mean-square molecular speeds, $v_{\\text{rms,He}} / v_{\\text{rms,O}_2}$?",
+      "choices": [
+        "$1.41$",
+        "$4.00$",
+        "$2.83$",
+        "$2.00$"
+      ],
+      "answerIndex": 3,
+      "hint": "Use $v_{\\text{rms}} = \\sqrt{3RT/M}$, so the ratio scales as $\\sqrt{(T_{\\text{He}}/M_{\\text{He}}) / (T_{\\text{O}_2}/M_{\\text{O}_2})}$.",
+      "solution": "Since $v_{\\text{rms}} = \\sqrt{3RT/M}$, we compute $\\frac{v_{\\text{rms,He}}}{v_{\\text{rms,O}_2}} = \\sqrt{\\frac{T_{\\text{He}}}{T_{\\text{O}_2}} \\cdot \\frac{M_{\\text{O}_2}}{M_{\\text{He}}}} = \\sqrt{\\frac{300}{600} \\cdot \\frac{32.0}{4.0}} = \\sqrt{\\frac{1}{2} \\cdot 8} = \\sqrt{4} = 2.00$.",
+      "formulaIds": [
+        "f-ep10-03"
+      ]
+    },
+    {
+      "id": "q-ep10-21",
+      "topicId": "ep10",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "SCPY130 EP10-part1.pdf",
+      "prompt": "An ideal gas inside a thermally insulated cylinder is rapidly compressed by a piston (an adiabatic compression, $Q = 0$). Using the First Law of Thermodynamics $\\Delta E_{\\text{int}} = Q - W_{\\text{by}}$, what happens to the gas's internal energy and temperature?",
+      "choices": [
+        "$W_{\\text{by}} < 0$, so $\\Delta E_{\\text{int}} > 0$ and the temperature increases.",
+        "$W_{\\text{by}} > 0$, so $\\Delta E_{\\text{int}} < 0$ and the temperature decreases.",
+        "$W_{\\text{by}} = 0$, so $\\Delta E_{\\text{int}} = 0$ and the temperature stays constant.",
+        "$\\Delta E_{\\text{int}} = 0$ because no heat enters or leaves the cylinder."
+      ],
+      "answerIndex": 0,
+      "hint": "During compression, $\\Delta V < 0$, so work done BY the gas is negative ($W_{\\text{by}} < 0$).",
+      "solution": "In an adiabatic compression, $Q = 0$ and the volume decreases, so the work done BY the gas is negative ($W_{\\text{by}} < 0$). By the First Law, $\\Delta E_{\\text{int}} = 0 - W_{\\text{by}} = -W_{\\text{by}} > 0$. Since internal energy of an ideal gas increases with $T$, the temperature rises.",
+      "formulaIds": [
+        "f-ep10-05",
+        "f-ep10-06",
+        "f-ep10-11"
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
+    },
+    {
+      "id": "q-ep10-22",
+      "topicId": "ep10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP10-part1.pdf",
+      "prompt": "An ideal diatomic gas ($C_V = \\frac{5}{2}R$, $C_P = \\frac{7}{2}R$) is heated slowly at constant pressure (isobaric expansion). What fraction of the heat absorbed $Q$ is converted into expansion work $W_{\\text{by}}$, and what fraction goes into increasing internal energy $\\Delta E_{\\text{int}}$?",
+      "choices": [
+        "$W_{\\text{by}}/Q = 2/5$ and $\\Delta E_{\\text{int}}/Q = 3/5$",
+        "$W_{\\text{by}}/Q = 5/7$ and $\\Delta E_{\\text{int}}/Q = 2/7$",
+        "$W_{\\text{by}}/Q = 2/7$ and $\\Delta E_{\\text{int}}/Q = 5/7$",
+        "$W_{\\text{by}}/Q = 1/2$ and $\\Delta E_{\\text{int}}/Q = 1/2$"
+      ],
+      "answerIndex": 2,
+      "hint": "At constant pressure, $W_{\\text{by}} = p\\Delta V = nR\\Delta T$, $\\Delta E_{\\text{int}} = nC_V\\Delta T$, and $Q = nC_P\\Delta T$.",
+      "solution": "For an isobaric process of an ideal gas, $W_{\\text{by}} = nR\\Delta T$, $\\Delta E_{\\text{int}} = \\frac{5}{2}nR\\Delta T$, and $Q = \\frac{7}{2}nR\\Delta T$. Dividing by $Q$ yields $W_{\\text{by}}/Q = \\frac{1}{7/2} = 2/7$ and $\\Delta E_{\\text{int}}/Q = \\frac{5/2}{7/2} = 5/7$.",
+      "formulaIds": [
+        "f-ep10-08",
+        "f-ep10-09"
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
+    },
+    {
+      "id": "q-ep10-23",
+      "topicId": "ep10",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP10-part2.pdf",
+      "prompt": "Two moles ($n = 2.0\\text{ mol}$) of an ideal monatomic gas ($\\gamma = 5/3$, $C_V = \\frac{3}{2}R$) initially at $T_1 = 600\\text{ K}$ expand adiabatically until the volume increases to $V_2 = 8 V_1$. What are the final temperature $T_2$ and the work $W_{\\text{by}}$ done by the gas?",
+      "choices": [
+        "$T_2 = 300\\text{ K}$ and $W_{\\text{by}} = 7.48\\text{ kJ}$",
+        "$T_2 = 75\\text{ K}$ and $W_{\\text{by}} = 13.1\\text{ kJ}$",
+        "$T_2 = 150\\text{ K}$ and $W_{\\text{by}} = -11.2\\text{ kJ}$",
+        "$T_2 = 150\\text{ K}$ and $W_{\\text{by}} = 11.2\\text{ kJ}$"
+      ],
+      "answerIndex": 3,
+      "hint": "Use $T_1 V_1^{\\gamma - 1} = T_2 V_2^{\\gamma - 1}$ with $\\gamma - 1 = 2/3$, then $W_{\\text{by}} = -\\Delta E_{\\text{int}} = -nC_V(T_2 - T_1)$.",
+      "solution": "With $\\gamma - 1 = 2/3$, $T_2 = T_1 (V_1/V_2)^{2/3} = 600 (1/8)^{2/3} = 600 (1/2)^2 = 150\\text{ K}$. Since $Q = 0$, $W_{\\text{by}} = -\\Delta E_{\\text{int}} = -nC_V(T_2 - T_1) = -(2.0)\\left(\\frac{3}{2} \\times 8.314\\right)(150 - 600) = 11224\\text{ J} \\approx 11.2\\text{ kJ}$.",
+      "formulaIds": [
+        "f-ep10-04",
+        "f-ep10-06",
+        "f-ep10-11",
+        "f-ep10-12"
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
+    },
+    {
+      "id": "q-ep10-24",
+      "topicId": "ep10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 10.pdf",
+      "prompt": "An ideal gas initially at pressure $p_1 = 1.20 \\times 10^5\\text{ Pa}$ and volume $V_1 = 6.0\\text{ L}$ is compressed isothermally to a final volume $V_2 = 2.0\\text{ L}$. What is the final pressure $p_2$, and does the gas absorb or release heat?",
+      "choices": [
+        "$p_2 = 3.60 \\times 10^5\\text{ Pa}$; the gas releases heat ($Q < 0$).",
+        "$p_2 = 3.60 \\times 10^5\\text{ Pa}$; the gas absorbs heat ($Q > 0$).",
+        "$p_2 = 4.00 \\times 10^4\\text{ Pa}$; the gas releases heat ($Q < 0$).",
+        "$p_2 = 3.60 \\times 10^5\\text{ Pa}$; no heat is exchanged ($Q = 0$)."
+      ],
+      "answerIndex": 0,
+      "hint": "At constant $T$, $p_1 V_1 = p_2 V_2$ and $\\Delta E_{\\text{int}} = 0$, so $Q = W_{\\text{by}} = nRT\\ln(V_2/V_1)$.",
+      "solution": "By Boyle's law ($p_1 V_1 = p_2 V_2$), $p_2 = p_1 (V_1/V_2) = (1.20 \\times 10^5)(6.0/2.0) = 3.60 \\times 10^5\\text{ Pa}$. Because $\\Delta E_{\\text{int}} = 0$ and $V_2 < V_1$, we have $Q = W_{\\text{by}} = nRT\\ln(V_2/V_1) < 0$, so the gas releases heat.",
+      "formulaIds": [
+        "f-ep10-02",
+        "f-ep10-10"
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
+    },
+    {
+      "id": "q-ep10-25",
+      "topicId": "ep10",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP10-part2.pdf",
+      "prompt": "A Carnot heat engine operates between a hot reservoir at $T_H = 500\\text{ K}$ and a cold reservoir at $T_C = 300\\text{ K}$, delivering a continuous mechanical power output of $P = 800\\text{ W}$. At what rate does it absorb heat from the hot reservoir ($\\dot{Q}_H$) and reject heat to the cold reservoir ($\\dot{Q}_C$)?",
+      "choices": [
+        "$\\dot{Q}_H = 1333\\text{ W}$ and $\\dot{Q}_C = 533\\text{ W}$",
+        "$\\dot{Q}_H = 2000\\text{ W}$ and $\\dot{Q}_C = 1200\\text{ W}$",
+        "$\\dot{Q}_H = 2000\\text{ W}$ and $\\dot{Q}_C = 800\\text{ W}$",
+        "$\\dot{Q}_H = 1600\\text{ W}$ and $\\dot{Q}_C = 800\\text{ W}$"
+      ],
+      "answerIndex": 1,
+      "hint": "First calculate $e_C = 1 - T_C/T_H$, then use $\\dot{Q}_H = P / e_C$ and $\\dot{Q}_C = \\dot{Q}_H - P$.",
+      "solution": "The Carnot efficiency is $e_C = 1 - \\frac{300}{500} = 0.40$ ($40\\%$). The rate of heat input is $\\dot{Q}_H = \\frac{P}{e_C} = \\frac{800\\text{ W}}{0.40} = 2000\\text{ W}$. By energy conservation over each cycle, the heat rejection rate is $\\dot{Q}_C = \\dot{Q}_H - P = 2000 - 800 = 1200\\text{ W}$.",
+      "formulaIds": [
+        "f-ep10-13",
+        "f-ep10-14"
+      ],
+      "visual": "./physic/diagrams/carnot-cycle.svg"
+    },
+    {
+      "id": "q-ep10-26",
+      "topicId": "ep10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "SCPY130 EP10-part2.pdf",
+      "prompt": "A Carnot engine operates between reservoir temperatures $T_H$ and $T_C$ (with $T_H > T_C$). Which modification yields a strictly larger increase in the Carnot efficiency $e_C = 1 - T_C/T_H$?",
+      "choices": [
+        "Increasing $T_H$ by $\\Delta T$ while keeping $T_C$ fixed.",
+        "Both modifications produce the exact same increase in efficiency.",
+        "Decreasing $T_C$ by $\\Delta T$ while keeping $T_H$ fixed.",
+        "It depends on the working gas ($\\gamma$) used inside the engine."
+      ],
+      "answerIndex": 2,
+      "hint": "Compare $e_1 = 1 - \\frac{T_C}{T_H + \\Delta T}$ with $e_2 = 1 - \\frac{T_C - \\Delta T}{T_H}$ (or test with numbers like $T_H = 400\\text{ K}, T_C = 200\\text{ K}, \\Delta T = 100\\text{ K}$).",
+      "solution": "Decreasing $T_C$ by $\\Delta T$ gives $e_2 = 1 - \\frac{T_C - \\Delta T}{T_H}$, whereas increasing $T_H$ by $\\Delta T$ gives $e_1 = 1 - \\frac{T_C}{T_H + \\Delta T}$. Their difference is $e_2 - e_1 = \\frac{\\Delta T(T_H - T_C + \\Delta T)}{T_H(T_H + \\Delta T)} > 0$ because $T_H > T_C$. Thus lowering $T_C$ by $\\Delta T$ is always more effective than raising $T_H$ by $\\Delta T$.",
+      "formulaIds": [
+        "f-ep10-14"
+      ],
+      "visual": "./physic/diagrams/carnot-cycle.svg"
     }
   ]
 }

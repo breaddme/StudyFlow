@@ -2978,6 +2978,787 @@
         "scma-f71"
       ],
       "hint": "ฟังก์ชันฮาร์มอนิกต้องมีลาปลาเซียนเป็นศูนย์: $\\nabla^2 f = f_{xx} + f_{yy} + f_{zz} = 0$ ลองหาอนุพันธ์ย่อยอันดับสองเทียบตัวแปรเดียวกันของแต่ละตัวเลือก"
+    },
+    {
+      "id": "scma-q75",
+      "topicId": "calc-apps",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Absolute Extrema",
+      "source": "SCMA115-SampleFinal.pdf",
+      "sourceFile": "SCMA115-SampleFinal.pdf",
+      "question": "ค่าสูงสุดสัมบูรณ์ของฟังก์ชัน $f(x) = x e^{-x/2}$ บนช่วงปิด $[0, 4]$ เท่ากับเท่าใด?",
+      "prompt": "ค่าสูงสุดสัมบูรณ์ของฟังก์ชัน $f(x) = x e^{-x/2}$ บนช่วงปิด $[0, 4]$ เท่ากับเท่าใด?",
+      "choices": [
+        "$0$",
+        "$\\frac{2}{e}$",
+        "$\\frac{4}{e^2}$",
+        "$\\frac{1}{e}$"
+      ],
+      "answerIndex": 1,
+      "hint": "หาอนุพันธ์ด้วยกฎผลคูณเพื่อหาค่าวิกฤตใน $(0, 4)$ แล้วเปรียบเทียบค่า $f(0)$, $f(2)$ และ $f(4)$",
+      "explanation": "$f'(x) = e^{-x/2} - \\frac{x}{2}e^{-x/2} = e^{-x/2}\\left(1 - \\frac{x}{2}\\right) = 0 \\implies x = 2 \\in (0, 4)$ เมื่อแทนค่าทุกจุดเข้าชิงได้ $f(0) = 0$, $f(2) = \\frac{2}{e} \\approx 0.736$ และ $f(4) = \\frac{4}{e^2} \\approx 0.541$ ดังนั้นค่าสูงสุดสัมบูรณ์คือ $\\frac{2}{e}$",
+      "solution": "$f'(x) = e^{-x/2} - \\frac{x}{2}e^{-x/2} = e^{-x/2}\\left(1 - \\frac{x}{2}\\right) = 0 \\implies x = 2 \\in (0, 4)$ เมื่อแทนค่าทุกจุดเข้าชิงได้ $f(0) = 0$, $f(2) = \\frac{2}{e} \\approx 0.736$ และ $f(4) = \\frac{4}{e^2} \\approx 0.541$ ดังนั้นค่าสูงสุดสัมบูรณ์คือ $\\frac{2}{e}$",
+      "formulaIds": [
+        "scma-f01"
+      ]
+    },
+    {
+      "id": "scma-q76",
+      "topicId": "calc-apps",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Inflection Points",
+      "source": "SCMA115-SampleFinal.pdf",
+      "sourceFile": "SCMA115-SampleFinal.pdf",
+      "question": "กำหนดให้ $f(x) = x^3 - 6x^2 + 9x + 2$ ฟังก์ชัน $f$ เว้าลงบนช่วงใด และมีจุดเปลี่ยนเว้าที่จุดใด?",
+      "prompt": "กำหนดให้ $f(x) = x^3 - 6x^2 + 9x + 2$ ฟังก์ชัน $f$ เว้าลงบนช่วงใด และมีจุดเปลี่ยนเว้าที่จุดใด?",
+      "choices": [
+        "เว้าลงบน $(-\\infty, 2)$ และจุดเปลี่ยนเว้าคือ $(2, 4)$",
+        "เว้าลงบน $(2, \\infty)$ และจุดเปลี่ยนเว้าคือ $(2, 4)$",
+        "เว้าลงบน $(-\\infty, 2)$ และจุดเปลี่ยนเว้าคือ $(2, 2)$",
+        "เว้าลงบน $(1, 3)$ และจุดเปลี่ยนเว้าคือ $(2, 4)$"
+      ],
+      "answerIndex": 0,
+      "hint": "หา $f''(x)$ เพื่อดูช่วงที่ $f''(x) < 0$ แล้วนำค่า $x$ ที่ทำให้ $f''(x) = 0$ ไปแทนในฟังก์ชันตั้งต้น $f(x)$",
+      "explanation": "$f'(x) = 3x^2 - 12x + 9$ และ $f''(x) = 6x - 12 = 6(x - 2)$ เนื่องจาก $f''(x) < 0$ เมื่อ $x < 2$ และ $f''(x) > 0$ เมื่อ $x > 2$ จึงเว้าลงบน $(-\\infty, 2)$ และมีจุดเปลี่ยนเว้าที่ $x = 2$ ซึ่งได้ $f(2) = 8 - 24 + 18 + 2 = 4$",
+      "solution": "$f'(x) = 3x^2 - 12x + 9$ และ $f''(x) = 6x - 12 = 6(x - 2)$ เนื่องจาก $f''(x) < 0$ เมื่อ $x < 2$ และ $f''(x) > 0$ เมื่อ $x > 2$ จึงเว้าลงบน $(-\\infty, 2)$ และมีจุดเปลี่ยนเว้าที่ $x = 2$ ซึ่งได้ $f(2) = 8 - 24 + 18 + 2 = 4$",
+      "formulaIds": [
+        "scma-f03"
+      ]
+    },
+    {
+      "id": "scma-q77",
+      "topicId": "calc-apps",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "Optimization",
+      "source": "SCMA115-SampleFinal.pdf",
+      "sourceFile": "SCMA115-SampleFinal.pdf",
+      "question": "รูปสี่เหลี่ยมผืนผ้ารูปหนึ่งมีฐานอยู่บนแกน $x$ และจุดยอดด้านบนทั้งสองอยู่บนพาราโบลา $y = 12 - x^2$ พื้นที่มากที่สุดที่เป็นไปได้ของรูปสี่เหลี่ยมผืนผ้านี้เท่ากับเท่าใด?",
+      "prompt": "รูปสี่เหลี่ยมผืนผ้ารูปหนึ่งมีฐานอยู่บนแกน $x$ และจุดยอดด้านบนทั้งสองอยู่บนพาราโบลา $y = 12 - x^2$ พื้นที่มากที่สุดที่เป็นไปได้ของรูปสี่เหลี่ยมผืนผ้านี้เท่ากับเท่าใด?",
+      "choices": [
+        "$16$",
+        "$24$",
+        "$32$",
+        "$48$"
+      ],
+      "answerIndex": 2,
+      "hint": "โดยสมมาตร ให้มุมล่างขวาอยู่ที่ $(x, 0)$ เมื่อ $x > 0$ จะได้ความกว้าง $2x$ และความสูง $12 - x^2$ จากนั้นหาค่าสูงสุดของ $A(x) = 2x(12 - x^2)$",
+      "explanation": "รูปสี่เหลี่ยมมีความกว้าง $2x$ และความสูง $y = 12 - x^2$ ดังนั้น $A(x) = 2x(12 - x^2) = 24x - 2x^3$ เมื่อ $0 < x < \\sqrt{12}$ ตั้งสมการ $A'(x) = 24 - 6x^2 = 0$ ได้ $x = 2$ และ $A''(2) = -24 < 0$ ยืนยันว่าเป็นค่าสูงสุด พื้นที่มากที่สุดคือ $A(2) = 2(2)(12 - 4) = 32$",
+      "solution": "รูปสี่เหลี่ยมมีความกว้าง $2x$ และความสูง $y = 12 - x^2$ ดังนั้น $A(x) = 2x(12 - x^2) = 24x - 2x^3$ เมื่อ $0 < x < \\sqrt{12}$ ตั้งสมการ $A'(x) = 24 - 6x^2 = 0$ ได้ $x = 2$ และ $A''(2) = -24 < 0$ ยืนยันว่าเป็นค่าสูงสุด พื้นที่มากที่สุดคือ $A(2) = 2(2)(12 - 4) = 32$",
+      "formulaIds": [
+        "scma-f02",
+        "scma-f03"
+      ]
+    },
+    {
+      "id": "scma-q78",
+      "topicId": "calc-apps",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "Asymptotes",
+      "source": "SCMA115-SampleFinal.pdf",
+      "sourceFile": "SCMA115-SampleFinal.pdf",
+      "question": "เส้นกำกับแนวดิ่งและเส้นกำกับแนวนอนทั้งหมดของฟังก์ชัน $f(x) = \\frac{2x^2 - 8}{x^2 - 4x + 3}$ คือข้อใด?",
+      "prompt": "เส้นกำกับแนวดิ่งและเส้นกำกับแนวนอนทั้งหมดของฟังก์ชัน $f(x) = \\frac{2x^2 - 8}{x^2 - 4x + 3}$ คือข้อใด?",
+      "choices": [
+        "แนวดิ่ง: $x = 1, 3$; แนวนอน: $y = 0$",
+        "แนวดิ่ง: $x = -1, -3$; แนวนอน: $y = 2$",
+        "แนวดิ่ง: $x = 2, -2$; แนวนอน: $y = 2$",
+        "แนวดิ่ง: $x = 1, 3$; แนวนอน: $y = 2$"
+      ],
+      "answerIndex": 3,
+      "hint": "แยกตัวประกอบทั้งตัวเศษและตัวส่วนเพื่อตรวจสอบว่าไม่มีตัวประกอบร่วมตัดกัน แล้วหา $\\lim_{x \\to \\pm\\infty} f(x)$",
+      "explanation": "เมื่อแยกตัวประกอบจะได้ $f(x) = \\frac{2(x - 2)(x + 2)}{(x - 1)(x - 3)}$ ซึ่งไม่มีตัวประกอบร่วมตัดกัน ตัวส่วนเป็นศูนย์ที่ $x = 1$ และ $x = 3$ จึงเป็นเส้นกำกับแนวดิ่ง และเนื่องจากดีกรีเท่ากัน $\\lim_{x \\to \\pm\\infty} f(x) = \\frac{2}{1} = 2$ ได้เส้นกำกับแนวนอน $y = 2$",
+      "solution": "เมื่อแยกตัวประกอบจะได้ $f(x) = \\frac{2(x - 2)(x + 2)}{(x - 1)(x - 3)}$ ซึ่งไม่มีตัวประกอบร่วมตัดกัน ตัวส่วนเป็นศูนย์ที่ $x = 1$ และ $x = 3$ จึงเป็นเส้นกำกับแนวดิ่ง และเนื่องจากดีกรีเท่ากัน $\\lim_{x \\to \\pm\\infty} f(x) = \\frac{2}{1} = 2$ ได้เส้นกำกับแนวนอน $y = 2$",
+      "formulaIds": [
+        "scma-f04"
+      ]
+    },
+    {
+      "id": "scma-q79",
+      "topicId": "calc-apps",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Area Between Curves",
+      "source": "SCMA115-SampleFinal.pdf",
+      "sourceFile": "SCMA115-SampleFinal.pdf",
+      "question": "พื้นที่ของบริเวณที่ปิดล้อมด้วยพาราโบลา $x = y^2$ และเส้นตรง $x = y + 2$ เท่ากับเท่าใด?",
+      "prompt": "พื้นที่ของบริเวณที่ปิดล้อมด้วยพาราโบลา $x = y^2$ และเส้นตรง $x = y + 2$ เท่ากับเท่าใด?",
+      "choices": [
+        "$\\frac{7}{2}$",
+        "$\\frac{9}{2}$",
+        "$\\frac{11}{2}$",
+        "$9$"
+      ],
+      "answerIndex": 1,
+      "hint": "อินทิเกรตเทียบกับตัวแปร $y$ โดยหาจุดตัดจาก $y^2 = y + 2$ แล้วคำนวณ $\\int_{y_1}^{y_2} (x_{\\text{ขวา}} - x_{\\text{ซ้าย}})\\,dy$",
+      "explanation": "หาจุดตัดได้จาก $y^2 = y + 2 \\implies (y - 2)(y + 1) = 0 \\implies y = -1, 2$ บนช่วง $[-1, 2]$ เส้นตรงอยู่ทางขวาของพาราโบลา ($y + 2 \\ge y^2$) ดังนั้น $A = \\int_{-1}^{2} (y + 2 - y^2)\\,dy = \\left[\\frac{y^2}{2} + 2y - \\frac{y^3}{3}\\right]_{-1}^{2} = \\frac{10}{3} - \\left(-\\frac{7}{6}\\right) = \\frac{9}{2}$",
+      "solution": "หาจุดตัดได้จาก $y^2 = y + 2 \\implies (y - 2)(y + 1) = 0 \\implies y = -1, 2$ บนช่วง $[-1, 2]$ เส้นตรงอยู่ทางขวาของพาราโบลา ($y + 2 \\ge y^2$) ดังนั้น $A = \\int_{-1}^{2} (y + 2 - y^2)\\,dy = \\left[\\frac{y^2}{2} + 2y - \\frac{y^3}{3}\\right]_{-1}^{2} = \\frac{10}{3} - \\left(-\\frac{7}{6}\\right) = \\frac{9}{2}$",
+      "formulaIds": [
+        "scma-f06"
+      ]
+    },
+    {
+      "id": "scma-q80",
+      "topicId": "v01-04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "Angle Between Vectors",
+      "source": "V02_UnitVectorAndDotProduct_handout.pdf",
+      "sourceFile": "V02_UnitVectorAndDotProduct_handout.pdf",
+      "question": "ค่าของ $c$ ใดที่ทำให้เวกเตอร์ $\\vec{u} = \\langle c, 2, -1 \\rangle$ และ $\\vec{v} = \\langle c, -c, 3 \\rangle$ ตั้งฉากกัน?",
+      "prompt": "ค่าของ $c$ ใดที่ทำให้เวกเตอร์ $\\vec{u} = \\langle c, 2, -1 \\rangle$ และ $\\vec{v} = \\langle c, -c, 3 \\rangle$ ตั้งฉากกัน?",
+      "choices": [
+        "$c = 3$ หรือ $c = -1$",
+        "$c = -3$ หรือ $c = 1$",
+        "$c = 3$ เท่านั้น",
+        "$c = 2$ หรือ $c = -1$"
+      ],
+      "answerIndex": 0,
+      "hint": "เวกเตอร์ที่ไม่ใช่เวกเตอร์ศูนย์สองเวกเตอร์จะตั้งฉากกันก็ต่อเมื่อผลคูณเชิงสเกลาร์ $\\vec{u} \\cdot \\vec{v} = 0$",
+      "explanation": "ตั้งสมการ $\\vec{u} \\cdot \\vec{v} = c(c) + 2(-c) + (-1)(3) = c^2 - 2c - 3 = 0$ แยกตัวประกอบได้ $(c - 3)(c + 1) = 0$ ดังนั้น $c = 3$ หรือ $c = -1$",
+      "solution": "ตั้งสมการ $\\vec{u} \\cdot \\vec{v} = c(c) + 2(-c) + (-1)(3) = c^2 - 2c - 3 = 0$ แยกตัวประกอบได้ $(c - 3)(c + 1) = 0$ ดังนั้น $c = 3$ หรือ $c = -1$",
+      "formulaIds": [
+        "scma-f10",
+        "scma-f11"
+      ]
+    },
+    {
+      "id": "scma-q81",
+      "topicId": "v01-04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Vector Projection",
+      "source": "V03_ProjectionAndCrossProduct_handout.pdf",
+      "sourceFile": "V03_ProjectionAndCrossProduct_handout.pdf",
+      "question": "กำหนดให้ $\\vec{a} = \\langle 1, 2, -2 \\rangle$ และ $\\vec{b} = \\langle 4, 5, -2 \\rangle$ องค์ประกอบของ $\\vec{b}$ ที่ตั้งฉากกับ $\\vec{a}$ ($\\vec{b}_{\\perp} = \\vec{b} - \\operatorname{proj}_{\\vec{a}}\\vec{b}$) คือข้อใด?",
+      "prompt": "กำหนดให้ $\\vec{a} = \\langle 1, 2, -2 \\rangle$ และ $\\vec{b} = \\langle 4, 5, -2 \\rangle$ องค์ประกอบของ $\\vec{b}$ ที่ตั้งฉากกับ $\\vec{a}$ ($\\vec{b}_{\\perp} = \\vec{b} - \\operatorname{proj}_{\\vec{a}}\\vec{b}$) คือข้อใด?",
+      "choices": [
+        "$\\langle 2, 4, -4 \\rangle$",
+        "$\\langle 2, 1, -2 \\rangle$",
+        "$\\langle 2, 1, 2 \\rangle$",
+        "$\\langle 3, 3, 0 \\rangle$"
+      ],
+      "answerIndex": 2,
+      "hint": "หา $\\operatorname{proj}_{\\vec{a}}\\vec{b} = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}|^2}\\vec{a}$ ก่อน แล้วนำไปลบออกจาก $\\vec{b}$ จากนั้นตรวจสอบว่า $\\vec{a} \\cdot \\vec{b}_{\\perp} = 0$",
+      "explanation": "คำนวณ $\\vec{a} \\cdot \\vec{b} = 4 + 10 + 4 = 18$ และ $|\\vec{a}|^2 = 1 + 4 + 4 = 9$ จะได้ $\\operatorname{proj}_{\\vec{a}}\\vec{b} = \\frac{18}{9}\\langle 1, 2, -2 \\rangle = \\langle 2, 4, -4 \\rangle$ ดังนั้น $\\vec{b}_{\\perp} = \\langle 4, 5, -2 \\rangle - \\langle 2, 4, -4 \\rangle = \\langle 2, 1, 2 \\rangle$ (ตรวจสอบ: $\\vec{a}\\cdot\\vec{b}_{\\perp} = 2 + 2 - 4 = 0$)",
+      "solution": "คำนวณ $\\vec{a} \\cdot \\vec{b} = 4 + 10 + 4 = 18$ และ $|\\vec{a}|^2 = 1 + 4 + 4 = 9$ จะได้ $\\operatorname{proj}_{\\vec{a}}\\vec{b} = \\frac{18}{9}\\langle 1, 2, -2 \\rangle = \\langle 2, 4, -4 \\rangle$ ดังนั้น $\\vec{b}_{\\perp} = \\langle 4, 5, -2 \\rangle - \\langle 2, 4, -4 \\rangle = \\langle 2, 1, 2 \\rangle$ (ตรวจสอบ: $\\vec{a}\\cdot\\vec{b}_{\\perp} = 2 + 2 - 4 = 0$)",
+      "formulaIds": [
+        "scma-f13"
+      ]
+    },
+    {
+      "id": "scma-q82",
+      "topicId": "v01-04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Scalar Triple Product",
+      "source": "V03_ProjectionAndCrossProduct_handout.pdf",
+      "sourceFile": "V03_ProjectionAndCrossProduct_handout.pdf",
+      "question": "ปริมาตรของทรงสี่เหลี่ยมด้านขนาน (parallelepiped) ที่กำหนดโดยเวกเตอร์ $\\vec{a} = \\langle 1, 0, 2 \\rangle$, $\\vec{b} = \\langle 0, 3, 1 \\rangle$ และ $\\vec{c} = \\langle 2, 1, 0 \\rangle$ เท่ากับเท่าใด?",
+      "prompt": "ปริมาตรของทรงสี่เหลี่ยมด้านขนาน (parallelepiped) ที่กำหนดโดยเวกเตอร์ $\\vec{a} = \\langle 1, 0, 2 \\rangle$, $\\vec{b} = \\langle 0, 3, 1 \\rangle$ และ $\\vec{c} = \\langle 2, 1, 0 \\rangle$ เท่ากับเท่าใด?",
+      "choices": [
+        "$11$",
+        "$12$",
+        "$-13$",
+        "$13$"
+      ],
+      "answerIndex": 3,
+      "hint": "ปริมาตรเท่ากับค่าสัมบูรณ์ของผลคูณเชิงสเกลาร์สามชั้น $V = |\\vec{a} \\cdot (\\vec{b} \\times \\vec{c})|$ ซึ่งหาได้จากดีเทอร์มิแนนต์ขนาด $3 \\times 3$",
+      "explanation": "$\\vec{a} \\cdot (\\vec{b} \\times \\vec{c}) = \\begin{vmatrix} 1 & 0 & 2 \\\\ 0 & 3 & 1 \\\\ 2 & 1 & 0 \\end{vmatrix} = 1(0 - 1) - 0 + 2(0 - 6) = -1 - 12 = -13$ เมื่อใส่ค่าสัมบูรณ์จะได้ปริมาตร $V = |-13| = 13$",
+      "solution": "$\\vec{a} \\cdot (\\vec{b} \\times \\vec{c}) = \\begin{vmatrix} 1 & 0 & 2 \\\\ 0 & 3 & 1 \\\\ 2 & 1 & 0 \\end{vmatrix} = 1(0 - 1) - 0 + 2(0 - 6) = -1 - 12 = -13$ เมื่อใส่ค่าสัมบูรณ์จะได้ปริมาตร $V = |-13| = 13$",
+      "formulaIds": [
+        "scma-f16"
+      ]
+    },
+    {
+      "id": "scma-q83",
+      "topicId": "v01-04",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "Equations of Planes",
+      "source": "V04_EqOfLineAndPlane_handout.pdf",
+      "sourceFile": "V04_EqOfLineAndPlane_handout.pdf",
+      "question": "เส้นตรง $x = 1 + 2t$, $y = 3 - t$, $z = 2 + t$ ตัดกับระนาบ $2x + y - z = 9$ ที่จุดใด?",
+      "prompt": "เส้นตรง $x = 1 + 2t$, $y = 3 - t$, $z = 2 + t$ ตัดกับระนาบ $2x + y - z = 9$ ที่จุดใด?",
+      "choices": [
+        "$(5, 1, 4)$",
+        "$(7, 0, 5)$",
+        "$(3, 2, 3)$",
+        "$(9, -1, 6)$"
+      ],
+      "answerIndex": 1,
+      "hint": "แทนสมการอิงตัวแปรเสริมของ $x, y, z$ ลงในสมการระนาบเพื่อแก้หา $t$ แล้วนำค่า $t$ กลับไปแทนในสมการเส้นตรง",
+      "explanation": "แทนค่าลงใน $2x + y - z = 9$ ได้ $2(1 + 2t) + (3 - t) - (2 + t) = 9 \\implies 3 + 2t = 9 \\implies t = 3$ แทน $t = 3$ กลับลงในสมการเส้นตรงได้จุดตัด $(1 + 6,\\, 3 - 3,\\, 2 + 3) = (7, 0, 5)$",
+      "solution": "แทนค่าลงใน $2x + y - z = 9$ ได้ $2(1 + 2t) + (3 - t) - (2 + t) = 9 \\implies 3 + 2t = 9 \\implies t = 3$ แทน $t = 3$ กลับลงในสมการเส้นตรงได้จุดตัด $(1 + 6,\\, 3 - 3,\\, 2 + 3) = (7, 0, 5)$",
+      "formulaIds": [
+        "scma-f18",
+        "scma-f19"
+      ]
+    },
+    {
+      "id": "scma-q84",
+      "topicId": "v01-04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Distance Between Planes",
+      "source": "V04_EqOfLineAndPlane_handout.pdf",
+      "sourceFile": "V04_EqOfLineAndPlane_handout.pdf",
+      "question": "ระยะห่างตั้งฉากจากจุด $P(2, -1, 3)$ ไปยังระนาบ $2x - 2y + z = 3$ เท่ากับเท่าใด?",
+      "prompt": "ระยะห่างตั้งฉากจากจุด $P(2, -1, 3)$ ไปยังระนาบ $2x - 2y + z = 3$ เท่ากับเท่าใด?",
+      "choices": [
+        "$\\frac{4}{3}$",
+        "$\\frac{5}{3}$",
+        "$2$",
+        "$3$"
+      ],
+      "answerIndex": 2,
+      "hint": "จัดสมการระนาบให้อยู่ในรูป $ax + by + cz + d = 0$ แล้วใช้สูตร $D = \\frac{|ax_0 + by_0 + cz_0 + d|}{\\sqrt{a^2 + b^2 + c^2}}$",
+      "explanation": "จัดรูปสมการระนาบเป็น $2x - 2y + z - 3 = 0$ จะได้ $D = \\frac{|2(2) - 2(-1) + 1(3) - 3|}{\\sqrt{2^2 + (-2)^2 + 1^2}} = \\frac{|4 + 2 + 3 - 3|}{\\sqrt{9}} = \\frac{6}{3} = 2$",
+      "solution": "จัดรูปสมการระนาบเป็น $2x - 2y + z - 3 = 0$ จะได้ $D = \\frac{|2(2) - 2(-1) + 1(3) - 3|}{\\sqrt{2^2 + (-2)^2 + 1^2}} = \\frac{|4 + 2 + 3 - 3|}{\\sqrt{9}} = \\frac{6}{3} = 2$",
+      "formulaIds": [
+        "scma-f19"
+      ]
+    },
+    {
+      "id": "scma-q85",
+      "topicId": "v05-06",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "Vector Limits",
+      "source": "V05_FunctionVec_handout.pdf",
+      "sourceFile": "V05_FunctionVec_handout.pdf",
+      "question": "จงหาค่า $\\lim_{t \\to 0} \\left\\langle \\frac{\\sin(3t)}{t},\\; \\frac{1 - \\cos t}{t},\\; e^{-2t} \\right\\rangle$",
+      "prompt": "จงหาค่า $\\lim_{t \\to 0} \\left\\langle \\frac{\\sin(3t)}{t},\\; \\frac{1 - \\cos t}{t},\\; e^{-2t} \\right\\rangle$",
+      "choices": [
+        "$\\langle 3, 0, 1 \\rangle$",
+        "$\\langle 1, 0, 1 \\rangle$",
+        "$\\langle 3, 1, 1 \\rangle$",
+        "$\\langle 3, 0, 0 \\rangle$"
+      ],
+      "answerIndex": 0,
+      "hint": "หาลิมิตแยกทีละองค์ประกอบโดยใช้ลิมิตตรีโกณมิติพื้นฐาน $\\lim_{u \\to 0}\\frac{\\sin u}{u} = 1$ และ $\\lim_{t \\to 0}\\frac{1 - \\cos t}{t} = 0$",
+      "explanation": "หาลิมิตแต่ละองค์ประกอบ: $\\lim_{t \\to 0}\\frac{\\sin(3t)}{t} = 3$, $\\lim_{t \\to 0}\\frac{1 - \\cos t}{t} = 0$ และ $\\lim_{t \\to 0} e^{-2t} = 1$ ดังนั้นคำตอบคือ $\\langle 3, 0, 1 \\rangle$",
+      "solution": "หาลิมิตแต่ละองค์ประกอบ: $\\lim_{t \\to 0}\\frac{\\sin(3t)}{t} = 3$, $\\lim_{t \\to 0}\\frac{1 - \\cos t}{t} = 0$ และ $\\lim_{t \\to 0} e^{-2t} = 1$ ดังนั้นคำตอบคือ $\\langle 3, 0, 1 \\rangle$",
+      "formulaIds": [
+        "scma-f20"
+      ]
+    },
+    {
+      "id": "scma-q86",
+      "topicId": "v05-06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Vector Differentiation Rules",
+      "source": "V06_IntDiffVec_handout.pdf",
+      "sourceFile": "V06_IntDiffVec_handout.pdf",
+      "question": "กำหนดให้ $\\vec{u}(t) = \\langle t, t^2, 1 \\rangle$ และ $\\vec{v}(t) = \\langle 2, t, t^3 \\rangle$ ค่าของ $\\left.\\frac{d}{dt}\\bigl(\\vec{u}(t) \\cdot \\vec{v}(t)\\bigr)\\right|_{t = 1}$ เท่ากับเท่าใด?",
+      "prompt": "กำหนดให้ $\\vec{u}(t) = \\langle t, t^2, 1 \\rangle$ และ $\\vec{v}(t) = \\langle 2, t, t^3 \\rangle$ ค่าของ $\\left.\\frac{d}{dt}\\bigl(\\vec{u}(t) \\cdot \\vec{v}(t)\\bigr)\\right|_{t = 1}$ เท่ากับเท่าใด?",
+      "choices": [
+        "$4$",
+        "$6$",
+        "$7$",
+        "$8$"
+      ],
+      "answerIndex": 3,
+      "hint": "สามารถหาผลคูณเชิงสเกลาร์ $\\vec{u}(t)\\cdot\\vec{v}(t)$ ก่อนแล้วค่อยหาอนุพันธ์ หรือใช้กฎผลคูณ $\\vec{u}'(t)\\cdot\\vec{v}(t) + \\vec{u}(t)\\cdot\\vec{v}'(t)$ ก็ได้",
+      "explanation": "ใช้กฎผลคูณที่ $t = 1$: $\\vec{u}(1) = \\langle 1, 1, 1 \\rangle$, $\\vec{u}'(1) = \\langle 1, 2, 0 \\rangle$, $\\vec{v}(1) = \\langle 2, 1, 1 \\rangle$, $\\vec{v}'(1) = \\langle 0, 1, 3 \\rangle$ จะได้ $(2 + 2 + 0) + (0 + 1 + 3) = 8$ (หรือหาโดยตรง: $\\vec{u}\\cdot\\vec{v} = 2t + 2t^3$ มีอนุพันธ์คือ $2 + 6t^2$ แทน $t=1$ ได้ $8$)",
+      "solution": "ใช้กฎผลคูณที่ $t = 1$: $\\vec{u}(1) = \\langle 1, 1, 1 \\rangle$, $\\vec{u}'(1) = \\langle 1, 2, 0 \\rangle$, $\\vec{v}(1) = \\langle 2, 1, 1 \\rangle$, $\\vec{v}'(1) = \\langle 0, 1, 3 \\rangle$ จะได้ $(2 + 2 + 0) + (0 + 1 + 3) = 8$ (หรือหาโดยตรง: $\\vec{u}\\cdot\\vec{v} = 2t + 2t^3$ มีอนุพันธ์คือ $2 + 6t^2$ แทน $t=1$ ได้ $8$)",
+      "formulaIds": [
+        "scma-f24"
+      ]
+    },
+    {
+      "id": "scma-q87",
+      "topicId": "v05-06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Constant-Length Orthogonality",
+      "source": "V06_IntDiffVec_handout.pdf",
+      "sourceFile": "V06_IntDiffVec_handout.pdf",
+      "question": "ถ้าเส้นโค้งในปริภูมิที่หาอนุพันธ์ได้ $\\vec{r}(t)$ อยู่บนทรงกลม $x^2 + y^2 + z^2 = 25$ ตลอดเวลา ข้อใดต่อไปนี้ **ต้องเป็นจริงเสมอ** สำหรับทุกค่า $t$?",
+      "prompt": "ถ้าเส้นโค้งในปริภูมิที่หาอนุพันธ์ได้ $\\vec{r}(t)$ อยู่บนทรงกลม $x^2 + y^2 + z^2 = 25$ ตลอดเวลา ข้อใดต่อไปนี้ **ต้องเป็นจริงเสมอ** สำหรับทุกค่า $t$?",
+      "choices": [
+        "$\\vec{r}(t) \\times \\vec{r}'(t) = \\vec{0}$",
+        "$\\vec{r}(t) \\cdot \\vec{r}'(t) = 0$",
+        "$|\\vec{r}'(t)| = 5$",
+        "$\\vec{r}''(t) = \\vec{0}$"
+      ],
+      "answerIndex": 1,
+      "hint": "การอยู่บนทรงกลมหมายความว่า $|\\vec{r}(t)|^2 = \\vec{r}(t) \\cdot \\vec{r}(t) = 25$ (ค่าคงที่) ลองหาอนุพันธ์ทั้งสองข้างเทียบ $t$",
+      "explanation": "เนื่องจาก $\\vec{r}(t)$ อยู่บนทรงกลมรัศมี $5$ จึงได้ $\\vec{r}(t) \\cdot \\vec{r}(t) = 25$ เมื่อหาอนุพันธ์ทั้งสองข้างได้ $2\\vec{r}(t) \\cdot \\vec{r}'(t) = 0 \\implies \\vec{r}(t) \\cdot \\vec{r}'(t) = 0$ นั่นคือเวกเตอร์ตำแหน่งตั้งฉากกับเวกเตอร์สัมผัสเสมอ",
+      "solution": "เนื่องจาก $\\vec{r}(t)$ อยู่บนทรงกลมรัศมี $5$ จึงได้ $\\vec{r}(t) \\cdot \\vec{r}(t) = 25$ เมื่อหาอนุพันธ์ทั้งสองข้างได้ $2\\vec{r}(t) \\cdot \\vec{r}'(t) = 0 \\implies \\vec{r}(t) \\cdot \\vec{r}'(t) = 0$ นั่นคือเวกเตอร์ตำแหน่งตั้งฉากกับเวกเตอร์สัมผัสเสมอ",
+      "formulaIds": [
+        "scma-f25"
+      ]
+    },
+    {
+      "id": "scma-q88",
+      "topicId": "v05-06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Unit Tangent Vector",
+      "source": "V06_IntDiffVec_handout.pdf",
+      "sourceFile": "V06_IntDiffVec_handout.pdf",
+      "question": "เวกเตอร์สัมผัสหนึ่งหน่วย $\\vec{T}(0)$ ของเส้นโค้ง $\\vec{r}(t) = \\langle e^{2t},\\; \\sin(2t),\\; 2t + 1 \\rangle$ คือข้อใด?",
+      "prompt": "เวกเตอร์สัมผัสหนึ่งหน่วย $\\vec{T}(0)$ ของเส้นโค้ง $\\vec{r}(t) = \\langle e^{2t},\\; \\sin(2t),\\; 2t + 1 \\rangle$ คือข้อใด?",
+      "choices": [
+        "$\\langle 2, 2, 2 \\rangle$",
+        "$\\left\\langle \\frac{1}{\\sqrt{2}}, 0, \\frac{1}{\\sqrt{2}} \\right\\rangle$",
+        "$\\left\\langle \\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}} \\right\\rangle$",
+        "$\\left\\langle \\frac{1}{3}, \\frac{1}{3}, \\frac{1}{3} \\right\\rangle$"
+      ],
+      "answerIndex": 2,
+      "hint": "หาอนุพันธ์ $\\vec{r}'(t)$ ทีละองค์ประกอบ แทน $t = 0$ แล้วหารด้วยขนาด $|\\vec{r}'(0)|$",
+      "explanation": "$\\vec{r}'(t) = \\langle 2e^{2t},\\; 2\\cos(2t),\\; 2 \\rangle$ แทน $t = 0$ ได้ $\\vec{r}'(0) = \\langle 2, 2, 2 \\rangle$ ซึ่งมีขนาด $|\\vec{r}'(0)| = \\sqrt{12} = 2\\sqrt{3}$ ดังนั้น $\\vec{T}(0) = \\frac{\\vec{r}'(0)}{|\\vec{r}'(0)|} = \\left\\langle \\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}} \\right\\rangle$",
+      "solution": "$\\vec{r}'(t) = \\langle 2e^{2t},\\; 2\\cos(2t),\\; 2 \\rangle$ แทน $t = 0$ ได้ $\\vec{r}'(0) = \\langle 2, 2, 2 \\rangle$ ซึ่งมีขนาด $|\\vec{r}'(0)| = \\sqrt{12} = 2\\sqrt{3}$ ดังนั้น $\\vec{T}(0) = \\frac{\\vec{r}'(0)}{|\\vec{r}'(0)|} = \\left\\langle \\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}} \\right\\rangle$",
+      "formulaIds": [
+        "scma-f22",
+        "scma-f23"
+      ]
+    },
+    {
+      "id": "scma-q89",
+      "topicId": "v05-06",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "Vector Integrals",
+      "source": "V06_IntDiffVec_handout.pdf",
+      "sourceFile": "V06_IntDiffVec_handout.pdf",
+      "question": "จงหาค่าปริพันธ์จำกัดเขต $\\int_0^1 \\left( \\frac{2t}{1 + t^2}\\,\\vec{i} + t e^{t^2}\\,\\vec{j} + \\frac{1}{1 + t^2}\\,\\vec{k} \\right) dt$",
+      "prompt": "จงหาค่าปริพันธ์จำกัดเขต $\\int_0^1 \\left( \\frac{2t}{1 + t^2}\\,\\vec{i} + t e^{t^2}\\,\\vec{j} + \\frac{1}{1 + t^2}\\,\\vec{k} \\right) dt$",
+      "choices": [
+        "$(\\ln 2)\\,\\vec{i} + \\frac{e - 1}{2}\\,\\vec{j} + \\frac{\\pi}{4}\\,\\vec{k}$",
+        "$(\\ln 2)\\,\\vec{i} + (e - 1)\\,\\vec{j} + \\frac{\\pi}{4}\\,\\vec{k}$",
+        "$(\\ln 2)\\,\\vec{i} + \\frac{e - 1}{2}\\,\\vec{j} + \\frac{\\pi}{2}\\,\\vec{k}$",
+        "$2(\\ln 2)\\,\\vec{i} + \\frac{e}{2}\\,\\vec{j} + \\frac{\\pi}{4}\\,\\vec{k}$"
+      ],
+      "answerIndex": 0,
+      "hint": "อินทิเกรตแยกทีละองค์ประกอบบน $[0, 1]$ โดยแทนตัวแปร $u = 1 + t^2$ ในพจน์ $\\vec{i}$, $u = t^2$ ในพจน์ $\\vec{j}$ และใช้ $\\arctan t$ ในพจน์ $\\vec{k}$",
+      "explanation": "คิดแยกทีละองค์ประกอบ: $\\int_0^1 \\frac{2t}{1+t^2}\\,dt = [\\ln(1+t^2)]_0^1 = \\ln 2$, $\\int_0^1 t e^{t^2}\\,dt = \\left[\\frac{1}{2}e^{t^2}\\right]_0^1 = \\frac{e - 1}{2}$ และ $\\int_0^1 \\frac{1}{1+t^2}\\,dt = [\\arctan t]_0^1 = \\frac{\\pi}{4}$ รวมกันได้ $(\\ln 2)\\,\\vec{i} + \\frac{e - 1}{2}\\,\\vec{j} + \\frac{\\pi}{4}\\,\\vec{k}$",
+      "solution": "คิดแยกทีละองค์ประกอบ: $\\int_0^1 \\frac{2t}{1+t^2}\\,dt = [\\ln(1+t^2)]_0^1 = \\ln 2$, $\\int_0^1 t e^{t^2}\\,dt = \\left[\\frac{1}{2}e^{t^2}\\right]_0^1 = \\frac{e - 1}{2}$ และ $\\int_0^1 \\frac{1}{1+t^2}\\,dt = [\\arctan t]_0^1 = \\frac{\\pi}{4}$ รวมกันได้ $(\\ln 2)\\,\\vec{i} + \\frac{e - 1}{2}\\,\\vec{j} + \\frac{\\pi}{4}\\,\\vec{k}$",
+      "formulaIds": [
+        "scma-f26"
+      ]
+    },
+    {
+      "id": "scma-q90",
+      "topicId": "v07-08",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "Arc Length",
+      "source": "V07_ArcLengthCurva_handout.pdf",
+      "sourceFile": "V07_ArcLengthCurva_handout.pdf",
+      "question": "ความยาวส่วนโค้งของเกลียววงกลม $\\vec{r}(t) = \\langle 3\\cos t,\\; 3\\sin t,\\; 4t \\rangle$ หนึ่งรอบเต็มบนช่วง $0 \\le t \\le 2\\pi$ เท่ากับเท่าใด?",
+      "prompt": "ความยาวส่วนโค้งของเกลียววงกลม $\\vec{r}(t) = \\langle 3\\cos t,\\; 3\\sin t,\\; 4t \\rangle$ หนึ่งรอบเต็มบนช่วง $0 \\le t \\le 2\\pi$ เท่ากับเท่าใด?",
+      "choices": [
+        "$6\\pi$",
+        "$8\\pi$",
+        "$10\\pi$",
+        "$14\\pi$"
+      ],
+      "answerIndex": 2,
+      "hint": "หา $|\\vec{r}'(t)|$ โดยใช้เอกลักษณ์ $\\sin^2 t + \\cos^2 t = 1$ แล้วอินทิเกรตตั้งแต่ $0$ ถึง $2\\pi$",
+      "explanation": "$\\vec{r}'(t) = \\langle -3\\sin t,\\; 3\\cos t,\\; 4 \\rangle$ จึงได้ $|\\vec{r}'(t)| = \\sqrt{9\\sin^2 t + 9\\cos^2 t + 16} = \\sqrt{25} = 5$ ดังนั้น $L = \\int_0^{2\\pi} 5\\,dt = 10\\pi$",
+      "solution": "$\\vec{r}'(t) = \\langle -3\\sin t,\\; 3\\cos t,\\; 4 \\rangle$ จึงได้ $|\\vec{r}'(t)| = \\sqrt{9\\sin^2 t + 9\\cos^2 t + 16} = \\sqrt{25} = 5$ ดังนั้น $L = \\int_0^{2\\pi} 5\\,dt = 10\\pi$",
+      "formulaIds": [
+        "scma-f51"
+      ]
+    },
+    {
+      "id": "scma-q91",
+      "topicId": "v07-08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Curvature",
+      "source": "V07_ArcLengthCurva_handout.pdf",
+      "sourceFile": "V07_ArcLengthCurva_handout.pdf",
+      "question": "ความโค้ง $\\kappa$ ของเกลียววงกลม $\\vec{r}(t) = \\langle 3\\cos t,\\; 3\\sin t,\\; 4t \\rangle$ เท่ากับเท่าใด?",
+      "prompt": "ความโค้ง $\\kappa$ ของเกลียววงกลม $\\vec{r}(t) = \\langle 3\\cos t,\\; 3\\sin t,\\; 4t \\rangle$ เท่ากับเท่าใด?",
+      "choices": [
+        "$\\frac{3}{5}$",
+        "$\\frac{3}{25}$",
+        "$\\frac{4}{25}$",
+        "$\\frac{1}{3}$"
+      ],
+      "answerIndex": 1,
+      "hint": "ใช้สูตร $\\kappa = \\frac{|\\vec{r}'(t) \\times \\vec{r}''(t)|}{|\\vec{r}'(t)|^3}$ (หรือสูตรลัดสำหรับเกลียว $\\kappa = \\frac{a}{a^2 + b^2}$)",
+      "explanation": "จาก $|\\vec{r}'(t)| = 5$ และ $\\vec{r}''(t) = \\langle -3\\cos t,\\; -3\\sin t,\\; 0 \\rangle$ จะได้ $\\vec{r}' \\times \\vec{r}'' = \\langle 12\\sin t,\\; -12\\cos t,\\; 9 \\rangle$ ซึ่งมีขนาด $\\sqrt{144 + 81} = 15$ ดังนั้น $\\kappa = \\frac{15}{5^3} = \\frac{3}{25}$",
+      "solution": "จาก $|\\vec{r}'(t)| = 5$ และ $\\vec{r}''(t) = \\langle -3\\cos t,\\; -3\\sin t,\\; 0 \\rangle$ จะได้ $\\vec{r}' \\times \\vec{r}'' = \\langle 12\\sin t,\\; -12\\cos t,\\; 9 \\rangle$ ซึ่งมีขนาด $\\sqrt{144 + 81} = 15$ ดังนั้น $\\kappa = \\frac{15}{5^3} = \\frac{3}{25}$",
+      "formulaIds": [
+        "scma-f54"
+      ]
+    },
+    {
+      "id": "scma-q92",
+      "topicId": "v07-08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Curvature",
+      "source": "V07_ArcLengthCurva_handout.pdf",
+      "sourceFile": "V07_ArcLengthCurva_handout.pdf",
+      "question": "ความโค้ง $\\kappa$ ของเส้นโค้งระนาบ $y = \\ln(\\cos x)$ ที่จุด $x = 0$ เท่ากับเท่าใด?",
+      "prompt": "ความโค้ง $\\kappa$ ของเส้นโค้งระนาบ $y = \\ln(\\cos x)$ ที่จุด $x = 0$ เท่ากับเท่าใด?",
+      "choices": [
+        "$1$",
+        "$0$",
+        "$\\frac{1}{2}$",
+        "$\\sqrt{2}$"
+      ],
+      "answerIndex": 0,
+      "hint": "ใช้สูตรความโค้งของเส้นโค้งระนาบ $\\kappa(x) = \\frac{|y''(x)|}{\\bigl(1 + [y'(x)]^2\\bigr)^{3/2}}$",
+      "explanation": "หาอนุพันธ์ได้ $y' = -\\tan x$ และ $y'' = -\\sec^2 x$ เมื่อแทน $x = 0$ จะได้ $y'(0) = 0$ และ $y''(0) = -1$ ดังนั้น $\\kappa(0) = \\frac{|-1|}{(1 + 0^2)^{3/2}} = 1$",
+      "solution": "หาอนุพันธ์ได้ $y' = -\\tan x$ และ $y'' = -\\sec^2 x$ เมื่อแทน $x = 0$ จะได้ $y'(0) = 0$ และ $y''(0) = -1$ ดังนั้น $\\kappa(0) = \\frac{|-1|}{(1 + 0^2)^{3/2}} = 1$",
+      "formulaIds": [
+        "scma-f55"
+      ]
+    },
+    {
+      "id": "scma-q93",
+      "topicId": "v07-08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "TNB Frame",
+      "source": "V08_NormalBinomal_handout.pdf",
+      "sourceFile": "V08_NormalBinomal_handout.pdf",
+      "question": "สำหรับเกลียว $\\vec{r}(t) = \\langle 3\\cos t,\\; 3\\sin t,\\; 4t \\rangle$ เวกเตอร์แนวฉากหนึ่งหน่วยหลัก $\\vec{N}\\!\\left(\\frac{\\pi}{2}\\right)$ คือข้อใด?",
+      "prompt": "สำหรับเกลียว $\\vec{r}(t) = \\langle 3\\cos t,\\; 3\\sin t,\\; 4t \\rangle$ เวกเตอร์แนวฉากหนึ่งหน่วยหลัก $\\vec{N}\\!\\left(\\frac{\\pi}{2}\\right)$ คือข้อใด?",
+      "choices": [
+        "$\\langle -1, 0, 0 \\rangle$",
+        "$\\langle 0, 1, 0 \\rangle$",
+        "$\\left\\langle -\\frac{3}{5}, 0, \\frac{4}{5} \\right\\rangle$",
+        "$\\langle 0, -1, 0 \\rangle$"
+      ],
+      "answerIndex": 3,
+      "hint": "หา $\\vec{T}(t) = \\frac{\\vec{r}'(t)}{|\\vec{r}'(t)|}$ ก่อน แล้วคำนวณ $\\vec{N}(t) = \\frac{\\vec{T}'(t)}{|\\vec{T}'(t)|}$ จากนั้นแทน $t = \\frac{\\pi}{2}$",
+      "explanation": "จาก $|\\vec{r}'(t)| = 5$ จะได้ $\\vec{T}(t) = \\frac{1}{5}\\langle -3\\sin t,\\; 3\\cos t,\\; 4 \\rangle$ หาอนุพันธ์ได้ $\\vec{T}'(t) = \\frac{1}{5}\\langle -3\\cos t,\\; -3\\sin t,\\; 0 \\rangle$ ซึ่งมีขนาด $\\frac{3}{5}$ ดังนั้น $\\vec{N}(t) = \\langle -\\cos t,\\; -\\sin t,\\; 0 \\rangle$ แทน $t = \\frac{\\pi}{2}$ ได้ $\\langle 0, -1, 0 \\rangle$",
+      "solution": "จาก $|\\vec{r}'(t)| = 5$ จะได้ $\\vec{T}(t) = \\frac{1}{5}\\langle -3\\sin t,\\; 3\\cos t,\\; 4 \\rangle$ หาอนุพันธ์ได้ $\\vec{T}'(t) = \\frac{1}{5}\\langle -3\\cos t,\\; -3\\sin t,\\; 0 \\rangle$ ซึ่งมีขนาด $\\frac{3}{5}$ ดังนั้น $\\vec{N}(t) = \\langle -\\cos t,\\; -\\sin t,\\; 0 \\rangle$ แทน $t = \\frac{\\pi}{2}$ ได้ $\\langle 0, -1, 0 \\rangle$",
+      "formulaIds": [
+        "scma-f56"
+      ]
+    },
+    {
+      "id": "scma-q94",
+      "topicId": "v07-08",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "Normal Plane",
+      "source": "V08_NormalBinomal_handout.pdf",
+      "sourceFile": "V08_NormalBinomal_handout.pdf",
+      "question": "สมการของระนาบแนวฉาก (normal plane) ของเส้นโค้ง $\\vec{r}(t) = \\langle t,\\; t^2,\\; t^3 \\rangle$ ที่จุด $(1, 1, 1)$ คือข้อใด?",
+      "prompt": "สมการของระนาบแนวฉาก (normal plane) ของเส้นโค้ง $\\vec{r}(t) = \\langle t,\\; t^2,\\; t^3 \\rangle$ ที่จุด $(1, 1, 1)$ คือข้อใด?",
+      "choices": [
+        "$x + 2y + 3z = 0$",
+        "$x + 2y + 3z = 6$",
+        "$3x - 3y + z = 1$",
+        "$2x + 4y + 6z = 1$"
+      ],
+      "answerIndex": 1,
+      "hint": "ระนาบแนวฉากที่จุดใดๆ จะตั้งฉากกับเวกเตอร์สัมผัส $\\vec{r}'(t_0)$ ดังนั้นจึงใช้ $\\vec{r}'(t_0)$ เป็นเวกเตอร์แนวฉากของระนาบได้ทันที",
+      "explanation": "จุด $(1, 1, 1)$ ตรงกับ $t = 1$ หาเวกเตอร์สัมผัสได้ $\\vec{r}'(t) = \\langle 1, 2t, 3t^2 \\rangle$ ดังนั้น $\\vec{r}'(1) = \\langle 1, 2, 3 \\rangle$ สมการระนาบแนวฉากคือ $1(x - 1) + 2(y - 1) + 3(z - 1) = 0 \\implies x + 2y + 3z = 6$",
+      "solution": "จุด $(1, 1, 1)$ ตรงกับ $t = 1$ หาเวกเตอร์สัมผัสได้ $\\vec{r}'(t) = \\langle 1, 2t, 3t^2 \\rangle$ ดังนั้น $\\vec{r}'(1) = \\langle 1, 2, 3 \\rangle$ สมการระนาบแนวฉากคือ $1(x - 1) + 2(y - 1) + 3(z - 1) = 0 \\implies x + 2y + 3z = 6$",
+      "formulaIds": [
+        "scma-f57"
+      ]
+    },
+    {
+      "id": "scma-q95",
+      "topicId": "v07-08",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "Arc-Length Reparametrization",
+      "source": "V07_ArcLengthCurva_handout.pdf",
+      "sourceFile": "V07_ArcLengthCurva_handout.pdf",
+      "question": "จงเปลี่ยนพารามิเตอร์ของเส้นตรง $\\vec{r}(t) = \\langle 1 + 2t,\\; 3 - t,\\; 2t \\rangle$ ให้อยู่ในรูปความยาวส่วนโค้ง $s$ โดยวัดจาก $t = 0$ ในทิศทางที่ $t$ เพิ่มขึ้น",
+      "prompt": "จงเปลี่ยนพารามิเตอร์ของเส้นตรง $\\vec{r}(t) = \\langle 1 + 2t,\\; 3 - t,\\; 2t \\rangle$ ให้อยู่ในรูปความยาวส่วนโค้ง $s$ โดยวัดจาก $t = 0$ ในทิศทางที่ $t$ เพิ่มขึ้น",
+      "choices": [
+        "$\\vec{r}(s) = \\langle 1 + 2s,\\; 3 - s,\\; 2s \\rangle$",
+        "$\\vec{r}(s) = \\left\\langle 1 + \\frac{2}{9}s,\\; 3 - \\frac{1}{9}s,\\; \\frac{2}{9}s \\right\\rangle$",
+        "$\\vec{r}(s) = \\left\\langle 1 + \\frac{2}{3}s,\\; 3 - \\frac{1}{3}s,\\; \\frac{2}{3}s \\right\\rangle$",
+        "$\\vec{r}(s) = \\left\\langle \\frac{1}{3} + \\frac{2}{3}s,\\; 1 - \\frac{1}{3}s,\\; \\frac{2}{3}s \\right\\rangle$"
+      ],
+      "answerIndex": 2,
+      "hint": "หา $s(t) = \\int_0^t |\\vec{r}'(u)|\\,du$ แล้วแก้หา $t$ ในรูปของ $s$ จากนั้นแทนกลับใน $\\vec{r}(t)$",
+      "explanation": "$\\vec{r}'(t) = \\langle 2, -1, 2 \\rangle$ มีอัตราเร็วคงที่ $|\\vec{r}'(t)| = \\sqrt{4 + 1 + 4} = 3$ จึงได้ $s = \\int_0^t 3\\,du = 3t \\implies t = \\frac{s}{3}$ แทนค่ากลับจะได้ $\\vec{r}(s) = \\left\\langle 1 + \\frac{2}{3}s,\\; 3 - \\frac{1}{3}s,\\; \\frac{2}{3}s \\right\\rangle$",
+      "solution": "$\\vec{r}'(t) = \\langle 2, -1, 2 \\rangle$ มีอัตราเร็วคงที่ $|\\vec{r}'(t)| = \\sqrt{4 + 1 + 4} = 3$ จึงได้ $s = \\int_0^t 3\\,du = 3t \\implies t = \\frac{s}{3}$ แทนค่ากลับจะได้ $\\vec{r}(s) = \\left\\langle 1 + \\frac{2}{3}s,\\; 3 - \\frac{1}{3}s,\\; \\frac{2}{3}s \\right\\rangle$",
+      "formulaIds": [
+        "scma-f52"
+      ]
+    },
+    {
+      "id": "scma-q96",
+      "topicId": "v09-10",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "Velocity & Speed",
+      "source": "V09_Velocity_handout.pdf",
+      "sourceFile": "V09_Velocity_handout.pdf",
+      "question": "อนุภาคเคลื่อนที่ตามสมการตำแหน่ง $\\vec{r}(t) = \\langle 3t^2,\\; 4t^2,\\; 5t \\rangle$ อัตราเร็วของอนุภาคที่เวลา $t = 1$ เท่ากับเท่าใด?",
+      "prompt": "อนุภาคเคลื่อนที่ตามสมการตำแหน่ง $\\vec{r}(t) = \\langle 3t^2,\\; 4t^2,\\; 5t \\rangle$ อัตราเร็วของอนุภาคที่เวลา $t = 1$ เท่ากับเท่าใด?",
+      "choices": [
+        "$5\\sqrt{2}$",
+        "$5\\sqrt{5}$",
+        "$15$",
+        "$125$"
+      ],
+      "answerIndex": 1,
+      "hint": "หาความเร็ว $\\vec{v}(t) = \\vec{r}'(t)$ แทน $t = 1$ แล้วหาขนาด $|\\vec{v}(1)|$",
+      "explanation": "$\\vec{v}(t) = \\vec{r}'(t) = \\langle 6t,\\; 8t,\\; 5 \\rangle$ ที่ $t = 1$ ได้ $\\vec{v}(1) = \\langle 6, 8, 5 \\rangle$ ดังนั้นอัตราเร็วคือ $|\\vec{v}(1)| = \\sqrt{36 + 64 + 25} = \\sqrt{125} = 5\\sqrt{5}$",
+      "solution": "$\\vec{v}(t) = \\vec{r}'(t) = \\langle 6t,\\; 8t,\\; 5 \\rangle$ ที่ $t = 1$ ได้ $\\vec{v}(1) = \\langle 6, 8, 5 \\rangle$ ดังนั้นอัตราเร็วคือ $|\\vec{v}(1)| = \\sqrt{36 + 64 + 25} = \\sqrt{125} = 5\\sqrt{5}$",
+      "formulaIds": [
+        "scma-f58"
+      ]
+    },
+    {
+      "id": "scma-q97",
+      "topicId": "v09-10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Motion Integration",
+      "source": "V09_Velocity_handout.pdf",
+      "sourceFile": "V09_Velocity_handout.pdf",
+      "question": "อนุภาคมีความเร่ง $\\vec{a}(t) = \\langle 0,\\; 2,\\; 6t \\rangle$, ความเร็วเริ่มต้น $\\vec{v}(0) = \\langle 1, 0, -1 \\rangle$ และตำแหน่งเริ่มต้น $\\vec{r}(0) = \\langle 0, 1, 2 \\rangle$ ตำแหน่ง $\\vec{r}(2)$ คือข้อใด?",
+      "prompt": "อนุภาคมีความเร่ง $\\vec{a}(t) = \\langle 0,\\; 2,\\; 6t \\rangle$, ความเร็วเริ่มต้น $\\vec{v}(0) = \\langle 1, 0, -1 \\rangle$ และตำแหน่งเริ่มต้น $\\vec{r}(0) = \\langle 0, 1, 2 \\rangle$ ตำแหน่ง $\\vec{r}(2)$ คือข้อใด?",
+      "choices": [
+        "$\\langle 2, 4, 6 \\rangle$",
+        "$\\langle 2, 5, 6 \\rangle$",
+        "$\\langle 1, 5, 8 \\rangle$",
+        "$\\langle 2, 5, 8 \\rangle$"
+      ],
+      "answerIndex": 3,
+      "hint": "อินทิเกรต $\\vec{a}(t)$ หนึ่งครั้งแล้วใช้ $\\vec{v}(0)$ หาค่าคงที่ จากนั้นอินทิเกรต $\\vec{v}(t)$ แล้วใช้ $\\vec{r}(0)$ หา $\\vec{r}(t)$",
+      "explanation": "อินทิเกรต $\\vec{a}(t)$ ร่วมกับ $\\vec{v}(0) = \\langle 1, 0, -1 \\rangle$ ได้ $\\vec{v}(t) = \\langle 1,\\; 2t,\\; 3t^2 - 1 \\rangle$ อินทิเกรตอีกครั้งร่วมกับ $\\vec{r}(0) = \\langle 0, 1, 2 \\rangle$ ได้ $\\vec{r}(t) = \\langle t,\\; t^2 + 1,\\; t^3 - t + 2 \\rangle$ แทน $t = 2$ จะได้ $\\vec{r}(2) = \\langle 2, 5, 8 \\rangle$",
+      "solution": "อินทิเกรต $\\vec{a}(t)$ ร่วมกับ $\\vec{v}(0) = \\langle 1, 0, -1 \\rangle$ ได้ $\\vec{v}(t) = \\langle 1,\\; 2t,\\; 3t^2 - 1 \\rangle$ อินทิเกรตอีกครั้งร่วมกับ $\\vec{r}(0) = \\langle 0, 1, 2 \\rangle$ ได้ $\\vec{r}(t) = \\langle t,\\; t^2 + 1,\\; t^3 - t + 2 \\rangle$ แทน $t = 2$ จะได้ $\\vec{r}(2) = \\langle 2, 5, 8 \\rangle$",
+      "formulaIds": [
+        "scma-f59"
+      ]
+    },
+    {
+      "id": "scma-q98",
+      "topicId": "v09-10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Projectile Motion",
+      "source": "V09_Velocity_handout.pdf",
+      "sourceFile": "V09_Velocity_handout.pdf",
+      "question": "ยิงวัตถุโพรเจกไทล์จากระดับพื้นดินด้วยอัตราเร็วต้น $v_0 = 40\\text{ m/s}$ ทำมุมเงย $30^\\circ$ กับแนวระดับ (กำหนด $g = 10\\text{ m/s}^2$) ความสูงสูงสุดที่วัตถุขึ้นไปได้เท่ากับเท่าใด?",
+      "prompt": "ยิงวัตถุโพรเจกไทล์จากระดับพื้นดินด้วยอัตราเร็วต้น $v_0 = 40\\text{ m/s}$ ทำมุมเงย $30^\\circ$ กับแนวระดับ (กำหนด $g = 10\\text{ m/s}^2$) ความสูงสูงสุดที่วัตถุขึ้นไปได้เท่ากับเท่าใด?",
+      "choices": [
+        "$20\\text{ m}$",
+        "$40\\text{ m}$",
+        "$60\\text{ m}$",
+        "$80\\text{ m}$"
+      ],
+      "answerIndex": 0,
+      "hint": "ที่จุดสูงสุด ความเร็วในแนวดิ่ง $v_y(t) = v_0\\sin\\theta - gt = 0$ หรือใช้สูตร $H = \\frac{(v_0\\sin\\theta)^2}{2g}$",
+      "explanation": "ความเร็วต้นในแนวดิ่งคือ $v_{0y} = 40\\sin 30^\\circ = 20\\text{ m/s}$ ที่จุดสูงสุด $v_y(t) = 20 - 10t = 0 \\implies t = 2\\text{ s}$ ดังนั้นความสูงสูงสุดคือ $H = 20(2) - \\frac{1}{2}(10)(2^2) = 20\\text{ m}$",
+      "solution": "ความเร็วต้นในแนวดิ่งคือ $v_{0y} = 40\\sin 30^\\circ = 20\\text{ m/s}$ ที่จุดสูงสุด $v_y(t) = 20 - 10t = 0 \\implies t = 2\\text{ s}$ ดังนั้นความสูงสูงสุดคือ $H = 20(2) - \\frac{1}{2}(10)(2^2) = 20\\text{ m}$",
+      "formulaIds": [
+        "scma-f60"
+      ]
+    },
+    {
+      "id": "scma-q99",
+      "topicId": "v09-10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Acceleration Components",
+      "source": "V10_TangentNormal_handout.pdf",
+      "sourceFile": "V10_TangentNormal_handout.pdf",
+      "question": "ณ ขณะหนึ่ง อนุภาคมีความเร็ว $\\vec{v} = \\langle 2, 1, 2 \\rangle$ และความเร่ง $\\vec{a} = \\langle 1, 5, 1 \\rangle$ องค์ประกอบความเร่งในแนวสัมผัสและแนวตั้งฉาก $(a_T, a_N)$ เท่ากับข้อใด?",
+      "prompt": "ณ ขณะหนึ่ง อนุภาคมีความเร็ว $\\vec{v} = \\langle 2, 1, 2 \\rangle$ และความเร่ง $\\vec{a} = \\langle 1, 5, 1 \\rangle$ องค์ประกอบความเร่งในแนวสัมผัสและแนวตั้งฉาก $(a_T, a_N)$ เท่ากับข้อใด?",
+      "choices": [
+        "$(3,\\; 3)$",
+        "$(9,\\; 3\\sqrt{2})$",
+        "$(3,\\; 3\\sqrt{2})$",
+        "$(3\\sqrt{2},\\; 3)$"
+      ],
+      "answerIndex": 2,
+      "hint": "คำนวณ $a_T = \\frac{\\vec{v} \\cdot \\vec{a}}{|\\vec{v}|}$ ก่อน แล้วใช้เอกลักษณ์พีทาโกรัส $a_N = \\sqrt{|\\vec{a}|^2 - a_T^2}$ เพื่อความรวดเร็ว",
+      "explanation": "คำนวณ $|\\vec{v}| = \\sqrt{4 + 1 + 4} = 3$ และ $\\vec{v} \\cdot \\vec{a} = 2 + 5 + 2 = 9$ จึงได้ $a_T = \\frac{9}{3} = 3$ จาก $|\\vec{a}|^2 = 1 + 25 + 1 = 27$ จะได้ $a_N = \\sqrt{27 - 9} = \\sqrt{18} = 3\\sqrt{2}$",
+      "solution": "คำนวณ $|\\vec{v}| = \\sqrt{4 + 1 + 4} = 3$ และ $\\vec{v} \\cdot \\vec{a} = 2 + 5 + 2 = 9$ จึงได้ $a_T = \\frac{9}{3} = 3$ จาก $|\\vec{a}|^2 = 1 + 25 + 1 = 27$ จะได้ $a_N = \\sqrt{27 - 9} = \\sqrt{18} = 3\\sqrt{2}$",
+      "formulaIds": [
+        "scma-f62",
+        "scma-f63",
+        "scma-f64"
+      ]
+    },
+    {
+      "id": "scma-q100",
+      "topicId": "v09-10",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "Acceleration Components",
+      "source": "V10_TangentNormal_handout.pdf",
+      "sourceFile": "V10_TangentNormal_handout.pdf",
+      "question": "อนุภาคเคลื่อนที่ตามเส้นโค้งเกลียว $\\vec{r}(t) = \\langle e^t\\cos t,\\; e^t\\sin t,\\; 0 \\rangle$ องค์ประกอบความเร่ง $(a_T, a_N)$ ในรูปฟังก์ชันของ $t$ คือข้อใด?",
+      "prompt": "อนุภาคเคลื่อนที่ตามเส้นโค้งเกลียว $\\vec{r}(t) = \\langle e^t\\cos t,\\; e^t\\sin t,\\; 0 \\rangle$ องค์ประกอบความเร่ง $(a_T, a_N)$ ในรูปฟังก์ชันของ $t$ คือข้อใด?",
+      "choices": [
+        "$(e^t,\\; e^t)$",
+        "$(\\sqrt{2}\\,e^t,\\; \\sqrt{2}\\,e^t)$",
+        "$(2e^t,\\; 0)$",
+        "$(\\sqrt{2}\\,e^t,\\; 2e^t)$"
+      ],
+      "answerIndex": 1,
+      "hint": "หาอัตราเร็ว $v(t) = |\\vec{v}(t)|$ ก่อนเพื่อหา $a_T = v'(t)$ โดยตรง แล้วหา $|\\vec{a}(t)|$ เพื่อใช้ $a_N = \\sqrt{|\\vec{a}|^2 - a_T^2}$",
+      "explanation": "$\\vec{v}(t) = e^t\\langle \\cos t - \\sin t,\\; \\sin t + \\cos t,\\; 0 \\rangle$ มีอัตราเร็ว $v(t) = \\sqrt{2}\\,e^t$ จึงได้ $a_T = v'(t) = \\sqrt{2}\\,e^t$ หาอนุพันธ์อีกครั้งได้ $\\vec{a}(t) = e^t\\langle -2\\sin t,\\; 2\\cos t,\\; 0 \\rangle$ ซึ่งมีขนาด $|\\vec{a}(t)| = 2e^t$ ดังนั้น $a_N = \\sqrt{4e^{2t} - 2e^{2t}} = \\sqrt{2}\\,e^t$",
+      "solution": "$\\vec{v}(t) = e^t\\langle \\cos t - \\sin t,\\; \\sin t + \\cos t,\\; 0 \\rangle$ มีอัตราเร็ว $v(t) = \\sqrt{2}\\,e^t$ จึงได้ $a_T = v'(t) = \\sqrt{2}\\,e^t$ หาอนุพันธ์อีกครั้งได้ $\\vec{a}(t) = e^t\\langle -2\\sin t,\\; 2\\cos t,\\; 0 \\rangle$ ซึ่งมีขนาด $|\\vec{a}(t)| = 2e^t$ ดังนั้น $a_N = \\sqrt{4e^{2t} - 2e^{2t}} = \\sqrt{2}\\,e^t$",
+      "formulaIds": [
+        "scma-f62",
+        "scma-f63",
+        "scma-f64"
+      ]
+    },
+    {
+      "id": "scma-q101",
+      "topicId": "v11-12",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "Gradient & Max Rate",
+      "source": "V11_VecGradient_handout.pdf",
+      "sourceFile": "V11_VecGradient_handout.pdf",
+      "question": "กำหนดให้ $f(x, y) = x^2 y - y^3$ ที่จุด $(2, 1)$ ฟังก์ชัน $f$ ลดลงเร็วที่สุดในทิศทางใด และมีอัตราการเปลี่ยนแปลงต่ำสุดเท่าใด?",
+      "prompt": "กำหนดให้ $f(x, y) = x^2 y - y^3$ ที่จุด $(2, 1)$ ฟังก์ชัน $f$ ลดลงเร็วที่สุดในทิศทางใด และมีอัตราการเปลี่ยนแปลงต่ำสุดเท่าใด?",
+      "choices": [
+        "ทิศทาง $\\langle 4, 1 \\rangle$; อัตรา $\\sqrt{17}$",
+        "ทิศทาง $\\langle -4, -1 \\rangle$; อัตรา $\\sqrt{17}$",
+        "ทิศทาง $\\langle -4, 1 \\rangle$; อัตรา $-\\sqrt{17}$",
+        "ทิศทาง $\\langle -4, -1 \\rangle$; อัตรา $-\\sqrt{17}$"
+      ],
+      "answerIndex": 3,
+      "hint": "ฟังก์ชันสเกลาร์จะลดลงเร็วที่สุดในทิศทาง $-\\nabla f$ โดยมีอัตราการเปลี่ยนแปลงต่ำสุดเท่ากับ $-|\\nabla f|$",
+      "explanation": "$\\nabla f(x, y) = \\langle 2xy,\\; x^2 - 3y^2 \\rangle$ แทนจุด $(2, 1)$ ได้ $\\nabla f(2, 1) = \\langle 4, 1 \\rangle$ ดังนั้นฟังก์ชันลดลงเร็วที่สุดในทิศทาง $-\\nabla f(2, 1) = \\langle -4, -1 \\rangle$ ด้วยอัตราต่ำสุด $-|\\nabla f(2, 1)| = -\\sqrt{17}$",
+      "solution": "$\\nabla f(x, y) = \\langle 2xy,\\; x^2 - 3y^2 \\rangle$ แทนจุด $(2, 1)$ ได้ $\\nabla f(2, 1) = \\langle 4, 1 \\rangle$ ดังนั้นฟังก์ชันลดลงเร็วที่สุดในทิศทาง $-\\nabla f(2, 1) = \\langle -4, -1 \\rangle$ ด้วยอัตราต่ำสุด $-|\\nabla f(2, 1)| = -\\sqrt{17}$",
+      "formulaIds": [
+        "scma-f65",
+        "scma-f67"
+      ]
+    },
+    {
+      "id": "scma-q102",
+      "topicId": "v11-12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Directional Derivative",
+      "source": "V11_VecGradient_handout.pdf",
+      "sourceFile": "V11_VecGradient_handout.pdf",
+      "question": "จงหาอนุพันธ์ระบุทิศทางของ $f(x, y, z) = x^2 y + y z^2$ ที่จุด $(1, 2, -1)$ ในทิศทางของเวกเตอร์ $\\vec{v} = \\langle 2, -1, 2 \\rangle$",
+      "prompt": "จงหาอนุพันธ์ระบุทิศทางของ $f(x, y, z) = x^2 y + y z^2$ ที่จุด $(1, 2, -1)$ ในทิศทางของเวกเตอร์ $\\vec{v} = \\langle 2, -1, 2 \\rangle$",
+      "choices": [
+        "$-2$",
+        "$-\\frac{2}{3}$",
+        "$\\frac{2}{3}$",
+        "$\\frac{14}{3}$"
+      ],
+      "answerIndex": 1,
+      "hint": "อย่าลืมแปลง $\\vec{v}$ เป็นเวกเตอร์หนึ่งหน่วย $\\vec{u} = \\frac{\\vec{v}}{|\\vec{v}|}$ ก่อนคำนวณ $D_{\\vec{u}} f = \\nabla f \\cdot \\vec{u}$",
+      "explanation": "$\\nabla f(x, y, z) = \\langle 2xy,\\; x^2 + z^2,\\; 2yz \\rangle$ ที่จุด $(1, 2, -1)$ ได้ $\\nabla f = \\langle 4, 2, -4 \\rangle$ เนื่องจาก $|\\vec{v}| = 3$ จึงได้ $\\vec{u} = \\frac{1}{3}\\langle 2, -1, 2 \\rangle$ ดังนั้น $D_{\\vec{u}} f = \\frac{1}{3}(8 - 2 - 8) = -\\frac{2}{3}$",
+      "solution": "$\\nabla f(x, y, z) = \\langle 2xy,\\; x^2 + z^2,\\; 2yz \\rangle$ ที่จุด $(1, 2, -1)$ ได้ $\\nabla f = \\langle 4, 2, -4 \\rangle$ เนื่องจาก $|\\vec{v}| = 3$ จึงได้ $\\vec{u} = \\frac{1}{3}\\langle 2, -1, 2 \\rangle$ ดังนั้น $D_{\\vec{u}} f = \\frac{1}{3}(8 - 2 - 8) = -\\frac{2}{3}$",
+      "formulaIds": [
+        "scma-f65",
+        "scma-f66"
+      ]
+    },
+    {
+      "id": "scma-q103",
+      "topicId": "v11-12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Level Curves & Gradient",
+      "source": "V11_VecGradient_handout.pdf",
+      "sourceFile": "V11_VecGradient_handout.pdf",
+      "question": "สมการระนาบสัมผัสพื้นผิวระดับ $x^2 + 2y^2 - z^2 = 2$ ที่จุด $(2, 1, 2)$ คือข้อใด?",
+      "prompt": "สมการระนาบสัมผัสพื้นผิวระดับ $x^2 + 2y^2 - z^2 = 2$ ที่จุด $(2, 1, 2)$ คือข้อใด?",
+      "choices": [
+        "$x + y - z = 1$",
+        "$x + y + z = 5$",
+        "$x + 2y - z = 2$",
+        "$2x + y - 2z = 1$"
+      ],
+      "answerIndex": 0,
+      "hint": "สำหรับพื้นผิวระดับ $F(x, y, z) = c$ เวกเตอร์เกรเดียนต์ $\\nabla F(x_0, y_0, z_0)$ จะตั้งฉากกับระนาบสัมผัส",
+      "explanation": "ให้ $F(x, y, z) = x^2 + 2y^2 - z^2$ จะได้ $\\nabla F = \\langle 2x, 4y, -2z \\rangle$ แทนจุด $(2, 1, 2)$ ได้ $\\nabla F = \\langle 4, 4, -4 \\rangle$ หารด้วย $4$ ได้เวกเตอร์แนวฉาก $\\langle 1, 1, -1 \\rangle$ สมการระนาบสัมผัสคือ $(x - 2) + (y - 1) - (z - 2) = 0 \\implies x + y - z = 1$",
+      "solution": "ให้ $F(x, y, z) = x^2 + 2y^2 - z^2$ จะได้ $\\nabla F = \\langle 2x, 4y, -2z \\rangle$ แทนจุด $(2, 1, 2)$ ได้ $\\nabla F = \\langle 4, 4, -4 \\rangle$ หารด้วย $4$ ได้เวกเตอร์แนวฉาก $\\langle 1, 1, -1 \\rangle$ สมการระนาบสัมผัสคือ $(x - 2) + (y - 1) - (z - 2) = 0 \\implies x + y - z = 1$",
+      "formulaIds": [
+        "scma-f65"
+      ]
+    },
+    {
+      "id": "scma-q104",
+      "topicId": "v11-12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Divergence & Curl",
+      "source": "V12_CurlDiv_handout.pdf",
+      "sourceFile": "V12_CurlDiv_handout.pdf",
+      "question": "กำหนดให้ $\\vec{F}(x, y, z) = \\langle yz,\\; xz,\\; xy + 2z \\rangle$ ค่าของ $\\operatorname{div}\\vec{F}$ และ $\\operatorname{curl}\\vec{F}$ คือข้อใด?",
+      "prompt": "กำหนดให้ $\\vec{F}(x, y, z) = \\langle yz,\\; xz,\\; xy + 2z \\rangle$ ค่าของ $\\operatorname{div}\\vec{F}$ และ $\\operatorname{curl}\\vec{F}$ คือข้อใด?",
+      "choices": [
+        "$\\operatorname{div}\\vec{F} = 0$ และ $\\operatorname{curl}\\vec{F} = \\vec{0}$",
+        "$\\operatorname{div}\\vec{F} = 2$ และ $\\operatorname{curl}\\vec{F} = \\langle 2x, 2y, 2z \\rangle$",
+        "$\\operatorname{div}\\vec{F} = 2$ และ $\\operatorname{curl}\\vec{F} = \\vec{0}$",
+        "$\\operatorname{div}\\vec{F} = 2z$ และ $\\operatorname{curl}\\vec{F} = \\vec{0}$"
+      ],
+      "answerIndex": 2,
+      "hint": "คำนวณ $\\operatorname{div}\\vec{F} = P_x + Q_y + R_z$ และ $\\operatorname{curl}\\vec{F} = \\langle R_y - Q_z,\\; P_z - R_x,\\; Q_x - P_y \\rangle$",
+      "explanation": "จาก $P = yz$, $Q = xz$, $R = xy + 2z$ จะได้ $\\operatorname{div}\\vec{F} = 0 + 0 + 2 = 2$ และ $\\operatorname{curl}\\vec{F} = \\langle x - x,\\; y - y,\\; z - z \\rangle = \\vec{0}$ (เพราะ $\\vec{F} = \\nabla(xyz + z^2)$ เป็นสนามอนุรักษ์)",
+      "solution": "จาก $P = yz$, $Q = xz$, $R = xy + 2z$ จะได้ $\\operatorname{div}\\vec{F} = 0 + 0 + 2 = 2$ และ $\\operatorname{curl}\\vec{F} = \\langle x - x,\\; y - y,\\; z - z \\rangle = \\vec{0}$ (เพราะ $\\vec{F} = \\nabla(xyz + z^2)$ เป็นสนามอนุรักษ์)",
+      "formulaIds": [
+        "scma-f68",
+        "scma-f69"
+      ]
+    },
+    {
+      "id": "scma-q105",
+      "topicId": "v11-12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Divergence & Curl",
+      "source": "V12_CurlDiv_handout.pdf",
+      "sourceFile": "V12_CurlDiv_handout.pdf",
+      "question": "จงคำนวณ $\\operatorname{curl}\\vec{F}$ ที่จุด $(1, 2, 3)$ สำหรับสนามเวกเตอร์ $\\vec{F}(x, y, z) = \\langle xz,\\; yz,\\; -y^2 \\rangle$",
+      "prompt": "จงคำนวณ $\\operatorname{curl}\\vec{F}$ ที่จุด $(1, 2, 3)$ สำหรับสนามเวกเตอร์ $\\vec{F}(x, y, z) = \\langle xz,\\; yz,\\; -y^2 \\rangle$",
+      "choices": [
+        "$\\langle -6, -1, 0 \\rangle$",
+        "$\\langle -2, 1, 0 \\rangle$",
+        "$\\langle 6, 1, 0 \\rangle$",
+        "$\\langle -6, 1, 0 \\rangle$"
+      ],
+      "answerIndex": 3,
+      "hint": "ใช้สูตร $\\operatorname{curl}\\vec{F} = \\langle R_y - Q_z,\\; P_z - R_x,\\; Q_x - P_y \\rangle$ และระวังเครื่องหมายขององค์ประกอบกลาง ($\\vec{j}$)",
+      "explanation": "จาก $P = xz$, $Q = yz$, $R = -y^2$ จะได้ $R_y - Q_z = -2y - y = -3y$, $P_z - R_x = x - 0 = x$ และ $Q_x - P_y = 0$ ดังนั้น $\\operatorname{curl}\\vec{F} = \\langle -3y, x, 0 \\rangle$ แทนจุด $(1, 2, 3)$ ได้ $\\langle -6, 1, 0 \\rangle$",
+      "solution": "จาก $P = xz$, $Q = yz$, $R = -y^2$ จะได้ $R_y - Q_z = -2y - y = -3y$, $P_z - R_x = x - 0 = x$ และ $Q_x - P_y = 0$ ดังนั้น $\\operatorname{curl}\\vec{F} = \\langle -3y, x, 0 \\rangle$ แทนจุด $(1, 2, 3)$ ได้ $\\langle -6, 1, 0 \\rangle$",
+      "formulaIds": [
+        "scma-f68"
+      ]
+    },
+    {
+      "id": "scma-q106",
+      "topicId": "v11-12",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "Vector Calculus Identities",
+      "source": "V12_CurlDiv_handout.pdf",
+      "sourceFile": "V12_CurlDiv_handout.pdf",
+      "question": "สำหรับสนามสเกลาร์เรียบ $f$ และสนามเวกเตอร์เรียบ $\\vec{F}$ ใดๆ บน $\\mathbb{R}^3$ ข้อใดต่อไปนี้ **เป็นจริงเสมอ**?",
+      "prompt": "สำหรับสนามสเกลาร์เรียบ $f$ และสนามเวกเตอร์เรียบ $\\vec{F}$ ใดๆ บน $\\mathbb{R}^3$ ข้อใดต่อไปนี้ **เป็นจริงเสมอ**?",
+      "choices": [
+        "$\\operatorname{div}(\\operatorname{curl}\\vec{F}) = 0$ และ $\\operatorname{curl}(\\nabla f) = \\vec{0}$",
+        "$\\operatorname{curl}(\\operatorname{div}\\vec{F}) = \\vec{0}$ และ $\\operatorname{div}(\\nabla f) = 0$",
+        "$\\operatorname{div}(\\nabla f) = 0$ และ $\\operatorname{curl}(\\nabla f) = \\vec{0}$",
+        "$\\nabla(\\operatorname{curl}\\vec{F}) = \\vec{0}$ และ $\\operatorname{div}(\\operatorname{curl}\\vec{F}) = 0$"
+      ],
+      "answerIndex": 0,
+      "hint": "ตรวจสอบทั้งชนิดของปริมาณ (เคิร์ลกระทำกับเวกเตอร์ เกรเดียนต์กระทำกับสเกลาร์) และเอกลักษณ์ศูนย์พื้นฐานสองข้อของแคลคูลัสเวกเตอร์",
+      "explanation": "เอกลักษณ์ศูนย์พื้นฐานทั้งสองคือ $\\operatorname{div}(\\operatorname{curl}\\vec{F}) = 0$ และ $\\operatorname{curl}(\\nabla f) = \\vec{0}$ (จากสมบัติการสลับลำดับอนุพันธ์ย่อยผสม) ส่วน $\\operatorname{div}(\\nabla f) = \\nabla^2 f$ ไม่จำเป็นต้องเป็นศูนย์ และ $\\operatorname{curl}(\\operatorname{div}\\vec{F})$ กับ $\\nabla(\\operatorname{curl}\\vec{F})$ ไม่นิยามเพราะชนิดปริมาณไม่ตรงกับตัวดำเนินการ",
+      "solution": "เอกลักษณ์ศูนย์พื้นฐานทั้งสองคือ $\\operatorname{div}(\\operatorname{curl}\\vec{F}) = 0$ และ $\\operatorname{curl}(\\nabla f) = \\vec{0}$ (จากสมบัติการสลับลำดับอนุพันธ์ย่อยผสม) ส่วน $\\operatorname{div}(\\nabla f) = \\nabla^2 f$ ไม่จำเป็นต้องเป็นศูนย์ และ $\\operatorname{curl}(\\operatorname{div}\\vec{F})$ กับ $\\nabla(\\operatorname{curl}\\vec{F})$ ไม่นิยามเพราะชนิดปริมาณไม่ตรงกับตัวดำเนินการ",
+      "formulaIds": [
+        "scma-f68",
+        "scma-f69",
+        "scma-f70"
+      ]
     }
   ]
 }

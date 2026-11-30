@@ -2978,6 +2978,787 @@
         "scma-f71"
       ],
       "hint": "A function is harmonic when its Laplacian vanishes: $\\nabla^2 f = f_{xx} + f_{yy} + f_{zz} = 0$. Compute the pure second partial derivatives for each choice."
+    },
+    {
+      "id": "scma-q75",
+      "topicId": "calc-apps",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Absolute Extrema",
+      "source": "SCMA115-SampleFinal.pdf",
+      "sourceFile": "SCMA115-SampleFinal.pdf",
+      "question": "What is the absolute maximum value of $f(x) = x e^{-x/2}$ on the closed interval $[0, 4]$?",
+      "prompt": "What is the absolute maximum value of $f(x) = x e^{-x/2}$ on the closed interval $[0, 4]$?",
+      "choices": [
+        "$0$",
+        "$\\frac{2}{e}$",
+        "$\\frac{4}{e^2}$",
+        "$\\frac{1}{e}$"
+      ],
+      "answerIndex": 1,
+      "hint": "Differentiate using the product rule to find the critical number in $(0, 4)$, then compare $f(0)$, $f(2)$, and $f(4)$.",
+      "explanation": "$f'(x) = e^{-x/2} - \\frac{x}{2}e^{-x/2} = e^{-x/2}\\left(1 - \\frac{x}{2}\\right) = 0 \\implies x = 2 \\in (0, 4)$. Evaluating at all candidates: $f(0) = 0$, $f(2) = \\frac{2}{e} \\approx 0.736$, and $f(4) = \\frac{4}{e^2} \\approx 0.541$. Thus the absolute maximum value is $\\frac{2}{e}$.",
+      "solution": "$f'(x) = e^{-x/2} - \\frac{x}{2}e^{-x/2} = e^{-x/2}\\left(1 - \\frac{x}{2}\\right) = 0 \\implies x = 2 \\in (0, 4)$. Evaluating at all candidates: $f(0) = 0$, $f(2) = \\frac{2}{e} \\approx 0.736$, and $f(4) = \\frac{4}{e^2} \\approx 0.541$. Thus the absolute maximum value is $\\frac{2}{e}$.",
+      "formulaIds": [
+        "scma-f01"
+      ]
+    },
+    {
+      "id": "scma-q76",
+      "topicId": "calc-apps",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Inflection Points",
+      "source": "SCMA115-SampleFinal.pdf",
+      "sourceFile": "SCMA115-SampleFinal.pdf",
+      "question": "For $f(x) = x^3 - 6x^2 + 9x + 2$, on which interval is $f$ concave down, and what is its inflection point?",
+      "prompt": "For $f(x) = x^3 - 6x^2 + 9x + 2$, on which interval is $f$ concave down, and what is its inflection point?",
+      "choices": [
+        "Concave down on $(-\\infty, 2)$; inflection point $(2, 4)$",
+        "Concave down on $(2, \\infty)$; inflection point $(2, 4)$",
+        "Concave down on $(-\\infty, 2)$; inflection point $(2, 2)$",
+        "Concave down on $(1, 3)$; inflection point $(2, 4)$"
+      ],
+      "answerIndex": 0,
+      "hint": "Compute $f''(x)$, find where $f''(x) < 0$, and substitute the root of $f''(x) = 0$ into the original $f(x)$.",
+      "explanation": "$f'(x) = 3x^2 - 12x + 9$ and $f''(x) = 6x - 12 = 6(x - 2)$. Since $f''(x) < 0$ for $x < 2$ and $f''(x) > 0$ for $x > 2$, $f$ is concave down on $(-\\infty, 2)$ and changes concavity at $x = 2$, where $f(2) = 8 - 24 + 18 + 2 = 4$.",
+      "solution": "$f'(x) = 3x^2 - 12x + 9$ and $f''(x) = 6x - 12 = 6(x - 2)$. Since $f''(x) < 0$ for $x < 2$ and $f''(x) > 0$ for $x > 2$, $f$ is concave down on $(-\\infty, 2)$ and changes concavity at $x = 2$, where $f(2) = 8 - 24 + 18 + 2 = 4$.",
+      "formulaIds": [
+        "scma-f03"
+      ]
+    },
+    {
+      "id": "scma-q77",
+      "topicId": "calc-apps",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "Optimization",
+      "source": "SCMA115-SampleFinal.pdf",
+      "sourceFile": "SCMA115-SampleFinal.pdf",
+      "question": "A rectangle has its base on the $x$-axis and its two upper vertices on the parabola $y = 12 - x^2$. What is the maximum possible area of the rectangle?",
+      "prompt": "A rectangle has its base on the $x$-axis and its two upper vertices on the parabola $y = 12 - x^2$. What is the maximum possible area of the rectangle?",
+      "choices": [
+        "$16$",
+        "$24$",
+        "$32$",
+        "$48$"
+      ],
+      "answerIndex": 2,
+      "hint": "By symmetry, let the right base vertex be $(x, 0)$ with $x > 0$, so the width is $2x$ and the height is $12 - x^2$. Maximize $A(x) = 2x(12 - x^2)$.",
+      "explanation": "The rectangle has width $2x$ and height $y = 12 - x^2$, so $A(x) = 2x(12 - x^2) = 24x - 2x^3$ for $0 < x < \\sqrt{12}$. Setting $A'(x) = 24 - 6x^2 = 0$ gives $x = 2$. Since $A''(2) = -12(2) = -24 < 0$, $x = 2$ yields the maximum area $A(2) = 2(2)(12 - 4) = 32$.",
+      "solution": "The rectangle has width $2x$ and height $y = 12 - x^2$, so $A(x) = 2x(12 - x^2) = 24x - 2x^3$ for $0 < x < \\sqrt{12}$. Setting $A'(x) = 24 - 6x^2 = 0$ gives $x = 2$. Since $A''(2) = -12(2) = -24 < 0$, $x = 2$ yields the maximum area $A(2) = 2(2)(12 - 4) = 32$.",
+      "formulaIds": [
+        "scma-f02",
+        "scma-f03"
+      ]
+    },
+    {
+      "id": "scma-q78",
+      "topicId": "calc-apps",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "Asymptotes",
+      "source": "SCMA115-SampleFinal.pdf",
+      "sourceFile": "SCMA115-SampleFinal.pdf",
+      "question": "What are all the vertical and horizontal asymptotes of $f(x) = \\frac{2x^2 - 8}{x^2 - 4x + 3}$?",
+      "prompt": "What are all the vertical and horizontal asymptotes of $f(x) = \\frac{2x^2 - 8}{x^2 - 4x + 3}$?",
+      "choices": [
+        "Vertical: $x = 1, 3$; Horizontal: $y = 0$",
+        "Vertical: $x = -1, -3$; Horizontal: $y = 2$",
+        "Vertical: $x = 2, -2$; Horizontal: $y = 2$",
+        "Vertical: $x = 1, 3$; Horizontal: $y = 2$"
+      ],
+      "answerIndex": 3,
+      "hint": "Factor both numerator and denominator to check for cancellations, then evaluate $\\lim_{x \\to \\pm\\infty} f(x)$.",
+      "explanation": "Factoring gives $f(x) = \\frac{2(x - 2)(x + 2)}{(x - 1)(x - 3)}$, with no common factors. The denominator is zero at $x = 1$ and $x = 3$ (vertical asymptotes). Since numerator and denominator have the same degree, $\\lim_{x \\to \\pm\\infty} f(x) = \\frac{2}{1} = 2$, giving horizontal asymptote $y = 2$.",
+      "solution": "Factoring gives $f(x) = \\frac{2(x - 2)(x + 2)}{(x - 1)(x - 3)}$, with no common factors. The denominator is zero at $x = 1$ and $x = 3$ (vertical asymptotes). Since numerator and denominator have the same degree, $\\lim_{x \\to \\pm\\infty} f(x) = \\frac{2}{1} = 2$, giving horizontal asymptote $y = 2$.",
+      "formulaIds": [
+        "scma-f04"
+      ]
+    },
+    {
+      "id": "scma-q79",
+      "topicId": "calc-apps",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Area Between Curves",
+      "source": "SCMA115-SampleFinal.pdf",
+      "sourceFile": "SCMA115-SampleFinal.pdf",
+      "question": "What is the area of the region enclosed by the parabola $x = y^2$ and the line $x = y + 2$?",
+      "prompt": "What is the area of the region enclosed by the parabola $x = y^2$ and the line $x = y + 2$?",
+      "choices": [
+        "$\\frac{7}{2}$",
+        "$\\frac{9}{2}$",
+        "$\\frac{11}{2}$",
+        "$9$"
+      ],
+      "answerIndex": 1,
+      "hint": "Integrate with respect to $y$: find the $y$-intersections from $y^2 = y + 2$, then compute $\\int_{y_1}^{y_2} (x_{\\text{right}} - x_{\\text{left}})\\,dy$.",
+      "explanation": "Intersections satisfy $y^2 = y + 2 \\implies (y - 2)(y + 1) = 0 \\implies y = -1, 2$. On $[-1, 2]$, $y + 2 \\ge y^2$, so $A = \\int_{-1}^{2} (y + 2 - y^2)\\,dy = \\left[\\frac{y^2}{2} + 2y - \\frac{y^3}{3}\\right]_{-1}^{2} = \\left(2 + 4 - \\frac{8}{3}\\right) - \\left(\\frac{1}{2} - 2 + \\frac{1}{3}\\right) = \\frac{10}{3} + \\frac{7}{6} = \\frac{9}{2}$.",
+      "solution": "Intersections satisfy $y^2 = y + 2 \\implies (y - 2)(y + 1) = 0 \\implies y = -1, 2$. On $[-1, 2]$, $y + 2 \\ge y^2$, so $A = \\int_{-1}^{2} (y + 2 - y^2)\\,dy = \\left[\\frac{y^2}{2} + 2y - \\frac{y^3}{3}\\right]_{-1}^{2} = \\left(2 + 4 - \\frac{8}{3}\\right) - \\left(\\frac{1}{2} - 2 + \\frac{1}{3}\\right) = \\frac{10}{3} + \\frac{7}{6} = \\frac{9}{2}$.",
+      "formulaIds": [
+        "scma-f06"
+      ]
+    },
+    {
+      "id": "scma-q80",
+      "topicId": "v01-04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "Angle Between Vectors",
+      "source": "V02_UnitVectorAndDotProduct_handout.pdf",
+      "sourceFile": "V02_UnitVectorAndDotProduct_handout.pdf",
+      "question": "For which values of $c$ are the vectors $\\vec{u} = \\langle c, 2, -1 \\rangle$ and $\\vec{v} = \\langle c, -c, 3 \\rangle$ orthogonal?",
+      "prompt": "For which values of $c$ are the vectors $\\vec{u} = \\langle c, 2, -1 \\rangle$ and $\\vec{v} = \\langle c, -c, 3 \\rangle$ orthogonal?",
+      "choices": [
+        "$c = 3$ or $c = -1$",
+        "$c = -3$ or $c = 1$",
+        "$c = 3$ only",
+        "$c = 2$ or $c = -1$"
+      ],
+      "answerIndex": 0,
+      "hint": "Two nonzero vectors are orthogonal if and only if their dot product $\\vec{u} \\cdot \\vec{v}$ equals $0$.",
+      "explanation": "Set $\\vec{u} \\cdot \\vec{v} = c(c) + 2(-c) + (-1)(3) = c^2 - 2c - 3 = 0$. Factoring gives $(c - 3)(c + 1) = 0$, so $c = 3$ or $c = -1$.",
+      "solution": "Set $\\vec{u} \\cdot \\vec{v} = c(c) + 2(-c) + (-1)(3) = c^2 - 2c - 3 = 0$. Factoring gives $(c - 3)(c + 1) = 0$, so $c = 3$ or $c = -1$.",
+      "formulaIds": [
+        "scma-f10",
+        "scma-f11"
+      ]
+    },
+    {
+      "id": "scma-q81",
+      "topicId": "v01-04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Vector Projection",
+      "source": "V03_ProjectionAndCrossProduct_handout.pdf",
+      "sourceFile": "V03_ProjectionAndCrossProduct_handout.pdf",
+      "question": "Let $\\vec{a} = \\langle 1, 2, -2 \\rangle$ and $\\vec{b} = \\langle 4, 5, -2 \\rangle$. What is the component of $\\vec{b}$ orthogonal to $\\vec{a}$, i.e., $\\vec{b}_{\\perp} = \\vec{b} - \\operatorname{proj}_{\\vec{a}}\\vec{b}$?",
+      "prompt": "Let $\\vec{a} = \\langle 1, 2, -2 \\rangle$ and $\\vec{b} = \\langle 4, 5, -2 \\rangle$. What is the component of $\\vec{b}$ orthogonal to $\\vec{a}$, i.e., $\\vec{b}_{\\perp} = \\vec{b} - \\operatorname{proj}_{\\vec{a}}\\vec{b}$?",
+      "choices": [
+        "$\\langle 2, 4, -4 \\rangle$",
+        "$\\langle 2, 1, -2 \\rangle$",
+        "$\\langle 2, 1, 2 \\rangle$",
+        "$\\langle 3, 3, 0 \\rangle$"
+      ],
+      "answerIndex": 2,
+      "hint": "First compute $\\operatorname{proj}_{\\vec{a}}\\vec{b} = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}|^2}\\vec{a}$, then subtract it from $\\vec{b}$. Verify that $\\vec{a} \\cdot \\vec{b}_{\\perp} = 0$.",
+      "explanation": "We have $\\vec{a} \\cdot \\vec{b} = 4 + 10 + 4 = 18$ and $|\\vec{a}|^2 = 1 + 4 + 4 = 9$. Hence $\\operatorname{proj}_{\\vec{a}}\\vec{b} = \\frac{18}{9}\\langle 1, 2, -2 \\rangle = \\langle 2, 4, -4 \\rangle$, and $\\vec{b}_{\\perp} = \\langle 4, 5, -2 \\rangle - \\langle 2, 4, -4 \\rangle = \\langle 2, 1, 2 \\rangle$ (check: $\\vec{a}\\cdot\\vec{b}_{\\perp} = 2 + 2 - 4 = 0$).",
+      "solution": "We have $\\vec{a} \\cdot \\vec{b} = 4 + 10 + 4 = 18$ and $|\\vec{a}|^2 = 1 + 4 + 4 = 9$. Hence $\\operatorname{proj}_{\\vec{a}}\\vec{b} = \\frac{18}{9}\\langle 1, 2, -2 \\rangle = \\langle 2, 4, -4 \\rangle$, and $\\vec{b}_{\\perp} = \\langle 4, 5, -2 \\rangle - \\langle 2, 4, -4 \\rangle = \\langle 2, 1, 2 \\rangle$ (check: $\\vec{a}\\cdot\\vec{b}_{\\perp} = 2 + 2 - 4 = 0$).",
+      "formulaIds": [
+        "scma-f13"
+      ]
+    },
+    {
+      "id": "scma-q82",
+      "topicId": "v01-04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Scalar Triple Product",
+      "source": "V03_ProjectionAndCrossProduct_handout.pdf",
+      "sourceFile": "V03_ProjectionAndCrossProduct_handout.pdf",
+      "question": "What is the volume of the parallelepiped determined by the vectors $\\vec{a} = \\langle 1, 0, 2 \\rangle$, $\\vec{b} = \\langle 0, 3, 1 \\rangle$, and $\\vec{c} = \\langle 2, 1, 0 \\rangle$?",
+      "prompt": "What is the volume of the parallelepiped determined by the vectors $\\vec{a} = \\langle 1, 0, 2 \\rangle$, $\\vec{b} = \\langle 0, 3, 1 \\rangle$, and $\\vec{c} = \\langle 2, 1, 0 \\rangle$?",
+      "choices": [
+        "$11$",
+        "$12$",
+        "$-13$",
+        "$13$"
+      ],
+      "answerIndex": 3,
+      "hint": "Volume is the absolute value of the scalar triple product $V = |\\vec{a} \\cdot (\\vec{b} \\times \\vec{c})|$, computed as the $3 \\times 3$ determinant.",
+      "explanation": "$\\vec{a} \\cdot (\\vec{b} \\times \\vec{c}) = \\begin{vmatrix} 1 & 0 & 2 \\\\ 0 & 3 & 1 \\\\ 2 & 1 & 0 \\end{vmatrix} = 1(0 - 1) - 0 + 2(0 - 6) = -1 - 12 = -13$. Taking the absolute value gives volume $V = |-13| = 13$.",
+      "solution": "$\\vec{a} \\cdot (\\vec{b} \\times \\vec{c}) = \\begin{vmatrix} 1 & 0 & 2 \\\\ 0 & 3 & 1 \\\\ 2 & 1 & 0 \\end{vmatrix} = 1(0 - 1) - 0 + 2(0 - 6) = -1 - 12 = -13$. Taking the absolute value gives volume $V = |-13| = 13$.",
+      "formulaIds": [
+        "scma-f16"
+      ]
+    },
+    {
+      "id": "scma-q83",
+      "topicId": "v01-04",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "Equations of Planes",
+      "source": "V04_EqOfLineAndPlane_handout.pdf",
+      "sourceFile": "V04_EqOfLineAndPlane_handout.pdf",
+      "question": "At which point does the line $x = 1 + 2t$, $y = 3 - t$, $z = 2 + t$ intersect the plane $2x + y - z = 9$?",
+      "prompt": "At which point does the line $x = 1 + 2t$, $y = 3 - t$, $z = 2 + t$ intersect the plane $2x + y - z = 9$?",
+      "choices": [
+        "$(5, 1, 4)$",
+        "$(7, 0, 5)$",
+        "$(3, 2, 3)$",
+        "$(9, -1, 6)$"
+      ],
+      "answerIndex": 1,
+      "hint": "Substitute the parametric expressions for $x, y, z$ directly into the plane equation, solve for $t$, and plug $t$ back into the line.",
+      "explanation": "Substituting into $2x + y - z = 9$ gives $2(1 + 2t) + (3 - t) - (2 + t) = 9 \\implies 3 + 2t = 9 \\implies t = 3$. Plugging $t = 3$ into the line yields $(1 + 6,\\, 3 - 3,\\, 2 + 3) = (7, 0, 5)$.",
+      "solution": "Substituting into $2x + y - z = 9$ gives $2(1 + 2t) + (3 - t) - (2 + t) = 9 \\implies 3 + 2t = 9 \\implies t = 3$. Plugging $t = 3$ into the line yields $(1 + 6,\\, 3 - 3,\\, 2 + 3) = (7, 0, 5)$.",
+      "formulaIds": [
+        "scma-f18",
+        "scma-f19"
+      ]
+    },
+    {
+      "id": "scma-q84",
+      "topicId": "v01-04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Distance Between Planes",
+      "source": "V04_EqOfLineAndPlane_handout.pdf",
+      "sourceFile": "V04_EqOfLineAndPlane_handout.pdf",
+      "question": "What is the perpendicular distance from the point $P(2, -1, 3)$ to the plane $2x - 2y + z = 3$?",
+      "prompt": "What is the perpendicular distance from the point $P(2, -1, 3)$ to the plane $2x - 2y + z = 3$?",
+      "choices": [
+        "$\\frac{4}{3}$",
+        "$\\frac{5}{3}$",
+        "$2$",
+        "$3$"
+      ],
+      "answerIndex": 2,
+      "hint": "Rewrite the plane as $ax + by + cz + d = 0$ and apply $D = \\frac{|ax_0 + by_0 + cz_0 + d|}{\\sqrt{a^2 + b^2 + c^2}}$.",
+      "explanation": "Writing the plane as $2x - 2y + z - 3 = 0$, we obtain $D = \\frac{|2(2) - 2(-1) + 1(3) - 3|}{\\sqrt{2^2 + (-2)^2 + 1^2}} = \\frac{|4 + 2 + 3 - 3|}{\\sqrt{9}} = \\frac{6}{3} = 2$.",
+      "solution": "Writing the plane as $2x - 2y + z - 3 = 0$, we obtain $D = \\frac{|2(2) - 2(-1) + 1(3) - 3|}{\\sqrt{2^2 + (-2)^2 + 1^2}} = \\frac{|4 + 2 + 3 - 3|}{\\sqrt{9}} = \\frac{6}{3} = 2$.",
+      "formulaIds": [
+        "scma-f19"
+      ]
+    },
+    {
+      "id": "scma-q85",
+      "topicId": "v05-06",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "Vector Limits",
+      "source": "V05_FunctionVec_handout.pdf",
+      "sourceFile": "V05_FunctionVec_handout.pdf",
+      "question": "Evaluate $\\lim_{t \\to 0} \\left\\langle \\frac{\\sin(3t)}{t},\\; \\frac{1 - \\cos t}{t},\\; e^{-2t} \\right\\rangle$.",
+      "prompt": "Evaluate $\\lim_{t \\to 0} \\left\\langle \\frac{\\sin(3t)}{t},\\; \\frac{1 - \\cos t}{t},\\; e^{-2t} \\right\\rangle$.",
+      "choices": [
+        "$\\langle 3, 0, 1 \\rangle$",
+        "$\\langle 1, 0, 1 \\rangle$",
+        "$\\langle 3, 1, 1 \\rangle$",
+        "$\\langle 3, 0, 0 \\rangle$"
+      ],
+      "answerIndex": 0,
+      "hint": "Take the limit of each component separately using the standard trig limits $\\lim_{u \\to 0}\\frac{\\sin u}{u} = 1$ and $\\lim_{t \\to 0}\\frac{1 - \\cos t}{t} = 0$.",
+      "explanation": "Componentwise: $\\lim_{t \\to 0}\\frac{\\sin(3t)}{t} = 3\\lim_{t \\to 0}\\frac{\\sin(3t)}{3t} = 3$, $\\lim_{t \\to 0}\\frac{1 - \\cos t}{t} = 0$, and $\\lim_{t \\to 0} e^{-2t} = e^0 = 1$. Thus the limit is $\\langle 3, 0, 1 \\rangle$.",
+      "solution": "Componentwise: $\\lim_{t \\to 0}\\frac{\\sin(3t)}{t} = 3\\lim_{t \\to 0}\\frac{\\sin(3t)}{3t} = 3$, $\\lim_{t \\to 0}\\frac{1 - \\cos t}{t} = 0$, and $\\lim_{t \\to 0} e^{-2t} = e^0 = 1$. Thus the limit is $\\langle 3, 0, 1 \\rangle$.",
+      "formulaIds": [
+        "scma-f20"
+      ]
+    },
+    {
+      "id": "scma-q86",
+      "topicId": "v05-06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Vector Differentiation Rules",
+      "source": "V06_IntDiffVec_handout.pdf",
+      "sourceFile": "V06_IntDiffVec_handout.pdf",
+      "question": "Let $\\vec{u}(t) = \\langle t, t^2, 1 \\rangle$ and $\\vec{v}(t) = \\langle 2, t, t^3 \\rangle$. What is $\\left.\\frac{d}{dt}\\bigl(\\vec{u}(t) \\cdot \\vec{v}(t)\\bigr)\\right|_{t = 1}$?",
+      "prompt": "Let $\\vec{u}(t) = \\langle t, t^2, 1 \\rangle$ and $\\vec{v}(t) = \\langle 2, t, t^3 \\rangle$. What is $\\left.\\frac{d}{dt}\\bigl(\\vec{u}(t) \\cdot \\vec{v}(t)\\bigr)\\right|_{t = 1}$?",
+      "choices": [
+        "$4$",
+        "$6$",
+        "$7$",
+        "$8$"
+      ],
+      "answerIndex": 3,
+      "hint": "Either compute $\\vec{u}(t)\\cdot\\vec{v}(t)$ first and differentiate, or apply the dot-product rule $\\vec{u}'(t)\\cdot\\vec{v}(t) + \\vec{u}(t)\\cdot\\vec{v}'(t)$.",
+      "explanation": "Using the product rule at $t = 1$: $\\vec{u}(1) = \\langle 1, 1, 1 \\rangle$, $\\vec{u}'(1) = \\langle 1, 2, 0 \\rangle$, $\\vec{v}(1) = \\langle 2, 1, 1 \\rangle$, $\\vec{v}'(1) = \\langle 0, 1, 3 \\rangle$. Thus $\\vec{u}'(1)\\cdot\\vec{v}(1) + \\vec{u}(1)\\cdot\\vec{v}'(1) = (2 + 2 + 0) + (0 + 1 + 3) = 8$. (Directly: $\\vec{u}\\cdot\\vec{v} = 2t + 2t^3$, whose derivative $2 + 6t^2$ at $t=1$ is $8$.)",
+      "solution": "Using the product rule at $t = 1$: $\\vec{u}(1) = \\langle 1, 1, 1 \\rangle$, $\\vec{u}'(1) = \\langle 1, 2, 0 \\rangle$, $\\vec{v}(1) = \\langle 2, 1, 1 \\rangle$, $\\vec{v}'(1) = \\langle 0, 1, 3 \\rangle$. Thus $\\vec{u}'(1)\\cdot\\vec{v}(1) + \\vec{u}(1)\\cdot\\vec{v}'(1) = (2 + 2 + 0) + (0 + 1 + 3) = 8$. (Directly: $\\vec{u}\\cdot\\vec{v} = 2t + 2t^3$, whose derivative $2 + 6t^2$ at $t=1$ is $8$.)",
+      "formulaIds": [
+        "scma-f24"
+      ]
+    },
+    {
+      "id": "scma-q87",
+      "topicId": "v05-06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Constant-Length Orthogonality",
+      "source": "V06_IntDiffVec_handout.pdf",
+      "sourceFile": "V06_IntDiffVec_handout.pdf",
+      "question": "If a differentiable space curve $\\vec{r}(t)$ lies entirely on the sphere $x^2 + y^2 + z^2 = 25$, which statement MUST be true for all $t$?",
+      "prompt": "If a differentiable space curve $\\vec{r}(t)$ lies entirely on the sphere $x^2 + y^2 + z^2 = 25$, which statement MUST be true for all $t$?",
+      "choices": [
+        "$\\vec{r}(t) \\times \\vec{r}'(t) = \\vec{0}$",
+        "$\\vec{r}(t) \\cdot \\vec{r}'(t) = 0$",
+        "$|\\vec{r}'(t)| = 5$",
+        "$\\vec{r}''(t) = \\vec{0}$"
+      ],
+      "answerIndex": 1,
+      "hint": "Lying on the sphere means $|\\vec{r}(t)|^2 = \\vec{r}(t) \\cdot \\vec{r}(t) = 25$ (a constant). Differentiate both sides with respect to $t$.",
+      "explanation": "Since $\\vec{r}(t)$ lies on the sphere of radius $5$, $\\vec{r}(t) \\cdot \\vec{r}(t) = 25$. Differentiating both sides gives $2\\vec{r}(t) \\cdot \\vec{r}'(t) = 0 \\implies \\vec{r}(t) \\cdot \\vec{r}'(t) = 0$: the position vector is always orthogonal to the tangent vector.",
+      "solution": "Since $\\vec{r}(t)$ lies on the sphere of radius $5$, $\\vec{r}(t) \\cdot \\vec{r}(t) = 25$. Differentiating both sides gives $2\\vec{r}(t) \\cdot \\vec{r}'(t) = 0 \\implies \\vec{r}(t) \\cdot \\vec{r}'(t) = 0$: the position vector is always orthogonal to the tangent vector.",
+      "formulaIds": [
+        "scma-f25"
+      ]
+    },
+    {
+      "id": "scma-q88",
+      "topicId": "v05-06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Unit Tangent Vector",
+      "source": "V06_IntDiffVec_handout.pdf",
+      "sourceFile": "V06_IntDiffVec_handout.pdf",
+      "question": "What is the unit tangent vector $\\vec{T}(0)$ to the space curve $\\vec{r}(t) = \\langle e^{2t},\\; \\sin(2t),\\; 2t + 1 \\rangle$?",
+      "prompt": "What is the unit tangent vector $\\vec{T}(0)$ to the space curve $\\vec{r}(t) = \\langle e^{2t},\\; \\sin(2t),\\; 2t + 1 \\rangle$?",
+      "choices": [
+        "$\\langle 2, 2, 2 \\rangle$",
+        "$\\left\\langle \\frac{1}{\\sqrt{2}}, 0, \\frac{1}{\\sqrt{2}} \\right\\rangle$",
+        "$\\left\\langle \\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}} \\right\\rangle$",
+        "$\\left\\langle \\frac{1}{3}, \\frac{1}{3}, \\frac{1}{3} \\right\\rangle$"
+      ],
+      "answerIndex": 2,
+      "hint": "Differentiate $\\vec{r}(t)$ componentwise, evaluate at $t = 0$, and divide by the magnitude $|\\vec{r}'(0)|$.",
+      "explanation": "$\\vec{r}'(t) = \\langle 2e^{2t},\\; 2\\cos(2t),\\; 2 \\rangle$, so $\\vec{r}'(0) = \\langle 2, 2, 2 \\rangle$ with $|\\vec{r}'(0)| = \\sqrt{4 + 4 + 4} = 2\\sqrt{3}$. Therefore $\\vec{T}(0) = \\frac{\\vec{r}'(0)}{|\\vec{r}'(0)|} = \\left\\langle \\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}} \\right\\rangle$.",
+      "solution": "$\\vec{r}'(t) = \\langle 2e^{2t},\\; 2\\cos(2t),\\; 2 \\rangle$, so $\\vec{r}'(0) = \\langle 2, 2, 2 \\rangle$ with $|\\vec{r}'(0)| = \\sqrt{4 + 4 + 4} = 2\\sqrt{3}$. Therefore $\\vec{T}(0) = \\frac{\\vec{r}'(0)}{|\\vec{r}'(0)|} = \\left\\langle \\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}} \\right\\rangle$.",
+      "formulaIds": [
+        "scma-f22",
+        "scma-f23"
+      ]
+    },
+    {
+      "id": "scma-q89",
+      "topicId": "v05-06",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "Vector Integrals",
+      "source": "V06_IntDiffVec_handout.pdf",
+      "sourceFile": "V06_IntDiffVec_handout.pdf",
+      "question": "Evaluate the definite vector integral $\\int_0^1 \\left( \\frac{2t}{1 + t^2}\\,\\vec{i} + t e^{t^2}\\,\\vec{j} + \\frac{1}{1 + t^2}\\,\\vec{k} \\right) dt$.",
+      "prompt": "Evaluate the definite vector integral $\\int_0^1 \\left( \\frac{2t}{1 + t^2}\\,\\vec{i} + t e^{t^2}\\,\\vec{j} + \\frac{1}{1 + t^2}\\,\\vec{k} \\right) dt$.",
+      "choices": [
+        "$(\\ln 2)\\,\\vec{i} + \\frac{e - 1}{2}\\,\\vec{j} + \\frac{\\pi}{4}\\,\\vec{k}$",
+        "$(\\ln 2)\\,\\vec{i} + (e - 1)\\,\\vec{j} + \\frac{\\pi}{4}\\,\\vec{k}$",
+        "$(\\ln 2)\\,\\vec{i} + \\frac{e - 1}{2}\\,\\vec{j} + \\frac{\\pi}{2}\\,\\vec{k}$",
+        "$2(\\ln 2)\\,\\vec{i} + \\frac{e}{2}\\,\\vec{j} + \\frac{\\pi}{4}\\,\\vec{k}$"
+      ],
+      "answerIndex": 0,
+      "hint": "Integrate each component on $[0, 1]$: use $u = 1 + t^2$ for $\\vec{i}$, $u = t^2$ for $\\vec{j}$, and $\\arctan t$ for $\\vec{k}$.",
+      "explanation": "Componentwise: $\\int_0^1 \\frac{2t}{1+t^2}\\,dt = [\\ln(1+t^2)]_0^1 = \\ln 2$; $\\int_0^1 t e^{t^2}\\,dt = \\left[\\frac{1}{2}e^{t^2}\\right]_0^1 = \\frac{e - 1}{2}$; $\\int_0^1 \\frac{1}{1+t^2}\\,dt = [\\arctan t]_0^1 = \\frac{\\pi}{4}$. Combining gives $(\\ln 2)\\,\\vec{i} + \\frac{e - 1}{2}\\,\\vec{j} + \\frac{\\pi}{4}\\,\\vec{k}$.",
+      "solution": "Componentwise: $\\int_0^1 \\frac{2t}{1+t^2}\\,dt = [\\ln(1+t^2)]_0^1 = \\ln 2$; $\\int_0^1 t e^{t^2}\\,dt = \\left[\\frac{1}{2}e^{t^2}\\right]_0^1 = \\frac{e - 1}{2}$; $\\int_0^1 \\frac{1}{1+t^2}\\,dt = [\\arctan t]_0^1 = \\frac{\\pi}{4}$. Combining gives $(\\ln 2)\\,\\vec{i} + \\frac{e - 1}{2}\\,\\vec{j} + \\frac{\\pi}{4}\\,\\vec{k}$.",
+      "formulaIds": [
+        "scma-f26"
+      ]
+    },
+    {
+      "id": "scma-q90",
+      "topicId": "v07-08",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "Arc Length",
+      "source": "V07_ArcLengthCurva_handout.pdf",
+      "sourceFile": "V07_ArcLengthCurva_handout.pdf",
+      "question": "What is the arc length of one full turn of the circular helix $\\vec{r}(t) = \\langle 3\\cos t,\\; 3\\sin t,\\; 4t \\rangle$ for $0 \\le t \\le 2\\pi$?",
+      "prompt": "What is the arc length of one full turn of the circular helix $\\vec{r}(t) = \\langle 3\\cos t,\\; 3\\sin t,\\; 4t \\rangle$ for $0 \\le t \\le 2\\pi$?",
+      "choices": [
+        "$6\\pi$",
+        "$8\\pi$",
+        "$10\\pi$",
+        "$14\\pi$"
+      ],
+      "answerIndex": 2,
+      "hint": "Compute $|\\vec{r}'(t)|$ using $\\sin^2 t + \\cos^2 t = 1$, then integrate from $0$ to $2\\pi$.",
+      "explanation": "$\\vec{r}'(t) = \\langle -3\\sin t,\\; 3\\cos t,\\; 4 \\rangle$, so $|\\vec{r}'(t)| = \\sqrt{9\\sin^2 t + 9\\cos^2 t + 16} = \\sqrt{9 + 16} = 5$. Thus $L = \\int_0^{2\\pi} 5\\,dt = 10\\pi$.",
+      "solution": "$\\vec{r}'(t) = \\langle -3\\sin t,\\; 3\\cos t,\\; 4 \\rangle$, so $|\\vec{r}'(t)| = \\sqrt{9\\sin^2 t + 9\\cos^2 t + 16} = \\sqrt{9 + 16} = 5$. Thus $L = \\int_0^{2\\pi} 5\\,dt = 10\\pi$.",
+      "formulaIds": [
+        "scma-f51"
+      ]
+    },
+    {
+      "id": "scma-q91",
+      "topicId": "v07-08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Curvature",
+      "source": "V07_ArcLengthCurva_handout.pdf",
+      "sourceFile": "V07_ArcLengthCurva_handout.pdf",
+      "question": "What is the curvature $\\kappa$ of the circular helix $\\vec{r}(t) = \\langle 3\\cos t,\\; 3\\sin t,\\; 4t \\rangle$?",
+      "prompt": "What is the curvature $\\kappa$ of the circular helix $\\vec{r}(t) = \\langle 3\\cos t,\\; 3\\sin t,\\; 4t \\rangle$?",
+      "choices": [
+        "$\\frac{3}{5}$",
+        "$\\frac{3}{25}$",
+        "$\\frac{4}{25}$",
+        "$\\frac{1}{3}$"
+      ],
+      "answerIndex": 1,
+      "hint": "Use $\\kappa = \\frac{|\\vec{r}'(t) \\times \\vec{r}''(t)|}{|\\vec{r}'(t)|^3}$ (or the helix shortcut $\\kappa = \\frac{a}{a^2 + b^2}$).",
+      "explanation": "We have $|\\vec{r}'(t)| = 5$ and $\\vec{r}''(t) = \\langle -3\\cos t,\\; -3\\sin t,\\; 0 \\rangle$. Then $\\vec{r}'(t) \\times \\vec{r}''(t) = \\langle 12\\sin t,\\; -12\\cos t,\\; 9 \\rangle$ with magnitude $\\sqrt{144 + 81} = 15$. Thus $\\kappa = \\frac{15}{5^3} = \\frac{15}{125} = \\frac{3}{25}$.",
+      "solution": "We have $|\\vec{r}'(t)| = 5$ and $\\vec{r}''(t) = \\langle -3\\cos t,\\; -3\\sin t,\\; 0 \\rangle$. Then $\\vec{r}'(t) \\times \\vec{r}''(t) = \\langle 12\\sin t,\\; -12\\cos t,\\; 9 \\rangle$ with magnitude $\\sqrt{144 + 81} = 15$. Thus $\\kappa = \\frac{15}{5^3} = \\frac{15}{125} = \\frac{3}{25}$.",
+      "formulaIds": [
+        "scma-f54"
+      ]
+    },
+    {
+      "id": "scma-q92",
+      "topicId": "v07-08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Curvature",
+      "source": "V07_ArcLengthCurva_handout.pdf",
+      "sourceFile": "V07_ArcLengthCurva_handout.pdf",
+      "question": "What is the curvature $\\kappa$ of the plane curve $y = \\ln(\\cos x)$ at $x = 0$?",
+      "prompt": "What is the curvature $\\kappa$ of the plane curve $y = \\ln(\\cos x)$ at $x = 0$?",
+      "choices": [
+        "$1$",
+        "$0$",
+        "$\\frac{1}{2}$",
+        "$\\sqrt{2}$"
+      ],
+      "answerIndex": 0,
+      "hint": "Apply the plane-curve curvature formula $\\kappa(x) = \\frac{|y''(x)|}{\\bigl(1 + [y'(x)]^2\\bigr)^{3/2}}$.",
+      "explanation": "Differentiating gives $y' = \\frac{-\\sin x}{\\cos x} = -\\tan x$ and $y'' = -\\sec^2 x$. At $x = 0$, $y'(0) = 0$ and $y''(0) = -1$, so $\\kappa(0) = \\frac{|-1|}{(1 + 0^2)^{3/2}} = 1$.",
+      "solution": "Differentiating gives $y' = \\frac{-\\sin x}{\\cos x} = -\\tan x$ and $y'' = -\\sec^2 x$. At $x = 0$, $y'(0) = 0$ and $y''(0) = -1$, so $\\kappa(0) = \\frac{|-1|}{(1 + 0^2)^{3/2}} = 1$.",
+      "formulaIds": [
+        "scma-f55"
+      ]
+    },
+    {
+      "id": "scma-q93",
+      "topicId": "v07-08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "TNB Frame",
+      "source": "V08_NormalBinomal_handout.pdf",
+      "sourceFile": "V08_NormalBinomal_handout.pdf",
+      "question": "For the helix $\\vec{r}(t) = \\langle 3\\cos t,\\; 3\\sin t,\\; 4t \\rangle$, what is the principal unit normal vector $\\vec{N}\\!\\left(\\frac{\\pi}{2}\\right)$?",
+      "prompt": "For the helix $\\vec{r}(t) = \\langle 3\\cos t,\\; 3\\sin t,\\; 4t \\rangle$, what is the principal unit normal vector $\\vec{N}\\!\\left(\\frac{\\pi}{2}\\right)$?",
+      "choices": [
+        "$\\langle -1, 0, 0 \\rangle$",
+        "$\\langle 0, 1, 0 \\rangle$",
+        "$\\left\\langle -\\frac{3}{5}, 0, \\frac{4}{5} \\right\\rangle$",
+        "$\\langle 0, -1, 0 \\rangle$"
+      ],
+      "answerIndex": 3,
+      "hint": "First find $\\vec{T}(t) = \\frac{\\vec{r}'(t)}{|\\vec{r}'(t)|}$, then compute $\\vec{N}(t) = \\frac{\\vec{T}'(t)}{|\\vec{T}'(t)|}$ and evaluate at $t = \\frac{\\pi}{2}$.",
+      "explanation": "Since $|\\vec{r}'(t)| = 5$, $\\vec{T}(t) = \\frac{1}{5}\\langle -3\\sin t,\\; 3\\cos t,\\; 4 \\rangle$. Differentiating gives $\\vec{T}'(t) = \\frac{1}{5}\\langle -3\\cos t,\\; -3\\sin t,\\; 0 \\rangle$ with $|\\vec{T}'(t)| = \\frac{3}{5}$, so $\\vec{N}(t) = \\langle -\\cos t,\\; -\\sin t,\\; 0 \\rangle$. At $t = \\frac{\\pi}{2}$, $\\vec{N}\\!\\left(\\frac{\\pi}{2}\\right) = \\langle 0, -1, 0 \\rangle$.",
+      "solution": "Since $|\\vec{r}'(t)| = 5$, $\\vec{T}(t) = \\frac{1}{5}\\langle -3\\sin t,\\; 3\\cos t,\\; 4 \\rangle$. Differentiating gives $\\vec{T}'(t) = \\frac{1}{5}\\langle -3\\cos t,\\; -3\\sin t,\\; 0 \\rangle$ with $|\\vec{T}'(t)| = \\frac{3}{5}$, so $\\vec{N}(t) = \\langle -\\cos t,\\; -\\sin t,\\; 0 \\rangle$. At $t = \\frac{\\pi}{2}$, $\\vec{N}\\!\\left(\\frac{\\pi}{2}\\right) = \\langle 0, -1, 0 \\rangle$.",
+      "formulaIds": [
+        "scma-f56"
+      ]
+    },
+    {
+      "id": "scma-q94",
+      "topicId": "v07-08",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "Normal Plane",
+      "source": "V08_NormalBinomal_handout.pdf",
+      "sourceFile": "V08_NormalBinomal_handout.pdf",
+      "question": "What is the equation of the normal plane to the twisted cubic $\\vec{r}(t) = \\langle t,\\; t^2,\\; t^3 \\rangle$ at the point $(1, 1, 1)$?",
+      "prompt": "What is the equation of the normal plane to the twisted cubic $\\vec{r}(t) = \\langle t,\\; t^2,\\; t^3 \\rangle$ at the point $(1, 1, 1)$?",
+      "choices": [
+        "$x + 2y + 3z = 0$",
+        "$x + 2y + 3z = 6$",
+        "$3x - 3y + z = 1$",
+        "$2x + 4y + 6z = 1$"
+      ],
+      "answerIndex": 1,
+      "hint": "The normal plane at a point is perpendicular to the tangent vector $\\vec{r}'(t_0)$, so $\\vec{r}'(t_0)$ serves directly as the plane's normal vector.",
+      "explanation": "The point $(1, 1, 1)$ corresponds to $t = 1$. The tangent vector is $\\vec{r}'(t) = \\langle 1, 2t, 3t^2 \\rangle$, so $\\vec{r}'(1) = \\langle 1, 2, 3 \\rangle$. The normal plane is $1(x - 1) + 2(y - 1) + 3(z - 1) = 0 \\implies x + 2y + 3z = 6$.",
+      "solution": "The point $(1, 1, 1)$ corresponds to $t = 1$. The tangent vector is $\\vec{r}'(t) = \\langle 1, 2t, 3t^2 \\rangle$, so $\\vec{r}'(1) = \\langle 1, 2, 3 \\rangle$. The normal plane is $1(x - 1) + 2(y - 1) + 3(z - 1) = 0 \\implies x + 2y + 3z = 6$.",
+      "formulaIds": [
+        "scma-f57"
+      ]
+    },
+    {
+      "id": "scma-q95",
+      "topicId": "v07-08",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "Arc-Length Reparametrization",
+      "source": "V07_ArcLengthCurva_handout.pdf",
+      "sourceFile": "V07_ArcLengthCurva_handout.pdf",
+      "question": "Reparametrize the line $\\vec{r}(t) = \\langle 1 + 2t,\\; 3 - t,\\; 2t \\rangle$ with respect to arc length $s$ measured from $t = 0$ in the direction of increasing $t$.",
+      "prompt": "Reparametrize the line $\\vec{r}(t) = \\langle 1 + 2t,\\; 3 - t,\\; 2t \\rangle$ with respect to arc length $s$ measured from $t = 0$ in the direction of increasing $t$.",
+      "choices": [
+        "$\\vec{r}(s) = \\langle 1 + 2s,\\; 3 - s,\\; 2s \\rangle$",
+        "$\\vec{r}(s) = \\left\\langle 1 + \\frac{2}{9}s,\\; 3 - \\frac{1}{9}s,\\; \\frac{2}{9}s \\right\\rangle$",
+        "$\\vec{r}(s) = \\left\\langle 1 + \\frac{2}{3}s,\\; 3 - \\frac{1}{3}s,\\; \\frac{2}{3}s \\right\\rangle$",
+        "$\\vec{r}(s) = \\left\\langle \\frac{1}{3} + \\frac{2}{3}s,\\; 1 - \\frac{1}{3}s,\\; \\frac{2}{3}s \\right\\rangle$"
+      ],
+      "answerIndex": 2,
+      "hint": "Compute $s(t) = \\int_0^t |\\vec{r}'(u)|\\,du$, solve for $t$ in terms of $s$, and substitute into $\\vec{r}(t)$.",
+      "explanation": "$\\vec{r}'(t) = \\langle 2, -1, 2 \\rangle$ has constant speed $|\\vec{r}'(t)| = \\sqrt{4 + 1 + 4} = 3$. Thus $s = \\int_0^t 3\\,du = 3t \\implies t = \\frac{s}{3}$. Substituting gives $\\vec{r}(s) = \\left\\langle 1 + \\frac{2}{3}s,\\; 3 - \\frac{1}{3}s,\\; \\frac{2}{3}s \\right\\rangle$.",
+      "solution": "$\\vec{r}'(t) = \\langle 2, -1, 2 \\rangle$ has constant speed $|\\vec{r}'(t)| = \\sqrt{4 + 1 + 4} = 3$. Thus $s = \\int_0^t 3\\,du = 3t \\implies t = \\frac{s}{3}$. Substituting gives $\\vec{r}(s) = \\left\\langle 1 + \\frac{2}{3}s,\\; 3 - \\frac{1}{3}s,\\; \\frac{2}{3}s \\right\\rangle$.",
+      "formulaIds": [
+        "scma-f52"
+      ]
+    },
+    {
+      "id": "scma-q96",
+      "topicId": "v09-10",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "Velocity & Speed",
+      "source": "V09_Velocity_handout.pdf",
+      "sourceFile": "V09_Velocity_handout.pdf",
+      "question": "A particle moves along the position curve $\\vec{r}(t) = \\langle 3t^2,\\; 4t^2,\\; 5t \\rangle$. What is its speed at $t = 1$?",
+      "prompt": "A particle moves along the position curve $\\vec{r}(t) = \\langle 3t^2,\\; 4t^2,\\; 5t \\rangle$. What is its speed at $t = 1$?",
+      "choices": [
+        "$5\\sqrt{2}$",
+        "$5\\sqrt{5}$",
+        "$15$",
+        "$125$"
+      ],
+      "answerIndex": 1,
+      "hint": "Find $\\vec{v}(t) = \\vec{r}'(t)$, evaluate $\\vec{v}(1)$, and take its magnitude $|\\vec{v}(1)|$.",
+      "explanation": "$\\vec{v}(t) = \\vec{r}'(t) = \\langle 6t,\\; 8t,\\; 5 \\rangle$. At $t = 1$, $\\vec{v}(1) = \\langle 6, 8, 5 \\rangle$, so speed $= |\\vec{v}(1)| = \\sqrt{6^2 + 8^2 + 5^2} = \\sqrt{36 + 64 + 25} = \\sqrt{125} = 5\\sqrt{5}$.",
+      "solution": "$\\vec{v}(t) = \\vec{r}'(t) = \\langle 6t,\\; 8t,\\; 5 \\rangle$. At $t = 1$, $\\vec{v}(1) = \\langle 6, 8, 5 \\rangle$, so speed $= |\\vec{v}(1)| = \\sqrt{6^2 + 8^2 + 5^2} = \\sqrt{36 + 64 + 25} = \\sqrt{125} = 5\\sqrt{5}$.",
+      "formulaIds": [
+        "scma-f58"
+      ]
+    },
+    {
+      "id": "scma-q97",
+      "topicId": "v09-10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Motion Integration",
+      "source": "V09_Velocity_handout.pdf",
+      "sourceFile": "V09_Velocity_handout.pdf",
+      "question": "A particle has acceleration $\\vec{a}(t) = \\langle 0,\\; 2,\\; 6t \\rangle$, initial velocity $\\vec{v}(0) = \\langle 1, 0, -1 \\rangle$, and initial position $\\vec{r}(0) = \\langle 0, 1, 2 \\rangle$. What is $\\vec{r}(2)$?",
+      "prompt": "A particle has acceleration $\\vec{a}(t) = \\langle 0,\\; 2,\\; 6t \\rangle$, initial velocity $\\vec{v}(0) = \\langle 1, 0, -1 \\rangle$, and initial position $\\vec{r}(0) = \\langle 0, 1, 2 \\rangle$. What is $\\vec{r}(2)$?",
+      "choices": [
+        "$\\langle 2, 4, 6 \\rangle$",
+        "$\\langle 2, 5, 6 \\rangle$",
+        "$\\langle 1, 5, 8 \\rangle$",
+        "$\\langle 2, 5, 8 \\rangle$"
+      ],
+      "answerIndex": 3,
+      "hint": "Integrate $\\vec{a}(t)$ once to get $\\vec{v}(t)$ using $\\vec{v}(0)$, then integrate $\\vec{v}(t)$ to get $\\vec{r}(t)$ using $\\vec{r}(0)$.",
+      "explanation": "Integrating $\\vec{a}(t)$ gives $\\vec{v}(t) = \\langle c_1,\\; 2t + c_2,\\; 3t^2 + c_3 \\rangle$; using $\\vec{v}(0) = \\langle 1, 0, -1 \\rangle$ yields $\\vec{v}(t) = \\langle 1,\\; 2t,\\; 3t^2 - 1 \\rangle$. Integrating again with $\\vec{r}(0) = \\langle 0, 1, 2 \\rangle$ gives $\\vec{r}(t) = \\langle t,\\; t^2 + 1,\\; t^3 - t + 2 \\rangle$. At $t = 2$, $\\vec{r}(2) = \\langle 2,\\; 5,\\; 8 \\rangle$.",
+      "solution": "Integrating $\\vec{a}(t)$ gives $\\vec{v}(t) = \\langle c_1,\\; 2t + c_2,\\; 3t^2 + c_3 \\rangle$; using $\\vec{v}(0) = \\langle 1, 0, -1 \\rangle$ yields $\\vec{v}(t) = \\langle 1,\\; 2t,\\; 3t^2 - 1 \\rangle$. Integrating again with $\\vec{r}(0) = \\langle 0, 1, 2 \\rangle$ gives $\\vec{r}(t) = \\langle t,\\; t^2 + 1,\\; t^3 - t + 2 \\rangle$. At $t = 2$, $\\vec{r}(2) = \\langle 2,\\; 5,\\; 8 \\rangle$.",
+      "formulaIds": [
+        "scma-f59"
+      ]
+    },
+    {
+      "id": "scma-q98",
+      "topicId": "v09-10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Projectile Motion",
+      "source": "V09_Velocity_handout.pdf",
+      "sourceFile": "V09_Velocity_handout.pdf",
+      "question": "A projectile is launched from ground level with initial speed $v_0 = 40\\text{ m/s}$ at an elevation angle of $30^\\circ$ (take $g = 10\\text{ m/s}^2$). What is its maximum height?",
+      "prompt": "A projectile is launched from ground level with initial speed $v_0 = 40\\text{ m/s}$ at an elevation angle of $30^\\circ$ (take $g = 10\\text{ m/s}^2$). What is its maximum height?",
+      "choices": [
+        "$20\\text{ m}$",
+        "$40\\text{ m}$",
+        "$60\\text{ m}$",
+        "$80\\text{ m}$"
+      ],
+      "answerIndex": 0,
+      "hint": "At maximum height, the vertical velocity $v_y(t) = v_0\\sin\\theta - gt$ equals $0$. Use $H = \\frac{(v_0\\sin\\theta)^2}{2g}$.",
+      "explanation": "The initial vertical velocity is $v_{0y} = 40\\sin 30^\\circ = 20\\text{ m/s}$. Setting $v_y(t) = 20 - 10t = 0$ gives $t = 2\\text{ s}$. Thus $H = 20(2) - \\frac{1}{2}(10)(2^2) = 40 - 20 = 20\\text{ m}$ (equivalently, $\\frac{20^2}{2(10)} = 20\\text{ m}$).",
+      "solution": "The initial vertical velocity is $v_{0y} = 40\\sin 30^\\circ = 20\\text{ m/s}$. Setting $v_y(t) = 20 - 10t = 0$ gives $t = 2\\text{ s}$. Thus $H = 20(2) - \\frac{1}{2}(10)(2^2) = 40 - 20 = 20\\text{ m}$ (equivalently, $\\frac{20^2}{2(10)} = 20\\text{ m}$).",
+      "formulaIds": [
+        "scma-f60"
+      ]
+    },
+    {
+      "id": "scma-q99",
+      "topicId": "v09-10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Acceleration Components",
+      "source": "V10_TangentNormal_handout.pdf",
+      "sourceFile": "V10_TangentNormal_handout.pdf",
+      "question": "At a given instant, a particle has velocity $\\vec{v} = \\langle 2, 1, 2 \\rangle$ and acceleration $\\vec{a} = \\langle 1, 5, 1 \\rangle$. What are the tangential and normal components of acceleration $(a_T, a_N)$?",
+      "prompt": "At a given instant, a particle has velocity $\\vec{v} = \\langle 2, 1, 2 \\rangle$ and acceleration $\\vec{a} = \\langle 1, 5, 1 \\rangle$. What are the tangential and normal components of acceleration $(a_T, a_N)$?",
+      "choices": [
+        "$(3,\\; 3)$",
+        "$(9,\\; 3\\sqrt{2})$",
+        "$(3,\\; 3\\sqrt{2})$",
+        "$(3\\sqrt{2},\\; 3)$"
+      ],
+      "answerIndex": 2,
+      "hint": "Compute $a_T = \\frac{\\vec{v} \\cdot \\vec{a}}{|\\vec{v}|}$, then use the Pythagorean shortcut $a_N = \\sqrt{|\\vec{a}|^2 - a_T^2}$ to avoid taking a cross product.",
+      "explanation": "We have $|\\vec{v}| = \\sqrt{4 + 1 + 4} = 3$ and $\\vec{v} \\cdot \\vec{a} = 2 + 5 + 2 = 9$, so $a_T = \\frac{9}{3} = 3$. Since $|\\vec{a}|^2 = 1 + 25 + 1 = 27$, $a_N = \\sqrt{|\\vec{a}|^2 - a_T^2} = \\sqrt{27 - 9} = \\sqrt{18} = 3\\sqrt{2}$.",
+      "solution": "We have $|\\vec{v}| = \\sqrt{4 + 1 + 4} = 3$ and $\\vec{v} \\cdot \\vec{a} = 2 + 5 + 2 = 9$, so $a_T = \\frac{9}{3} = 3$. Since $|\\vec{a}|^2 = 1 + 25 + 1 = 27$, $a_N = \\sqrt{|\\vec{a}|^2 - a_T^2} = \\sqrt{27 - 9} = \\sqrt{18} = 3\\sqrt{2}$.",
+      "formulaIds": [
+        "scma-f62",
+        "scma-f63",
+        "scma-f64"
+      ]
+    },
+    {
+      "id": "scma-q100",
+      "topicId": "v09-10",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "Acceleration Components",
+      "source": "V10_TangentNormal_handout.pdf",
+      "sourceFile": "V10_TangentNormal_handout.pdf",
+      "question": "A particle moves along the spiral $\\vec{r}(t) = \\langle e^t\\cos t,\\; e^t\\sin t,\\; 0 \\rangle$. What are $(a_T, a_N)$ as functions of $t$?",
+      "prompt": "A particle moves along the spiral $\\vec{r}(t) = \\langle e^t\\cos t,\\; e^t\\sin t,\\; 0 \\rangle$. What are $(a_T, a_N)$ as functions of $t$?",
+      "choices": [
+        "$(e^t,\\; e^t)$",
+        "$(\\sqrt{2}\\,e^t,\\; \\sqrt{2}\\,e^t)$",
+        "$(2e^t,\\; 0)$",
+        "$(\\sqrt{2}\\,e^t,\\; 2e^t)$"
+      ],
+      "answerIndex": 1,
+      "hint": "Compute speed $v(t) = |\\vec{v}(t)|$ first to get $a_T = v'(t)$ directly, then find $|\\vec{a}(t)|$ and use $a_N = \\sqrt{|\\vec{a}|^2 - a_T^2}$.",
+      "explanation": "$\\vec{v}(t) = e^t\\langle \\cos t - \\sin t,\\; \\sin t + \\cos t,\\; 0 \\rangle$, giving $v(t) = e^t\\sqrt{(\\cos t - \\sin t)^2 + (\\sin t + \\cos t)^2} = \\sqrt{2}\\,e^t$. Hence $a_T = v'(t) = \\sqrt{2}\\,e^t$. Differentiating again gives $\\vec{a}(t) = e^t\\langle -2\\sin t,\\; 2\\cos t,\\; 0 \\rangle$, so $|\\vec{a}(t)| = 2e^t$, and $a_N = \\sqrt{4e^{2t} - 2e^{2t}} = \\sqrt{2}\\,e^t$.",
+      "solution": "$\\vec{v}(t) = e^t\\langle \\cos t - \\sin t,\\; \\sin t + \\cos t,\\; 0 \\rangle$, giving $v(t) = e^t\\sqrt{(\\cos t - \\sin t)^2 + (\\sin t + \\cos t)^2} = \\sqrt{2}\\,e^t$. Hence $a_T = v'(t) = \\sqrt{2}\\,e^t$. Differentiating again gives $\\vec{a}(t) = e^t\\langle -2\\sin t,\\; 2\\cos t,\\; 0 \\rangle$, so $|\\vec{a}(t)| = 2e^t$, and $a_N = \\sqrt{4e^{2t} - 2e^{2t}} = \\sqrt{2}\\,e^t$.",
+      "formulaIds": [
+        "scma-f62",
+        "scma-f63",
+        "scma-f64"
+      ]
+    },
+    {
+      "id": "scma-q101",
+      "topicId": "v11-12",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "Gradient & Max Rate",
+      "source": "V11_VecGradient_handout.pdf",
+      "sourceFile": "V11_VecGradient_handout.pdf",
+      "question": "For $f(x, y) = x^2 y - y^3$ at the point $(2, 1)$, in which direction does $f$ decrease most rapidly, and what is the minimum rate of change?",
+      "prompt": "For $f(x, y) = x^2 y - y^3$ at the point $(2, 1)$, in which direction does $f$ decrease most rapidly, and what is the minimum rate of change?",
+      "choices": [
+        "Direction $\\langle 4, 1 \\rangle$; rate $\\sqrt{17}$",
+        "Direction $\\langle -4, -1 \\rangle$; rate $\\sqrt{17}$",
+        "Direction $\\langle -4, 1 \\rangle$; rate $-\\sqrt{17}$",
+        "Direction $\\langle -4, -1 \\rangle$; rate $-\\sqrt{17}$"
+      ],
+      "answerIndex": 3,
+      "hint": "A scalar field decreases most rapidly in the direction of $-\\nabla f$, with minimum rate of change $-|\\nabla f|$.",
+      "explanation": "$\\nabla f(x, y) = \\langle 2xy,\\; x^2 - 3y^2 \\rangle$. At $(2, 1)$, $\\nabla f(2, 1) = \\langle 4, 1 \\rangle$. Therefore $f$ decreases most rapidly in the direction $-\\nabla f(2, 1) = \\langle -4, -1 \\rangle$, with minimum rate of change $-|\\nabla f(2, 1)| = -\\sqrt{4^2 + 1^2} = -\\sqrt{17}$.",
+      "solution": "$\\nabla f(x, y) = \\langle 2xy,\\; x^2 - 3y^2 \\rangle$. At $(2, 1)$, $\\nabla f(2, 1) = \\langle 4, 1 \\rangle$. Therefore $f$ decreases most rapidly in the direction $-\\nabla f(2, 1) = \\langle -4, -1 \\rangle$, with minimum rate of change $-|\\nabla f(2, 1)| = -\\sqrt{4^2 + 1^2} = -\\sqrt{17}$.",
+      "formulaIds": [
+        "scma-f65",
+        "scma-f67"
+      ]
+    },
+    {
+      "id": "scma-q102",
+      "topicId": "v11-12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Directional Derivative",
+      "source": "V11_VecGradient_handout.pdf",
+      "sourceFile": "V11_VecGradient_handout.pdf",
+      "question": "Find the directional derivative of $f(x, y, z) = x^2 y + y z^2$ at the point $(1, 2, -1)$ in the direction of $\\vec{v} = \\langle 2, -1, 2 \\rangle$.",
+      "prompt": "Find the directional derivative of $f(x, y, z) = x^2 y + y z^2$ at the point $(1, 2, -1)$ in the direction of $\\vec{v} = \\langle 2, -1, 2 \\rangle$.",
+      "choices": [
+        "$-2$",
+        "$-\\frac{2}{3}$",
+        "$\\frac{2}{3}$",
+        "$\\frac{14}{3}$"
+      ],
+      "answerIndex": 1,
+      "hint": "Normalize $\\vec{v}$ to a unit vector $\\vec{u} = \\frac{\\vec{v}}{|\\vec{v}|}$ before taking the dot product $D_{\\vec{u}} f = \\nabla f \\cdot \\vec{u}$.",
+      "explanation": "$\\nabla f(x, y, z) = \\langle 2xy,\\; x^2 + z^2,\\; 2yz \\rangle$, so $\\nabla f(1, 2, -1) = \\langle 4, 2, -4 \\rangle$. Since $|\\vec{v}| = \\sqrt{4 + 1 + 4} = 3$, the unit direction is $\\vec{u} = \\frac{1}{3}\\langle 2, -1, 2 \\rangle$. Thus $D_{\\vec{u}} f = \\frac{1}{3}\\bigl(4(2) + 2(-1) + (-4)(2)\\bigr) = \\frac{8 - 2 - 8}{3} = -\\frac{2}{3}$.",
+      "solution": "$\\nabla f(x, y, z) = \\langle 2xy,\\; x^2 + z^2,\\; 2yz \\rangle$, so $\\nabla f(1, 2, -1) = \\langle 4, 2, -4 \\rangle$. Since $|\\vec{v}| = \\sqrt{4 + 1 + 4} = 3$, the unit direction is $\\vec{u} = \\frac{1}{3}\\langle 2, -1, 2 \\rangle$. Thus $D_{\\vec{u}} f = \\frac{1}{3}\\bigl(4(2) + 2(-1) + (-4)(2)\\bigr) = \\frac{8 - 2 - 8}{3} = -\\frac{2}{3}$.",
+      "formulaIds": [
+        "scma-f65",
+        "scma-f66"
+      ]
+    },
+    {
+      "id": "scma-q103",
+      "topicId": "v11-12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Level Curves & Gradient",
+      "source": "V11_VecGradient_handout.pdf",
+      "sourceFile": "V11_VecGradient_handout.pdf",
+      "question": "What is the equation of the tangent plane to the level surface $x^2 + 2y^2 - z^2 = 2$ at the point $(2, 1, 2)$?",
+      "prompt": "What is the equation of the tangent plane to the level surface $x^2 + 2y^2 - z^2 = 2$ at the point $(2, 1, 2)$?",
+      "choices": [
+        "$x + y - z = 1$",
+        "$x + y + z = 5$",
+        "$x + 2y - z = 2$",
+        "$2x + y - 2z = 1$"
+      ],
+      "answerIndex": 0,
+      "hint": "For a level surface $F(x, y, z) = c$, the gradient $\\nabla F(x_0, y_0, z_0)$ is normal to the tangent plane.",
+      "explanation": "Let $F(x, y, z) = x^2 + 2y^2 - z^2$. Then $\\nabla F = \\langle 2x, 4y, -2z \\rangle$, so at $(2, 1, 2)$ we get $\\nabla F(2, 1, 2) = \\langle 4, 4, -4 \\rangle$. Dividing by $4$ gives normal vector $\\langle 1, 1, -1 \\rangle$, so the tangent plane is $(x - 2) + (y - 1) - (z - 2) = 0 \\implies x + y - z = 1$.",
+      "solution": "Let $F(x, y, z) = x^2 + 2y^2 - z^2$. Then $\\nabla F = \\langle 2x, 4y, -2z \\rangle$, so at $(2, 1, 2)$ we get $\\nabla F(2, 1, 2) = \\langle 4, 4, -4 \\rangle$. Dividing by $4$ gives normal vector $\\langle 1, 1, -1 \\rangle$, so the tangent plane is $(x - 2) + (y - 1) - (z - 2) = 0 \\implies x + y - z = 1$.",
+      "formulaIds": [
+        "scma-f65"
+      ]
+    },
+    {
+      "id": "scma-q104",
+      "topicId": "v11-12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Divergence & Curl",
+      "source": "V12_CurlDiv_handout.pdf",
+      "sourceFile": "V12_CurlDiv_handout.pdf",
+      "question": "Let $\\vec{F}(x, y, z) = \\langle yz,\\; xz,\\; xy + 2z \\rangle$. What are $\\operatorname{div}\\vec{F}$ and $\\operatorname{curl}\\vec{F}$?",
+      "prompt": "Let $\\vec{F}(x, y, z) = \\langle yz,\\; xz,\\; xy + 2z \\rangle$. What are $\\operatorname{div}\\vec{F}$ and $\\operatorname{curl}\\vec{F}$?",
+      "choices": [
+        "$\\operatorname{div}\\vec{F} = 0$ and $\\operatorname{curl}\\vec{F} = \\vec{0}$",
+        "$\\operatorname{div}\\vec{F} = 2$ and $\\operatorname{curl}\\vec{F} = \\langle 2x, 2y, 2z \\rangle$",
+        "$\\operatorname{div}\\vec{F} = 2$ and $\\operatorname{curl}\\vec{F} = \\vec{0}$",
+        "$\\operatorname{div}\\vec{F} = 2z$ and $\\operatorname{curl}\\vec{F} = \\vec{0}$"
+      ],
+      "answerIndex": 2,
+      "hint": "Compute $\\operatorname{div}\\vec{F} = P_x + Q_y + R_z$ and $\\operatorname{curl}\\vec{F} = \\langle R_y - Q_z,\\; P_z - R_x,\\; Q_x - P_y \\rangle$.",
+      "explanation": "Here $P = yz$, $Q = xz$, $R = xy + 2z$. Thus $\\operatorname{div}\\vec{F} = 0 + 0 + 2 = 2$, and $\\operatorname{curl}\\vec{F} = \\langle x - x,\\; y - y,\\; z - z \\rangle = \\vec{0}$. (Note that $\\vec{F} = \\nabla(xyz + z^2)$ is conservative, so its curl vanishes even though its divergence is $2$.)",
+      "solution": "Here $P = yz$, $Q = xz$, $R = xy + 2z$. Thus $\\operatorname{div}\\vec{F} = 0 + 0 + 2 = 2$, and $\\operatorname{curl}\\vec{F} = \\langle x - x,\\; y - y,\\; z - z \\rangle = \\vec{0}$. (Note that $\\vec{F} = \\nabla(xyz + z^2)$ is conservative, so its curl vanishes even though its divergence is $2$.)",
+      "formulaIds": [
+        "scma-f68",
+        "scma-f69"
+      ]
+    },
+    {
+      "id": "scma-q105",
+      "topicId": "v11-12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "Divergence & Curl",
+      "source": "V12_CurlDiv_handout.pdf",
+      "sourceFile": "V12_CurlDiv_handout.pdf",
+      "question": "Compute $\\operatorname{curl}\\vec{F}$ at the point $(1, 2, 3)$ for $\\vec{F}(x, y, z) = \\langle xz,\\; yz,\\; -y^2 \\rangle$.",
+      "prompt": "Compute $\\operatorname{curl}\\vec{F}$ at the point $(1, 2, 3)$ for $\\vec{F}(x, y, z) = \\langle xz,\\; yz,\\; -y^2 \\rangle$.",
+      "choices": [
+        "$\\langle -6, -1, 0 \\rangle$",
+        "$\\langle -2, 1, 0 \\rangle$",
+        "$\\langle 6, 1, 0 \\rangle$",
+        "$\\langle -6, 1, 0 \\rangle$"
+      ],
+      "answerIndex": 3,
+      "hint": "Use $\\operatorname{curl}\\vec{F} = \\langle R_y - Q_z,\\; P_z - R_x,\\; Q_x - P_y \\rangle$ and watch the sign on the middle ($\\vec{j}$) component.",
+      "explanation": "With $P = xz$, $Q = yz$, $R = -y^2$: $R_y - Q_z = -2y - y = -3y$, $P_z - R_x = x - 0 = x$, and $Q_x - P_y = 0 - 0 = 0$. Hence $\\operatorname{curl}\\vec{F} = \\langle -3y, x, 0 \\rangle$. Evaluating at $(1, 2, 3)$ gives $\\langle -6, 1, 0 \\rangle$.",
+      "solution": "With $P = xz$, $Q = yz$, $R = -y^2$: $R_y - Q_z = -2y - y = -3y$, $P_z - R_x = x - 0 = x$, and $Q_x - P_y = 0 - 0 = 0$. Hence $\\operatorname{curl}\\vec{F} = \\langle -3y, x, 0 \\rangle$. Evaluating at $(1, 2, 3)$ gives $\\langle -6, 1, 0 \\rangle$.",
+      "formulaIds": [
+        "scma-f68"
+      ]
+    },
+    {
+      "id": "scma-q106",
+      "topicId": "v11-12",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "Vector Calculus Identities",
+      "source": "V12_CurlDiv_handout.pdf",
+      "sourceFile": "V12_CurlDiv_handout.pdf",
+      "question": "For any smooth scalar field $f$ and smooth vector field $\\vec{F}$ on $\\mathbb{R}^3$, which statement is **ALWAYS TRUE**?",
+      "prompt": "For any smooth scalar field $f$ and smooth vector field $\\vec{F}$ on $\\mathbb{R}^3$, which statement is **ALWAYS TRUE**?",
+      "choices": [
+        "$\\operatorname{div}(\\operatorname{curl}\\vec{F}) = 0$ and $\\operatorname{curl}(\\nabla f) = \\vec{0}$",
+        "$\\operatorname{curl}(\\operatorname{div}\\vec{F}) = \\vec{0}$ and $\\operatorname{div}(\\nabla f) = 0$",
+        "$\\operatorname{div}(\\nabla f) = 0$ and $\\operatorname{curl}(\\nabla f) = \\vec{0}$",
+        "$\\nabla(\\operatorname{curl}\\vec{F}) = \\vec{0}$ and $\\operatorname{div}(\\operatorname{curl}\\vec{F}) = 0$"
+      ],
+      "answerIndex": 0,
+      "hint": "Check both type validity (curl acts on vectors, gradient acts on scalars) and the two fundamental zero identities of vector calculus.",
+      "explanation": "The two fundamental vector-calculus zero identities are $\\operatorname{div}(\\operatorname{curl}\\vec{F}) = 0$ and $\\operatorname{curl}(\\nabla f) = \\vec{0}$ (by equality of mixed partials). By contrast, $\\operatorname{div}(\\nabla f) = \\nabla^2 f$ is nonzero unless $f$ is harmonic, and $\\operatorname{curl}(\\operatorname{div}\\vec{F})$ and $\\nabla(\\operatorname{curl}\\vec{F})$ are not even defined because curl requires a vector field while $\\nabla$ requires a scalar field.",
+      "solution": "The two fundamental vector-calculus zero identities are $\\operatorname{div}(\\operatorname{curl}\\vec{F}) = 0$ and $\\operatorname{curl}(\\nabla f) = \\vec{0}$ (by equality of mixed partials). By contrast, $\\operatorname{div}(\\nabla f) = \\nabla^2 f$ is nonzero unless $f$ is harmonic, and $\\operatorname{curl}(\\operatorname{div}\\vec{F})$ and $\\nabla(\\operatorname{curl}\\vec{F})$ are not even defined because curl requires a vector field while $\\nabla$ requires a scalar field.",
+      "formulaIds": [
+        "scma-f68",
+        "scma-f69",
+        "scma-f70"
+      ]
     }
   ]
 }

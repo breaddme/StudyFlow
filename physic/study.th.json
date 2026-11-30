@@ -3475,6 +3475,722 @@
         "f-ep10-10"
       ],
       "visual": "./physic/diagrams/pv-processes.svg"
+    },
+    {
+      "id": "q-ep7-19",
+      "topicId": "ep7",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "SCPY130 EP7-part1.pdf",
+      "prompt": "สำหรับอนุภาคที่เคลื่อนที่แบบฮาร์มอนิกอย่างง่ายตามสมการ $x(t) = A\\cos(\\omega t + \\phi)$ ความสัมพันธ์ทางเฟสระหว่างการกระจัด $x(t)$ ความเร็ว $v(t)$ และความเร่ง $a(t)$ เป็นอย่างไร",
+      "choices": [
+        "$v(t)$ และ $a(t)$ มีเฟสตรงกันกับ $x(t)$ ทั้งคู่",
+        "$v(t)$ มีเฟสนำ $x(t)$ อยู่ $\\pi/2\\text{ rad}$ ($90^\\circ$) และ $a(t)$ มีเฟสต่างจาก $x(t)$ อยู่ $\\pi\\text{ rad}$ ($180^\\circ$)",
+        "$v(t)$ มีเฟสตาม $x(t)$ อยู่ $\\pi/2\\text{ rad}$ ($90^\\circ$) และ $a(t)$ มีเฟสนำ $x(t)$ อยู่ $\\pi/2\\text{ rad}$ ($90^\\circ$)",
+        "$v(t)$ มีเฟสต่างจาก $x(t)$ อยู่ $\\pi\\text{ rad}$ ($180^\\circ$) และ $a(t)$ มีเฟสนำ $x(t)$ อยู่ $\\pi/2\\text{ rad}$ ($90^\\circ$)"
+      ],
+      "answerIndex": 1,
+      "hint": "หาอนุพันธ์เทียบเวลาของ $x(t) = A\\cos(\\omega t + \\phi)$ สองครั้ง โดยใช้เอกลักษณ์ $-\\sin\\theta = \\cos(\\theta + \\pi/2)$ และ $-\\cos\\theta = \\cos(\\theta + \\pi)$",
+      "solution": "เมื่อหาอนุพันธ์เทียบเวลาจะได้ $v(t) = -\\omega A\\sin(\\omega t + \\phi) = \\omega A\\cos(\\omega t + \\phi + \\pi/2)$ ดังนั้นความเร็วมีเฟสนำการกระจัดอยู่ $\\pi/2\\text{ rad}$ และเมื่อหาอนุพันธ์อีกครั้งจะได้ $a(t) = -\\omega^2 A\\cos(\\omega t + \\phi) = \\omega^2 A\\cos(\\omega t + \\phi + \\pi)$ ดังนั้นความเร่งจึงมีเฟสตรงข้าม (ต่างกัน $\\pi\\text{ rad}$ หรือ $180^\\circ$) กับการกระจัด",
+      "formulaIds": [
+        "f-ep7-03",
+        "f-ep7-04"
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
+    },
+    {
+      "id": "q-ep7-20",
+      "topicId": "ep7",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP7-part1.pdf",
+      "prompt": "ระบบมวลติดสปริงแนวราบมีความถี่เชิงมุม $\\omega = 5.0\\text{ rad/s}$ ที่เวลาเริ่มต้น $t = 0$ มวลอยู่ที่ตำแหน่ง $x_0 = +0.060\\text{ m}$ และมีความเร็วต้น $v_0 = +0.40\\text{ m/s}$ จงหาแอมพลิจูด $A$ ของการเคลื่อนที่แบบฮาร์มอนิกอย่างง่ายนี้",
+      "choices": [
+        "$0.060\\text{ m}$",
+        "$0.080\\text{ m}$",
+        "$0.14\\text{ m}$",
+        "$0.10\\text{ m}$"
+      ],
+      "answerIndex": 3,
+      "hint": "จาก $x_0 = A\\cos\\phi$ และ $v_0 = -\\omega A\\sin\\phi$ ให้กำจัด $\\phi$ ด้วย $\\cos^2\\phi + \\sin^2\\phi = 1$",
+      "solution": "ใช้ความสัมพันธ์ $A = \\sqrt{x_0^2 + (v_0/\\omega)^2}$ โดยคำนวณ $v_0/\\omega = 0.40/5.0 = 0.080\\text{ m}$ จะได้ $A = \\sqrt{(0.060)^2 + (0.080)^2} = \\sqrt{0.0036 + 0.0064} = \\sqrt{0.0100} = 0.10\\text{ m}$",
+      "formulaIds": [
+        "f-ep7-03",
+        "f-ep7-07"
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
+    },
+    {
+      "id": "q-ep7-21",
+      "topicId": "ep7",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP7-part1.pdf",
+      "prompt": "สปริงอุดมคติเหมือนกันสองตัว แต่ละตัวมีค่านิจสปริง $k = 200\\text{ N/m}$ ต่อแบบขนานกันเข้ากับกล่องมวล $4.0\\text{ kg}$ บนพื้นราบไร้ความเสียดทาน จงหาความถี่เชิงมุม $\\omega$ ของการสั่นแบบฮาร์มอนิกอย่างง่าย",
+      "choices": [
+        "$5.0\\text{ rad/s}$",
+        "$7.07\\text{ rad/s}$",
+        "$10.0\\text{ rad/s}$",
+        "$14.1\\text{ rad/s}$"
+      ],
+      "answerIndex": 2,
+      "hint": "เมื่อต่อสปริงแบบขนาน สปริงทั้งสองยืดเท่ากัน $x$ แรงดึงกลับรวมคือ $F = -(k_1 + k_2)x$ ดังนั้น $k_{\\text{eff}} = k_1 + k_2$",
+      "solution": "สำหรับการต่อแบบขนาน ค่านิจสปริงสมมูลคือ $k_{\\text{eff}} = k + k = 2(200) = 400\\text{ N/m}$ จึงได้ความถี่เชิงมุม $\\omega = \\sqrt{k_{\\text{eff}}/m} = \\sqrt{400 / 4.0} = \\sqrt{100} = 10.0\\text{ rad/s}$",
+      "formulaIds": [
+        "f-ep7-02",
+        "f-ep7-05"
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
+    },
+    {
+      "id": "q-ep7-22",
+      "topicId": "ep7",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP7-part1.pdf",
+      "prompt": "ระบบมวลติดสปริงแนวราบมีแอมพลิจูด $A$ และพลังงานกลรวม $E = 2.00\\text{ J}$ ณ ขณะที่มวลเคลื่อนที่ผ่านตำแหน่ง $x = A/2$ พลังงานศักย์ยืดหยุ่น $U$ และพลังงานจลน์ $K$ มีค่าเท่าใด",
+      "choices": [
+        "$U = 0.50\\text{ J}$ และ $K = 1.50\\text{ J}$",
+        "$U = 1.00\\text{ J}$ และ $K = 1.00\\text{ J}$",
+        "$U = 1.50\\text{ J}$ และ $K = 0.50\\text{ J}$",
+        "$U = 0.25\\text{ J}$ และ $K = 1.75\\text{ J}$"
+      ],
+      "answerIndex": 0,
+      "hint": "พลังงานศักย์แปรผันตาม $x^2$ นั่นคือ $U/E = (x/A)^2$ และพลังงานจลน์คือ $K = E - U$",
+      "solution": "เนื่องจาก $E = \\frac{1}{2}kA^2$ ที่ตำแหน่ง $x = A/2$ จะได้ $U = \\frac{1}{2}k(A/2)^2 = \\frac{1}{4}\\left(\\frac{1}{2}kA^2\\right) = \\frac{1}{4}E = 0.50\\text{ J}$ จากกฎการอนุรักษ์พลังงานจะได้ $K = E - U = 2.00 - 0.50 = 1.50\\text{ J}$",
+      "formulaIds": [
+        "f-ep7-06"
+      ],
+      "visual": "./physic/diagrams/shm-spring.svg"
+    },
+    {
+      "id": "q-ep7-23",
+      "topicId": "ep7",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP7-part2.pdf",
+      "prompt": "ลูกตุ้มอย่างง่ายชุดหนึ่งมีคาบการแกว่ง $T_E = 2.00\\text{ s}$ บนโลก ($g_E = 9.80\\text{ m/s}^2$) หากนำลูกตุ้มชุดเดียวกันไปแกว่งบนดวงจันทร์ซึ่งมีค่า $g_M = 1.63\\text{ m/s}^2$ คาบการแกว่งมุมเล็ก $T_M$ บนดวงจันทร์จะเป็นเท่าใด",
+      "choices": [
+        "$0.82\\text{ s}$",
+        "$2.00\\text{ s}$",
+        "$12.0\\text{ s}$",
+        "$4.90\\text{ s}$"
+      ],
+      "answerIndex": 3,
+      "hint": "ใช้สูตร $T = 2\\pi\\sqrt{L/g}$ จะได้อัตราส่วน $T_M / T_E = \\sqrt{g_E / g_M}$",
+      "solution": "สำหรับความยาวเชือก $L$ คงตัว คาบแปรผกผันกับ $\\sqrt{g}$ ดังนั้น $T_M = T_E\\sqrt{g_E/g_M} = 2.00\\sqrt{9.80/1.63} = 2.00\\sqrt{6.012} \\approx 4.90\\text{ s}$",
+      "formulaIds": [
+        "f-ep7-08"
+      ],
+      "visual": "./physic/diagrams/pendulum-fbd.svg"
+    },
+    {
+      "id": "q-ep7-24",
+      "topicId": "ep7",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP7-part2.pdf",
+      "prompt": "แผ่นจานกลมตันสม่ำเสมอรัศมี $R = 0.40\\text{ m}$ มวล $M$ ถูกตรึงให้แกว่งเป็นลูกตุ้มกายภาพรอบแกนราบไร้ความเสียดทานที่ตั้งฉากกับแผ่นจานตรงขอบนอกสุด ($I_{\\text{cm}} = \\frac{1}{2}MR^2$, $g = 9.80\\text{ m/s}^2$) จงหาคาบ $T$ ของการแกว่งมุมเล็ก",
+      "choices": [
+        "$1.55\\text{ s}$",
+        "$1.27\\text{ s}$",
+        "$0.90\\text{ s}$",
+        "$1.80\\text{ s}$"
+      ],
+      "answerIndex": 0,
+      "hint": "ใช้ทฤษฎีบทแกนขนาน $I = I_{\\text{cm}} + Md^2$ โดย $d = R$ แล้วแทนใน $T = 2\\pi\\sqrt{I/(Mgd)}$",
+      "solution": "จากทฤษฎีบทแกนขนาน $I = \\frac{1}{2}MR^2 + MR^2 = \\frac{3}{2}MR^2$ และ $d = R$ ดังนั้น $T = 2\\pi\\sqrt{\\frac{I}{Mgd}} = 2\\pi\\sqrt{\\frac{\\frac{3}{2}MR^2}{MgR}} = 2\\pi\\sqrt{\\frac{3R}{2g}} = 2\\pi\\sqrt{\\frac{3(0.40)}{2(9.80)}} = 2\\pi\\sqrt{0.06122} \\approx 1.55\\text{ s}$",
+      "formulaIds": [
+        "f-ep7-09"
+      ],
+      "visual": "./physic/diagrams/pendulum-fbd.svg"
+    },
+    {
+      "id": "q-ep7-25",
+      "topicId": "ep7",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 07-Oscillations.pdf",
+      "prompt": "ออสซิลเลเตอร์แบบหน่วงน้อยกว่าวิกฤต (underdamped) มีมวล $m = 0.40\\text{ kg}$ และค่าคงตัวความหน่วงเชิงเส้น $b = 0.080\\text{ kg/s}$ ต้องใช้เวลานานเท่าใดจึงจะทำให้แอมพลิจูด $A(t) = A_0 e^{-(b/2m)t}$ ลดลงเหลือ $1/e$ (ประมาณ $36.8\\%$) ของค่าเริ่มต้น $A_0$",
+      "choices": [
+        "$2.5\\text{ s}$",
+        "$5.0\\text{ s}$",
+        "$10.0\\text{ s}$",
+        "$20.0\\text{ s}$"
+      ],
+      "answerIndex": 2,
+      "hint": "ตั้งสมการ $e^{-(b/2m)t} = e^{-1}$ แล้วแก้หา $t = 2m/b$",
+      "solution": "แอมพลิจูดจะลดลงเหลือ $A_0/e$ เมื่อเลขชี้กำลังเท่ากับ $-1$ นั่นคือ $\\frac{b}{2m}t = 1 \\implies t = \\frac{2m}{b} = \\frac{2(0.40\\text{ kg})}{0.080\\text{ kg/s}} = 10.0\\text{ s}$",
+      "formulaIds": [
+        "f-ep7-10",
+        "f-ep7-11"
+      ]
+    },
+    {
+      "id": "q-ep7-26",
+      "topicId": "ep7",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "SCPY130 EP7-part2.pdf",
+      "prompt": "ระบบมวลติดสปริงแบบหน่วงที่มีความถี่เชิงมุมธรรมชาติ $\\omega_0 = \\sqrt{k/m}$ ถูกขับด้วยแรงภายนอกแบบไซน์ $F_0\\cos(\\omega_d t)$ หากค่อย ๆ ลดค่าคงตัวความหน่วง $b$ เข้าใกล้ศูนย์ กราฟการสั่นพ้องในสถานะคงตัว $A(\\omega_d)$ จะเปลี่ยนแปลงอย่างไร",
+      "choices": [
+        "ยอดการสั่นพ้องจะเตี้ยลงและกว้างขึ้น พร้อมเลื่อนไปทางความถี่ที่ต่ำกว่า $\\omega_0$ มาก",
+        "ยอดการสั่นพ้องจะสูงขึ้นและแคบลง โดยจุดสูงสุดเลื่อนเข้าใกล้ $\\omega_d = \\omega_0$",
+        "ยอดการสั่นพ้องสูงเท่าเดิม แต่เลื่อนไปทางความถี่ที่สูงกว่า $\\omega_0$",
+        "ยอดการสั่นพ้องจะหายไปทั้งหมด เพราะการสั่นพ้องต้องอาศัยความหน่วง"
+      ],
+      "answerIndex": 1,
+      "hint": "พิจารณาตัวส่วน $\\sqrt{(\\omega_0^2 - \\omega_d^2)^2 + (b\\omega_d/m)^2}$ ในสูตรแอมพลิจูดสถานะคงตัวเมื่อ $b \\to 0$",
+      "solution": "จาก $A = \\frac{F_0/m}{\\sqrt{(\\omega_0^2 - \\omega_d^2)^2 + (b\\omega_d/m)^2}}$ เมื่อลด $b$ ลง พจน์ความหน่วงที่บริเวณ $\\omega_d \\approx \\omega_0$ จะเล็กลงมาก ทำให้ยอดกราฟสูงขึ้นและแหลมแคบลง ขณะที่ความถี่ตรงยอดเลื่อนเข้าใกล้ $\\omega_0$",
+      "formulaIds": [
+        "f-ep7-12",
+        "f-ep7-13"
+      ]
+    },
+    {
+      "id": "q-ep8-21",
+      "topicId": "ep8",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "SCPY130 EP8-part1.pdf",
+      "prompt": "คลื่นตามขวางรูปไซน์บนเส้นเชือกตึงมีสมการ $y(x,t) = A\\sin(kx - \\omega t)$ ข้อใดจำแนกความแตกต่างระหว่างอัตราเร็วคลื่น $v$ กับอัตราเร็วตามขวางสูงสุด $v_{y,\\max}$ ของอนุภาคบนเส้นเชือกได้ถูกต้อง",
+      "choices": [
+        "คลื่นเคลื่อนที่ในทิศ $+x$ ด้วยอัตราเร็วคงตัว $v = \\omega/k$ ส่วนอนุภาคบนเส้นเชือกสั่นตั้งฉากกับแกน $x$ ด้วยอัตราเร็วสูงสุด $v_{y,\\max} = \\omega A$",
+        "คลื่นเคลื่อนที่ในทิศ $-x$ ด้วยอัตราเร็ว $v = \\omega A$ ส่วนอนุภาคบนเส้นเชือกเคลื่อนที่ตามแกน $x$ ด้วยอัตราเร็ว $v_{y,\\max} = \\omega/k$",
+        "อัตราเร็วทั้งสองมีค่าเท่ากันเสมอคือ $v = v_{y,\\max} = \\omega/k$",
+        "อัตราเร็วคลื่นขึ้นอยู่กับแอมพลิจูด $A$ ส่วน $v_{y,\\max}$ ขึ้นอยู่กับแรงตึงเชือกเท่านั้น"
+      ],
+      "answerIndex": 0,
+      "hint": "เฟส $(kx - \\omega t)$ เคลื่อนที่ไปทาง $+x$ ด้วยอัตราเร็ว $dx/dt = \\omega/k$ ส่วนความเร็วตามขวางหาจาก $\\partial y/\\partial t$",
+      "solution": "การคงเฟส $kx - \\omega t = \\text{คงตัว}$ ให้ $v = dx/dt = +\\omega/k$ (ทิศ $+x$) ขณะที่อนุภาคบนเส้นเชือกสั่นในแนวดิ่งด้วย $v_y = \\partial y/\\partial t = -\\omega A\\cos(kx - \\omega t)$ จึงมีอัตราเร็วตามขวางสูงสุด $v_{y,\\max} = \\omega A$",
+      "formulaIds": [
+        "f-ep8-02",
+        "f-ep8-03"
+      ],
+      "visual": "./physic/diagrams/traveling-wave.svg"
+    },
+    {
+      "id": "q-ep8-22",
+      "topicId": "ep8",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP8-part1.pdf",
+      "prompt": "สายเคเบิลเหล็กสม่ำเสมอยาว $L = 12.0\\text{ m}$ มวลรวม $m = 0.60\\text{ kg}$ ถูกขึงตึงในแนวราบด้วยแรงตึง $T = 180\\text{ N}$ คลื่นดลตามขวางจะใช้เวลานานเท่าใดในการเดินทางจากปลายด้านหนึ่งไปยังอีกด้านหนึ่งของสายเคเบิล",
+      "choices": [
+        "$0.10\\text{ s}$",
+        "$0.40\\text{ s}$",
+        "$0.20\\text{ s}$",
+        "$0.60\\text{ s}$"
+      ],
+      "answerIndex": 2,
+      "hint": "หาความหนาแน่นมวลเชิงเส้น $\\mu = m/L$ ก่อน แล้วหาอัตราเร็วคลื่น $v = \\sqrt{T/\\mu}$ จากนั้นคำนวณ $t = L/v$",
+      "solution": "ความหนาแน่นมวลเชิงเส้นคือ $\\mu = m/L = 0.60/12.0 = 0.050\\text{ kg/m}$ อัตราเร็วคลื่นตามขวางคือ $v = \\sqrt{T/\\mu} = \\sqrt{180/0.050} = \\sqrt{3600} = 60.0\\text{ m/s}$ ดังนั้นเวลาที่ใช้คือ $t = L/v = 12.0/60.0 = 0.20\\text{ s}$",
+      "formulaIds": [
+        "f-ep8-04",
+        "f-ep8-05"
+      ],
+      "visual": "./physic/diagrams/traveling-wave.svg"
+    },
+    {
+      "id": "q-ep8-23",
+      "topicId": "ep8",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP8-part1.pdf",
+      "prompt": "ของไหล A มีมอดุลัสเชิงปริมาตร $B_A$ และความหนาแน่น $\\rho_A$ ส่วนของไหล B มีมอดุลัสเชิงปริมาตร $B_B = 4 B_A$ และความหนาแน่น $\\rho_B = 9 \\rho_A$ จงหาอัตราส่วนอัตราเร็วคลื่นอัดตามยาวในของไหล B ต่อของไหล A ($v_B / v_A$)",
+      "choices": [
+        "$4/9$",
+        "$9/4$",
+        "$3/2$",
+        "$2/3$"
+      ],
+      "answerIndex": 3,
+      "hint": "ใช้สูตร $v = \\sqrt{B/\\rho}$ แล้วหาอัตราส่วน $v_B/v_A$",
+      "solution": "เนื่องจาก $v = \\sqrt{B/\\rho}$ จะได้ $\\frac{v_B}{v_A} = \\sqrt{\\frac{B_B / \\rho_B}{B_A / \\rho_A}} = \\sqrt{\\frac{4}{9}} = \\frac{2}{3}$",
+      "formulaIds": [
+        "f-ep8-06"
+      ]
+    },
+    {
+      "id": "q-ep8-24",
+      "topicId": "ep8",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP8-part2.pdf",
+      "prompt": "คลื่นรูปไซน์ต่อเนื่องบนเส้นเชือกตึงส่งผ่านกำลังเฉลี่ย $P_1 = 12.0\\text{ W}$ หากใช้เส้นเชือกและแรงตึงเดิม แต่ลดแอมพลิจูดลงครึ่งหนึ่ง ($A_2 = A_1/2$) พร้อมกับเพิ่มความถี่เป็นสองเท่า ($f_2 = 2f_1$) กำลังเฉลี่ยที่ส่งผ่านใหม่ $P_2$ จะเป็นเท่าใด",
+      "choices": [
+        "$6.0\\text{ W}$",
+        "$12.0\\text{ W}$",
+        "$24.0\\text{ W}$",
+        "$48.0\\text{ W}$"
+      ],
+      "answerIndex": 1,
+      "hint": "กำลังเฉลี่ยบนเส้นเชือกคือ $P_{\\text{avg}} = \\frac{1}{2}\\mu v \\omega^2 A^2$ ซึ่งแปรผันตาม $f^2 A^2$ เมื่อ $\\mu$ และ $v$ คงตัว",
+      "solution": "เมื่อ $\\mu$ และ $v = \\sqrt{T/\\mu}$ คงตัว จะได้ $P_{\\text{avg}} \\propto \\omega^2 A^2 \\propto f^2 A^2$ ดังนั้น $P_2 = P_1 \\left(\\frac{f_2}{f_1}\\right)^2 \\left(\\frac{A_2}{A_1}\\right)^2 = 12.0 \\times (2)^2 \\times \\left(\\frac{1}{2}\\right)^2 = 12.0 \\times 4 \\times \\frac{1}{4} = 12.0\\text{ W}$",
+      "formulaIds": [
+        "f-ep8-07",
+        "f-ep8-08"
+      ]
+    },
+    {
+      "id": "q-ep8-25",
+      "topicId": "ep8",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP8-part2.pdf",
+      "prompt": "แหล่งกำเนิดเสียงแบบจุดแผ่คลื่นเสียงสม่ำเสมอทุกทิศทาง ที่ระยะห่าง $r_1 = 5.0\\text{ m}$ วัดความเข้มเสียงได้ $I_1 = 4.0 \\times 10^{-4}\\text{ W/m}^2$ จงหากำลังเสียงรวม $P$ ของแหล่งกำเนิด และความเข้มเสียง $I_2$ ที่ระยะ $r_2 = 10.0\\text{ m}$",
+      "choices": [
+        "$P = 0.251\\text{ W}$ และ $I_2 = 2.0 \\times 10^{-4}\\text{ W/m}^2$",
+        "$P = 0.126\\text{ W}$ และ $I_2 = 2.0 \\times 10^{-4}\\text{ W/m}^2$",
+        "$P = 0.031\\text{ W}$ และ $I_2 = 1.0 \\times 10^{-4}\\text{ W/m}^2$",
+        "$P = 0.126\\text{ W}$ และ $I_2 = 1.0 \\times 10^{-4}\\text{ W/m}^2$"
+      ],
+      "answerIndex": 3,
+      "hint": "สำหรับคลื่นทรงกลม $I = P / (4\\pi r^2)$ ดังนั้น $P = 4\\pi r_1^2 I_1$ และ $I_2/I_1 = (r_1/r_2)^2$",
+      "solution": "กำลังเสียงรวมคือ $P = 4\\pi r_1^2 I_1 = 4\\pi (5.0)^2 (4.0 \\times 10^{-4}) = 0.04\\pi \\approx 0.126\\text{ W}$ เมื่อระยะห่างเพิ่มขึ้นเป็นสองเท่า ความเข้มจะลดลง $2^2 = 4$ เท่า จึงได้ $I_2 = I_1 (5.0/10.0)^2 = 1.0 \\times 10^{-4}\\text{ W/m}^2$",
+      "formulaIds": [
+        "f-ep8-09"
+      ]
+    },
+    {
+      "id": "q-ep8-26",
+      "topicId": "ep8",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 08-Waves.pdf",
+      "prompt": "เส้นเชือกขึงตึงปลายตรึงแน่นทั้งสองด้านเกิดการสั่นพ้องที่ความถี่ฮาร์มอนิกสองลำดับติดกันคือ $360\\text{ Hz}$ และ $450\\text{ Hz}$ จงหาความถี่มูลฐาน $f_1$ ของเส้นเชือก และระบุว่า $360\\text{ Hz}$ เป็นฮาร์มอนิกที่เท่าใด",
+      "choices": [
+        "$f_1 = 45\\text{ Hz}$, ฮาร์มอนิกที่ 8",
+        "$f_1 = 90\\text{ Hz}$, ฮาร์มอนิกที่ 4",
+        "$f_1 = 90\\text{ Hz}$, ฮาร์มอนิกที่ 5",
+        "$f_1 = 180\\text{ Hz}$, ฮาร์มอนิกที่ 2"
+      ],
+      "answerIndex": 1,
+      "hint": "สำหรับเส้นเชือกปลายตรึงทั้งสองด้าน $f_n = n f_1$ ดังนั้นความถี่ฮาร์มอนิกที่ติดกันจะต่างกันเท่ากับ $f_{n+1} - f_n = f_1$",
+      "solution": "ผลต่างระหว่างความถี่ฮาร์มอนิกสองลำดับติดกันคือความถี่มูลฐาน: $f_1 = f_{n+1} - f_n = 450 - 360 = 90\\text{ Hz}$ เมื่อนำ $360\\text{ Hz}$ หารด้วย $90\\text{ Hz}$ จะได้ $n = 4$ (ฮาร์มอนิกที่ 4)",
+      "formulaIds": [
+        "f-ep8-11",
+        "f-ep8-12"
+      ],
+      "visual": "./physic/diagrams/standing-waves.svg"
+    },
+    {
+      "id": "q-ep8-27",
+      "topicId": "ep8",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP8-part3.pdf",
+      "prompt": "รถพยาบาลเปิดไซเรนความถี่ $700\\text{ Hz}$ วิ่งตรงผ่านคนเดินถนนที่ยืนนิ่งด้วยอัตราเร็ว $v_S = 34.0\\text{ m/s}$ (กำหนดอัตราเร็วเสียง $v = 340\\text{ m/s}$) ความถี่ที่คนเดินถนนได้ยินจะลดลงทั้งหมดกี่เฮิรตซ์ ($\\Delta f = f_{\\text{approach}} - f_{\\text{recede}}$) ขณะรถวิ่งผ่านไป",
+      "choices": [
+        "$70\\text{ Hz}$",
+        "$127\\text{ Hz}$",
+        "$141\\text{ Hz}$",
+        "$156\\text{ Hz}$"
+      ],
+      "answerIndex": 2,
+      "hint": "คำนวณ $f_{\\text{approach}} = f_S \\frac{v}{v - v_S}$ และ $f_{\\text{recede}} = f_S \\frac{v}{v + v_S}$ แล้วนำมาลบกัน",
+      "solution": "ขณะวิ่งเข้าหา: $f_{\\text{approach}} = 700\\left(\\frac{340}{340 - 34}\\right) = 700\\left(\\frac{10}{9}\\right) = 777.8\\text{ Hz}$ ขณะวิ่งออกห่าง: $f_{\\text{recede}} = 700\\left(\\frac{340}{340 + 34}\\right) = 700\\left(\\frac{10}{11}\\right) = 636.4\\text{ Hz}$ ดังนั้นความถี่ลดลง $\\Delta f = 777.8 - 636.4 = 141.4\\text{ Hz} \\approx 141\\text{ Hz}$",
+      "formulaIds": [
+        "f-ep8-14"
+      ],
+      "visual": "./physic/diagrams/doppler-wavefronts.svg"
+    },
+    {
+      "id": "q-ep8-28",
+      "topicId": "ep8",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP8-part3.pdf",
+      "prompt": "เครื่องบินไอพ่นความเร็วเหนือเสียงบินในแนวราบผ่านอากาศนิ่งด้วยเลขมัค $M = 2.00$ จงหามุมครึ่งยอดกรวย $\\theta$ ของคลื่นกระแทกรูปกรวย (กรวยมัค)",
+      "choices": [
+        "$30.0^\\circ$",
+        "$15.0^\\circ$",
+        "$45.0^\\circ$",
+        "$60.0^\\circ$"
+      ],
+      "answerIndex": 0,
+      "hint": "ใช้ความสัมพันธ์ $\\sin\\theta = v/v_S = 1/M$",
+      "solution": "สำหรับกรวยคลื่นกระแทก $\\sin\\theta = \\frac{1}{M} = \\frac{1}{2.00} = 0.500$ ดังนั้น $\\theta = \\arcsin(0.500) = 30.0^\\circ$",
+      "formulaIds": [
+        "f-ep8-15"
+      ],
+      "visual": "./physic/diagrams/doppler-wavefronts.svg"
+    },
+    {
+      "id": "q-ep9-19",
+      "topicId": "ep9",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "SCPY130 EP9-part1.pdf",
+      "prompt": "ถังทรงกระบอกปิดสนิทบรรจุของเหลวที่อัดตัวไม่ได้เต็มถังและอยู่นิ่ง เมื่อลูกสูบภายนอกกดลงบนผิวน้ำด้านบนจนความดันเพิ่มขึ้น $\\Delta p = 50\\text{ kPa}$ ตามหลักของพาสคาล ความดันที่ก้นถังจะเปลี่ยนแปลงอย่างไร",
+      "choices": [
+        "ไม่เปลี่ยนแปลงเลย เพราะของเหลวไม่สามารถอัดตัวได้",
+        "เพิ่มขึ้นมากกว่า $50\\text{ kPa}$ เพราะพจน์ความดันอุทกสถิต $\\rho gh$ ช่วยขยายการเปลี่ยนแปลงความดัน",
+        "เพิ่มขึ้นน้อยกว่า $50\\text{ kPa}$ เพราะของเหลวดูดซับความดันบางส่วนไว้",
+        "เพิ่มขึ้นเท่ากับ $50\\text{ kPa}$ พอดี ไม่ว่าถังจะลึกหรือมีพื้นที่หน้าตัดเท่าใด"
+      ],
+      "answerIndex": 3,
+      "hint": "หลักของพาสคาลกล่าวว่า ความดันที่เพิ่มขึ้นในของไหลที่อัดตัวไม่ได้ซึ่งอยู่ในภาชนะปิดจะถูกส่งผ่านไปยังทุกจุดในของไหลโดยไม่ลดทอน",
+      "solution": "ตามหลักของพาสคาล ความดันภายนอกที่เพิ่มขึ้น $\\Delta p = 50\\text{ kPa}$ บนของไหลที่อัดตัวไม่ได้ในภาชนะปิดจะถูกส่งผ่านอย่างเท่าเทียมและไม่ลดทอนไปยังทุกจุดในของไหลและผนังภาชนะ ดังนั้นความดันที่ก้นถังจะเพิ่มขึ้น $50\\text{ kPa}$ พอดี",
+      "formulaIds": [
+        "f-ep9-04",
+        "f-ep9-06"
+      ]
+    },
+    {
+      "id": "q-ep9-20",
+      "topicId": "ep9",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP9-part1.pdf",
+      "prompt": "ถังเปิดฝาด้านบนบรรจุชั้นน้ำมันหนา $0.50\\text{ m}$ ($\\rho_{\\text{oil}} = 800\\text{ kg/m}^3$) ลอยอยู่เหนือชั้นน้ำหนา $1.20\\text{ m}$ ($\\rho_w = 1000\\text{ kg/m}^3$) กำหนด $g = 9.80\\text{ m/s}^2$ จงหาความดันเกจ $p_g$ ที่ก้นถัง",
+      "choices": [
+        "$11.8\\text{ kPa}$",
+        "$13.3\\text{ kPa}$",
+        "$15.7\\text{ kPa}$",
+        "$16.7\\text{ kPa}$"
+      ],
+      "answerIndex": 2,
+      "hint": "นำความดันอุทกสถิตของของเหลวแต่ละชั้นมาบวกกัน: $p_g = \\rho_{\\text{oil}} g h_{\\text{oil}} + \\rho_w g h_w$",
+      "solution": "ความดันเกจไม่รวมความดันบรรยากาศ $p_0$ จึงได้ $p_g = \\rho_{\\text{oil}} g h_{\\text{oil}} + \\rho_w g h_w = (800)(9.80)(0.50) + (1000)(9.80)(1.20) = 3920 + 11760 = 15680\\text{ Pa} \\approx 15.7\\text{ kPa}$",
+      "formulaIds": [
+        "f-ep9-04",
+        "f-ep9-05"
+      ],
+      "visual": "./physic/diagrams/utube-manometer.svg"
+    },
+    {
+      "id": "q-ep9-21",
+      "topicId": "ep9",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP9-part1.pdf",
+      "prompt": "เครื่องอัดไฮดรอลิกอุดมคติมีลูกสูบด้านเข้าขนาดเล็ก รัศมี $r_1 = 2.0\\text{ cm}$ และลูกสูบด้านออกขนาดใหญ่ รัศมี $r_2 = 10.0\\text{ cm}$ หากกดลูกสูบด้านเข้าลงเป็นระยะ $d_1 = 25\\text{ cm}$ ด้วยแรง $F_1 = 120\\text{ N}$ ลูกสูบด้านออกจะส่งแรงยก $F_2$ เท่าใด และเคลื่อนที่ขึ้นเป็นระยะ $d_2$ เท่าใด",
+      "choices": [
+        "$F_2 = 600\\text{ N}$ และ $d_2 = 5.0\\text{ cm}$",
+        "$F_2 = 3000\\text{ N}$ และ $d_2 = 1.0\\text{ cm}$",
+        "$F_2 = 3000\\text{ N}$ และ $d_2 = 5.0\\text{ cm}$",
+        "$F_2 = 600\\text{ N}$ และ $d_2 = 1.0\\text{ cm}$"
+      ],
+      "answerIndex": 1,
+      "hint": "แรงขยายตามอัตราส่วนพื้นที่ $A_2/A_1 = (r_2/r_1)^2$ ส่วนการอนุรักษ์ปริมาตร $A_1 d_1 = A_2 d_2$ ทำให้ระยะขจัดลดลงในอัตราส่วนเดียวกัน",
+      "solution": "อัตราส่วนพื้นที่คือ $A_2/A_1 = (r_2/r_1)^2 = (10.0/2.0)^2 = 25$ ตามหลักของพาสคาล $F_2 = F_1 (A_2/A_1) = 120 \\times 25 = 3000\\text{ N}$ และจากการอนุรักษ์ปริมาตร $d_2 = d_1 (A_1/A_2) = 25/25 = 1.0\\text{ cm}$",
+      "formulaIds": [
+        "f-ep9-06"
+      ]
+    },
+    {
+      "id": "q-ep9-22",
+      "topicId": "ep9",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP9-part1.pdf",
+      "prompt": "เครื่องประดับโลหะตันชิ้นหนึ่งชั่งน้ำหนักในอากาศได้ $24.5\\text{ N}$ เมื่อนำไปจุ่มให้จมมิดในน้ำจืด ($\\rho_w = 1000\\text{ kg/m}^3$) แรงตึงในเชือกที่แขวนอยู่ลดเหลือ $22.05\\text{ N}$ จงหาความหนาแน่น $\\rho_{\\text{metal}}$ ของโลหะชิ้นนี้",
+      "choices": [
+        "$10{,}000\\text{ kg/m}^3$",
+        "$8900\\text{ kg/m}^3$",
+        "$5000\\text{ kg/m}^3$",
+        "$11{,}100\\text{ kg/m}^3$"
+      ],
+      "answerIndex": 0,
+      "hint": "แรงพยุงเท่ากับน้ำหนักที่หายไป: $F_B = W_{\\text{air}} - T_{\\text{sub}}$ จากนั้นใช้ $\\rho_{\\text{metal}} / \\rho_w = W_{\\text{air}} / F_B$",
+      "solution": "แรงพยุงคือ $F_B = 24.5 - 22.05 = 2.45\\text{ N}$ เนื่องจาก $W_{\\text{air}} = \\rho_{\\text{metal}} V g$ และ $F_B = \\rho_w V g$ เมื่อนำมาหารกันจะได้ $\\rho_{\\text{metal}} = \\rho_w \\frac{W_{\\text{air}}}{F_B} = 1000 \\times \\frac{24.5}{2.45} = 10{,}000\\text{ kg/m}^3$",
+      "formulaIds": [
+        "f-ep9-01",
+        "f-ep9-07"
+      ],
+      "visual": "./physic/diagrams/buoyancy-block.svg"
+    },
+    {
+      "id": "q-ep9-23",
+      "topicId": "ep9",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "SCPY130 EP9-part2.pdf",
+      "prompt": "ของไหลอุดมคติที่อัดตัวไม่ได้ไหลอย่างสม่ำเสมอผ่านท่อแนวราบที่ค่อย ๆ คอดลงจากพื้นที่หน้าตัด $A_1$ เป็น $A_2 < A_1$ อัตราเร็วของไหล $v_2$ และความดันสถิต $p_2$ ในช่วงท่อแคบเป็นอย่างไรเมื่อเทียบกับ $v_1$ และ $p_1$ ในช่วงท่อกว้าง",
+      "choices": [
+        "$v_2 > v_1$ และ $p_2 < p_1$",
+        "$v_2 > v_1$ และ $p_2 > p_1$",
+        "$v_2 < v_1$ และ $p_2 < p_1$",
+        "$v_2 < v_1$ และ $p_2 > p_1$"
+      ],
+      "answerIndex": 0,
+      "hint": "ใช้สมการความต่อเนื่อง ($A_1 v_1 = A_2 v_2$) ก่อน แล้วตามด้วยสมการแบร์นูลลี ($p + \\frac{1}{2}\\rho v^2 = \\text{คงตัว}$ ในแนวระดับ)",
+      "solution": "จากสมการความต่อเนื่อง $A_1 v_1 = A_2 v_2$ พื้นที่ที่แคบลง ($A_2 < A_1$) ทำให้ของไหลเร็วขึ้น ($v_2 > v_1$) และจากสมการแบร์นูลลีในแนวราบ $p_1 + \\frac{1}{2}\\rho v_1^2 = p_2 + \\frac{1}{2}\\rho v_2^2$ เมื่อ $v_2 > v_1$ จึงต้องได้ $p_2 < p_1$",
+      "formulaIds": [
+        "f-ep9-09",
+        "f-ep9-11"
+      ],
+      "visual": "./physic/diagrams/venturi-bernoulli.svg"
+    },
+    {
+      "id": "q-ep9-24",
+      "topicId": "ep9",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP9-part2.pdf",
+      "prompt": "ถังปิดขนาดใหญ่บรรจุน้ำ ($\\rho = 1000\\text{ kg/m}^3$) โดยมีอากาศอัดเหนือผิวน้ำที่ความดันเกจ $p_g = 2.0 \\times 10^4\\text{ Pa}$ หากเจาะรูระบายขนาดเล็ก ($A_{\\text{hole}} \\ll A_{\\text{tank}}$) ต่ำจากผิวน้ำลงมา $h = 3.0\\text{ m}$ ให้น้ำพุ่งออกสู่ความดันบรรยากาศ ($g = 9.80\\text{ m/s}^2$) โดยถือเป็นการไหลแบบอุดมคติ อัตราเร็วน้ำพุ่งออก $v$ มีค่าเท่าใด",
+      "choices": [
+        "$6.32\\text{ m/s}$",
+        "$7.67\\text{ m/s}$",
+        "$14.0\\text{ m/s}$",
+        "$9.94\\text{ m/s}$"
+      ],
+      "answerIndex": 3,
+      "hint": "ใช้สมการแบร์นูลลีระหว่างผิวน้ำด้านบน ($v_1 \\approx 0$, $p_1 = p_0 + p_g$, $y_1 = h$) กับตำแหน่งรูระบาย ($p_2 = p_0$, $y_2 = 0$)",
+      "solution": "จากสมการแบร์นูลลี $(p_0 + p_g) + \\rho g h = p_0 + \\frac{1}{2}\\rho v^2$ ตัด $p_0$ ทั้งสองข้างจะได้ $v = \\sqrt{\\frac{2p_g}{\\rho} + 2gh} = \\sqrt{\\frac{2(2.0 \\times 10^4)}{1000} + 2(9.80)(3.0)} = \\sqrt{40.0 + 58.8} = \\sqrt{98.8} \\approx 9.94\\text{ m/s}$",
+      "formulaIds": [
+        "f-ep9-05",
+        "f-ep9-11"
+      ],
+      "visual": "./physic/diagrams/venturi-bernoulli.svg"
+    },
+    {
+      "id": "q-ep9-25",
+      "topicId": "ep9",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP9-part2.pdf",
+      "prompt": "แผ่นเรียบแนวราบพื้นที่ $A = 0.20\\text{ m}^2$ วางอยู่บนชั้นน้ำมันหล่อลื่นหนา $2.0\\text{ mm}$ ($\\eta = 0.15\\text{ Pa}\\cdot\\text{s}$) ที่เคลือบอยู่บนโต๊ะนิ่ง ต้องออกแรงแนวราบ $F$ เท่าใดจึงจะลากแผ่นนี้ให้เคลื่อนที่ด้วยอัตราเร็วคงตัว $v = 0.40\\text{ m/s}$",
+      "choices": [
+        "$1.5\\text{ N}$",
+        "$3.0\\text{ N}$",
+        "$6.0\\text{ N}$",
+        "$12.0\\text{ N}$"
+      ],
+      "answerIndex": 2,
+      "hint": "ใช้สูตรแรงเฉือนหนืด $F = \\eta A (v / y)$ โดยแปลงความหนา $y = 2.0\\text{ mm}$ เป็นเมตรก่อน",
+      "solution": "แปลง $y = 2.0\\text{ mm} = 2.0 \\times 10^{-3}\\text{ m}$ จะได้ $F = \\eta A \\frac{v}{y} = (0.15)(0.20)\\frac{0.40}{2.0 \\times 10^{-3}} = (0.030)(200) = 6.0\\text{ N}$",
+      "formulaIds": [
+        "f-ep9-12"
+      ]
+    },
+    {
+      "id": "q-ep9-26",
+      "topicId": "ep9",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "scpy130 Exercise 09.pdf",
+      "prompt": "สำหรับการไหลแบบราบเรียบ (laminar flow) ของของเหลวหนืดผ่านท่อทรงกระบอกยาว $L$ และรัศมีภายใน $r$ หากลดรัศมีลงครึ่งหนึ่ง ($r \\to r/2$) พร้อมกับเพิ่มความยาวเป็นสองเท่า ($L \\to 2L$) ความต้านทานการไหล $R$ จะเพิ่มขึ้นเป็นกี่เท่า",
+      "choices": [
+        "$8$ เท่า",
+        "$32$ เท่า",
+        "$16$ เท่า",
+        "$64$ เท่า"
+      ],
+      "answerIndex": 1,
+      "hint": "จากกฎของปัวเซอยสำหรับความต้านทานการไหล $R = \\frac{8\\eta L}{\\pi r^4} \\propto \\frac{L}{r^4}$",
+      "solution": "เนื่องจาก $R = \\frac{8\\eta L}{\\pi r^4}$ เมื่อแทน $L \\to 2L$ และ $r \\to r/2$ จะได้ $R' = \\frac{2}{(1/2)^4} R = 2 \\times 16\\,R = 32\\,R$",
+      "formulaIds": [
+        "f-ep9-13",
+        "f-ep9-14"
+      ]
+    },
+    {
+      "id": "q-ep10-19",
+      "topicId": "ep10",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP10-part1.pdf",
+      "prompt": "ขวดปิดสนิทปริมาตร $1.00\\text{ L}$ ($1.00 \\times 10^{-3}\\text{ m}^3$) บรรจุแก๊สอุดมคติที่อุณหภูมิ $T = 300\\text{ K}$ และความดัน $p = 1.38 \\times 10^5\\text{ Pa}$ กำหนดค่าคงตัวโบลต์ซมันน์ $k_B = 1.38 \\times 10^{-23}\\text{ J/K}$ มีจำนวนโมเลกุลแก๊ส $N$ ในขวดนี้กี่โมเลกุล",
+      "choices": [
+        "$3.33 \\times 10^{21}$",
+        "$3.33 \\times 10^{22}$",
+        "$3.33 \\times 10^{25}$",
+        "$1.00 \\times 10^{23}$"
+      ],
+      "answerIndex": 1,
+      "hint": "ใช้กฎแก๊สอุดมคติในรูปจำนวนโมเลกุล $pV = N k_B T$ แล้วแก้หา $N = pV/(k_B T)$",
+      "solution": "แทนค่าใน $N = \\frac{pV}{k_B T}$ จะได้ $N = \\frac{(1.38 \\times 10^5)(1.00 \\times 10^{-3})}{(1.38 \\times 10^{-23})(300)} = \\frac{100}{300} \\times 10^{23} = 3.33 \\times 10^{22}\\text{ โมเลกุล}$",
+      "formulaIds": [
+        "f-ep10-01"
+      ]
+    },
+    {
+      "id": "q-ep10-20",
+      "topicId": "ep10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP10-part1.pdf",
+      "prompt": "แก๊สฮีเลียม ($M_{\\text{He}} = 4.0\\text{ g/mol}$) อยู่ที่อุณหภูมิ $T_{\\text{He}} = 300\\text{ K}$ ส่วนแก๊สออกซิเจน ($M_{\\text{O}_2} = 32.0\\text{ g/mol}$) อยู่ที่อุณหภูมิ $T_{\\text{O}_2} = 600\\text{ K}$ จงหาอัตราส่วนอัตราเร็วรากที่สองของกำลังสองเฉลี่ยของโมเลกุล $v_{\\text{rms,He}} / v_{\\text{rms,O}_2}$",
+      "choices": [
+        "$1.41$",
+        "$4.00$",
+        "$2.83$",
+        "$2.00$"
+      ],
+      "answerIndex": 3,
+      "hint": "ใช้ $v_{\\text{rms}} = \\sqrt{3RT/M}$ ดังนั้นอัตราส่วนจึงเท่ากับ $\\sqrt{(T_{\\text{He}}/M_{\\text{He}}) / (T_{\\text{O}_2}/M_{\\text{O}_2})}$",
+      "solution": "จาก $v_{\\text{rms}} = \\sqrt{3RT/M}$ จะได้ $\\frac{v_{\\text{rms,He}}}{v_{\\text{rms,O}_2}} = \\sqrt{\\frac{T_{\\text{He}}}{T_{\\text{O}_2}} \\cdot \\frac{M_{\\text{O}_2}}{M_{\\text{He}}}} = \\sqrt{\\frac{300}{600} \\cdot \\frac{32.0}{4.0}} = \\sqrt{\\frac{1}{2} \\cdot 8} = \\sqrt{4} = 2.00$",
+      "formulaIds": [
+        "f-ep10-03"
+      ]
+    },
+    {
+      "id": "q-ep10-21",
+      "topicId": "ep10",
+      "type": "mcq",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "SCPY130 EP10-part1.pdf",
+      "prompt": "แก๊สอุดมคติในกระบอกสูบหุ้มฉนวนความร้อนถูกอัดตัวอย่างรวดเร็วโดยลูกสูบ (การอัดตัวแบบอะเดียแบติก $Q = 0$) จากกฎข้อที่หนึ่งของอุณหพลศาสตร์ $\\Delta E_{\\text{int}} = Q - W_{\\text{by}}$ พลังงานภายในและอุณหภูมิของแก๊สเปลี่ยนแปลงอย่างไร",
+      "choices": [
+        "$W_{\\text{by}} < 0$ ทำให้ $\\Delta E_{\\text{int}} > 0$ และอุณหภูมิเพิ่มขึ้น",
+        "$W_{\\text{by}} > 0$ ทำให้ $\\Delta E_{\\text{int}} < 0$ และอุณหภูมิลดลง",
+        "$W_{\\text{by}} = 0$ ทำให้ $\\Delta E_{\\text{int}} = 0$ และอุณหภูมิคงเดิม",
+        "$\\Delta E_{\\text{int}} = 0$ เพราะไม่มีความร้อนถ่ายเทเข้าหรือออกจากกระบอกสูบ"
+      ],
+      "answerIndex": 0,
+      "hint": "ระหว่างการอัดตัว ปริมาตรลดลง ($\\Delta V < 0$) ดังนั้นงานที่แก๊สทำจึงมีค่าเป็นลบ ($W_{\\text{by}} < 0$)",
+      "solution": "ในการอัดตัวแบบอะเดียแบติก $Q = 0$ และปริมาตรลดลง ทำให้งานที่แก๊สทำเป็นลบ ($W_{\\text{by}} < 0$) จากกฎข้อที่หนึ่ง $\\Delta E_{\\text{int}} = 0 - W_{\\text{by}} = -W_{\\text{by}} > 0$ และเนื่องจากพลังงานภายในของแก๊สอุดมคติแปรผันตรงกับ $T$ อุณหภูมิจึงเพิ่มขึ้น",
+      "formulaIds": [
+        "f-ep10-05",
+        "f-ep10-06",
+        "f-ep10-11"
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
+    },
+    {
+      "id": "q-ep10-22",
+      "topicId": "ep10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP10-part1.pdf",
+      "prompt": "แก๊สอุดมคติอะตอมคู่ ($C_V = \\frac{5}{2}R$, $C_P = \\frac{7}{2}R$) ได้รับความร้อนอย่างช้า ๆ ที่ความดันคงตัว (การขยายตัวแบบไอโซบาริก) ความร้อนที่แก๊สดูดเข้าไป $Q$ จะถูกเปลี่ยนเป็นงานในการขยายตัว $W_{\\text{by}}$ และเพิ่มพลังงานภายใน $\\Delta E_{\\text{int}}$ เป็นสัดส่วนเท่าใดตามลำดับ",
+      "choices": [
+        "$W_{\\text{by}}/Q = 2/5$ และ $\\Delta E_{\\text{int}}/Q = 3/5$",
+        "$W_{\\text{by}}/Q = 5/7$ และ $\\Delta E_{\\text{int}}/Q = 2/7$",
+        "$W_{\\text{by}}/Q = 2/7$ และ $\\Delta E_{\\text{int}}/Q = 5/7$",
+        "$W_{\\text{by}}/Q = 1/2$ และ $\\Delta E_{\\text{int}}/Q = 1/2$"
+      ],
+      "answerIndex": 2,
+      "hint": "ที่ความดันคงตัว $W_{\\text{by}} = p\\Delta V = nR\\Delta T$, $\\Delta E_{\\text{int}} = nC_V\\Delta T$ และ $Q = nC_P\\Delta T$",
+      "solution": "สำหรับกระบวนการความดันคงตัวของแก๊สอุดมคติ $W_{\\text{by}} = nR\\Delta T$, $\\Delta E_{\\text{int}} = \\frac{5}{2}nR\\Delta T$ และ $Q = \\frac{7}{2}nR\\Delta T$ เมื่อหารด้วย $Q$ จะได้ $W_{\\text{by}}/Q = \\frac{1}{7/2} = 2/7$ และ $\\Delta E_{\\text{int}}/Q = \\frac{5/2}{7/2} = 5/7$",
+      "formulaIds": [
+        "f-ep10-08",
+        "f-ep10-09"
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
+    },
+    {
+      "id": "q-ep10-23",
+      "topicId": "ep10",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP10-part2.pdf",
+      "prompt": "แก๊สอุดมคติอะตอมเดี่ยวจำนวน $n = 2.0\\text{ mol}$ ($\\gamma = 5/3$, $C_V = \\frac{3}{2}R$) ที่อุณหภูมิเริ่มต้น $T_1 = 600\\text{ K}$ ขยายตัวแบบอะเดียแบติกจนปริมาตรเพิ่มขึ้นเป็น $V_2 = 8 V_1$ จงหาอุณหภูมิสุดท้าย $T_2$ และงาน $W_{\\text{by}}$ ที่แก๊สทำ",
+      "choices": [
+        "$T_2 = 300\\text{ K}$ และ $W_{\\text{by}} = 7.48\\text{ kJ}$",
+        "$T_2 = 75\\text{ K}$ และ $W_{\\text{by}} = 13.1\\text{ kJ}$",
+        "$T_2 = 150\\text{ K}$ และ $W_{\\text{by}} = -11.2\\text{ kJ}$",
+        "$T_2 = 150\\text{ K}$ และ $W_{\\text{by}} = 11.2\\text{ kJ}$"
+      ],
+      "answerIndex": 3,
+      "hint": "ใช้ $T_1 V_1^{\\gamma - 1} = T_2 V_2^{\\gamma - 1}$ โดย $\\gamma - 1 = 2/3$ แล้วหางานจาก $W_{\\text{by}} = -\\Delta E_{\\text{int}} = -nC_V(T_2 - T_1)$",
+      "solution": "เนื่องจาก $\\gamma - 1 = 2/3$ จะได้ $T_2 = T_1 (V_1/V_2)^{2/3} = 600 (1/8)^{2/3} = 600 (1/2)^2 = 150\\text{ K}$ และเพราะ $Q = 0$ จึงได้ $W_{\\text{by}} = -\\Delta E_{\\text{int}} = -nC_V(T_2 - T_1) = -(2.0)\\left(\\frac{3}{2} \\times 8.314\\right)(150 - 600) = 11224\\text{ J} \\approx 11.2\\text{ kJ}$",
+      "formulaIds": [
+        "f-ep10-04",
+        "f-ep10-06",
+        "f-ep10-11",
+        "f-ep10-12"
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
+    },
+    {
+      "id": "q-ep10-24",
+      "topicId": "ep10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "scpy130 Exercise 10.pdf",
+      "prompt": "แก๊สอุดมคติที่ความดันเริ่มต้น $p_1 = 1.20 \\times 10^5\\text{ Pa}$ และปริมาตร $V_1 = 6.0\\text{ L}$ ถูกอัดตัวที่อุณหภูมิคงตัวจนเหลือปริมาตร $V_2 = 2.0\\text{ L}$ จงหาความดันสุดท้าย $p_2$ และระบุว่าแก๊สดูดหรือคายความร้อน",
+      "choices": [
+        "$p_2 = 3.60 \\times 10^5\\text{ Pa}$; แก๊สคายความร้อน ($Q < 0$)",
+        "$p_2 = 3.60 \\times 10^5\\text{ Pa}$; แก๊สดูดความร้อน ($Q > 0$)",
+        "$p_2 = 4.00 \\times 10^4\\text{ Pa}$; แก๊สคายความร้อน ($Q < 0$)",
+        "$p_2 = 3.60 \\times 10^5\\text{ Pa}$; ไม่มีการแลกเปลี่ยนความร้อน ($Q = 0$)"
+      ],
+      "answerIndex": 0,
+      "hint": "ที่อุณหภูมิคงตัว $p_1 V_1 = p_2 V_2$ และ $\\Delta E_{\\text{int}} = 0$ ดังนั้น $Q = W_{\\text{by}} = nRT\\ln(V_2/V_1)$",
+      "solution": "จากกฎของบอยล์ ($p_1 V_1 = p_2 V_2$) จะได้ $p_2 = p_1 (V_1/V_2) = (1.20 \\times 10^5)(6.0/2.0) = 3.60 \\times 10^5\\text{ Pa}$ และเนื่องจาก $\\Delta E_{\\text{int}} = 0$ กับ $V_2 < V_1$ จะได้ $Q = W_{\\text{by}} = nRT\\ln(V_2/V_1) < 0$ นั่นคือแก๊สคายความร้อน",
+      "formulaIds": [
+        "f-ep10-02",
+        "f-ep10-10"
+      ],
+      "visual": "./physic/diagrams/pv-processes.svg"
+    },
+    {
+      "id": "q-ep10-25",
+      "topicId": "ep10",
+      "type": "mcq",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "SCPY130 EP10-part2.pdf",
+      "prompt": "เครื่องยนต์ความร้อนคาร์โนต์ทำงานระหว่างแหล่งความร้อนอุณหภูมิสูง $T_H = 500\\text{ K}$ และแหล่งความเย็นอุณหภูมิต่ำ $T_C = 300\\text{ K}$ โดยให้กำลังกลขาออกต่อเนื่อง $P = 800\\text{ W}$ จงหาอัตราการดูดความร้อนจากแหล่งอุณหภูมิสูง ($\\dot{Q}_H$) และอัตราการคายความร้อนสู่แหล่งอุณหภูมิต่ำ ($\\dot{Q}_C$)",
+      "choices": [
+        "$\\dot{Q}_H = 1333\\text{ W}$ และ $\\dot{Q}_C = 533\\text{ W}$",
+        "$\\dot{Q}_H = 2000\\text{ W}$ และ $\\dot{Q}_C = 1200\\text{ W}$",
+        "$\\dot{Q}_H = 2000\\text{ W}$ และ $\\dot{Q}_C = 800\\text{ W}$",
+        "$\\dot{Q}_H = 1600\\text{ W}$ และ $\\dot{Q}_C = 800\\text{ W}$"
+      ],
+      "answerIndex": 1,
+      "hint": "หาประสิทธิภาพคาร์โนต์ $e_C = 1 - T_C/T_H$ ก่อน แล้วใช้ $\\dot{Q}_H = P / e_C$ และ $\\dot{Q}_C = \\dot{Q}_H - P$",
+      "solution": "ประสิทธิภาพคาร์โนต์คือ $e_C = 1 - \\frac{300}{500} = 0.40$ ($40\\%$) อัตราการรับความร้อนจึงเท่ากับ $\\dot{Q}_H = \\frac{P}{e_C} = \\frac{800\\text{ W}}{0.40} = 2000\\text{ W}$ จากกฎการอนุรักษ์พลังงานในหนึ่งวัฏจักรจะได้อัตราการคายความร้อน $\\dot{Q}_C = \\dot{Q}_H - P = 2000 - 800 = 1200\\text{ W}$",
+      "formulaIds": [
+        "f-ep10-13",
+        "f-ep10-14"
+      ],
+      "visual": "./physic/diagrams/carnot-cycle.svg"
+    },
+    {
+      "id": "q-ep10-26",
+      "topicId": "ep10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "SCPY130 EP10-part2.pdf",
+      "prompt": "เครื่องยนต์คาร์โนต์ทำงานระหว่างแหล่งความร้อนอุณหภูมิ $T_H$ และ $T_C$ (โดย $T_H > T_C$) การปรับเปลี่ยนใดจะช่วยเพิ่มประสิทธิภาพคาร์โนต์ $e_C = 1 - T_C/T_H$ ได้มากกว่ากัน",
+      "choices": [
+        "เพิ่มอุณหภูมิ $T_H$ ขึ้นอีก $\\Delta T$ โดยคง $T_C$ ไว้เท่าเดิม",
+        "ทั้งสองวิธีให้ประสิทธิภาพเพิ่มขึ้นเท่ากันทุกประการ",
+        "ลดอุณหภูมิ $T_C$ ลงอีก $\\Delta T$ โดยคง $T_H$ ไว้เท่าเดิม",
+        "ขึ้นอยู่กับชนิดของแก๊สทำงาน (ค่า $\\gamma$) ที่ใช้ในเครื่องยนต์"
+      ],
+      "answerIndex": 2,
+      "hint": "เปรียบเทียบ $e_1 = 1 - \\frac{T_C}{T_H + \\Delta T}$ กับ $e_2 = 1 - \\frac{T_C - \\Delta T}{T_H}$ (หรือลองแทนตัวเลข เช่น $T_H = 400\\text{ K}, T_C = 200\\text{ K}, \\Delta T = 100\\text{ K}$)",
+      "solution": "การลด $T_C$ ลง $\\Delta T$ ให้ $e_2 = 1 - \\frac{T_C - \\Delta T}{T_H}$ ส่วนการเพิ่ม $T_H$ ขึ้น $\\Delta T$ ให้ $e_1 = 1 - \\frac{T_C}{T_H + \\Delta T}$ ผลต่างคือ $e_2 - e_1 = \\frac{\\Delta T(T_H - T_C + \\Delta T)}{T_H(T_H + \\Delta T)} > 0$ เพราะ $T_H > T_C$ ดังนั้นการลด $T_C$ ลง $\\Delta T$ จึงเพิ่มประสิทธิภาพได้มากกว่าการเพิ่ม $T_H$ ขึ้น $\\Delta T$ เสมอ",
+      "formulaIds": [
+        "f-ep10-14"
+      ],
+      "visual": "./physic/diagrams/carnot-cycle.svg"
     }
   ]
 }
