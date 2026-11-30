@@ -4,8 +4,65 @@
  */
 
 const GEMINI_KEY_STORAGE = "studyflow.geminiKey";
-const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash"];
+const GEMINI_FALLBACK_MODELS = [
+  "gemini-flash-latest",
+  "gemini-2.5-flash",
+  "gemini-2.5-flash-lite",
+  "gemini-flash-lite-latest",
+  "gemini-3-flash-preview",
+];
+const EXCLUDED_MODEL_RE = /(?:embedding|imagen|veo|tts|audio|robotics|computer-use|deep-research|aqa|bisection|learnlm|image-generation|-image\b|live|dialog)/i;
+const discoveredModelsCache = new Map();
 const MAX_AI_FILE_BYTES = 15 * 1024 * 1024; // 15 MB inlineData ceiling
+
+function scoreGeminiModel(id) {
+  const lower = id.toLowerCase();
+  const verMatch = lower.match(/^gemini-(\d+(?:\.\d+)?)/);
+  const version = verMatch ? Number.parseFloat(verMatch[1]) : 0;
+  let score = version * 100;
+  if (lower === "gemini-flash-latest") score += 320;
+  else if (lower === "gemini-flash-lite-latest") score += 260;
+  else if (lower.includes("flash-lite")) score += 45;
+  else if (lower.includes("flash")) score += 65;
+  else if (lower.includes("pro")) score += 30;
+  if (lower.includes("preview") || lower.includes("exp")) score -= 8;
+  return score;
+}
+
+async function resolveGeminiCandidateModels(apiKey) {
+  if (discoveredModelsCache.has(apiKey)) {
+    return discoveredModelsCache.get(apiKey);
+  }
+  const discovered = [];
+  try {
+    const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(listUrl);
+    const payload = await res.json().catch(() => null);
+    if (res.status === 400 || res.status === 401 || res.status === 403) {
+      const msg = payload?.error?.message || `Gemini API key rejected (${res.status})`;
+      throw new Error(msg);
+    }
+    if (res.ok && Array.isArray(payload?.models)) {
+      const eligible = payload.models
+        .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+        .map((m) => String(m.name || "").replace(/^models\//, "").trim())
+        .filter((id) => /^gemini-/i.test(id) && !EXCLUDED_MODEL_RE.test(id));
+      eligible.sort((a, b) => scoreGeminiModel(b) - scoreGeminiModel(a));
+      discovered.push(...eligible);
+    }
+  } catch (err) {
+    if (err instanceof Error && /key|permission|forbidden|unauthorized|rejected/i.test(err.message)) {
+      throw err;
+    }
+    // Network/CORS fallback: proceed with static fallback list
+  }
+
+  const merged = Array.from(new Set([...discovered, ...GEMINI_FALLBACK_MODELS])).slice(0, 6);
+  if (discovered.length) {
+    discoveredModelsCache.set(apiKey, merged);
+  }
+  return merged;
+}
 
 export function getSavedApiKey() {
   try {
@@ -302,9 +359,10 @@ export async function generateWithGemini({
     }),
   });
 
+  const candidateModels = await resolveGeminiCandidateModels(cleanKey);
   let lastErr = null;
-  for (const model of GEMINI_MODELS) {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cleanKey)}`;
+  for (const model of candidateModels) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cleanKey)}`;
     const res = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -317,15 +375,19 @@ export async function generateWithGemini({
       }),
     });
 
-    if (res.status === 404) {
-      lastErr = new Error(`Model ${model} unavailable.`);
-      continue;
-    }
-
     const payload = await res.json().catch(() => null);
     if (!res.ok) {
-      const msg = payload?.error?.message || `Gemini API error (${res.status})`;
-      throw new Error(msg);
+      const apiMsg = payload?.error?.message || `Gemini API error (${res.status})`;
+      const retryableModelErr =
+        res.status === 404 ||
+        res.status === 429 ||
+        res.status === 503 ||
+        (res.status === 400 && /not supported|not found|deprecated|retired|json/i.test(apiMsg));
+      if (retryableModelErr) {
+        lastErr = new Error(`Model ${model}: ${apiMsg}`);
+        continue;
+      }
+      throw new Error(apiMsg);
     }
 
     const rawText = payload?.candidates?.[0]?.content?.parts
