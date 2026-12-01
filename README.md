@@ -27,11 +27,33 @@ Zero-dependency study workspace built with Python 3.11 stdlib (`ThreadingHTTPSer
 2. In your GitHub repo, open **Settings → Pages → Build and deployment** and set **Source: Deploy from a branch**, **Branch: `main` / `/ (root)`**.
 3. Open **https://breaddme.github.io/StudyFlow/** on your phone or computer — the app automatically detects static hosting, reads `subjects.json` + `<subject>/study.json` + `<subject>/graph.json`, and saves your progress, Mistake Bank, flashcards, custom subjects, and imported JSON study packs in `localStorage`.
 
+### Running on Phone (Android Termux)
+
+If you just want to study or play **Quiz Race** on your phone with zero setup, open **https://breaddme.github.io/StudyFlow/** directly in your mobile browser (all interactive question types — including tap-to-place **Drag into Code**, **Fill Output**, and **Spot the Bug** — work with touch).
+
+To run the full local Python server (`server.py`, with disk `progress.json` & PDF uploads) inside **Termux** on Android:
+
+1. Install Python and Git in Termux, clone the repo, and start the server:
+
+   ```bash
+   pkg update && pkg install python git
+   git clone https://github.com/breaddme/StudyFlow.git
+   cd StudyFlow
+   python server.py
+   ```
+
+2. Open **http://127.0.0.1:8765** in Chrome or Firefox on your phone.
+3. **Useful Termux tips:**
+   - **Keep server awake:** Run `termux-wake-lock` before starting `server.py` so Android does not sleep Termux when you switch to the browser.
+   - **Update later:** Stop the server (`Ctrl+C`) and run `git pull` inside `StudyFlow`.
+   - **Quiz Race from Termux:** Hosting on `127.0.0.1:8765` still connects to Firebase in real time — send your friend the **6-character Room Code** (or host from `https://breaddme.github.io/StudyFlow/` so **Copy Invite Link** points to the public URL).
+
 ## Features
 
 - **Auto-Discovered Subjects**: Each folder directly under the project root (excluding `app`, `graphify-out`, `__pycache__`, `node_modules`, and `.*`/`_*` directories) appears automatically in the Subject Switcher.
 - **Dashboard**: Overall mastery, attempt accuracy, topic cards with progress bars, key points, clickable source PDFs, and mock exam history.
-- **Topic Quiz**: Filter by topic, difficulty, category, and question count with hints, instant answer checking, worked solutions, and expandable linked formulas.
+- **Topic Quiz & Interactive Question Types**: Filter by topic, difficulty, category, and question type (**Multiple Choice**, **Fill Output / Word**, **Drag into Code** with drag-or-tap tokens, and **Spot the Bug** clickable C lines), using a no-repeat, topic-balanced question deck with hints, instant checking, worked solutions, and linked formulas.
+- **Quiz Race (Live Multiplayer + Pranks)**: Host or join 6-character rooms synced via Firebase Realtime Database with a live scoreboard, streak badges, mid-race `EN / ไทย` switching, podium review, and playful opponent pranks (**Screen Shake**, **Ink Blur**, **Flip Card**).
 - **Timed Mock Exam**: Quick presets (`15Q / 20m`, `25Q / 45m`, `Full Final`) or custom coverage, live countdown with auto-submit at `00:00`, question palette, flag-for-review, and a slide-over Formula Sheet Drawer that opens without interrupting the timer.
 - **Formulas & Flashcards**:
   - Searchable, topic-filtered **Formula Sheet** with KaTeX rendering and print stylesheet (`Ctrl+P` / Print button).
