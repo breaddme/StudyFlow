@@ -1,10 +1,12 @@
 import { mountGraphViewer } from "./graph.js";
 import { generateWithGemini, generateOfflineFromNotes, getSavedApiKey, saveApiKey } from "./generator.js";
 import { initStudyTools, getTodayDateKey, getTodayPomos } from "./tools.js";
+import { renderRaceView, hasActiveRace } from "./race.js";
 
 let toolsHandle = null;
+let pendingRaceCode = "";
 
-const VALID_TABS = new Set(["dashboard", "handbook", "quiz", "exam", "study", "graph", "mistakes", "materials"]);
+const VALID_TABS = new Set(["dashboard", "handbook", "quiz", "race", "exam", "study", "graph", "mistakes", "materials"]);
 const HANDBOOK_READ_KEY = "studyflow_handbook_read_v1";
 const LETTERS = ["A", "B", "C", "D"];
 
@@ -269,6 +271,7 @@ const I18N = {
     "nav.dashboard": "Dashboard",
     "nav.handbook": "Handbook",
     "nav.quiz": "Topic Quiz",
+    "nav.race": "Quiz Race",
     "nav.exam": "Timed Mock Exam",
     "nav.study": "Formulas & Flashcards",
     "nav.graph": "Concept Graph",
@@ -293,6 +296,7 @@ const I18N = {
     "mbn.home": "Home",
     "mbn.book": "Book",
     "mbn.quiz": "Quiz",
+    "mbn.race": "Race",
     "mbn.exam": "Exam",
     "mbn.cards": "Cards",
     "mbn.gen": "Gen",
@@ -498,11 +502,84 @@ const I18N = {
     "mistakes.emptyTitle": "Mistake Bank is empty",
     "mistakes.emptySub": "Missed questions from Topic Quiz or Timed Mock Exam are automatically saved here for focused review.",
     "materials.subtitle": "Auto-generate quizzes & mock exams, upload PDFs, import packs, or add items for {name}",
+    "race.title": "Quiz Race",
+    "race.subtitle": "Race friends in real time on any subject — no account needed.",
+    "race.nickname": "Your Nickname",
+    "race.nicknamePlaceholder": "Enter nickname…",
+    "race.hostTitle": "Host a Race",
+    "race.hostDesc": "Create a room from the active subject and share the invite link.",
+    "race.subject": "Subject",
+    "race.topic": "Topic",
+    "race.allTopics": "All Topics",
+    "race.difficulty": "Difficulty",
+    "race.allDifficulties": "All Difficulties",
+    "race.easy": "Easy",
+    "race.medium": "Medium",
+    "race.hard": "Hard",
+    "race.questionCount": "Questions",
+    "race.nQuestions": "{n} Questions",
+    "race.matchingCount": "{n} matching questions",
+    "race.createRoom": "Create Room",
+    "race.creating": "Creating…",
+    "race.joinTitle": "Join a Race",
+    "race.joinDesc": "Enter a 6-character room code from your friend.",
+    "race.roomCode": "Room Code",
+    "race.roomCodePlaceholder": "e.g. A7K9P2",
+    "race.joinRoom": "Join Room",
+    "race.joining": "Joining…",
+    "race.lobbyTitle": "Race Lobby",
+    "race.waitingForHost": "Waiting for the host to start…",
+    "race.readyToStart": "Share the code or link, then start whenever everyone is ready.",
+    "race.copyLink": "Copy Invite Link",
+    "race.linkCopied": "Invite link copied!",
+    "race.copyCode": "Copy Code",
+    "race.codeCopied": "Room code copied!",
+    "race.playersCount": "Players ({n})",
+    "race.hostBadge": "Host",
+    "race.youBadge": "You",
+    "race.online": "Online",
+    "race.offline": "Offline",
+    "race.startRace": "Start Race",
+    "race.starting": "Starting…",
+    "race.leaveRoom": "Leave Room",
+    "race.questionOf": "Q {idx} / {total}",
+    "race.showSolution": "Show Explanation",
+    "race.hideSolution": "Hide Explanation",
+    "race.nextQuestion": "Next Question",
+    "race.finishRace": "Finish & View Podium",
+    "race.correct": "Correct!",
+    "race.incorrect": "Incorrect — Answer: {letter}",
+    "race.scoreboardTitle": "Live Scoreboard",
+    "race.streakLabel": "{n} streak",
+    "race.statusFinished": "Finished · {time}",
+    "race.statusRacing": "Racing · {answered}/{total}",
+    "race.waitingPlayers": "Waiting for players…",
+    "race.podiumTitle": "Race Complete!",
+    "race.waitingOthers": "You finished! Watching live as others wrap up…",
+    "race.yourScore": "Your Score: {correct} / {total} ({pct}%)",
+    "race.finishTime": "Time: {time}",
+    "race.accuracy": "{pct}% accuracy",
+    "race.fullStandings": "Full Standings",
+    "race.raceAgain": "Race Again",
+    "race.restarting": "Dealing new round…",
+    "race.missedHeading": "Missed Questions ({n})",
+    "race.perfectScore": "Perfect run — zero missed questions!",
+    "race.correctAnswer": "Correct answer:",
+    "race.yourAnswer": "Your answer:",
+    "race.errNoNickname": "Please enter a nickname first.",
+    "race.errBadCode": "Enter a valid 6-character room code.",
+    "race.errNoQuestions": "No questions match the selected filters.",
+    "race.errRoomNotFound": "Room not found. Check the code and try again.",
+    "race.errAlreadyStarted": "This race has already started.",
+    "race.errConnect": "Could not connect to race server: {msg}",
+    "race.errSubjectLoad": "Could not load subject questions for this room.",
+    "race.leaveBeforeSwitch": "Leave the current race room before switching subjects.",
   },
   th: {
     "nav.dashboard": "แดชบอร์ด",
     "nav.handbook": "คู่มือเรียน",
     "nav.quiz": "ฝึกทำโจทย์",
+    "nav.race": "แข่งตอบโจทย์",
     "nav.exam": "ข้อสอบจำลอง",
     "nav.study": "สูตร & แฟลชการ์ด",
     "nav.graph": "แผนผังแนวคิด",
@@ -527,6 +604,7 @@ const I18N = {
     "mbn.home": "หน้าหลัก",
     "mbn.book": "คู่มือ",
     "mbn.quiz": "โจทย์",
+    "mbn.race": "แข่ง",
     "mbn.exam": "สอบ",
     "mbn.cards": "สูตร",
     "mbn.gen": "สร้าง",
@@ -732,6 +810,78 @@ const I18N = {
     "mistakes.emptyTitle": "คลังข้อที่ผิดว่างอยู่",
     "mistakes.emptySub": "ข้อที่ตอบผิดจากการฝึกทำโจทย์หรือข้อสอบจำลองจะถูกบันทึกไว้ที่นี่อัตโนมัติ",
     "materials.subtitle": "สร้างโจทย์และข้อสอบจำลองอัตโนมัติ อัปโหลด PDF นำเข้าชุดข้อสอบ หรือเพิ่มข้อมูลสำหรับ {name}",
+    "race.title": "แข่งตอบโจทย์",
+    "race.subtitle": "แข่งตอบคำถามกับเพื่อนแบบเรียลไทม์ในทุกวิชา ไม่ต้องสมัครสมาชิก",
+    "race.nickname": "ชื่อเล่นของคุณ",
+    "race.nicknamePlaceholder": "ใส่ชื่อเล่น…",
+    "race.hostTitle": "สร้างห้องแข่ง",
+    "race.hostDesc": "สร้างห้องจากวิชาที่เลือกอยู่ แล้วแชร์ลิงก์เชิญให้เพื่อน",
+    "race.subject": "วิชา",
+    "race.topic": "บทเรียน",
+    "race.allTopics": "ทุกบทเรียน",
+    "race.difficulty": "ระดับความยาก",
+    "race.allDifficulties": "ทุกระดับ",
+    "race.easy": "ง่าย",
+    "race.medium": "ปานกลาง",
+    "race.hard": "ยาก",
+    "race.questionCount": "จำนวนข้อ",
+    "race.nQuestions": "{n} ข้อ",
+    "race.matchingCount": "พบ {n} ข้อที่ตรงเงื่อนไข",
+    "race.createRoom": "สร้างห้อง",
+    "race.creating": "กำลังสร้างห้อง…",
+    "race.joinTitle": "เข้าร่วมห้องแข่ง",
+    "race.joinDesc": "ใส่รหัสห้อง 6 ตัวอักษรที่ได้รับจากเพื่อน",
+    "race.roomCode": "รหัสห้อง",
+    "race.roomCodePlaceholder": "เช่น A7K9P2",
+    "race.joinRoom": "เข้าร่วมห้อง",
+    "race.joining": "กำลังเข้าร่วม…",
+    "race.lobbyTitle": "ห้องรอเริ่มแข่ง",
+    "race.waitingForHost": "รอหัวหน้าห้องกดเริ่มการแข่งขัน…",
+    "race.readyToStart": "แชร์รหัสหรือลิงก์ให้เพื่อน แล้วกดเริ่มได้ทันทีเมื่อพร้อม",
+    "race.copyLink": "คัดลอกลิงก์เชิญ",
+    "race.linkCopied": "คัดลอกลิงก์เชิญแล้ว!",
+    "race.copyCode": "คัดลอกรหัส",
+    "race.codeCopied": "คัดลอกรหัสห้องแล้ว!",
+    "race.playersCount": "ผู้เล่น ({n} คน)",
+    "race.hostBadge": "หัวหน้าห้อง",
+    "race.youBadge": "คุณ",
+    "race.online": "ออนไลน์",
+    "race.offline": "ออฟไลน์",
+    "race.startRace": "เริ่มแข่งขัน",
+    "race.starting": "กำลังเริ่ม…",
+    "race.leaveRoom": "ออกจากห้อง",
+    "race.questionOf": "ข้อ {idx} / {total}",
+    "race.showSolution": "ดูคำอธิบาย",
+    "race.hideSolution": "ซ่อนคำอธิบาย",
+    "race.nextQuestion": "ข้อถัดไป",
+    "race.finishRace": "จบและดูอันดับ",
+    "race.correct": "ถูกต้อง!",
+    "race.incorrect": "ยังไม่ถูก — คำตอบคือข้อ {letter}",
+    "race.scoreboardTitle": "กระดานคะแนนสด",
+    "race.streakLabel": "ถูกติดกัน {n}",
+    "race.statusFinished": "จบแล้ว · {time}",
+    "race.statusRacing": "กำลังแข่ง · {answered}/{total}",
+    "race.waitingPlayers": "รอผู้เล่น…",
+    "race.podiumTitle": "จบการแข่งขันแล้ว!",
+    "race.waitingOthers": "คุณทำครบแล้ว! รอดูอันดับเพื่อนแบบเรียลไทม์…",
+    "race.yourScore": "คะแนนของคุณ: {correct} / {total} ({pct}%)",
+    "race.finishTime": "เวลาที่ใช้: {time}",
+    "race.accuracy": "แม่นยำ {pct}%",
+    "race.fullStandings": "ตารางอันดับทั้งหมด",
+    "race.raceAgain": "แข่งอีกครั้ง",
+    "race.restarting": "กำลังแจกโจทย์รอบใหม่…",
+    "race.missedHeading": "ข้อที่ตอบผิด ({n} ข้อ)",
+    "race.perfectScore": "สุดยอด! ตอบถูกครบทุกข้อ",
+    "race.correctAnswer": "คำตอบที่ถูกต้อง:",
+    "race.yourAnswer": "คำตอบของคุณ:",
+    "race.errNoNickname": "กรุณาใส่ชื่อเล่นก่อน",
+    "race.errBadCode": "กรุณาใส่รหัสห้อง 6 ตัวอักษรให้ถูกต้อง",
+    "race.errNoQuestions": "ไม่พบข้อสอบที่ตรงกับตัวกรองที่เลือก",
+    "race.errRoomNotFound": "ไม่พบห้องนี้ กรุณาตรวจสอบรหัสอีกครั้ง",
+    "race.errAlreadyStarted": "การแข่งขันในห้องนี้เริ่มไปแล้ว",
+    "race.errConnect": "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์แข่งขันได้: {msg}",
+    "race.errSubjectLoad": "ไม่สามารถโหลดคลังข้อสอบของวิชานี้ได้",
+    "race.leaveBeforeSwitch": "กรุณาออกจากห้องแข่งก่อนเปลี่ยนวิชา",
   },
 };
 
@@ -4156,6 +4306,20 @@ function openNewSubjectDialog() {
 
 // --- Render Dispatcher ---
 
+const raceCtx = {
+  getState: () => state,
+  selectSubject,
+  renderMathText,
+  renderVisualFigure,
+  escapeHtml,
+  shuffleArray,
+  t,
+  showToast,
+  LETTERS,
+  getInitialRoomCode: () => pendingRaceCode,
+  clearInitialRoomCode: () => { pendingRaceCode = ""; },
+};
+
 function renderCurrentView() {
   const main = document.getElementById("mainContent");
   if (!main) return;
@@ -4163,6 +4327,7 @@ function renderCurrentView() {
     case "dashboard": renderDashboard(main); break;
     case "handbook": renderHandbook(main); break;
     case "quiz": renderQuiz(main); break;
+    case "race": renderRaceView(main, raceCtx); break;
     case "exam": renderExam(main); break;
     case "study": renderStudyView(main); break;
     case "graph": renderGraphView(main); break;
@@ -4177,6 +4342,11 @@ function renderCurrentView() {
 async function boot() {
   applyTheme(localStorage.getItem("studyflow.theme") || "light");
   applyLanguage(state.lang);
+
+  const rawRaceParam = new URLSearchParams(location.search).get("race");
+  if (rawRaceParam) {
+    pendingRaceCode = rawRaceParam.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+  }
 
   document.getElementById("langToggleBtn")?.addEventListener("click", () => {
     switchLanguage(state.lang === "en" ? "th" : "en");
@@ -4199,7 +4369,13 @@ async function boot() {
   });
 
   document.getElementById("subjectSelect").addEventListener("change", (e) => {
-    if (e.target.value) selectSubject(e.target.value);
+    if (!e.target.value) return;
+    if (hasActiveRace()) {
+      e.target.value = state.activeSubjectId;
+      showToast(t("race.leaveBeforeSwitch"), "error");
+      return;
+    }
+    selectSubject(e.target.value);
   });
 
   document.getElementById("closeDrawerBtn").addEventListener("click", closeFormulaDrawer);
@@ -4307,6 +4483,9 @@ async function boot() {
       : (validIds.has("physic") ? "physic" : (state.subjects[0]?.id || ""));
 
     await selectSubject(initialId);
+    if (pendingRaceCode) {
+      setActiveTab("race");
+    }
   } catch (err) {
     document.getElementById("mainContent").innerHTML = `
       <div class="card empty-state">Failed to connect to StudyFlow backend: ${escapeHtml(err.message)}</div>
