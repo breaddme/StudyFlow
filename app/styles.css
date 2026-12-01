@@ -3258,3 +3258,103 @@ button, input, select, textarea {
     padding-left: calc(14px + 0.16em);
   }
 }
+
+/* --- Quiz Race Pranks --- */
+#raceQuestionCard {
+  position: relative;
+}
+
+.race-player-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.race-prank-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.race-prank-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.race-prank-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  transform: translateY(-1px);
+}
+
+.race-prank-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.race-prank-btn span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+@keyframes raceShake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  15% { transform: translate(-7px, 4px) rotate(-1.2deg); }
+  30% { transform: translate(7px, -4px) rotate(1.2deg); }
+  45% { transform: translate(-6px, -3px) rotate(-0.8deg); }
+  60% { transform: translate(6px, 3px) rotate(0.8deg); }
+  75% { transform: translate(-4px, 2px) rotate(-0.5deg); }
+  90% { transform: translate(4px, -2px) rotate(0.5deg); }
+}
+
+.race-prank-shake {
+  animation: raceShake 0.42s ease-in-out infinite;
+}
+
+.race-prank-flip .race-question-inner {
+  transform: rotate(180deg);
+  transition: transform 0.28s ease;
+}
+
+.race-prank-blur .race-question-inner {
+  filter: blur(6px);
+  user-select: none;
+  pointer-events: none;
+  transition: filter 0.2s ease;
+}
+
+.race-ink-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 15;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 2px solid var(--primary);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+  cursor: pointer;
+}
+
+.race-ink-overlay:hover {
+  background: var(--primary);
+  color: var(--primary-contrast);
+}

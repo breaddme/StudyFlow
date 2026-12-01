@@ -34,6 +34,34 @@
             ".validate": "newData.isString() && newData.val().length <= 128"
           }
         },
+        "usedQuestionIds": {
+          "$idx": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          }
+        },
+        "pranks": {
+          "$targetId": {
+            ".validate": "newData.hasChildren(['id', 'type', 'fromId', 'fromName', 'sentAt'])",
+            "id": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 64"
+            },
+            "type": {
+              ".validate": "newData.isString() && (newData.val() == 'shake' || newData.val() == 'blur' || newData.val() == 'flip')"
+            },
+            "fromId": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 64"
+            },
+            "fromName": {
+              ".validate": "newData.isString() && newData.val().length <= 32"
+            },
+            "sentAt": {
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
         "players": {
           "$playerId": {
             ".validate": "newData.hasChildren(['name', 'online', 'answered', 'correct', 'streak', 'bestStreak', 'joinedAt'])",

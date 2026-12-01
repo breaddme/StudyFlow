@@ -12,6 +12,33 @@ const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const NAME_STORAGE_KEY = "studyflow.raceName";
 const PLAYER_ID_STORAGE_KEY = "studyflow.racePlayerId";
 const COUNTS = [5, 10, 15, 20];
+const PRANK_COOLDOWN_MS = 10000;
+const PRANK_DEFS = {
+  shake: {
+    icon: "🫨",
+    key: "race.prankShake",
+    label: "Screen Shake",
+    hitKey: "race.prankHitShake",
+    hitFallback: "{name} shook your screen!",
+    ms: 3000,
+  },
+  blur: {
+    icon: "🌫️",
+    key: "race.prankBlur",
+    label: "Ink Blur",
+    hitKey: "race.prankHitBlur",
+    hitFallback: "{name} splashed ink on your screen!",
+    ms: 3500,
+  },
+  flip: {
+    icon: "🙃",
+    key: "race.prankFlip",
+    label: "Flip Card",
+    hitKey: "race.prankHitFlip",
+    hitFallback: "{name} flipped your question upside down!",
+    ms: 4000,
+  },
+};
 
 let fbPromise = null;
 
@@ -33,6 +60,10 @@ const race = {
   busy: false,
   draftCode: "",
   filters: { topicId: "all", difficulty: "all", count: "10" },
+  prankCooldownUntil: 0,
+  prankCooldownTimer: null,
+  lastPrankId: "",
+  activePrank: null,
 };
 
 export function hasActiveRace() {
@@ -126,8 +157,30 @@ function clearRaceTimer() {
   }
 }
 
+function clearActivePrank() {
+  if (race.activePrank?.timerId) {
+    clearTimeout(race.activePrank.timerId);
+  }
+  race.activePrank = null;
+  const card = document.getElementById("raceQuestionCard");
+  if (card) {
+    card.classList.remove("race-prank-shake", "race-prank-blur", "race-prank-flip");
+    card.querySelector(".race-ink-overlay")?.remove();
+  }
+}
+
+function clearPrankCooldownTimer() {
+  if (race.prankCooldownTimer) {
+    clearInterval(race.prankCooldownTimer);
+    race.prankCooldownTimer = null;
+  }
+}
+
 function detachListener() {
   clearRaceTimer();
+  clearActivePrank();
+  clearPrankCooldownTimer();
+  race.prankCooldownUntil = 0;
   if (race.unsubscribe) {
     race.unsubscribe();
     race.unsubscribe = null;
@@ -139,6 +192,10 @@ function detachListener() {
 }
 
 function resetLocalRound() {
+  clearActivePrank();
+  clearPrankCooldownTimer();
+  race.prankCooldownUntil = 0;
+  race.lastPrankId = "";
   race.index = 0;
   race.answers = {};
   race.streak = 0;
@@ -221,6 +278,10 @@ function renderScoreboardRowsHtml(ctx, room, { showAccuracy = false } = {}) {
     return `<p class="muted-xs">${escapeHtml(tr(ctx, "race.waitingPlayers", "Waiting for players…"))}</p>`;
   }
 
+  const cooldownMs = Math.max(0, race.prankCooldownUntil - Date.now());
+  const cooldownSec = Math.ceil(cooldownMs / 1000);
+  const canSendPranks = room?.status === "racing" && !showAccuracy && !race.localFinished;
+
   return ranked.map((p, idx) => {
     const rank = idx + 1;
     const isMe = p.id === playerId;
@@ -250,6 +311,7 @@ function renderScoreboardRowsHtml(ctx, room, { showAccuracy = false } = {}) {
     ].filter(Boolean).join(" ");
 
     const isDone = Number(p.finishedAt || 0) > 0;
+    const showRowPranks = canSendPranks && !isMe && !isOffline && !isDone;
 
     return `
       <div class="${rowCls}">
@@ -268,7 +330,20 @@ function renderScoreboardRowsHtml(ctx, room, { showAccuracy = false } = {}) {
         <div class="race-progress-track">
           <div class="race-progress-fill${isDone ? " is-done" : ""}" style="width:${pct}%"></div>
         </div>
-        <div class="race-player-meta">${escapeHtml(statusText)}</div>
+        <div class="race-player-meta-row">
+          <span class="race-player-meta">${escapeHtml(statusText)}</span>
+          ${showRowPranks ? `
+            <div class="race-prank-bar" role="group" aria-label="Prank ${escapeHtml(p.name || "Player")}">
+              ${Object.entries(PRANK_DEFS).map(([type, def]) => {
+                const label = tr(ctx, def.key, def.label);
+                const tip = cooldownSec > 0
+                  ? tr(ctx, "race.prankCooldown", "Wait {s}s before sending another prank", { s: cooldownSec })
+                  : label;
+                return `<button type="button" class="race-prank-btn" data-prank="${type}" data-target="${escapeHtml(p.id)}" data-target-name="${escapeHtml(p.name || "Player")}" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}" ${cooldownSec > 0 ? "disabled" : ""}>${def.icon}${cooldownSec > 0 ? `<span>${cooldownSec}s</span>` : ""}</button>`;
+              }).join("")}
+            </div>
+          ` : ""}
+        </div>
       </div>
     `;
   }).join("");
@@ -332,6 +407,128 @@ function renderPodiumHtml(ctx, room) {
   }).join("");
 }
 
+function playPrankSound() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ac = new AudioCtx();
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(520, ac.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(190, ac.currentTime + 0.18);
+    gain.gain.setValueAtTime(0.12, ac.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.22);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start();
+    osc.stop(ac.currentTime + 0.23);
+    osc.onended = () => { ac.close().catch(() => {}); };
+  } catch {
+    // Audio optional
+  }
+}
+
+function applyActivePrankToCard(ctx) {
+  const card = document.getElementById("raceQuestionCard");
+  if (!card) return;
+  card.classList.remove("race-prank-shake", "race-prank-blur", "race-prank-flip");
+  card.querySelector(".race-ink-overlay")?.remove();
+
+  const active = race.activePrank;
+  if (!active || Date.now() >= active.endsAt) {
+    race.activePrank = null;
+    return;
+  }
+
+  card.classList.add(`race-prank-${active.type}`);
+  if (active.type === "blur" && active.tapsLeft > 0) {
+    const overlay = document.createElement("button");
+    overlay.type = "button";
+    overlay.className = "race-ink-overlay";
+    overlay.textContent = tr(ctx, "race.prankWipe", "Wipe ink! ({n})", { n: active.tapsLeft });
+    overlay.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!race.activePrank) return;
+      race.activePrank.tapsLeft -= 1;
+      if (race.activePrank.tapsLeft <= 0) {
+        clearActivePrank();
+      } else {
+        overlay.textContent = tr(ctx, "race.prankWipe", "Wipe ink! ({n})", { n: race.activePrank.tapsLeft });
+      }
+    });
+    card.appendChild(overlay);
+  }
+}
+
+function triggerIncomingPrank(ctx, prank) {
+  const def = PRANK_DEFS[prank?.type];
+  if (!def || race.localFinished) return;
+
+  clearActivePrank();
+  const sender = prank.fromName || "Someone";
+  playPrankSound();
+  ctx.showToast(tr(ctx, def.hitKey, def.hitFallback, { name: sender }), "error");
+
+  const endsAt = Date.now() + def.ms;
+  const timerId = setTimeout(() => {
+    clearActivePrank();
+  }, def.ms);
+
+  race.activePrank = {
+    type: prank.type,
+    endsAt,
+    tapsLeft: prank.type === "blur" ? 2 : 0,
+    timerId,
+  };
+  applyActivePrankToCard(ctx);
+}
+
+async function sendPrank(ctx, targetId, targetName, type) {
+  const def = PRANK_DEFS[type];
+  if (!def || !race.code || !race.room || race.room.status !== "racing") return;
+  const now = Date.now();
+  if (now < race.prankCooldownUntil) return;
+
+  const myId = getPlayerId();
+  const myName = race.room.players?.[myId]?.name || getSavedName() || "Player";
+  race.prankCooldownUntil = now + PRANK_COOLDOWN_MS;
+
+  clearPrankCooldownTimer();
+  const refreshBar = () => {
+    const sb = document.getElementById("raceScoreboardList");
+    if (sb && race.room?.status === "racing" && !race.localFinished) {
+      sb.innerHTML = renderScoreboardRowsHtml(ctx, race.room);
+    }
+    if (Date.now() >= race.prankCooldownUntil) {
+      clearPrankCooldownTimer();
+    }
+  };
+  refreshBar();
+  race.prankCooldownTimer = setInterval(refreshBar, 1000);
+
+  ctx.showToast(
+    tr(ctx, "race.prankSent", "Sent {prank} to {name}!", {
+      prank: tr(ctx, def.key, def.label),
+      name: targetName || "Player",
+    }),
+    "success",
+  );
+
+  try {
+    const { db, ref, set } = await getFb();
+    await set(ref(db, `rooms/${race.code}/pranks/${targetId}`), {
+      id: `prk_${now}_${Math.random().toString(36).slice(2, 6)}`,
+      type,
+      fromId: myId,
+      fromName: String(myName).slice(0, 32),
+      sentAt: now,
+    });
+  } catch (err) {
+    ctx.showToast(tr(ctx, "race.errConnect", "Connection error: {msg}", { msg: err.message }), "error");
+  }
+}
+
 function attachRoomListener(code) {
   detachListener();
   const playerId = getPlayerId();
@@ -376,6 +573,19 @@ function attachRoomListener(code) {
 
       const statusChanged = prevStatus !== nextRoom.status;
       const hostChanged = prevHost !== nextRoom.hostId;
+
+      const incomingPrank = nextRoom.pranks?.[getPlayerId()];
+      if (
+        incomingPrank
+        && incomingPrank.id
+        && incomingPrank.id !== race.lastPrankId
+        && Date.now() - Number(incomingPrank.sentAt || 0) < 15000
+      ) {
+        race.lastPrankId = incomingPrank.id;
+        if (nextRoom.status === "racing" && !race.localFinished) {
+          triggerIncomingPrank(race.ctx, incomingPrank);
+        }
+      }
 
       // In racing view (when local player hasn't finished), NEVER re-render question card on player updates
       if (!isNewRound && nextRoom.status === "racing" && !race.localFinished && !statusChanged) {
@@ -440,9 +650,14 @@ async function createRoom(ctx) {
     return;
   }
 
-  const limit = Math.max(1, Math.min(parseInt(count, 10) || 10, pool.length));
-  const picked = ctx.shuffleArray(pool).slice(0, limit).map((q) => q.id);
   const state = ctx.getState();
+  const limit = Math.max(1, Math.min(parseInt(count, 10) || 10, pool.length));
+  const picked = ctx.pickFreshQuestions
+    ? ctx.pickFreshQuestions(pool, limit, {
+        storageKey: `studyflow.seen.${state.activeSubjectId}`,
+        balanceTopics: (topicId || "all") === "all",
+      }).questions.map((q) => q.id)
+    : ctx.shuffleArray(pool).slice(0, limit).map((q) => q.id);
   const subjectName = state.study?.name || state.activeSubjectId || "Subject";
   const playerId = getPlayerId();
 
@@ -472,6 +687,7 @@ async function createRoom(ctx) {
       topicId: topicId || "all",
       difficulty: difficulty || "all",
       questionIds: picked,
+      usedQuestionIds: picked,
       startedAt: 0,
       players: {
         [playerId]: {
@@ -609,7 +825,20 @@ async function restartRace(ctx) {
   }
 
   const count = Math.max(1, Math.min((room.questionIds || []).length || 10, pool.length));
-  const nextIds = ctx.shuffleArray(pool).slice(0, count).map((q) => q.id);
+  let nextIds;
+  let nextUsedIds;
+  if (ctx.pickFreshQuestions) {
+    const deal = ctx.pickFreshQuestions(pool, count, {
+      storageKey: `studyflow.seen.${room.subjectId}`,
+      usedIds: room.usedQuestionIds || room.questionIds || [],
+      balanceTopics: (room.topicId || "all") === "all",
+    });
+    nextIds = deal.questions.map((q) => q.id);
+    nextUsedIds = deal.nextUsedIds;
+  } else {
+    nextIds = ctx.shuffleArray(pool).slice(0, count).map((q) => q.id);
+    nextUsedIds = nextIds;
+  }
 
   const resetPlayers = {};
   Object.entries(room.players || {}).forEach(([pid, p]) => {
@@ -633,6 +862,8 @@ async function restartRace(ctx) {
       status: "racing",
       startedAt: Date.now(),
       questionIds: nextIds,
+      usedQuestionIds: nextUsedIds,
+      pranks: null,
       players: resetPlayers,
     });
   } catch (err) {
@@ -993,50 +1224,52 @@ function renderRacing(container, ctx, questions) {
           <button type="button" id="raceLeaveBtn" class="btn btn-sm btn-outline">${escapeHtml(tr(ctx, "race.leaveRoom", "Leave Room"))}</button>
         </div>
 
-        <div class="card question-card">
-          <div class="question-meta">
-            ${q.topicId ? `<span class="pill pill-primary">${escapeHtml(topic?.code || q.topicId)}</span>` : ""}
-            ${q.difficulty ? `<span class="pill">${escapeHtml(q.difficulty)}</span>` : ""}
-            ${q.category ? `<span class="pill">${escapeHtml(q.category)}</span>` : ""}
-          </div>
+        <div id="raceQuestionCard" class="card question-card">
+          <div class="race-question-inner">
+            <div class="question-meta">
+              ${q.topicId ? `<span class="pill pill-primary">${escapeHtml(topic?.code || q.topicId)}</span>` : ""}
+              ${q.difficulty ? `<span class="pill">${escapeHtml(q.difficulty)}</span>` : ""}
+              ${q.category ? `<span class="pill">${escapeHtml(q.category)}</span>` : ""}
+            </div>
 
-          <div class="question-prompt">${renderMathText(q.prompt)}</div>
-          ${renderVisualFigure ? renderVisualFigure(q.visual, "Question diagram") : ""}
+            <div class="question-prompt">${renderMathText(q.prompt)}</div>
+            ${renderVisualFigure ? renderVisualFigure(q.visual, "Question diagram") : ""}
 
-          <div class="choices-list">
-            ${(q.choices || []).map((choice, cIdx) => {
-              let cls = "choice-btn";
-              if (isAnswered) {
-                if (cIdx === Number(q.answerIndex)) cls += " correct";
-                else if (cIdx === Number(chosen)) cls += " incorrect";
-              }
-              return `
-                <button type="button" class="${cls}" data-race-choice="${cIdx}" ${isAnswered ? "disabled" : ""}>
-                  <span class="choice-letter">${LETTERS[cIdx] || cIdx + 1}</span>
-                  <span class="choice-text">${renderMathText(choice)}</span>
-                </button>
-              `;
-            }).join("")}
-          </div>
+            <div class="choices-list">
+              ${(q.choices || []).map((choice, cIdx) => {
+                let cls = "choice-btn";
+                if (isAnswered) {
+                  if (cIdx === Number(q.answerIndex)) cls += " correct";
+                  else if (cIdx === Number(chosen)) cls += " incorrect";
+                }
+                return `
+                  <button type="button" class="${cls}" data-race-choice="${cIdx}" ${isAnswered ? "disabled" : ""}>
+                    <span class="choice-letter">${LETTERS[cIdx] || cIdx + 1}</span>
+                    <span class="choice-text">${renderMathText(choice)}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
 
-          ${isAnswered ? `
-            <div class="solution-box ${isCorrect ? "is-correct" : "is-wrong"}">
-              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-                <strong>${escapeHtml(isCorrect
-                  ? tr(ctx, "race.correct", "Correct!")
-                  : tr(ctx, "race.incorrect", "Not quite — Answer is {letter}", { letter: LETTERS[q.answerIndex] || "?" }))}</strong>
-                ${q.solution ? `<button type="button" id="raceSolToggleBtn" class="btn btn-sm btn-ghost">${escapeHtml(tr(ctx, race.solutionOpen ? "race.hideSolution" : "race.showSolution", race.solutionOpen ? "Hide Solution" : "Show Solution"))}</button>` : ""}
+            ${isAnswered ? `
+              <div class="solution-box ${isCorrect ? "is-correct" : "is-wrong"}">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                  <strong>${escapeHtml(isCorrect
+                    ? tr(ctx, "race.correct", "Correct!")
+                    : tr(ctx, "race.incorrect", "Not quite — Answer is {letter}", { letter: LETTERS[q.answerIndex] || "?" }))}</strong>
+                  ${q.solution ? `<button type="button" id="raceSolToggleBtn" class="btn btn-sm btn-ghost">${escapeHtml(tr(ctx, race.solutionOpen ? "race.hideSolution" : "race.showSolution", race.solutionOpen ? "Hide Solution" : "Show Solution"))}</button>` : ""}
+                </div>
+                ${q.solution && race.solutionOpen ? `<div style="margin-top:8px;">${renderMathText(q.solution)}</div>` : ""}
               </div>
-              ${q.solution && race.solutionOpen ? `<div style="margin-top:8px;">${renderMathText(q.solution)}</div>` : ""}
-            </div>
-            <div style="display:flex; justify-content:flex-end;">
-              <button type="button" id="raceNextBtn" class="btn btn-primary">
-                ${idx + 1 < questions.length
-                  ? `${escapeHtml(tr(ctx, "race.nextQuestion", "Next Question"))} &rarr;`
-                  : escapeHtml(tr(ctx, "race.finishRace", "Finish Race"))}
-              </button>
-            </div>
-          ` : ""}
+              <div style="display:flex; justify-content:flex-end;">
+                <button type="button" id="raceNextBtn" class="btn btn-primary">
+                  ${idx + 1 < questions.length
+                    ? `${escapeHtml(tr(ctx, "race.nextQuestion", "Next Question"))} &rarr;`
+                    : escapeHtml(tr(ctx, "race.finishRace", "Finish Race"))}
+                </button>
+              </div>
+            ` : ""}
+          </div>
         </div>
       </div>
 
@@ -1053,6 +1286,13 @@ function renderRacing(container, ctx, questions) {
   `;
 
   startElapsedTimer(room.startedAt);
+  applyActivePrankToCard(ctx);
+
+  document.getElementById("raceScoreboardList")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-prank]");
+    if (!btn || btn.disabled) return;
+    sendPrank(ctx, btn.dataset.target, btn.dataset.targetName, btn.dataset.prank);
+  });
 
   document.getElementById("raceLeaveBtn").addEventListener("click", () => leaveRoom(ctx));
 

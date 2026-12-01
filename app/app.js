@@ -255,6 +255,87 @@ function shuffleArray(arr) {
   return copy;
 }
 
+/**
+ * Pick `count` questions from `pool` without repeating previously seen items
+ * until the unseen deck runs out, balancing evenly across topics when requested.
+ */
+function pickFreshQuestions(pool, count, { storageKey = "", usedIds = null, balanceTopics = true } = {}) {
+  const safePool = Array.isArray(pool) ? pool : [];
+  const targetCount = Math.max(0, Math.min(safePool.length, Number(count) || safePool.length));
+  if (!safePool.length || targetCount === 0) {
+    return { questions: [], nextUsedIds: [] };
+  }
+
+  const seenSet = new Set();
+  if (storageKey) {
+    try {
+      const raw = localStorage.getItem(storageKey);
+      const parsed = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(parsed)) {
+        parsed.forEach((id) => { if (typeof id === "string" && id) seenSet.add(id); });
+      }
+    } catch {
+      // Ignore corrupt localStorage entries
+    }
+  }
+  if (Array.isArray(usedIds)) {
+    usedIds.forEach((id) => { if (typeof id === "string" && id) seenSet.add(id); });
+  }
+
+  const dealBalanced = (items) => {
+    if (!balanceTopics || items.length <= 1) return shuffleArray(items);
+    const groups = new Map();
+    items.forEach((item) => {
+      const key = item.topicId || "__none__";
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(item);
+    });
+    if (groups.size <= 1) return shuffleArray(items);
+
+    const topicKeys = shuffleArray([...groups.keys()]);
+    const buckets = topicKeys.map((key) => shuffleArray(groups.get(key)));
+    const result = [];
+    let added = true;
+    while (added) {
+      added = false;
+      for (const bucket of buckets) {
+        if (bucket.length) {
+          result.push(bucket.pop());
+          added = true;
+        }
+      }
+    }
+    return result;
+  };
+
+  const unseen = safePool.filter((q) => !seenSet.has(q.id));
+  const seen = safePool.filter((q) => seenSet.has(q.id));
+
+  const picked = dealBalanced(unseen).slice(0, targetCount);
+  let deckReset = false;
+  if (picked.length < targetCount && seen.length) {
+    const pickedIds = new Set(picked.map((q) => q.id));
+    const extras = dealBalanced(seen).filter((q) => !pickedIds.has(q.id));
+    picked.push(...extras.slice(0, targetCount - picked.length));
+    deckReset = true;
+  }
+
+  const newIds = picked.map((q) => q.id);
+  const nextUsedIds = deckReset
+    ? newIds
+    : [...new Set([...seenSet, ...newIds])];
+
+  if (storageKey) {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(nextUsedIds));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  return { questions: picked, nextUsedIds };
+}
+
 function slugify(str) {
   return String(str || "")
     .trim()
@@ -574,6 +655,15 @@ const I18N = {
     "race.errConnect": "Could not connect to race server: {msg}",
     "race.errSubjectLoad": "Could not load subject questions for this room.",
     "race.leaveBeforeSwitch": "Leave the current race room before switching subjects.",
+    "race.prankShake": "Screen Shake",
+    "race.prankBlur": "Ink Blur",
+    "race.prankFlip": "Flip Card",
+    "race.prankCooldown": "Wait {s}s before sending another prank",
+    "race.prankSent": "Sent {prank} to {name}!",
+    "race.prankHitShake": "{name} shook your screen!",
+    "race.prankHitBlur": "{name} splashed ink on your screen!",
+    "race.prankHitFlip": "{name} flipped your question upside down!",
+    "race.prankWipe": "Wipe ink! ({n})",
   },
   th: {
     "nav.dashboard": "แดชบอร์ด",
@@ -882,6 +972,15 @@ const I18N = {
     "race.errConnect": "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์แข่งขันได้: {msg}",
     "race.errSubjectLoad": "ไม่สามารถโหลดคลังข้อสอบของวิชานี้ได้",
     "race.leaveBeforeSwitch": "กรุณาออกจากห้องแข่งก่อนเปลี่ยนวิชา",
+    "race.prankShake": "เขย่าจอ",
+    "race.prankBlur": "ป้ายหมึกเบลอ",
+    "race.prankFlip": "กลับหัวโจทย์",
+    "race.prankCooldown": "รออีก {s} วินาทีก่อนแกล้งเพื่อนอีกครั้ง",
+    "race.prankSent": "ส่ง {prank} ไปแกล้ง {name} แล้ว!",
+    "race.prankHitShake": "{name} เขย่าหน้าจอของคุณ!",
+    "race.prankHitBlur": "{name} สาดหมึกใส่หน้าจอของคุณ!",
+    "race.prankHitFlip": "{name} กลับหัวโจทย์ของคุณ!",
+    "race.prankWipe": "เช็ดหมึก! ({n})",
   },
 };
 
@@ -2365,12 +2464,20 @@ function startQuizSession(mode = "quiz", customQuestions = null) {
     return;
   }
 
-  if (state.quiz.filters.shuffle || mode === "drill") {
+  if (mode === "quiz") {
+    const limit = state.quiz.filters.count === "all"
+      ? pool.length
+      : (parseInt(state.quiz.filters.count, 10) || pool.length);
+    if (state.quiz.filters.shuffle) {
+      pool = pickFreshQuestions(pool, limit, {
+        storageKey: `studyflow.seen.${state.activeSubjectId}`,
+        balanceTopics: state.quiz.filters.topicId === "all",
+      }).questions;
+    } else if (state.quiz.filters.count !== "all" && Number.isFinite(limit) && limit > 0) {
+      pool = pool.slice(0, limit);
+    }
+  } else if (mode === "drill") {
     pool = shuffleArray(pool);
-  }
-  if (mode === "quiz" && state.quiz.filters.count !== "all") {
-    const n = parseInt(state.quiz.filters.count, 10);
-    if (Number.isFinite(n) && n > 0) pool = pool.slice(0, n);
   }
 
   state.quiz.session = {
@@ -2660,13 +2767,16 @@ function filteredExamPool() {
 
 function startTimedExam(count, minutes, label) {
   clearExamTimer();
-  const pool = shuffleArray(filteredExamPool());
-  if (!pool.length) {
+  const rawPool = filteredExamPool();
+  if (!rawPool.length) {
     showToast("Select at least one topic with questions to start an exam.", "error");
     return;
   }
-  const actualCount = count === "all" ? pool.length : Math.min(pool.length, Math.max(1, Number(count)));
-  const selectedQuestions = pool.slice(0, actualCount);
+  const actualCount = count === "all" ? rawPool.length : Math.min(rawPool.length, Math.max(1, Number(count)));
+  const selectedQuestions = pickFreshQuestions(rawPool, actualCount, {
+    storageKey: `studyflow.seen.${state.activeSubjectId}`,
+    balanceTopics: true,
+  }).questions;
   const totalSec = Math.max(60, Math.round(Number(minutes) * 60));
 
   const session = {
@@ -4313,6 +4423,7 @@ const raceCtx = {
   renderVisualFigure,
   escapeHtml,
   shuffleArray,
+  pickFreshQuestions,
   t,
   showToast,
   LETTERS,
