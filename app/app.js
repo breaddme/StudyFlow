@@ -2,6 +2,15 @@ import { mountGraphViewer } from "./graph.js";
 import { generateWithGemini, generateOfflineFromNotes, getSavedApiKey, saveApiKey } from "./generator.js";
 import { initStudyTools, getTodayDateKey, getTodayPomos } from "./tools.js";
 import { renderRaceView, hasActiveRace } from "./race.js";
+import {
+  getQuestionType,
+  gradeQuestionAnswer,
+  formatCorrectAnswerHtml,
+  formatUserAnswerHtml,
+  formatCorrectAnswerText,
+  renderQuestionInteractiveHtml,
+  bindQuestionInteractive,
+} from "./qtypes.js";
 
 let toolsHandle = null;
 let pendingRaceCode = "";
@@ -24,7 +33,7 @@ const state = {
     expandedExamples: new Set(),
   },
   quiz: {
-    filters: { topicId: "all", difficulty: "all", category: "all", count: "10", shuffle: true },
+    filters: { topicId: "all", difficulty: "all", category: "all", type: "all", count: "10", shuffle: true },
     session: null,
   },
   exam: {
@@ -516,6 +525,20 @@ const I18N = {
     "quiz.explanation": "Explanation",
     "quiz.correct": "Correct!",
     "quiz.notQuite": "Not quite — Correct answer is {letter}",
+    "qtype.label": "Type",
+    "qtype.all": "All Types",
+    "qtype.mcq": "Multiple Choice",
+    "qtype.fill": "Fill Output / Word",
+    "qtype.drag": "Drag into Code",
+    "qtype.bug": "Spot the Bug",
+    "qtype.checkAnswer": "Check Answer",
+    "qtype.clearBlanks": "Clear",
+    "qtype.typePlaceholder": "Type exact output or keyword…",
+    "qtype.dragHint": "Drag or tap tokens to fill each blank. Tap a filled blank to remove it.",
+    "qtype.bugHint": "Click the line that contains the bug or error.",
+    "qtype.line": "Line",
+    "qtype.lineN": "Line {n}",
+    "qtype.notQuiteAnswer": "Not quite — Correct answer:",
     "quiz.graduatedOne": "Graduated from Mistake Bank!",
     "quiz.addedToMistake": "Added to Mistake Bank",
     "quiz.nextQuestion": "Next Question",
@@ -833,6 +856,20 @@ const I18N = {
     "quiz.explanation": "คำอธิบาย",
     "quiz.correct": "ถูกต้อง!",
     "quiz.notQuite": "ยังไม่ถูก — คำตอบที่ถูกคือข้อ {letter}",
+    "qtype.label": "รูปแบบโจทย์",
+    "qtype.all": "ทุกรูปแบบ",
+    "qtype.mcq": "ปรนัย 4 ตัวเลือก",
+    "qtype.fill": "เติมคำ / ทายผลลัพธ์",
+    "qtype.drag": "ลากวางคำตอบในโค้ด",
+    "qtype.bug": "หาจุดผิดในโค้ด",
+    "qtype.checkAnswer": "ตรวจคำตอบ",
+    "qtype.clearBlanks": "ล้างช่องว่าง",
+    "qtype.typePlaceholder": "พิมพ์คำตอบหรือผลลัพธ์ที่ถูกต้อง…",
+    "qtype.dragHint": "ลากหรือแตะตัวเลือกเพื่อใส่ในช่องว่าง (แตะที่ช่องเพื่อนำออก)",
+    "qtype.bugHint": "คลิกเลือกบรรทัดที่มีข้อผิดพลาด (Bug)",
+    "qtype.line": "บรรทัด",
+    "qtype.lineN": "บรรทัดที่ {n}",
+    "qtype.notQuiteAnswer": "ยังไม่ถูก — คำตอบที่ถูกต้อง:",
     "quiz.graduatedOne": "ปลดล็อกออกจากคลังข้อที่ผิดแล้ว!",
     "quiz.addedToMistake": "เพิ่มเข้าคลังข้อที่ผิดแล้ว",
     "quiz.nextQuestion": "ข้อถัดไป",
@@ -1349,18 +1386,18 @@ function activeMistakeQuestions() {
   return state.study.questions.filter((q) => Boolean(sp.mistakes[q.id]));
 }
 
-function recordQuestionAttempt(question, chosenIndex, { isDrill = false } = {}) {
+function recordQuestionAttempt(question, answer, { isDrill = false } = {}) {
   const sp = getSubjectProgress();
   const todayKey = getTodayDateKey();
   sp.dailyActivity[todayKey] = (sp.dailyActivity[todayKey] || 0) + 1;
-  const isCorrect = Number(chosenIndex) === Number(question.answerIndex);
+  const isCorrect = gradeQuestionAnswer(question, answer);
   const prev = sp.questionStats[question.id] || { attempts: 0, correct: 0 };
   const now = new Date().toISOString();
 
   sp.questionStats[question.id] = {
     attempts: (prev.attempts || 0) + 1,
     correct: (prev.correct || 0) + (isCorrect ? 1 : 0),
-    lastAnswer: Number(chosenIndex),
+    lastAnswer: answer,
     lastCorrect: isCorrect,
     lastAt: now,
   };
@@ -2048,9 +2085,7 @@ function resolveTopicHandbook(topic) {
     } else {
       steps.push("Review the chapter concepts and key formulas above to identify the governing rule.");
     }
-    const answerText = Array.isArray(q.choices) && q.choices[q.answerIndex] !== undefined
-      ? `${LETTERS[q.answerIndex] || q.answerIndex + 1}. ${q.choices[q.answerIndex]}`
-      : "See worked steps above.";
+    const answerText = formatCorrectAnswerText(q, { LETTERS, t }) || "See worked steps above.";
 
     return {
       title: `Worked Problem ${idx + 1}${q.category ? ` (${q.category})` : ""}`,
@@ -2447,6 +2482,7 @@ function filteredQuizPool() {
     if (f.topicId !== "all" && q.topicId !== f.topicId) return false;
     if (f.difficulty !== "all" && q.difficulty !== f.difficulty) return false;
     if (f.category !== "all" && q.category !== f.category) return false;
+    if (f.type && f.type !== "all" && getQuestionType(q) !== f.type) return false;
     return true;
   });
 }
@@ -2537,6 +2573,16 @@ function renderQuiz(main) {
             </select>
           </div>
           <div>
+            <label for="quizTypeSel" class="field-label">${escapeHtml(t("qtype.label"))}</label>
+            <select id="quizTypeSel" class="input-select">
+              <option value="all">${escapeHtml(t("qtype.all"))}</option>
+              <option value="mcq">${escapeHtml(t("qtype.mcq"))}</option>
+              <option value="fill">${escapeHtml(t("qtype.fill"))}</option>
+              <option value="drag">${escapeHtml(t("qtype.drag"))}</option>
+              <option value="bug">${escapeHtml(t("qtype.bug"))}</option>
+            </select>
+          </div>
+          <div>
             <label for="quizCountSel" class="field-label">${escapeHtml(t("quiz.questions"))}</label>
             <select id="quizCountSel" class="input-select">
               <option value="5">${escapeHtml(t("quiz.nQuestions", { n: 5 }))}</option>
@@ -2563,18 +2609,21 @@ function renderQuiz(main) {
     const topicSel = document.getElementById("quizTopicSel");
     const diffSel = document.getElementById("quizDiffSel");
     const catSel = document.getElementById("quizCatSel");
+    const typeSel = document.getElementById("quizTypeSel");
     const countSel = document.getElementById("quizCountSel");
     const shuffleChk = document.getElementById("quizShuffleChk");
 
     topicSel.value = f.topicId;
     diffSel.value = f.difficulty;
     catSel.value = f.category;
+    typeSel.value = f.type || "all";
     countSel.value = f.count;
 
     const updateFilters = () => {
       f.topicId = topicSel.value;
       f.difficulty = diffSel.value;
       f.category = catSel.value;
+      f.type = typeSel.value;
       f.count = countSel.value;
       f.shuffle = shuffleChk.checked;
       const count = filteredQuizPool().length;
@@ -2582,7 +2631,7 @@ function renderQuiz(main) {
       document.getElementById("startQuizBtn").disabled = count === 0;
     };
 
-    [topicSel, diffSel, catSel, countSel, shuffleChk].forEach((el) => el.addEventListener("change", updateFilters));
+    [topicSel, diffSel, catSel, typeSel, countSel, shuffleChk].forEach((el) => el.addEventListener("change", updateFilters));
     document.getElementById("startQuizBtn").addEventListener("click", () => startQuizSession("quiz"));
     document.getElementById("launchDrillBtn")?.addEventListener("click", () => startQuizSession("drill"));
     return;
@@ -2614,7 +2663,7 @@ function renderQuiz(main) {
               ${missed.map((q) => `
                 <div class="list-row" style="align-items:flex-start; flex-direction:column;">
                   <strong>${renderMathText(q.prompt)}</strong>
-                  <span class="muted-xs">${escapeHtml(t("quiz.correctAnswer"))} ${LETTERS[q.answerIndex]}. ${renderMathText(q.choices?.[q.answerIndex] || "")}</span>
+                  <span class="muted-xs">${escapeHtml(t("quiz.correctAnswer"))} ${formatCorrectAnswerHtml(q, { LETTERS, escapeHtml, renderMathText, t })}</span>
                 </div>
               `).join("")}
             </div>
@@ -2658,6 +2707,7 @@ function renderQuiz(main) {
     <div class="card question-card">
       <div class="question-meta">
         <span class="pill pill-primary">${escapeHtml(topic?.code || q.topicId)}</span>
+        <span class="pill">${escapeHtml(t(`qtype.${getQuestionType(q)}`))}</span>
         ${q.difficulty ? `<span class="pill">${escapeHtml(q.difficulty)}</span>` : ""}
         ${q.category ? `<span class="pill">${escapeHtml(q.category)}</span>` : ""}
         ${q.sourceFile ? renderSourceChip(q.sourceFile, fileMap) : ""}
@@ -2673,26 +2723,26 @@ function renderQuiz(main) {
         </div>
       ` : ""}
 
-      <div class="choices-list">
-        ${(q.choices || []).map((choice, idx) => {
-          let cls = "choice-btn";
-          if (isAnswered) {
-            if (idx === Number(q.answerIndex)) cls += " correct";
-            else if (idx === Number(chosen)) cls += " incorrect";
-          }
-          return `
-            <button type="button" class="${cls}" data-choice-idx="${idx}" ${isAnswered ? "disabled" : ""}>
-              <span class="choice-letter">${LETTERS[idx] || idx + 1}</span>
-              <span class="choice-text">${renderMathText(choice)}</span>
-            </button>
-          `;
-        }).join("")}
+      <div id="quizInteractiveHost">
+        ${renderQuestionInteractiveHtml(q, {
+          answer: chosen,
+          isAnswered,
+          immediateSubmit: true,
+          LETTERS,
+          escapeHtml,
+          renderMathText,
+          t,
+        })}
       </div>
 
       ${isAnswered ? `
         <div class="solution-box ${graded.isCorrect ? "is-correct" : "is-wrong"}">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
-            <strong>${escapeHtml(graded.isCorrect ? t("quiz.correct") : t("quiz.notQuite", { letter: LETTERS[q.answerIndex] }))}</strong>
+            <strong>${graded.isCorrect
+              ? escapeHtml(t("quiz.correct"))
+              : getQuestionType(q) === "mcq"
+                ? escapeHtml(t("quiz.notQuite", { letter: LETTERS[q.answerIndex] }))
+                : `${escapeHtml(t("qtype.notQuiteAnswer"))} ${formatCorrectAnswerHtml(q, { LETTERS, escapeHtml, renderMathText, t })}`}</strong>
             ${graded.graduated ? `<span class="pill pill-success">${escapeHtml(t("quiz.graduatedOne"))}</span>` : !graded.isCorrect ? `<span class="pill pill-danger">${escapeHtml(t("quiz.addedToMistake"))}</span>` : ""}
           </div>
           ${q.solution ? `<div><strong class="muted-xs" style="display:block; margin-bottom:4px;">${escapeHtml(t("quiz.explanation"))}:</strong>${renderMathText(q.solution)}</div>` : ""}
@@ -2717,18 +2767,20 @@ function renderQuiz(main) {
     renderCurrentView();
   });
 
-  main.querySelectorAll("[data-choice-idx]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
+  bindQuestionInteractive(document.getElementById("quizInteractiveHost"), q, {
+    answer: chosen,
+    isAnswered,
+    immediateSubmit: true,
+    onSubmit: async (answerVal) => {
       if (session.answers[q.id] !== undefined) return;
-      const idx = parseInt(btn.dataset.choiceIdx, 10);
-      session.answers[q.id] = idx;
-      const outcome = recordQuestionAttempt(q, idx, { isDrill: session.mode === "drill" });
+      session.answers[q.id] = answerVal;
+      const outcome = recordQuestionAttempt(q, answerVal, { isDrill: session.mode === "drill" });
       session.results[q.id] = outcome;
       if (outcome.graduated) session.graduatedIds.push(q.id);
       updateHeaderAndBadges();
       renderCurrentView();
       await persistProgress();
-    });
+    },
   });
 
   document.getElementById("nextQuizBtn")?.addEventListener("click", () => {
@@ -2828,7 +2880,7 @@ async function submitTimedExam(autoSubmitted = false) {
     topicBreakdown[tId].total += 1;
 
     const chosen = session.answers[q.id];
-    const isCorrect = chosen !== undefined && Number(chosen) === Number(q.answerIndex);
+    const isCorrect = gradeQuestionAnswer(q, chosen);
     if (isCorrect) {
       correct += 1;
       topicBreakdown[tId].correct += 1;
@@ -2970,7 +3022,7 @@ function renderExam(main) {
   if (session.submitted && session.result) {
     const r = session.result;
     const reviewItems = session.questions
-      .map((q, idx) => ({ q, idx, chosen: session.answers[q.id], correct: Number(session.answers[q.id]) === Number(q.answerIndex) }))
+      .map((q, idx) => ({ q, idx, chosen: session.answers[q.id], correct: gradeQuestionAnswer(q, session.answers[q.id]) }))
       .filter((item) => session.reviewFilter === "all" || !item.correct);
 
     main.innerHTML = `
@@ -3026,19 +3078,20 @@ function renderExam(main) {
               </div>
               <div class="question-prompt">${renderMathText(q.prompt)}</div>
               ${renderVisualFigure(q.visual, "Question diagram")}
-              <div class="choices-list">
-                ${(q.choices || []).map((c, ci) => {
-                  let cls = "choice-btn";
-                  if (ci === Number(q.answerIndex)) cls += " correct";
-                  else if (ci === Number(chosen)) cls += " incorrect";
-                  return `
-                    <div class="${cls}" style="cursor:default;">
-                      <span class="choice-letter">${LETTERS[ci]}</span>
-                      <span class="choice-text">${renderMathText(c)}</span>
-                    </div>
-                  `;
-                }).join("")}
-              </div>
+              ${renderQuestionInteractiveHtml(q, {
+                answer: chosen,
+                isAnswered: true,
+                immediateSubmit: false,
+                LETTERS,
+                escapeHtml,
+                renderMathText,
+                t,
+              })}
+              ${getQuestionType(q) !== "mcq" && !correct ? `
+                <div class="muted-xs" style="margin-bottom:8px;">
+                  <strong>${escapeHtml(t("quiz.correctAnswer"))}</strong> ${formatCorrectAnswerHtml(q, { LETTERS, escapeHtml, renderMathText, t })}
+                </div>
+              ` : ""}
               <div class="solution-box ${correct ? "is-correct" : "is-wrong"}">
                 ${q.solution ? renderMathText(q.solution) : `<span class="muted-xs">${escapeHtml(t("exam.noSolution"))}</span>`}
                 ${renderLinkedFormulasHtml(q.formulaIds)}
@@ -3103,13 +3156,16 @@ function renderExam(main) {
         <div class="question-prompt">${renderMathText(q.prompt)}</div>
         ${renderVisualFigure(q.visual, "Question diagram")}
 
-        <div class="choices-list">
-          ${(q.choices || []).map((choice, idx) => `
-            <button type="button" class="choice-btn ${chosen === idx ? "selected" : ""}" data-exam-choice="${idx}">
-              <span class="choice-letter">${LETTERS[idx] || idx + 1}</span>
-              <span class="choice-text">${renderMathText(choice)}</span>
-            </button>
-          `).join("")}
+        <div id="examInteractiveHost">
+          ${renderQuestionInteractiveHtml(q, {
+            answer: chosen,
+            isAnswered: false,
+            immediateSubmit: false,
+            LETTERS,
+            escapeHtml,
+            renderMathText,
+            t,
+          })}
         </div>
 
         <div style="display:flex; justify-content:space-between; gap:10px; padding-top:8px; border-top:1px solid var(--border);">
@@ -3156,11 +3212,20 @@ function renderExam(main) {
     submitTimedExam(false);
   });
 
-  main.querySelectorAll("[data-exam-choice]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      session.answers[q.id] = parseInt(btn.dataset.examChoice, 10);
-      renderCurrentView();
-    });
+  bindQuestionInteractive(document.getElementById("examInteractiveHost"), q, {
+    answer: chosen,
+    isAnswered: false,
+    immediateSubmit: false,
+    onChange: (val, { redraw } = {}) => {
+      if (val === undefined) delete session.answers[q.id];
+      else session.answers[q.id] = val;
+      if (redraw) {
+        renderCurrentView();
+      } else {
+        const palBtn = main.querySelector(`[data-palette-idx="${session.index}"]`);
+        if (palBtn) palBtn.classList.toggle("answered", val !== undefined);
+      }
+    },
   });
 
   document.getElementById("examPrevBtn").addEventListener("click", () => {
@@ -4424,6 +4489,12 @@ const raceCtx = {
   escapeHtml,
   shuffleArray,
   pickFreshQuestions,
+  getQuestionType,
+  gradeQuestionAnswer,
+  formatCorrectAnswerHtml,
+  formatUserAnswerHtml,
+  renderQuestionInteractiveHtml,
+  bindQuestionInteractive,
   t,
   showToast,
   LETTERS,

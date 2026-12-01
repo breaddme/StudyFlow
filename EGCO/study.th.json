@@ -3061,6 +3061,1348 @@
         "f-egco-ch12-03",
         "f-egco-ch12-05"
       ]
+    },
+    {
+      "id": "q-egco-ch08-19",
+      "topicId": "ch08",
+      "type": "fill",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-03",
+        "f-egco-ch08-04"
+      ],
+      "caseSensitive": true,
+      "placeholder": "e.g. 5 Hello",
+      "prompt": "โค้ดภาษา C นี้จะพิมพ์ผลลัพธ์ใดออกมา?\n```c\nchar a[15] = \"EGCO\";\nchar b[] = \"101\";\nstrcat(a, b);\nprintf(\"%d %s\", (int)strlen(a), a);\n```",
+      "acceptedAnswers": [
+        "7 EGCO101"
+      ],
+      "hint": "`strcat(a, b)` นำ `\"101\"` ไปต่อท้าย `\"EGCO\"` จากนั้น `strlen(a)` นับจำนวนตัวอักษรก่อน `'\\0'`",
+      "solution": "`strcat(a, b)` ทำให้ `a` เป็น `\"EGCO101\"` (มีความยาว 7 ตัวอักษรก่อน `'\\0'`) จึงพิมพ์ `7 EGCO101`"
+    },
+    {
+      "id": "q-egco-ch08-20",
+      "topicId": "ch08",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-05"
+      ],
+      "caseSensitive": true,
+      "placeholder": "Function name",
+      "prompt": "ฟังก์ชันใดใน `<string.h>` ใช้เปรียบเทียบสตริงสองตัวเฉพาะ `n` ตัวอักษรแรก?",
+      "acceptedAnswers": [
+        "strncmp",
+        "strncmp()"
+      ],
+      "hint": "เป็นเวอร์ชันจำกัดจำนวนตัวอักษรของ `strcmp`",
+      "solution": "`strncmp(s1, s2, n)` เปรียบเทียบ `s1` กับ `s2` สูงสุด `n` ตัวอักษร และคืนค่า `0` หากเหมือนกัน"
+    },
+    {
+      "id": "q-egco-ch08-21",
+      "topicId": "ch08",
+      "type": "drag",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-02",
+        "f-egco-ch08-03"
+      ],
+      "prompt": "ลากฟังก์ชันจาก `<string.h>` มาเติมในช่องว่างเพื่อคัดลอก `\"Hello\"` ลงใน `dst` แล้วพิมพ์ความยาว:",
+      "codeTemplate": "char dst[20];\n{{0}}(dst, \"Hello\");\nprintf(\"%zu\", {{1}}(dst));",
+      "blanks": [
+        "strcpy",
+        "strlen"
+      ],
+      "wordBank": [
+        "strcpy",
+        "strlen",
+        "strcmp",
+        "strcat"
+      ],
+      "hint": "คัดลอกสตริงลง `dst` ก่อน แล้วจึงนับความยาว",
+      "solution": "`strcpy(dst, \"Hello\")` คัดลอกสตริงลง `dst` และ `strlen(dst)` คืนค่าความยาว `5`"
+    },
+    {
+      "id": "q-egco-ch08-22",
+      "topicId": "ch08",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-06"
+      ],
+      "prompt": "เติมช่องว่างเพื่อรับข้อความทั้งบรรทัด (รวมช่องว่าง) อย่างปลอดภัยและลบ `'\\n'` ท้ายสตริง:",
+      "codeTemplate": "char line[40];\n{{0}}(line, sizeof(line), stdin);\nsize_t n = strlen(line);\nif (n > 0 && line[n - 1] == {{1}}) line[n - 1] = {{2}};",
+      "blanks": [
+        "fgets",
+        "'\\n'",
+        "'\\0'"
+      ],
+      "wordBank": [
+        "fgets",
+        "scanf",
+        "'\\n'",
+        "'\\0'",
+        "EOF"
+      ],
+      "hint": "`fgets` เก็บ `'\\n'` ไว้ท้ายสตริงด้วย จึงต้องแทนที่ด้วย null terminator",
+      "solution": "`fgets` อ่านข้อความได้ทั้งบรรทัดรวมช่องว่าง แล้วเปลี่ยน `'\\n'` ตัวสุดท้ายเป็น `'\\0'`"
+    },
+    {
+      "id": "q-egco-ch08-23",
+      "topicId": "ch08",
+      "type": "bug",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-02"
+      ],
+      "prompt": "คลิกเลือกบรรทัดที่ทำให้คอมไพล์ไม่ผ่านในภาษา C:",
+      "codeLines": [
+        "char s[12] = \"Hello\";",
+        "int len = strlen(s);",
+        "s = \"World\";",
+        "printf(\"%s %d\", s, len);"
+      ],
+      "bugLine": 3,
+      "hint": "ชื่อ array ไม่สามารถใช้เครื่องหมาย `=` กำหนดค่าใหม่หลังประกาศตัวแปรได้",
+      "solution": "บรรทัดที่ 3 คอมไพล์ไม่ผ่านเพราะไม่สามารถใช้ `=` กับ `char` array ได้ ต้องใช้ `strcpy(s, \"World\");` แทน"
+    },
+    {
+      "id": "q-egco-ch08-24",
+      "topicId": "ch08",
+      "type": "bug",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-01"
+      ],
+      "prompt": "คลิกเลือกบรรทัดที่ทำให้เกิดบั๊กเมื่อพิมพ์ด้วย `%s` (ไม่มีตัวปิดท้าย `'\\0'`):",
+      "codeLines": [
+        "int main(void) {",
+        "    char word[5] = {'E', 'G', 'C', 'O', '1'};",
+        "    printf(\"%s\\n\", word);",
+        "    return 0;",
+        "}"
+      ],
+      "bugLine": 2,
+      "hint": "นับขนาด array เทียบกับจำนวนตัวอักษรที่กำหนดค่าเริ่มต้น",
+      "solution": "บรรทัดที่ 2 ประกาศ array ขนาด 5 ช่องและใส่ตัวอักษรครบ 5 ตัว จึงไม่มีพื้นที่สำหรับ `'\\0'` ทำให้ `%s` อ่านเลยขอบเขต"
+    },
+    {
+      "id": "q-egco-ch09-19",
+      "topicId": "ch09",
+      "type": "fill",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "formulaIds": [
+        "f-egco-ch09-01",
+        "f-egco-ch09-02"
+      ],
+      "caseSensitive": true,
+      "placeholder": "e.g. 10 20",
+      "prompt": "โค้ดพอยน์เตอร์นี้จะพิมพ์ผลลัพธ์ใดออกมา?\n```c\nint x = 10, y = 25;\nint *p = &x;\n*p += 5;\np = &y;\n*p -= 10;\nprintf(\"%d %d\", x, y);\n```",
+      "acceptedAnswers": [
+        "15 15"
+      ],
+      "hint": "ตอนแรก `p` ชี้ไปที่ `x` แล้วจึงเปลี่ยนไปชี้ที่ `y`",
+      "solution": "`*p += 5` ทำให้ `x` เป็น `15` จากนั้น `p = &y` และ `*p -= 10` ทำให้ `y` เป็น `15` จึงพิมพ์ `15 15`"
+    },
+    {
+      "id": "q-egco-ch09-20",
+      "topicId": "ch09",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "formulaIds": [
+        "f-egco-ch09-03",
+        "f-egco-ch09-04"
+      ],
+      "caseSensitive": true,
+      "placeholder": "e.g. 4 12",
+      "prompt": "โค้ด pointer arithmetic นี้พิมพ์ผลลัพธ์ใดออกมา?\n```c\nint a[4] = {4, 8, 12, 16};\nint *p = a + 1;\nprintf(\"%d %d\", *p, *(p + 2));\n```",
+      "acceptedAnswers": [
+        "8 16"
+      ],
+      "hint": "`a + 1` ชี้ที่ `a[1]` (`8`) แล้ว `p + 2` เลื่อนไปอีก 2 ช่อง",
+      "solution": "`p` ชี้ที่ `a[1]` (`8`) และ `p + 2` ชี้ที่ `a[3]` (`16`) จึงพิมพ์ `8 16`"
+    },
+    {
+      "id": "q-egco-ch09-21",
+      "topicId": "ch09",
+      "type": "drag",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "09-Pointer.pdf",
+      "formulaIds": [
+        "f-egco-ch09-01"
+      ],
+      "prompt": "เติมตัวดำเนินการพอยน์เตอร์ให้ `p` ชี้ไปที่ `n` และคูณค่าของ `n` ด้วย 2 ผ่านพอยน์เตอร์:",
+      "codeTemplate": "int n = 7;\nint *p = {{0}}n;\n{{1}}p *= 2;",
+      "blanks": [
+        "&",
+        "*"
+      ],
+      "wordBank": [
+        "&",
+        "*",
+        "->",
+        "NULL"
+      ],
+      "hint": "ใช้ `&` เพื่อดึงที่อยู่ของตัวแปร และ `*` เพื่อเข้าถึงค่าที่ชี้อยู่",
+      "solution": "`&n` ดึง address ของ `n` มาเก็บใน `p` และ `*p *= 2` คูณค่าใน `n` ด้วย `2`"
+    },
+    {
+      "id": "q-egco-ch09-22",
+      "topicId": "ch09",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "25-molloc.png",
+      "formulaIds": [
+        "f-egco-ch09-07",
+        "f-egco-ch09-08"
+      ],
+      "prompt": "เติมช่องว่างสำหรับการจองหน่วยความจำแบบไดนามิกบน Heap และการคืนหน่วยความจำ:",
+      "codeTemplate": "int *arr = (int *){{0}}(n * {{1}}(int));\nif (arr != NULL) arr[0] = 42;\n{{2}}(arr);",
+      "blanks": [
+        "malloc",
+        "sizeof",
+        "free"
+      ],
+      "wordBank": [
+        "malloc",
+        "sizeof",
+        "free",
+        "strlen",
+        "realloc"
+      ],
+      "hint": "จองพื้นที่ขนาด `n * sizeof(int)` ไบต์ด้วย `malloc` แล้วคืนด้วย `free`",
+      "solution": "`malloc(n * sizeof(int))` จองอาร์เรย์จำนวน `n` ช่องบน Heap และ `free(arr)` คืนหน่วยความจำเมื่อเลิกใช้"
+    },
+    {
+      "id": "q-egco-ch09-23",
+      "topicId": "ch09",
+      "type": "bug",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "09-Pointer.pdf",
+      "formulaIds": [
+        "f-egco-ch09-01"
+      ],
+      "prompt": "คลิกเลือกบรรทัดที่ทำให้โปรแกรมพัง (dereference `NULL` pointer):",
+      "codeLines": [
+        "int x = 5;",
+        "int *p = NULL;",
+        "*p = 99;",
+        "printf(\"%d\", x);"
+      ],
+      "bugLine": 3,
+      "hint": "ดูค่า address ที่ `p` เก็บอยู่ก่อนเขียนค่าผ่าน `*p`",
+      "solution": "บรรทัดที่ 3 พยายามเขียนค่า `99` ลงในตำแหน่งที่ `p` ชี้อยู่ทั้งที่ `p` เป็น `NULL` ทำให้เกิด crash"
+    },
+    {
+      "id": "q-egco-ch09-24",
+      "topicId": "ch09",
+      "type": "bug",
+      "difficulty": "hard",
+      "category": "conceptual",
+      "sourceFile": "09-Pointer.pdf",
+      "formulaIds": [
+        "f-egco-ch09-07"
+      ],
+      "prompt": "คลิกเลือกบรรทัดที่คืนค่า dangling pointer (ชี้ไปยังตัวแปร local บน stack ที่ถูกทำลายแล้ว):",
+      "codeLines": [
+        "int *makeVal(void) {",
+        "    int v = 42;",
+        "    return &v;",
+        "}"
+      ],
+      "bugLine": 3,
+      "hint": "ตัวแปร `v` จะหายไปทันทีเมื่อฟังก์ชัน `makeVal` จบการทำงาน",
+      "solution": "บรรทัดที่ 3 คืนค่า `&v` ซึ่งเป็น address ของตัวแปร local ที่ถูกคืนพื้นที่ไปแล้วเมื่อจบฟังก์ชัน"
+    },
+    {
+      "id": "q-egco-ch10-19",
+      "topicId": "ch10",
+      "type": "fill",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-04"
+      ],
+      "caseSensitive": false,
+      "placeholder": "Integer result",
+      "prompt": "ฟังก์ชันแบบเรียกซ้ำ (recursion) นี้จะพิมพ์ตัวเลขใดออกมา?\n```c\nint sumTo(int n) {\n    if (n <= 1) return 1;\n    return n + sumTo(n - 1);\n}\nint main(void) {\n    printf(\"%d\", sumTo(4));\n    return 0;\n}\n```",
+      "acceptedAnswers": [
+        "10"
+      ],
+      "hint": "กระจายค่า `sumTo(4) = 4 + 3 + 2 + 1`",
+      "solution": "`sumTo(4)` = `4 + 3 + 2 + 1` = `10`"
+    },
+    {
+      "id": "q-egco-ch10-20",
+      "topicId": "ch10",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-02"
+      ],
+      "caseSensitive": true,
+      "placeholder": "e.g. 3 4",
+      "prompt": "โปรแกรม pass-by-value เทียบกับ pass-by-pointer นี้พิมพ์ผลลัพธ์ใด?\n```c\nvoid bump(int a, int *b) {\n    a += 10;\n    *b += 10;\n}\nint main(void) {\n    int x = 3, y = 4;\n    bump(x, &y);\n    printf(\"%d %d\", x, y);\n    return 0;\n}\n```",
+      "acceptedAnswers": [
+        "3 14"
+      ],
+      "hint": "`a` ได้รับสำเนาของ `x` ส่วน `b` ชี้ไปยัง `y` โดยตรง",
+      "solution": "การแก้ `a` ไม่กระทบ `x` (`x` ยังคงเป็น `3`) แต่ `*b += 10` แก้ค่า `y` เป็น `14` จึงพิมพ์ `3 14`"
+    },
+    {
+      "id": "q-egco-ch10-21",
+      "topicId": "ch10",
+      "type": "drag",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-04"
+      ],
+      "prompt": "เติมช่องว่างของฟังก์ชันเรียกซ้ำหาค่าแฟกทอเรียล `fact(n)` ให้สมบูรณ์:",
+      "codeTemplate": "int fact(int n) {\n    if (n <= {{0}}) return 1;\n    return n * {{1}}(n - 1);\n}",
+      "blanks": [
+        "1",
+        "fact"
+      ],
+      "wordBank": [
+        "1",
+        "fact",
+        "n",
+        "return"
+      ],
+      "hint": "หยุดเมื่อ `n <= 1` และคูณ `n` กับ `fact(n - 1)`",
+      "solution": "`if (n <= 1) return 1;` คือ base case และ `n * fact(n - 1)` คือขั้นตอนเรียกซ้ำ"
+    },
+    {
+      "id": "q-egco-ch10-22",
+      "topicId": "ch10",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-02"
+      ],
+      "prompt": "เติมช่องว่างในการประกาศและเรียกใช้ฟังก์ชัน `swap` เพื่อให้ค่า `x` และ `y` สลับกันจริง:",
+      "codeTemplate": "void swap(int {{0}}a, int *b) {\n    int tmp = *a; *a = *b; *b = tmp;\n}\nint main(void) {\n    int x = 1, y = 2;\n    swap({{1}}x, &y);\n}",
+      "blanks": [
+        "*",
+        "&"
+      ],
+      "wordBank": [
+        "*",
+        "&",
+        "->",
+        "void"
+      ],
+      "hint": "พารามิเตอร์ `a` ต้องเป็น pointer (`*`) และตอนเรียกใน `main` ต้องส่ง address (`&x`)",
+      "solution": "`int *a` รับ address `&x` ทำให้ `swap` สลับค่าของ `x` และ `y` ใน `main` ได้จริง"
+    },
+    {
+      "id": "q-egco-ch10-23",
+      "topicId": "ch10",
+      "type": "bug",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-04"
+      ],
+      "prompt": "คลิกเลือกบรรทัดที่ทำให้เกิด infinite recursion (เรียกซ้ำไม่รู้จบ):",
+      "codeLines": [
+        "int sumDown(int n) {",
+        "    return n + sumDown(n - 1);",
+        "}",
+        "int main(void) {",
+        "    return sumDown(3);",
+        "}"
+      ],
+      "bugLine": 2,
+      "hint": "ฟังก์ชันเรียกซ้ำต้องมี base case เพื่อหยุดก่อนเรียกตัวเอง",
+      "solution": "บรรทัดที่ 2 เรียก `sumDown(n - 1)` โดยไม่มี base case (`if (n <= 0) return 0;`) ทำให้เกิด stack overflow"
+    },
+    {
+      "id": "q-egco-ch10-24",
+      "topicId": "ch10",
+      "type": "bug",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-01"
+      ],
+      "prompt": "คลิกเลือกบรรทัดที่ขัดแย้งกับ return type ของฟังก์ชัน:",
+      "codeLines": [
+        "void showSum(int a, int b) {",
+        "    int s = a + b;",
+        "    return s;",
+        "}"
+      ],
+      "bugLine": 3,
+      "hint": "สังเกตชนิดข้อมูลคืนค่าในบรรทัดที่ 1 (`void`)",
+      "solution": "บรรทัดที่ 3 พยายาม `return s;` ในฟังก์ชันชนิด `void` ควรเปลี่ยน return type เป็น `int` หรือไม่คืนค่า"
+    },
+    {
+      "id": "q-egco-ch11-19",
+      "topicId": "ch11",
+      "type": "fill",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-03"
+      ],
+      "caseSensitive": true,
+      "placeholder": "Constant name",
+      "prompt": "ค่าคงที่ใดใน `<stdio.h>` ที่ `fgetc(fp)` คืนกลับมาเมื่ออ่านถึงจุดสิ้นสุดไฟล์?",
+      "acceptedAnswers": [
+        "EOF"
+      ],
+      "hint": "ตัวอักษรพิมพ์ใหญ่ 3 ตัว ย่อมาจาก End Of File",
+      "solution": "`fgetc(fp)` จะคืนค่า `EOF` (โดยทั่วไปคือ `-1`) เมื่ออ่านถึงท้ายไฟล์หรือเกิดข้อผิดพลาด"
+    },
+    {
+      "id": "q-egco-ch11-20",
+      "topicId": "ch11",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-02"
+      ],
+      "caseSensitive": false,
+      "placeholder": "Integer output",
+      "prompt": "หากไฟล์ `\"num.txt\"` มีข้อมูล `5 12 8` และ `fp` เปิดแบบ `\"r\"` โค้ดนี้จะพิมพ์เลขใด?\n```c\nint a = 0, b = 0;\nfscanf(fp, \"%d %d\", &a, &b);\nprintf(\"%d\", a + b);\n```",
+      "acceptedAnswers": [
+        "17"
+      ],
+      "hint": "`%d` ตัวแรกอ่าน `5` ลง `a` และตัวที่สองอ่าน `12` ลง `b`",
+      "solution": "`fscanf` อ่าน `a = 5` และ `b = 12` ดังนั้น `a + b` จึงพิมพ์ `17`"
+    },
+    {
+      "id": "q-egco-ch11-21",
+      "topicId": "ch11",
+      "type": "drag",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-01"
+      ],
+      "prompt": "เติมช่องว่างเพื่อเปิดไฟล์ `\"data.txt\"` สำหรับเขียนข้อความ `\"OK\"` แล้วปิดไฟล์:",
+      "codeTemplate": "FILE *fp = {{0}}(\"data.txt\", {{1}});\nif (fp != NULL) {\n    fprintf(fp, \"OK\");\n    {{2}}(fp);\n}",
+      "blanks": [
+        "fopen",
+        "\"w\"",
+        "fclose"
+      ],
+      "wordBank": [
+        "fopen",
+        "\"w\"",
+        "\"r\"",
+        "fclose",
+        "fgetc"
+      ],
+      "hint": "เปิดไฟล์ด้วย `fopen` โหมดเขียน แล้วปิดด้วย `fclose`",
+      "solution": "`fopen(\"data.txt\", \"w\")` เปิดไฟล์สำหรับเขียนทับ และ `fclose(fp)` ปิดสตรีมไฟล์อย่างปลอดภัย"
+    },
+    {
+      "id": "q-egco-ch11-22",
+      "topicId": "ch11",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-03"
+      ],
+      "prompt": "เติมช่องว่างในลูปอ่านไฟล์ทีละตัวอักษรอย่างถูกต้อง:",
+      "codeTemplate": "{{0}} ch;\nwhile ((ch = {{1}}(fp)) != {{2}}) {\n    putchar(ch);\n}",
+      "blanks": [
+        "int",
+        "fgetc",
+        "EOF"
+      ],
+      "wordBank": [
+        "int",
+        "char",
+        "fgetc",
+        "fgets",
+        "EOF"
+      ],
+      "hint": "ต้องประกาศตัวแปรเป็น `int` เพื่อให้รองรับค่า `EOF` ได้ถูกต้อง",
+      "solution": "ประกาศ `int ch;` อ่านทีละตัวด้วย `fgetc(fp)` และวนจนกว่าจะพบ `EOF`"
+    },
+    {
+      "id": "q-egco-ch11-23",
+      "topicId": "ch11",
+      "type": "bug",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-03"
+      ],
+      "prompt": "คลิกเลือกบรรทัดที่เป็นบั๊กยอดฮิตของชนิดตัวแปรกับ `fgetc` / `EOF`:",
+      "codeLines": [
+        "FILE *fp = fopen(\"notes.txt\", \"r\");",
+        "char ch;",
+        "while ((ch = fgetc(fp)) != EOF) putchar(ch);",
+        "fclose(fp);"
+      ],
+      "bugLine": 2,
+      "hint": "`fgetc()` คืนค่าเป็น `int` ไม่ใช่ `char` เพื่อแยก `EOF` (`-1`) ออกจากข้อมูลไบต์ `0xFF`",
+      "solution": "บรรทัดที่ 2 ประกาศ `char ch;` หากระบบใช้ unsigned `char` ค่า `ch` จะไม่มีวันเท่ากับ `EOF` (`-1`) ควรใช้ `int ch;`"
+    },
+    {
+      "id": "q-egco-ch11-24",
+      "topicId": "ch11",
+      "type": "bug",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-01"
+      ],
+      "prompt": "คลิกเลือกบรรทัดที่เขียน path ไฟล์บน Windows ผิดพลาด:",
+      "codeLines": [
+        "FILE *fp = fopen(\"C:\\new\\test.txt\", \"r\");",
+        "if (fp == NULL) printf(\"Open failed\\n\");",
+        "else fclose(fp);"
+      ],
+      "bugLine": 1,
+      "hint": "ดู `\\n` และ `\\t` ภายใน string literal",
+      "solution": "บรรทัดที่ 1 มี `\\n` (ขึ้นบรรทัดใหม่) และ `\\t` (แท็บ) ปะปนใน path ควรเขียนเป็น `\"C:\\\\new\\\\test.txt\"` หรือ `\"C:/new/test.txt\"`"
+    },
+    {
+      "id": "q-egco-ch12-19",
+      "topicId": "ch12",
+      "type": "fill",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-01",
+        "f-egco-ch12-02"
+      ],
+      "caseSensitive": true,
+      "placeholder": "e.g. 4 9",
+      "prompt": "โค้ดกำหนดค่า struct นี้พิมพ์ผลลัพธ์ใดออกมา?\n```c\ntypedef struct { int x; int y; } Pt;\nPt p = {4, 9};\nPt q = p;\nq.x = 20;\nprintf(\"%d %d\", p.x, q.x);\n```",
+      "acceptedAnswers": [
+        "4 20"
+      ],
+      "hint": "การเขียน `q = p` เป็นการคัดลอกค่าทั้งหมดเป็นคนละก้อนกัน",
+      "solution": "`Pt q = p;` คัดลอกค่าแบบ value copy ดังนั้นการแก้ `q.x = 20` ไม่กระทบ `p.x` (`4`) จึงพิมพ์ `4 20`"
+    },
+    {
+      "id": "q-egco-ch12-20",
+      "topicId": "ch12",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-03"
+      ],
+      "caseSensitive": false,
+      "placeholder": "Integer output",
+      "prompt": "โค้ดพอยน์เตอร์ชี้ไปที่ struct นี้พิมพ์เลขใดออกมา?\n```c\ntypedef struct { int id; double gpa; } Stu;\nStu s = {10, 3.5};\nStu *ps = &s;\nps->id += 5;\nprintf(\"%d\", s.id);\n```",
+      "acceptedAnswers": [
+        "15"
+      ],
+      "hint": "`ps->id` แก้ไขค่าใน `s.id` โดยตรง",
+      "solution": "`ps` ชี้ที่ `s` ดังนั้น `ps->id += 5` เพิ่ม `s.id` จาก `10` เป็น `15`"
+    },
+    {
+      "id": "q-egco-ch12-21",
+      "topicId": "ch12",
+      "type": "drag",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-01",
+        "f-egco-ch12-03"
+      ],
+      "prompt": "เติมช่องว่างเพื่อสร้างชื่อชนิด `Player` และเข้าถึง `score` ผ่านพอยน์เตอร์ `ptr`:",
+      "codeTemplate": "{{0}} struct {\n    int score;\n} Player;\nPlayer p = {90}, *ptr = &p;\nprintf(\"%d\", ptr{{1}}score);",
+      "blanks": [
+        "typedef",
+        "->"
+      ],
+      "wordBank": [
+        "typedef",
+        "->",
+        ".",
+        "&",
+        "struct"
+      ],
+      "hint": "ใช้ `typedef` ตั้งชื่อชนิด และใช้ `->` กับพอยน์เตอร์ของ struct",
+      "solution": "`typedef struct { ... } Player;` ช่วยให้ประกาศ `Player p` ได้เลย และ `ptr->score` ใช้เข้าถึงสมาชิกผ่านพอยน์เตอร์"
+    },
+    {
+      "id": "q-egco-ch12-22",
+      "topicId": "ch12",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-04",
+        "f-egco-ch12-05"
+      ],
+      "prompt": "เติมช่องว่างสำหรับการจองอาร์เรย์ของ struct บน Heap และการเข้าถึงสมาชิก:",
+      "codeTemplate": "Item *list = (Item *)malloc(5 * {{0}}(Item));\nlist[2]{{1}}price = 19.5;\n{{2}}(list);",
+      "blanks": [
+        "sizeof",
+        ".",
+        "free"
+      ],
+      "wordBank": [
+        "sizeof",
+        ".",
+        "->",
+        "free",
+        "malloc"
+      ],
+      "hint": "`list[2]` เป็นค่า struct (ไม่ใช่พอยน์เตอร์) จึงใช้จุด `.` ไม่ใช่ `->`",
+      "solution": "จองพื้นที่ `5 * sizeof(Item)` ไบต์ เข้าถึง `list[2].price` ด้วย `.` แล้วคืนพื้นที่ด้วย `free(list)`"
+    },
+    {
+      "id": "q-egco-ch12-23",
+      "topicId": "ch12",
+      "type": "bug",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-03"
+      ],
+      "prompt": "คลิกเลือกบรรทัดที่คอมไพล์ไม่ผ่านเพราะลำดับความสำคัญของตัวดำเนินการ (`.` กับ `*`):",
+      "codeLines": [
+        "typedef struct { int id; float score; } Student;",
+        "Student st = {1, 80.0f}, *ptr = &st;",
+        "*ptr.score = 95.0f;",
+        "printf(\"%.1f\", st.score);"
+      ],
+      "bugLine": 3,
+      "hint": "ตัวดำเนินการ `.` ทำงานก่อน `*`",
+      "solution": "บรรทัดที่ 3 ถูกตีความเป็น `*(ptr.score)` ซึ่งผิดเพราะ `ptr` เป็นพอยน์เตอร์ ควรใช้ `ptr->score = 95.0f;` หรือ `(*ptr).score = 95.0f;`"
+    },
+    {
+      "id": "q-egco-ch12-24",
+      "topicId": "ch12",
+      "type": "bug",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-01"
+      ],
+      "prompt": "คลิกเลือกบรรทัดที่คอมไพล์ไม่ผ่านเพราะขาดคำว่า `struct` (ไม่ได้ใช้ `typedef`):",
+      "codeLines": [
+        "struct Book { int pages; };",
+        "Book b1 = {250};",
+        "printf(\"%d\", b1.pages);"
+      ],
+      "bugLine": 2,
+      "hint": "หากไม่ได้ใช้ `typedef` ต้องใส่คำว่า `struct` นำหน้าชื่อ tag ทุกครั้งที่ประกาศตัวแปร",
+      "solution": "บรรทัดที่ 2 ขาดคำว่า `struct` ต้องเขียนเป็น `struct Book b1 = {250};`"
+    },
+    {
+      "id": "q-egco-ch08-25",
+      "topicId": "ch08",
+      "type": "fill",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-05"
+      ],
+      "caseSensitive": false,
+      "placeholder": "Integer output",
+      "prompt": "โค้ด `strcmp` นี้จะพิมพ์ตัวเลขใดออกมา?\n```c\nchar s1[] = \"C101\";\nchar s2[] = \"C101\";\nprintf(\"%d\", strcmp(s1, s2));\n```",
+      "acceptedAnswers": [
+        "0"
+      ],
+      "hint": "`strcmp` คืนค่า `0` เมื่อสตริงทั้งสองเหมือนกันทุกตัวอักษร",
+      "solution": "เนื่องจาก `s1` และ `s2` มีข้อความเหมือนกันทุกประการ (`\"C101\"`) `strcmp(s1, s2)` จึงคืนค่า `0`"
+    },
+    {
+      "id": "q-egco-ch08-26",
+      "topicId": "ch08",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-07"
+      ],
+      "caseSensitive": true,
+      "placeholder": "e.g. AB12 2",
+      "prompt": "ลูปที่ใช้ `<ctype.h>` นี้จะพิมพ์ผลลัพธ์ใดออกมา?\n```c\nchar s[] = \"a1B2\";\nint c = 0;\nfor (int i = 0; s[i] != '\\0'; i++) {\n    if (isdigit((unsigned char)s[i])) c++;\n    else s[i] = toupper((unsigned char)s[i]);\n}\nprintf(\"%s %d\", s, c);\n```",
+      "acceptedAnswers": [
+        "A1B2 2"
+      ],
+      "hint": "ตัวเลขจะเพิ่มค่า `c` ส่วนตัวอักษรอื่นจะถูกแปลงเป็นตัวพิมพ์ใหญ่",
+      "solution": "`'a'` เปลี่ยนเป็น `'A'`, `'1'` เพิ่ม `c` เป็น `1`, `'B'` คงเดิม, `'2'` เพิ่ม `c` เป็น `2` จึงพิมพ์ `A1B2 2`"
+    },
+    {
+      "id": "q-egco-ch08-27",
+      "topicId": "ch08",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-02"
+      ],
+      "prompt": "เติมช่องว่างเพื่อคัดลอกสูงสุด 4 ตัวอักษรอย่างปลอดภัยและปิดท้ายด้วย `'\\0'` เสมอ:",
+      "codeTemplate": "char dst[5];\n{{0}}(dst, src, 4);\ndst[4] = {{1}};",
+      "blanks": [
+        "strncpy",
+        "'\\0'"
+      ],
+      "wordBank": [
+        "strncpy",
+        "strcpy",
+        "'\\0'",
+        "'\\n'",
+        "NULL"
+      ],
+      "hint": "`strncpy` อาจไม่ใส่ `'\\0'` ให้อัตโนมัติหาก `src` ยาวตั้งแต่ 4 ตัวขึ้นไป",
+      "solution": "`strncpy(dst, src, 4)` คัดลอกสูงสุด 4 ตัวอักษร และ `dst[4] = '\\0';` ปิดท้ายสตริงให้สมบูรณ์"
+    },
+    {
+      "id": "q-egco-ch08-28",
+      "topicId": "ch08",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-06"
+      ],
+      "prompt": "เติมช่องว่างเพื่อดึงตัวเลข `21` ออกจากสตริง `s` มาเก็บใน `age`:",
+      "codeTemplate": "char s[] = \"Age: 21\";\nint age = 0;\n{{0}}(s, \"Age: %d\", {{1}}age);",
+      "blanks": [
+        "sscanf",
+        "&"
+      ],
+      "wordBank": [
+        "sscanf",
+        "scanf",
+        "&",
+        "*",
+        "sprintf"
+      ],
+      "hint": "ใช้ฟังก์ชันอ่านข้อมูลจากสตริงคู่กับ `scanf` และส่งที่อยู่ของ `age`",
+      "solution": "`sscanf(s, \"Age: %d\", &age)` อ่านข้อมูลตามรูปแบบจากสตริง `s` แล้วเก็บ `21` ลงที่ `&age`"
+    },
+    {
+      "id": "q-egco-ch08-29",
+      "topicId": "ch08",
+      "type": "bug",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-05"
+      ],
+      "prompt": "คลิกเลือกบรรทัดที่เปรียบเทียบ address แทนที่จะเปรียบเทียบข้อความในสตริง:",
+      "codeLines": [
+        "char a[] = \"yes\", b[] = \"yes\";",
+        "if (a == b)",
+        "    printf(\"Match\\n\");",
+        "else printf(\"Different\\n\");"
+      ],
+      "bugLine": 2,
+      "hint": "`a == b` เป็นการเทียบตำแหน่งหน่วยความจำของ array สองก้อน",
+      "solution": "บรรทัดที่ 2 เทียบ address `a` กับ `b` ซึ่งอยู่คนละตำแหน่งจึงเป็นเท็จเสมอ ควรใช้ `if (strcmp(a, b) == 0)`"
+    },
+    {
+      "id": "q-egco-ch08-30",
+      "topicId": "ch08",
+      "type": "bug",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-04"
+      ],
+      "prompt": "คลิกเลือกบรรทัดที่ทำให้เกิด buffer overflow เกินขนาดของ `buf`:",
+      "codeLines": [
+        "char buf[6] = \"Hi\";",
+        "strcat(buf, \"Mahidol\");",
+        "printf(\"%s\\n\", buf);"
+      ],
+      "bugLine": 2,
+      "hint": "`buf` เก็บได้เพียง 5 ตัวอักษรรวมกับ `'\\0'`",
+      "solution": "บรรทัดที่ 2 ต่อ `\"Mahidol\"` (7 ตัว) เข้ากับ `\"Hi\"` (2 ตัว) ใน array ขนาด 6 ไบต์ ทำให้ล้นขอบเขต"
+    },
+    {
+      "id": "q-egco-ch09-25",
+      "topicId": "ch09",
+      "type": "fill",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "formulaIds": [
+        "f-egco-ch09-04"
+      ],
+      "caseSensitive": false,
+      "placeholder": "Integer output",
+      "prompt": "การลบพอยน์เตอร์นี้จะพิมพ์ตัวเลขใดออกมา?\n```c\nint a[6] = {5, 10, 15, 20, 25, 30};\nint *p1 = &a[1];\nint *p2 = &a[5];\nprintf(\"%d\", (int)(p2 - p1));\n```",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "hint": "การลบพอยน์เตอร์จะได้ระยะห่างเป็นจำนวน \"สมาชิก\" (ไม่ใช่จำนวนไบต์)",
+      "solution": "`p2 - p1` นับจำนวนช่องระหว่าง `a[1]` กับ `a[5]` คือ `5 - 1 = 4` จึงพิมพ์ `4`"
+    },
+    {
+      "id": "q-egco-ch09-26",
+      "topicId": "ch09",
+      "type": "fill",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "formulaIds": [
+        "f-egco-ch09-06"
+      ],
+      "caseSensitive": true,
+      "placeholder": "e.g. 10 20",
+      "prompt": "โค้ดพอยน์เตอร์ซ้อนพอยน์เตอร์ (`int **`) นี้พิมพ์ผลลัพธ์ใด?\n```c\nint a = 10, b = 20;\nint *p = &a;\nint **pp = &p;\n*pp = &b;\n**pp += 5;\nprintf(\"%d %d\", a, b);\n```",
+      "acceptedAnswers": [
+        "10 25"
+      ],
+      "hint": "`*pp` แก้ให้ `p` ชี้ไปที่ `b` แทน แล้ว `**pp` จึงบวกค่าลงในตัวแปรที่ `p` ชี้",
+      "solution": "`*pp = &b` เปลี่ยนให้ `p` ชี้ไปที่ `b` จากนั้น `**pp += 5` เพิ่ม `b` เป็น `25` ส่วน `a` ยังคงเป็น `10` จึงพิมพ์ `10 25`"
+    },
+    {
+      "id": "q-egco-ch09-27",
+      "topicId": "ch09",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "25-molloc.png",
+      "formulaIds": [
+        "f-egco-ch09-07",
+        "f-egco-ch09-08"
+      ],
+      "prompt": "เติมช่องว่างเพื่อจองอาร์เรย์จำนวน 4 `int` ที่ล้างค่าเป็น `0` ทั้งหมด แล้วคืนหน่วยความจำ:",
+      "codeTemplate": "int *v = (int *){{0}}(4, sizeof(int));\nif (v != NULL) printf(\"%d\", v[3]);\n{{1}}(v);",
+      "blanks": [
+        "calloc",
+        "free"
+      ],
+      "wordBank": [
+        "calloc",
+        "malloc",
+        "free",
+        "realloc"
+      ],
+      "hint": "ฟังก์ชันใดรับ `(count, size)` และตั้งค่าเริ่มต้นทุกไบต์เป็น `0`?",
+      "solution": "`calloc(4, sizeof(int))` จองอาร์เรย์ 4 ช่องที่มีค่า `0` ทุกช่อง และ `free(v)` คืนหน่วยความจำ"
+    },
+    {
+      "id": "q-egco-ch09-28",
+      "topicId": "ch09",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "26-CountWords.png",
+      "formulaIds": [
+        "f-egco-ch09-03",
+        "f-egco-ch09-05"
+      ],
+      "prompt": "เติมช่องว่างในลูปเลื่อนพอยน์เตอร์เพื่อนับจำนวนตัวอักษรก่อน `'\\0'`:",
+      "codeTemplate": "int count = 0;\nconst char *p = str;\nwhile ({{0}}p != {{1}}) {\n    count++;\n    {{2}};\n}",
+      "blanks": [
+        "*",
+        "'\\0'",
+        "p++"
+      ],
+      "wordBank": [
+        "*",
+        "&",
+        "'\\0'",
+        "p++",
+        "*p++"
+      ],
+      "hint": "dereference `p` เพื่อตรวจตัวอักษรเทียบกับ `'\\0'` แล้วเลื่อนพอยน์เตอร์ `p` ไปช่องถัดไป",
+      "solution": "`while (*p != '\\0')` ตรวจตัวอักษรแต่ละช่อง และ `p++` เลื่อนพอยน์เตอร์ไปทีละ 1 `char`"
+    },
+    {
+      "id": "q-egco-ch09-29",
+      "topicId": "ch09",
+      "type": "bug",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "09-Pointer.pdf",
+      "formulaIds": [
+        "f-egco-ch09-05"
+      ],
+      "prompt": "คลิกเลือกบรรทัดที่คำนวณจำนวนสมาชิกของอาร์เรย์ผิดเพราะ `arr` ถูกแปลงเป็นพอยน์เตอร์:",
+      "codeLines": [
+        "int countElements(int arr[]) {",
+        "    return sizeof(arr) / sizeof(arr[0]);",
+        "}",
+        "int main(void) {",
+        "    int a[10] = {0};",
+        "    printf(\"%d\", countElements(a));",
+        "}"
+      ],
+      "bugLine": 2,
+      "hint": "ภายในฟังก์ชัน `int arr[]` มีชนิดเป็น `int *arr` ดังนั้น `sizeof(arr)` จึงได้ขนาดของพอยน์เตอร์",
+      "solution": "บรรทัดที่ 2 คำนวณ `sizeof(int *) / sizeof(int)` (มักได้ `2` บนระบบ 64-bit) ไม่ใช่ `10` ควรส่งขนาด `len` เข้ามาด้วย"
+    },
+    {
+      "id": "q-egco-ch09-30",
+      "topicId": "ch09",
+      "type": "bug",
+      "difficulty": "hard",
+      "category": "conceptual",
+      "sourceFile": "25-molloc.png",
+      "formulaIds": [
+        "f-egco-ch09-08"
+      ],
+      "prompt": "คลิกเลือกบรรทัดที่เกิดบั๊ก use-after-free (ใช้งานหน่วยความจำหลัง `free` ไปแล้ว):",
+      "codeLines": [
+        "int *p = malloc(3 * sizeof(int));",
+        "p[0] = 7;",
+        "free(p);",
+        "printf(\"%d\", p[0]);"
+      ],
+      "bugLine": 4,
+      "hint": "หลังเรียก `free(p)` พื้นที่นั้นไม่เป็นของโปรแกรมแล้ว",
+      "solution": "บรรทัดที่ 4 อ่านค่า `p[0]` หลังจาก `free(p)` คืนพื้นที่บน Heap ไปแล้ว ซึ่งเป็น undefined behavior"
+    },
+    {
+      "id": "q-egco-ch10-25",
+      "topicId": "ch10",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-04"
+      ],
+      "caseSensitive": false,
+      "placeholder": "Integer output",
+      "prompt": "ฟังก์ชันเรียกซ้ำ `p2(5)` นี้พิมพ์เลขใดออกมา?\n```c\nint p2(int n) {\n    if (n == 0) return 1;\n    return 2 * p2(n - 1);\n}\nint main(void) {\n    printf(\"%d\", p2(5));\n    return 0;\n}\n```",
+      "acceptedAnswers": [
+        "32"
+      ],
+      "hint": "`p2(n)` คำนวณค่า $2^n$",
+      "solution": "`p2(5)` คูณด้วย `2` ทั้งหมด 5 ครั้งก่อนถึง `p2(0) = 1` ได้ผลลัพธ์เป็น $2^5 = 32$"
+    },
+    {
+      "id": "q-egco-ch10-26",
+      "topicId": "ch10",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-03"
+      ],
+      "caseSensitive": true,
+      "placeholder": "e.g. 12 12",
+      "prompt": "ตัวอย่างตัวแปร `static` ภายในฟังก์ชันนี้พิมพ์ผลลัพธ์ใด?\n```c\nint nextId(void) {\n    static int id = 10;\n    id += 2;\n    return id;\n}\nint main(void) {\n    printf(\"%d %d\", nextId(), nextId());\n    return 0;\n}\n```",
+      "acceptedAnswers": [
+        "12 14"
+      ],
+      "hint": "ตัวแปร `static` ถูกกำหนดค่าเริ่มต้นเพียงครั้งเดียวและจำค่าเดิมไว้ข้ามการเรียกฟังก์ชัน",
+      "solution": "การเรียกครั้งที่ 1 และ 2 เพิ่ม `id` ครั้งละ 2 ต่อเนื่องกัน (10 → 12 → 14) จึงพิมพ์ `12 14`"
+    },
+    {
+      "id": "q-egco-ch10-27",
+      "topicId": "ch10",
+      "type": "drag",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-01"
+      ],
+      "prompt": "เติม function prototype เหนือ `main()` ให้สมบูรณ์เพื่อให้คอมไพเลอร์รู้จักฟังก์ชัน `add`:",
+      "codeTemplate": "{{0}} add(int a, int b){{1}}\nint main(void) { printf(\"%d\", add(2, 3)); }\nint add(int a, int b) { return a + b; }",
+      "blanks": [
+        "int",
+        ";"
+      ],
+      "wordBank": [
+        "int",
+        "void",
+        ";",
+        "{"
+      ],
+      "hint": "prototype ต้องมี return type เดียวกับฟังก์ชัน (`int`) และปิดท้ายด้วย `;`",
+      "solution": "`int add(int a, int b);` ประกาศรูปแบบฟังก์ชันไว้ก่อน `main()` เพื่อให้เรียก `add(2, 3)` ได้ถูกต้อง"
+    },
+    {
+      "id": "q-egco-ch10-28",
+      "topicId": "ch10",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-02"
+      ],
+      "prompt": "เติมช่องว่างเพื่อให้ `maxOut` นำค่าที่มากกว่ากลับไปเก็บในตัวแปร `m` ของ `main()`:",
+      "codeTemplate": "void maxOut(int a, int b, int {{0}}out) {\n    *out = (a > b) ? a : b;\n}\nint main(void) {\n    int m = 0;\n    maxOut(4, 9, {{1}}m);\n}",
+      "blanks": [
+        "*",
+        "&"
+      ],
+      "wordBank": [
+        "*",
+        "&",
+        "->",
+        "int"
+      ],
+      "hint": "ประกาศ `out` เป็นพอยน์เตอร์ (`*`) และส่ง address (`&m`) จาก `main()`",
+      "solution": "`int *out` รับ `&m` ทำให้ `*out = ...` แก้ไขค่า `m` เป็น `9` ได้โดยตรง"
+    },
+    {
+      "id": "q-egco-ch10-29",
+      "topicId": "ch10",
+      "type": "bug",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-02"
+      ],
+      "prompt": "คลิกเลือกบรรทัดที่ส่งค่า `int` แทนที่จะส่งพอยน์เตอร์ (`int *`):",
+      "codeLines": [
+        "void reset(int *p) { *p = 0; }",
+        "int main(void) {",
+        "    int score = 50;",
+        "    reset(score);",
+        "    return 0;",
+        "}"
+      ],
+      "bugLine": 4,
+      "hint": "`reset` ต้องการ `int *p` ดังนั้น `main` ต้องส่ง address",
+      "solution": "บรรทัดที่ 4 ส่ง `score` (`int`) แทนที่จะเป็น `&score` (`int *`)"
+    },
+    {
+      "id": "q-egco-ch10-30",
+      "topicId": "ch10",
+      "type": "bug",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-03"
+      ],
+      "prompt": "คลิกเลือกบรรทัดที่ทำให้คอมไพล์ไม่ผ่านเพราะประกาศตัวแปรชื่อซ้ำกับพารามิเตอร์ `x`:",
+      "codeLines": [
+        "int doubleIt(int x) {",
+        "    int x = 10;",
+        "    return x * 2;",
+        "}"
+      ],
+      "bugLine": 2,
+      "hint": "พารามิเตอร์ถือว่าอยู่ใน scope ชั้นนอกสุดของฟังก์ชันอยู่แล้ว",
+      "solution": "บรรทัดที่ 2 ประกาศ `int x` ซ้ำกับพารามิเตอร์ `int x` ใน scope เดียวกัน ทำให้เกิด redeclaration error"
+    },
+    {
+      "id": "q-egco-ch11-25",
+      "topicId": "ch11",
+      "type": "fill",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-01"
+      ],
+      "caseSensitive": true,
+      "placeholder": "File contents",
+      "prompt": "หากไฟล์ `\"log.txt\"` มีข้อความ `\"A\"` อยู่เดิม หลังรันโค้ดนี้ไฟล์จะมีเนื้อหาใด?\n```c\nFILE *fp = fopen(\"log.txt\", \"a\");\nfprintf(fp, \"B\");\nfclose(fp);\n```",
+      "acceptedAnswers": [
+        "AB"
+      ],
+      "hint": "โหมด `\"a\"` (append) จะรักษาข้อมูลเดิมไว้และเขียนต่อท้าย",
+      "solution": "การเปิดแบบ `\"a\"` เก็บ `\"A\"` ไว้แล้วเขียน `\"B\"` ต่อท้าย ไฟล์จึงมีเนื้อหาเป็น `AB`"
+    },
+    {
+      "id": "q-egco-ch11-26",
+      "topicId": "ch11",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-02"
+      ],
+      "caseSensitive": false,
+      "placeholder": "Integer output",
+      "prompt": "หากไฟล์ `\"nums.txt\"` มีข้อมูล `3 6 9` ลูปนี้จะพิมพ์เลขใด?\n```c\nint x, sum = 0;\nwhile (fscanf(fp, \"%d\", &x) == 1) {\n    sum += x;\n}\nprintf(\"%d\", sum);\n```",
+      "acceptedAnswers": [
+        "18"
+      ],
+      "hint": "`fscanf` คืนค่า `1` ทุกครั้งที่อ่านจำนวนเต็มสำเร็จ (`3`, `6`, `9`)",
+      "solution": "ลูปบวก `3 + 6 + 9` และหยุดอย่างถูกต้องเมื่อถึง EOF จึงพิมพ์ `18`"
+    },
+    {
+      "id": "q-egco-ch11-27",
+      "topicId": "ch11",
+      "type": "drag",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-01",
+        "f-egco-ch11-04"
+      ],
+      "prompt": "เติมช่องว่างเพื่อเปิด `\"out.txt\"` แบบเขียนต่อท้าย ตรวจความผิดพลาด แล้วเขียน `\"Done\\n\"`:",
+      "codeTemplate": "FILE *fp = fopen(\"out.txt\", {{0}});\nif (fp == {{1}}) return 1;\n{{2}}(fp, \"Done\\n\");\nfclose(fp);",
+      "blanks": [
+        "\"a\"",
+        "NULL",
+        "fprintf"
+      ],
+      "wordBank": [
+        "\"a\"",
+        "\"r\"",
+        "NULL",
+        "EOF",
+        "fprintf"
+      ],
+      "hint": "ใช้โหมด `\"a\"`, ตรวจ `fp == NULL`, และใช้ `fprintf` เขียนลงไฟล์",
+      "solution": "`fopen(..., \"a\")` เปิดแบบต่อท้าย, `fp == NULL` ดักกรณีเปิดไม่ได้ และ `fprintf(fp, ...)` เขียนข้อความ"
+    },
+    {
+      "id": "q-egco-ch11-28",
+      "topicId": "ch11",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-02"
+      ],
+      "prompt": "เติมช่องว่างในลูปอ่านจำนวนเต็มจากไฟล์อย่างปลอดภัย (เลี่ยงกับดัก `feof()`):",
+      "codeTemplate": "int val;\nwhile ({{0}}(fp, \"%d\", {{1}}val) == {{2}}) {\n    printf(\"%d \", val);\n}",
+      "blanks": [
+        "fscanf",
+        "&",
+        "1"
+      ],
+      "wordBank": [
+        "fscanf",
+        "fprintf",
+        "&",
+        "*",
+        "1",
+        "EOF"
+      ],
+      "hint": "วนซ้ำตราบเท่าที่ `fscanf` อ่านจำนวนเต็มลงใน `&val` ได้สำเร็จ `1` ค่า",
+      "solution": "`while (fscanf(fp, \"%d\", &val) == 1)` จะหยุดทันทีเมื่ออ่านไม่สำเร็จหรือถึงท้ายไฟล์"
+    },
+    {
+      "id": "q-egco-ch11-29",
+      "topicId": "ch11",
+      "type": "bug",
+      "difficulty": "hard",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-02"
+      ],
+      "prompt": "คลิกเลือกบรรทัดที่เป็นต้นเหตุให้พิมพ์ตัวเลขสุดท้ายซ้ำ 2 รอบเมื่อถึงท้ายไฟล์:",
+      "codeLines": [
+        "int x;",
+        "while (!feof(fp)) {",
+        "    fscanf(fp, \"%d\", &x);",
+        "    printf(\"%d\\n\", x);",
+        "}"
+      ],
+      "bugLine": 2,
+      "hint": "`feof(fp)` จะเป็นจริงก็ต่อเมื่อการอ่านครั้งหนึ่งพลาดเจอ EOF ไปแล้วเท่านั้น",
+      "solution": "บรรทัดที่ 2 ใช้ `while (!feof(fp))` ทำให้วนเข้าลูปเกินมา 1 รอบและพิมพ์ค่า `x` เก่าซ้ำ ควรใช้ `while (fscanf(fp, \"%d\", &x) == 1)`"
+    },
+    {
+      "id": "q-egco-ch11-30",
+      "topicId": "ch11",
+      "type": "bug",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-01"
+      ],
+      "prompt": "คลิกเลือกบรรทัดที่พยายามเขียนข้อมูลลงในไฟล์ที่เปิดแบบอ่านอย่างเดียว:",
+      "codeLines": [
+        "FILE *fp = fopen(\"scores.txt\", \"r\");",
+        "if (fp != NULL) {",
+        "    fprintf(fp, \"100\\n\");",
+        "    fclose(fp);",
+        "}"
+      ],
+      "bugLine": 3,
+      "hint": "ตรวจสอบโหมดของ `fopen` ในบรรทัดที่ 1",
+      "solution": "บรรทัดที่ 3 เรียก `fprintf` กับไฟล์ที่เปิดด้วยโหมด `\"r\"` (อ่านอย่างเดียว) ต้องใช้ `\"w\"`, `\"a\"` หรือ `\"r+\"`"
+    },
+    {
+      "id": "q-egco-ch12-25",
+      "topicId": "ch12",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-01",
+        "f-egco-ch12-02"
+      ],
+      "caseSensitive": true,
+      "placeholder": "e.g. 12-5",
+      "prompt": "โค้ด struct ซ้อน struct นี้จะพิมพ์ผลลัพธ์ใด?\n```c\ntypedef struct { int d, m; } Date;\ntypedef struct { int id; Date due; } Task;\nTask t = {7, {12, 5}};\nprintf(\"%d-%d\", t.due.d, t.due.m);\n```",
+      "acceptedAnswers": [
+        "12-5"
+      ],
+      "hint": "`{12, 5}` กำหนด `t.due.d = 12` และ `t.due.m = 5`",
+      "solution": "`t.due.d` คือ `12` และ `t.due.m` คือ `5` จึงพิมพ์ `12-5`"
+    },
+    {
+      "id": "q-egco-ch12-26",
+      "topicId": "ch12",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "30-SquadMVP.png",
+      "formulaIds": [
+        "f-egco-ch12-04"
+      ],
+      "caseSensitive": false,
+      "placeholder": "Integer output",
+      "prompt": "ลูปอาร์เรย์ของ struct นี้จะพิมพ์ผลรวมใดออกมา?\n```c\ntypedef struct { char tag; int pts; } Item;\nItem a[3] = {{'A', 10}, {'B', 25}, {'C', 15}};\nint s = 0;\nfor (int i = 0; i < 3; i++) s += a[i].pts;\nprintf(\"%d\", s);\n```",
+      "acceptedAnswers": [
+        "50"
+      ],
+      "hint": "บวกค่า `pts` ของสมาชิกทั้ง 3 ช่อง: `10 + 25 + 15`",
+      "solution": "`a[0].pts + a[1].pts + a[2].pts` = `10 + 25 + 15` = `50`"
+    },
+    {
+      "id": "q-egco-ch12-27",
+      "topicId": "ch12",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-03"
+      ],
+      "prompt": "เติมช่องว่างเพื่อให้ `levelUp` แก้ไขค่า `p.hp` ได้จริงผ่านพอยน์เตอร์:",
+      "codeTemplate": "void levelUp(Hero {{0}}h) {\n    h{{1}}hp += 20;\n}\nint main(void) {\n    Hero p = {80};\n    levelUp({{2}}p);\n}",
+      "blanks": [
+        "*",
+        "->",
+        "&"
+      ],
+      "wordBank": [
+        "*",
+        "->",
+        ".",
+        "&"
+      ],
+      "hint": "ส่ง `&p` เข้าไปที่ `Hero *h` และใช้ `->` ภายใน `levelUp`",
+      "solution": "`Hero *h` รับ `&p` และ `h->hp += 20` เพิ่มค่า `p.hp` โดยตรง"
+    },
+    {
+      "id": "q-egco-ch12-28",
+      "topicId": "ch12",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-03"
+      ],
+      "prompt": "เติมช่องว่างให้ทั้งสองวิธีในการเข้าถึงสมาชิกของ struct ผ่านพอยน์เตอร์ `pv` ถูกต้อง:",
+      "codeTemplate": "typedef struct { int x, y; } Vec;\nVec v = {3, 4}, *pv = &v;\nprintf(\"%d %d\", ({{0}}pv){{1}}x, pv{{2}}y);",
+      "blanks": [
+        "*",
+        ".",
+        "->"
+      ],
+      "wordBank": [
+        "*",
+        ".",
+        "->",
+        "&"
+      ],
+      "hint": "`(*pv).x` dereference ก่อนแล้วใช้จุด `.` ส่วน `pv->y` ทำทั้งสองอย่างในตัวเดียว",
+      "solution": "`(*pv).x` และ `pv->y` เป็นวิธีเข้าถึงสมาชิกของ struct ผ่านพอยน์เตอร์ที่สมมูลกัน"
+    },
+    {
+      "id": "q-egco-ch12-29",
+      "topicId": "ch12",
+      "type": "bug",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-02"
+      ],
+      "prompt": "คลิกเลือกบรรทัดที่คอมไพล์ไม่ผ่านเพราะในภาษา C ไม่สามารถใช้ `==` เทียบ struct ทั้งก้อนได้:",
+      "codeLines": [
+        "typedef struct { int x, y; } Point;",
+        "Point p1 = {1, 2}, p2 = {1, 2};",
+        "if (p1 == p2) printf(\"Equal\\n\");",
+        "else printf(\"Not equal\\n\");"
+      ],
+      "bugLine": 3,
+      "hint": "เขียน `p1 = p2` ได้ แต่ใช้ `==` กับ struct โดยตรงไม่ได้",
+      "solution": "บรรทัดที่ 3 คอมไพล์ไม่ผ่านเพราะ C ไม่รองรับ `==` สำหรับ struct ต้องเทียบสมาชิกทีละตัว (`p1.x == p2.x && p1.y == p2.y`)"
+    },
+    {
+      "id": "q-egco-ch12-30",
+      "topicId": "ch12",
+      "type": "bug",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-01"
+      ],
+      "prompt": "คลิกเลือกบรรทัดที่คอมไพล์ไม่ผ่านเมื่อต้องการเปลี่ยนข้อความในสมาชิกที่เป็น `char` array:",
+      "codeLines": [
+        "typedef struct { int id; char name[20]; } User;",
+        "User u = {1, \"Bob\"};",
+        "u.name = \"Ann\";",
+        "printf(\"%s\", u.name);"
+      ],
+      "bugLine": 3,
+      "hint": "`u.name` เป็น `char` array ภายใน `u` ไม่สามารถใช้ `=` กำหนดค่าใหม่ตรงๆ ได้",
+      "solution": "บรรทัดที่ 3 คอมไพล์ไม่ผ่านเพราะ `u.name` เป็น array ไม่ใช่พอยน์เตอร์ ต้องใช้ `strcpy(u.name, \"Ann\");` แทน"
     }
   ]
 }

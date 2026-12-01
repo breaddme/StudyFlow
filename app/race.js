@@ -59,7 +59,7 @@ const race = {
   localFinished: false,
   busy: false,
   draftCode: "",
-  filters: { topicId: "all", difficulty: "all", count: "10" },
+  filters: { topicId: "all", difficulty: "all", type: "all", count: "10" },
   prankCooldownUntil: 0,
   prankCooldownTimer: null,
   lastPrankId: "",
@@ -204,11 +204,13 @@ function resetLocalRound() {
   race.localFinished = false;
 }
 
-function getMatchingQuestions(ctx, topicId, difficulty) {
+function getMatchingQuestions(ctx, topicId, difficulty, questionType = "all") {
   const questions = ctx.getState().study?.questions || [];
+  const typeOf = ctx.getQuestionType || ((q) => q?.type || "mcq");
   return questions.filter((q) => {
     if (topicId && topicId !== "all" && q.topicId !== topicId) return false;
     if (difficulty && difficulty !== "all" && q.difficulty !== difficulty) return false;
+    if (questionType && questionType !== "all" && typeOf(q) !== questionType) return false;
     return true;
   });
 }
@@ -643,8 +645,8 @@ async function createRoom(ctx) {
   }
   saveName(name);
 
-  const { topicId, difficulty, count } = race.filters;
-  const pool = getMatchingQuestions(ctx, topicId, difficulty);
+  const { topicId, difficulty, type, count } = race.filters;
+  const pool = getMatchingQuestions(ctx, topicId, difficulty, type);
   if (!pool.length) {
     ctx.showToast(tr(ctx, "race.errNoQuestions", "No questions match these filters."), "error");
     return;
@@ -686,6 +688,7 @@ async function createRoom(ctx) {
       subjectName: String(subjectName).slice(0, 120),
       topicId: topicId || "all",
       difficulty: difficulty || "all",
+      questionType: type || "all",
       questionIds: picked,
       usedQuestionIds: picked,
       startedAt: 0,
@@ -818,7 +821,7 @@ async function startRace(ctx) {
 async function restartRace(ctx) {
   if (!race.code || !race.room || race.busy) return;
   const room = race.room;
-  const pool = getMatchingQuestions(ctx, room.topicId, room.difficulty);
+  const pool = getMatchingQuestions(ctx, room.topicId, room.difficulty, room.questionType || "all");
   if (!pool.length) {
     ctx.showToast(tr(ctx, "race.errNoQuestions", "No questions match these filters."), "error");
     return;
@@ -906,15 +909,16 @@ async function leaveRoom(ctx) {
   }
 }
 
-async function submitAnswer(ctx, q, idx, questions) {
+async function submitAnswer(ctx, q, answerVal, questions) {
   if (!race.code || !race.room || race.answers[q.id] !== undefined) return;
-  race.answers[q.id] = idx;
-  const isCorrect = idx === Number(q.answerIndex);
+  const grade = ctx.gradeQuestionAnswer || ((item, ans) => Number(ans) === Number(item.answerIndex));
+  race.answers[q.id] = answerVal;
+  const isCorrect = grade(q, answerVal);
   race.streak = isCorrect ? race.streak + 1 : 0;
   race.bestStreak = Math.max(race.bestStreak, race.streak);
 
   const answered = Object.keys(race.answers).length;
-  const correct = questions.filter((item) => race.answers[item.id] === Number(item.answerIndex)).length;
+  const correct = questions.filter((item) => grade(item, race.answers[item.id])).length;
   const isLast = answered >= questions.length;
   const now = Date.now();
   const playerId = getPlayerId();
@@ -979,7 +983,7 @@ function renderLanding(container, ctx) {
   }
 
   const savedName = getSavedName();
-  const poolCount = getMatchingQuestions(ctx, race.filters.topicId, race.filters.difficulty).length;
+  const poolCount = getMatchingQuestions(ctx, race.filters.topicId, race.filters.difficulty, race.filters.type).length;
   const subjectLabel = `${state.study?.code || state.activeSubjectId || "—"} — ${state.study?.name || ""}`;
 
   container.innerHTML = `
@@ -1026,6 +1030,16 @@ function renderLanding(container, ctx) {
             </select>
           </div>
           <div>
+            <label for="raceTypeSel" class="field-label">${escapeHtml(tr(ctx, "qtype.label", "Type"))}</label>
+            <select id="raceTypeSel" class="input-select">
+              <option value="all">${escapeHtml(tr(ctx, "qtype.all", "All Types"))}</option>
+              <option value="mcq">${escapeHtml(tr(ctx, "qtype.mcq", "Multiple Choice"))}</option>
+              <option value="fill">${escapeHtml(tr(ctx, "qtype.fill", "Fill Output / Word"))}</option>
+              <option value="drag">${escapeHtml(tr(ctx, "qtype.drag", "Drag into Code"))}</option>
+              <option value="bug">${escapeHtml(tr(ctx, "qtype.bug", "Spot the Bug"))}</option>
+            </select>
+          </div>
+          <div>
             <label for="raceCountSel" class="field-label">${escapeHtml(tr(ctx, "race.questionCount", "Questions"))}</label>
             <select id="raceCountSel" class="input-select">
               ${COUNTS.map((n) => `<option value="${n}">${escapeHtml(tr(ctx, "race.nQuestions", "{n} questions", { n }))}</option>`).join("")}
@@ -1063,20 +1077,23 @@ function renderLanding(container, ctx) {
 
   const topicSel = document.getElementById("raceTopicSel");
   const diffSel = document.getElementById("raceDiffSel");
+  const typeSel = document.getElementById("raceTypeSel");
   const countSel = document.getElementById("raceCountSel");
   topicSel.value = race.filters.topicId;
   diffSel.value = race.filters.difficulty;
+  typeSel.value = race.filters.type || "all";
   countSel.value = race.filters.count;
 
   const syncFilters = () => {
     race.filters.topicId = topicSel.value;
     race.filters.difficulty = diffSel.value;
+    race.filters.type = typeSel.value;
     race.filters.count = countSel.value;
-    const count = getMatchingQuestions(ctx, race.filters.topicId, race.filters.difficulty).length;
+    const count = getMatchingQuestions(ctx, race.filters.topicId, race.filters.difficulty, race.filters.type).length;
     document.getElementById("raceMatchCount").textContent = tr(ctx, "race.matchingCount", "{n} matching questions", { n: count });
     document.getElementById("raceCreateBtn").disabled = count === 0 || race.busy;
   };
-  [topicSel, diffSel, countSel].forEach((el) => el.addEventListener("change", syncFilters));
+  [topicSel, diffSel, typeSel, countSel].forEach((el) => el.addEventListener("change", syncFilters));
 
   document.getElementById("raceNameInput").addEventListener("input", (e) => {
     saveName(e.target.value.slice(0, 32));
@@ -1210,7 +1227,10 @@ function renderRacing(container, ctx, questions) {
   const topic = (state.study?.topics || []).find((tItem) => tItem.id === q.topicId);
   const chosen = race.answers[q.id];
   const isAnswered = chosen !== undefined;
-  const isCorrect = isAnswered && chosen === Number(q.answerIndex);
+  const grade = ctx.gradeQuestionAnswer || ((item, ans) => Number(ans) === Number(item.answerIndex));
+  const typeOf = ctx.getQuestionType || ((item) => item?.type || "mcq");
+  const qType = typeOf(q);
+  const isCorrect = isAnswered && grade(q, chosen);
   const elapsedInit = Math.max(0, Math.floor((Date.now() - (room.startedAt || Date.now())) / 1000));
 
   container.innerHTML = `
@@ -1228,6 +1248,7 @@ function renderRacing(container, ctx, questions) {
           <div class="race-question-inner">
             <div class="question-meta">
               ${q.topicId ? `<span class="pill pill-primary">${escapeHtml(topic?.code || q.topicId)}</span>` : ""}
+              <span class="pill">${escapeHtml(tr(ctx, `qtype.${qType}`, qType.toUpperCase()))}</span>
               ${q.difficulty ? `<span class="pill">${escapeHtml(q.difficulty)}</span>` : ""}
               ${q.category ? `<span class="pill">${escapeHtml(q.category)}</span>` : ""}
             </div>
@@ -1235,28 +1256,26 @@ function renderRacing(container, ctx, questions) {
             <div class="question-prompt">${renderMathText(q.prompt)}</div>
             ${renderVisualFigure ? renderVisualFigure(q.visual, "Question diagram") : ""}
 
-            <div class="choices-list">
-              ${(q.choices || []).map((choice, cIdx) => {
-                let cls = "choice-btn";
-                if (isAnswered) {
-                  if (cIdx === Number(q.answerIndex)) cls += " correct";
-                  else if (cIdx === Number(chosen)) cls += " incorrect";
-                }
-                return `
-                  <button type="button" class="${cls}" data-race-choice="${cIdx}" ${isAnswered ? "disabled" : ""}>
-                    <span class="choice-letter">${LETTERS[cIdx] || cIdx + 1}</span>
-                    <span class="choice-text">${renderMathText(choice)}</span>
-                  </button>
-                `;
-              }).join("")}
+            <div id="raceInteractiveHost">
+              ${ctx.renderQuestionInteractiveHtml ? ctx.renderQuestionInteractiveHtml(q, {
+                answer: chosen,
+                isAnswered,
+                immediateSubmit: true,
+                LETTERS,
+                escapeHtml,
+                renderMathText,
+                t: ctx.t,
+              }) : ""}
             </div>
 
             ${isAnswered ? `
               <div class="solution-box ${isCorrect ? "is-correct" : "is-wrong"}">
                 <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-                  <strong>${escapeHtml(isCorrect
-                    ? tr(ctx, "race.correct", "Correct!")
-                    : tr(ctx, "race.incorrect", "Not quite — Answer is {letter}", { letter: LETTERS[q.answerIndex] || "?" }))}</strong>
+                  <strong>${isCorrect
+                    ? escapeHtml(tr(ctx, "race.correct", "Correct!"))
+                    : qType === "mcq"
+                      ? escapeHtml(tr(ctx, "race.incorrect", "Not quite — Answer is {letter}", { letter: LETTERS[q.answerIndex] || "?" }))
+                      : `${escapeHtml(tr(ctx, "qtype.notQuiteAnswer", "Not quite — Correct answer:"))} ${ctx.formatCorrectAnswerHtml ? ctx.formatCorrectAnswerHtml(q, { LETTERS, escapeHtml, renderMathText, t: ctx.t }) : ""}`}</strong>
                   ${q.solution ? `<button type="button" id="raceSolToggleBtn" class="btn btn-sm btn-ghost">${escapeHtml(tr(ctx, race.solutionOpen ? "race.hideSolution" : "race.showSolution", race.solutionOpen ? "Hide Solution" : "Show Solution"))}</button>` : ""}
                 </div>
                 ${q.solution && race.solutionOpen ? `<div style="margin-top:8px;">${renderMathText(q.solution)}</div>` : ""}
@@ -1296,8 +1315,11 @@ function renderRacing(container, ctx, questions) {
 
   document.getElementById("raceLeaveBtn").addEventListener("click", () => leaveRoom(ctx));
 
-  container.querySelectorAll("[data-race-choice]").forEach((btn) => {
-    btn.addEventListener("click", () => submitAnswer(ctx, q, Number(btn.dataset.raceChoice), questions));
+  ctx.bindQuestionInteractive?.(document.getElementById("raceInteractiveHost"), q, {
+    answer: chosen,
+    isAnswered,
+    immediateSubmit: true,
+    onSubmit: (answerVal) => submitAnswer(ctx, q, answerVal, questions),
   });
 
   document.getElementById("raceSolToggleBtn")?.addEventListener("click", () => {
@@ -1323,9 +1345,10 @@ function renderPodium(container, ctx, questions) {
   const playerId = getPlayerId();
   const isHost = room.hostId === playerId;
   const total = questions.length;
-  const correct = questions.filter((q) => race.answers[q.id] === Number(q.answerIndex)).length;
+  const grade = ctx.gradeQuestionAnswer || ((item, ans) => Number(ans) === Number(item.answerIndex));
+  const correct = questions.filter((q) => grade(q, race.answers[q.id])).length;
   const pct = total ? Math.round((correct / total) * 100) : 0;
-  const missed = questions.filter((q) => race.answers[q.id] !== Number(q.answerIndex));
+  const missed = questions.filter((q) => !grade(q, race.answers[q.id]));
   const allDone = Object.values(room.players || {}).every((p) => p?.finishedAt > 0);
 
   container.innerHTML = `
@@ -1361,9 +1384,12 @@ function renderPodium(container, ctx, questions) {
         <div class="table-list">
           ${missed.map((q) => {
             const chosen = race.answers[q.id];
-            const ansIdx = Number(q.answerIndex);
-            const chosenText = chosen !== undefined ? `${LETTERS[chosen] || chosen + 1}. ${renderMathText(q.choices?.[chosen] || "")}` : "—";
-            const rightText = `${LETTERS[ansIdx] || ansIdx + 1}. ${renderMathText(q.choices?.[ansIdx] || "")}`;
+            const chosenText = ctx.formatUserAnswerHtml
+              ? ctx.formatUserAnswerHtml(q, chosen, { LETTERS, escapeHtml, renderMathText, t: ctx.t })
+              : "—";
+            const rightText = ctx.formatCorrectAnswerHtml
+              ? ctx.formatCorrectAnswerHtml(q, { LETTERS, escapeHtml, renderMathText, t: ctx.t })
+              : "—";
             return `
               <div class="list-row" style="align-items:flex-start; flex-direction:column; gap:6px;">
                 <strong>${renderMathText(q.prompt)}</strong>

@@ -3061,6 +3061,1348 @@
         "f-egco-ch12-03",
         "f-egco-ch12-05"
       ]
+    },
+    {
+      "id": "q-egco-ch08-19",
+      "topicId": "ch08",
+      "type": "fill",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-03",
+        "f-egco-ch08-04"
+      ],
+      "caseSensitive": true,
+      "placeholder": "e.g. 5 Hello",
+      "prompt": "What exact output does this C snippet print?\n```c\nchar a[15] = \"EGCO\";\nchar b[] = \"101\";\nstrcat(a, b);\nprintf(\"%d %s\", (int)strlen(a), a);\n```",
+      "acceptedAnswers": [
+        "7 EGCO101"
+      ],
+      "hint": "`strcat(a, b)` appends `\"101\"` onto `\"EGCO\"`, then `strlen(a)` counts the characters before `'\\0'`.",
+      "solution": "`strcat(a, b)` turns `a` into `\"EGCO101\"` (7 characters before `'\\0'`), so `printf` outputs `7 EGCO101`."
+    },
+    {
+      "id": "q-egco-ch08-20",
+      "topicId": "ch08",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-05"
+      ],
+      "caseSensitive": true,
+      "placeholder": "Function name",
+      "prompt": "Which `<string.h>` function compares at most the first `n` characters of two strings (`s1` and `s2`)?",
+      "acceptedAnswers": [
+        "strncmp",
+        "strncmp()"
+      ],
+      "hint": "It is the bounded version of `strcmp`.",
+      "solution": "`strncmp(s1, s2, n)` compares up to `n` characters of `s1` and `s2`, returning `0` if those prefixes match."
+    },
+    {
+      "id": "q-egco-ch08-21",
+      "topicId": "ch08",
+      "type": "drag",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-02",
+        "f-egco-ch08-03"
+      ],
+      "prompt": "Drag the `<string.h>` functions into the blanks to copy `\"Hello\"` into `dst` and print its length:",
+      "codeTemplate": "char dst[20];\n{{0}}(dst, \"Hello\");\nprintf(\"%zu\", {{1}}(dst));",
+      "blanks": [
+        "strcpy",
+        "strlen"
+      ],
+      "wordBank": [
+        "strcpy",
+        "strlen",
+        "strcmp",
+        "strcat"
+      ],
+      "hint": "First copy the string into `dst`, then measure its character count.",
+      "solution": "`strcpy(dst, \"Hello\")` copies the string into `dst`, and `strlen(dst)` returns `5`."
+    },
+    {
+      "id": "q-egco-ch08-22",
+      "topicId": "ch08",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-06"
+      ],
+      "prompt": "Fill the blanks to read a full line (including spaces) safely and strip any trailing newline character:",
+      "codeTemplate": "char line[40];\n{{0}}(line, sizeof(line), stdin);\nsize_t n = strlen(line);\nif (n > 0 && line[n - 1] == {{1}}) line[n - 1] = {{2}};",
+      "blanks": [
+        "fgets",
+        "'\\n'",
+        "'\\0'"
+      ],
+      "wordBank": [
+        "fgets",
+        "scanf",
+        "'\\n'",
+        "'\\0'",
+        "EOF"
+      ],
+      "hint": "`fgets` keeps the newline character at the end of `line`; replace it with the null terminator.",
+      "solution": "`fgets` reads up to `sizeof(line) - 1` characters including spaces, and replacing `'\\n'` with `'\\0'` trims the newline."
+    },
+    {
+      "id": "q-egco-ch08-23",
+      "topicId": "ch08",
+      "type": "bug",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-02"
+      ],
+      "prompt": "Click the line that causes a compile error in C:",
+      "codeLines": [
+        "char s[12] = \"Hello\";",
+        "int len = strlen(s);",
+        "s = \"World\";",
+        "printf(\"%s %d\", s, len);"
+      ],
+      "bugLine": 3,
+      "hint": "Array names are non-modifiable addresses — you cannot use `=` after declaration.",
+      "solution": "Line 3 fails to compile because you cannot assign a string literal to a `char` array with `=`. Use `strcpy(s, \"World\");` instead."
+    },
+    {
+      "id": "q-egco-ch08-24",
+      "topicId": "ch08",
+      "type": "bug",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-01"
+      ],
+      "prompt": "Click the line that introduces an out-of-bounds `%s` bug (missing null terminator):",
+      "codeLines": [
+        "int main(void) {",
+        "    char word[5] = {'E', 'G', 'C', 'O', '1'};",
+        "    printf(\"%s\\n\", word);",
+        "    return 0;",
+        "}"
+      ],
+      "bugLine": 2,
+      "hint": "Count the array size vs. the characters initialized.",
+      "solution": "Line 2 declares a 5-element array with 5 non-null characters, leaving no room for `'\\0'`. `printf(\"%s\", word)` will read past the array."
+    },
+    {
+      "id": "q-egco-ch09-19",
+      "topicId": "ch09",
+      "type": "fill",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "formulaIds": [
+        "f-egco-ch09-01",
+        "f-egco-ch09-02"
+      ],
+      "caseSensitive": true,
+      "placeholder": "e.g. 10 20",
+      "prompt": "What exact output does this pointer trace print?\n```c\nint x = 10, y = 25;\nint *p = &x;\n*p += 5;\np = &y;\n*p -= 10;\nprintf(\"%d %d\", x, y);\n```",
+      "acceptedAnswers": [
+        "15 15"
+      ],
+      "hint": "`p` points to `x` first, then is reassigned to point to `y`.",
+      "solution": "`*p += 5` changes `x` from `10` to `15`. Reassigning `p = &y` and running `*p -= 10` changes `y` from `25` to `15`, printing `15 15`."
+    },
+    {
+      "id": "q-egco-ch09-20",
+      "topicId": "ch09",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "formulaIds": [
+        "f-egco-ch09-03",
+        "f-egco-ch09-04"
+      ],
+      "caseSensitive": true,
+      "placeholder": "e.g. 4 12",
+      "prompt": "What exact output does this pointer arithmetic snippet print?\n```c\nint a[4] = {4, 8, 12, 16};\nint *p = a + 1;\nprintf(\"%d %d\", *p, *(p + 2));\n```",
+      "acceptedAnswers": [
+        "8 16"
+      ],
+      "hint": "`a + 1` points to `a[1]` (`8`). What index is `p + 2`?",
+      "solution": "`p` points to `a[1]` (`8`), and `p + 2` advances 2 elements to `a[3]` (`16`), printing `8 16`."
+    },
+    {
+      "id": "q-egco-ch09-21",
+      "topicId": "ch09",
+      "type": "drag",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "09-Pointer.pdf",
+      "formulaIds": [
+        "f-egco-ch09-01"
+      ],
+      "prompt": "Fill in the pointer operators so `p` points to `n` and doubles `n` indirectly:",
+      "codeTemplate": "int n = 7;\nint *p = {{0}}n;\n{{1}}p *= 2;",
+      "blanks": [
+        "&",
+        "*"
+      ],
+      "wordBank": [
+        "&",
+        "*",
+        "->",
+        "NULL"
+      ],
+      "hint": "Use address-of (`&`) to store `n`'s address, and dereference (`*`) to modify its value.",
+      "solution": "`&n` gets the address of `n`, and `*p *= 2` multiplies the value stored at that address (`n`) by `2`."
+    },
+    {
+      "id": "q-egco-ch09-22",
+      "topicId": "ch09",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "25-molloc.png",
+      "formulaIds": [
+        "f-egco-ch09-07",
+        "f-egco-ch09-08"
+      ],
+      "prompt": "Complete the dynamic memory allocation and cleanup snippet:",
+      "codeTemplate": "int *arr = (int *){{0}}(n * {{1}}(int));\nif (arr != NULL) arr[0] = 42;\n{{2}}(arr);",
+      "blanks": [
+        "malloc",
+        "sizeof",
+        "free"
+      ],
+      "wordBank": [
+        "malloc",
+        "sizeof",
+        "free",
+        "strlen",
+        "realloc"
+      ],
+      "hint": "Allocate `n * sizeof(int)` bytes on the heap, then release it when finished.",
+      "solution": "`malloc(n * sizeof(int))` allocates `n` integers on the heap, and `free(arr)` returns the memory cleanly."
+    },
+    {
+      "id": "q-egco-ch09-23",
+      "topicId": "ch09",
+      "type": "bug",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "09-Pointer.pdf",
+      "formulaIds": [
+        "f-egco-ch09-01"
+      ],
+      "prompt": "Click the line that causes a crash (null pointer dereference):",
+      "codeLines": [
+        "int x = 5;",
+        "int *p = NULL;",
+        "*p = 99;",
+        "printf(\"%d\", x);"
+      ],
+      "bugLine": 3,
+      "hint": "Check what address `p` holds before writing to `*p`.",
+      "solution": "Line 3 writes `99` through `p` while `p` is `NULL`, causing undefined behavior / segmentation fault."
+    },
+    {
+      "id": "q-egco-ch09-24",
+      "topicId": "ch09",
+      "type": "bug",
+      "difficulty": "hard",
+      "category": "conceptual",
+      "sourceFile": "09-Pointer.pdf",
+      "formulaIds": [
+        "f-egco-ch09-07"
+      ],
+      "prompt": "Click the line that returns a dangling pointer to destroyed stack memory:",
+      "codeLines": [
+        "int *makeVal(void) {",
+        "    int v = 42;",
+        "    return &v;",
+        "}"
+      ],
+      "bugLine": 3,
+      "hint": "Local variable `v` stops existing as soon as `makeVal` finishes.",
+      "solution": "Line 3 returns `&v`, the address of a local stack variable that is destroyed when `makeVal()` returns. Use `malloc` if a function must return new memory."
+    },
+    {
+      "id": "q-egco-ch10-19",
+      "topicId": "ch10",
+      "type": "fill",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-04"
+      ],
+      "caseSensitive": false,
+      "placeholder": "Integer result",
+      "prompt": "What number is printed by this recursive function?\n```c\nint sumTo(int n) {\n    if (n <= 1) return 1;\n    return n + sumTo(n - 1);\n}\nint main(void) {\n    printf(\"%d\", sumTo(4));\n    return 0;\n}\n```",
+      "acceptedAnswers": [
+        "10"
+      ],
+      "hint": "Expand `sumTo(4) = 4 + 3 + 2 + 1`.",
+      "solution": "`sumTo(4)` = `4 + sumTo(3)` = `4 + 3 + sumTo(2)` = `4 + 3 + 2 + 1` = `10`."
+    },
+    {
+      "id": "q-egco-ch10-20",
+      "topicId": "ch10",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-02"
+      ],
+      "caseSensitive": true,
+      "placeholder": "e.g. 3 4",
+      "prompt": "What exact output does this pass-by-value vs. pass-by-pointer trace print?\n```c\nvoid bump(int a, int *b) {\n    a += 10;\n    *b += 10;\n}\nint main(void) {\n    int x = 3, y = 4;\n    bump(x, &y);\n    printf(\"%d %d\", x, y);\n    return 0;\n}\n```",
+      "acceptedAnswers": [
+        "3 14"
+      ],
+      "hint": "`a` is a copy of `x`, whereas `b` points directly to `y`.",
+      "solution": "Changing `a` only modifies the local copy (`x` stays `3`), while `*b += 10` updates `y` to `14`. Output: `3 14`."
+    },
+    {
+      "id": "q-egco-ch10-21",
+      "topicId": "ch10",
+      "type": "drag",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-04"
+      ],
+      "prompt": "Complete the recursive factorial function `fact(n)`:",
+      "codeTemplate": "int fact(int n) {\n    if (n <= {{0}}) return 1;\n    return n * {{1}}(n - 1);\n}",
+      "blanks": [
+        "1",
+        "fact"
+      ],
+      "wordBank": [
+        "1",
+        "fact",
+        "n",
+        "return"
+      ],
+      "hint": "Stop when `n <= 1`, otherwise multiply `n` by `fact(n - 1)`.",
+      "solution": "`if (n <= 1) return 1;` is the base case, and `n * fact(n - 1)` performs the recursive step."
+    },
+    {
+      "id": "q-egco-ch10-22",
+      "topicId": "ch10",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-02"
+      ],
+      "prompt": "Fill the blanks to define and call `swap` using pointers so `x` and `y` actually swap:",
+      "codeTemplate": "void swap(int {{0}}a, int *b) {\n    int tmp = *a; *a = *b; *b = tmp;\n}\nint main(void) {\n    int x = 1, y = 2;\n    swap({{1}}x, &y);\n}",
+      "blanks": [
+        "*",
+        "&"
+      ],
+      "wordBank": [
+        "*",
+        "&",
+        "->",
+        "void"
+      ],
+      "hint": "The parameter `a` must be a pointer (`*`), and `main` must pass the address (`&`) of `x`.",
+      "solution": "`int *a` receives the address `&x`, allowing `swap` to modify both `x` and `y` in `main`."
+    },
+    {
+      "id": "q-egco-ch10-23",
+      "topicId": "ch10",
+      "type": "bug",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-04"
+      ],
+      "prompt": "Click the line that causes infinite recursion (stack overflow):",
+      "codeLines": [
+        "int sumDown(int n) {",
+        "    return n + sumDown(n - 1);",
+        "}",
+        "int main(void) {",
+        "    return sumDown(3);",
+        "}"
+      ],
+      "bugLine": 2,
+      "hint": "Every recursive function needs a base case before calling itself.",
+      "solution": "Line 2 unconditionally calls `sumDown(n - 1)` with no base case (`if (n <= 0) return 0;`), causing infinite recursion."
+    },
+    {
+      "id": "q-egco-ch10-24",
+      "topicId": "ch10",
+      "type": "bug",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-01"
+      ],
+      "prompt": "Click the line that conflicts with the function's return type:",
+      "codeLines": [
+        "void showSum(int a, int b) {",
+        "    int s = a + b;",
+        "    return s;",
+        "}"
+      ],
+      "bugLine": 3,
+      "hint": "Look at the return type on line 1 (`void`).",
+      "solution": "Line 3 returns an `int` (`s`) from a `void` function. Either change the return type to `int` or print `s` and use `return;`."
+    },
+    {
+      "id": "q-egco-ch11-19",
+      "topicId": "ch11",
+      "type": "fill",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-03"
+      ],
+      "caseSensitive": true,
+      "placeholder": "Constant name",
+      "prompt": "What `<stdio.h>` constant does `fgetc(fp)` return when it reaches the end of a file?",
+      "acceptedAnswers": [
+        "EOF"
+      ],
+      "hint": "Three uppercase letters standing for End Of File.",
+      "solution": "`fgetc(fp)` returns `EOF` (typically `-1`) when there are no more characters to read or an error occurs."
+    },
+    {
+      "id": "q-egco-ch11-20",
+      "topicId": "ch11",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-02"
+      ],
+      "caseSensitive": false,
+      "placeholder": "Integer output",
+      "prompt": "Suppose `\"num.txt\"` contains `5 12 8` and `fp` opens it in `\"r\"` mode. What does this print?\n```c\nint a = 0, b = 0;\nfscanf(fp, \"%d %d\", &a, &b);\nprintf(\"%d\", a + b);\n```",
+      "acceptedAnswers": [
+        "17"
+      ],
+      "hint": "First `%d` reads `5` into `a`; second `%d` reads `12` into `b`.",
+      "solution": "`fscanf` reads `a = 5` and `b = 12`, leaving `8` unread, so `a + b` prints `17`."
+    },
+    {
+      "id": "q-egco-ch11-21",
+      "topicId": "ch11",
+      "type": "drag",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-01"
+      ],
+      "prompt": "Fill the blanks to open `\"data.txt\"` for writing, write `\"OK\"`, and close the file:",
+      "codeTemplate": "FILE *fp = {{0}}(\"data.txt\", {{1}});\nif (fp != NULL) {\n    fprintf(fp, \"OK\");\n    {{2}}(fp);\n}",
+      "blanks": [
+        "fopen",
+        "\"w\"",
+        "fclose"
+      ],
+      "wordBank": [
+        "fopen",
+        "\"w\"",
+        "\"r\"",
+        "fclose",
+        "fgetc"
+      ],
+      "hint": "Use `fopen` with write mode, and always finish with `fclose`.",
+      "solution": "`fopen(\"data.txt\", \"w\")` creates/overwrites the file for writing, and `fclose(fp)` flushes and closes it."
+    },
+    {
+      "id": "q-egco-ch11-22",
+      "topicId": "ch11",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-03"
+      ],
+      "prompt": "Complete the safe character-by-character file reading loop:",
+      "codeTemplate": "{{0}} ch;\nwhile ((ch = {{1}}(fp)) != {{2}}) {\n    putchar(ch);\n}",
+      "blanks": [
+        "int",
+        "fgetc",
+        "EOF"
+      ],
+      "wordBank": [
+        "int",
+        "char",
+        "fgetc",
+        "fgets",
+        "EOF"
+      ],
+      "hint": "`fgetc` returns an `int` so it can hold every `unsigned char` plus negative `EOF`.",
+      "solution": "Declare `int ch;` (not `char`), read one character with `fgetc(fp)`, and loop until `EOF`."
+    },
+    {
+      "id": "q-egco-ch11-23",
+      "topicId": "ch11",
+      "type": "bug",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-03"
+      ],
+      "prompt": "Click the line with the classic `fgetc` / `EOF` type bug:",
+      "codeLines": [
+        "FILE *fp = fopen(\"notes.txt\", \"r\");",
+        "char ch;",
+        "while ((ch = fgetc(fp)) != EOF) putchar(ch);",
+        "fclose(fp);"
+      ],
+      "bugLine": 2,
+      "hint": "`fgetc()` returns `int`, not `char`, to distinguish `EOF` (`-1`) from byte `0xFF`.",
+      "solution": "Line 2 declares `char ch;`. On platforms where `char` is unsigned, `ch` can never equal `-1` (`EOF`), creating an infinite loop. Use `int ch;`."
+    },
+    {
+      "id": "q-egco-ch11-24",
+      "topicId": "ch11",
+      "type": "bug",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-01"
+      ],
+      "prompt": "Click the line with a broken Windows file path string:",
+      "codeLines": [
+        "FILE *fp = fopen(\"C:\\new\\test.txt\", \"r\");",
+        "if (fp == NULL) printf(\"Open failed\\n\");",
+        "else fclose(fp);"
+      ],
+      "bugLine": 1,
+      "hint": "Look at `\\n` and `\\t` inside the string literal.",
+      "solution": "Line 1 has unescaped `\\n` (newline) and `\\t` (tab) in the path string. Double the backslashes (`\"C:\\\\new\\\\test.txt\"`) or use forward slashes (`\"C:/new/test.txt\"`)."
+    },
+    {
+      "id": "q-egco-ch12-19",
+      "topicId": "ch12",
+      "type": "fill",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-01",
+        "f-egco-ch12-02"
+      ],
+      "caseSensitive": true,
+      "placeholder": "e.g. 4 9",
+      "prompt": "What exact output does this struct assignment print?\n```c\ntypedef struct { int x; int y; } Pt;\nPt p = {4, 9};\nPt q = p;\nq.x = 20;\nprintf(\"%d %d\", p.x, q.x);\n```",
+      "acceptedAnswers": [
+        "4 20"
+      ],
+      "hint": "Assigning `q = p` copies `p`'s values into an independent struct `q`.",
+      "solution": "`Pt q = p;` makes a value copy, so changing `q.x = 20` leaves `p.x` as `4`. Output: `4 20`."
+    },
+    {
+      "id": "q-egco-ch12-20",
+      "topicId": "ch12",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-03"
+      ],
+      "caseSensitive": false,
+      "placeholder": "Integer output",
+      "prompt": "What integer does this struct pointer snippet print?\n```c\ntypedef struct { int id; double gpa; } Stu;\nStu s = {10, 3.5};\nStu *ps = &s;\nps->id += 5;\nprintf(\"%d\", s.id);\n```",
+      "acceptedAnswers": [
+        "15"
+      ],
+      "hint": "`ps->id` modifies `s.id` directly.",
+      "solution": "`ps` points to `s`, so `ps->id += 5` increases `s.id` from `10` to `15`."
+    },
+    {
+      "id": "q-egco-ch12-21",
+      "topicId": "ch12",
+      "type": "drag",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-01",
+        "f-egco-ch12-03"
+      ],
+      "prompt": "Fill the blanks to define `Player` as a type alias and access `score` via pointer `ptr`:",
+      "codeTemplate": "{{0}} struct {\n    int score;\n} Player;\nPlayer p = {90}, *ptr = &p;\nprintf(\"%d\", ptr{{1}}score);",
+      "blanks": [
+        "typedef",
+        "->"
+      ],
+      "wordBank": [
+        "typedef",
+        "->",
+        ".",
+        "&",
+        "struct"
+      ],
+      "hint": "Use `typedef` to name the struct type `Player`, and `->` to access a member through a pointer.",
+      "solution": "`typedef struct { ... } Player;` lets you declare `Player p` directly, and `ptr->score` dereferences `ptr` and reads `score`."
+    },
+    {
+      "id": "q-egco-ch12-22",
+      "topicId": "ch12",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-04",
+        "f-egco-ch12-05"
+      ],
+      "prompt": "Complete the heap-allocated struct array snippet:",
+      "codeTemplate": "Item *list = (Item *)malloc(5 * {{0}}(Item));\nlist[2]{{1}}price = 19.5;\n{{2}}(list);",
+      "blanks": [
+        "sizeof",
+        ".",
+        "free"
+      ],
+      "wordBank": [
+        "sizeof",
+        ".",
+        "->",
+        "free",
+        "malloc"
+      ],
+      "hint": "`list[2]` is a struct value (not a pointer!), so use `.` instead of `->`.",
+      "solution": "Allocate `5 * sizeof(Item)` bytes, access `list[2].price` with `.` because `list[2]` is an `Item` struct, then `free(list)`."
+    },
+    {
+      "id": "q-egco-ch12-23",
+      "topicId": "ch12",
+      "type": "bug",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-03"
+      ],
+      "prompt": "Click the line that fails to compile due to operator precedence (`.` vs `*`):",
+      "codeLines": [
+        "typedef struct { int id; float score; } Student;",
+        "Student st = {1, 80.0f}, *ptr = &st;",
+        "*ptr.score = 95.0f;",
+        "printf(\"%.1f\", st.score);"
+      ],
+      "bugLine": 3,
+      "hint": "The dot operator `.` has higher precedence than `*`.",
+      "solution": "Line 3 parses as `*(ptr.score)`, which fails because `ptr` is a pointer, not a struct. Use `ptr->score = 95.0f;` or `(*ptr).score = 95.0f;`."
+    },
+    {
+      "id": "q-egco-ch12-24",
+      "topicId": "ch12",
+      "type": "bug",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-01"
+      ],
+      "prompt": "Click the line that fails to compile because `Book` is missing `struct` (no `typedef` was used):",
+      "codeLines": [
+        "struct Book { int pages; };",
+        "Book b1 = {250};",
+        "printf(\"%d\", b1.pages);"
+      ],
+      "bugLine": 2,
+      "hint": "Without `typedef`, a struct tag must be prefixed when declaring variables.",
+      "solution": "Line 2 omits the `struct` keyword (`struct Book b1 = {250};`). Without `typedef`, `Book` alone is not a type name in C."
+    },
+    {
+      "id": "q-egco-ch08-25",
+      "topicId": "ch08",
+      "type": "fill",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-05"
+      ],
+      "caseSensitive": false,
+      "placeholder": "Integer output",
+      "prompt": "What integer does this `strcmp` snippet print?\n```c\nchar s1[] = \"C101\";\nchar s2[] = \"C101\";\nprintf(\"%d\", strcmp(s1, s2));\n```",
+      "acceptedAnswers": [
+        "0"
+      ],
+      "hint": "`strcmp` returns `0` when both strings are identical.",
+      "solution": "Because `s1` and `s2` contain the exact same characters (`\"C101\"`), `strcmp(s1, s2)` returns `0`."
+    },
+    {
+      "id": "q-egco-ch08-26",
+      "topicId": "ch08",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-07"
+      ],
+      "caseSensitive": true,
+      "placeholder": "e.g. AB12 2",
+      "prompt": "What exact output does this `<ctype.h>` string loop print?\n```c\nchar s[] = \"a1B2\";\nint c = 0;\nfor (int i = 0; s[i] != '\\0'; i++) {\n    if (isdigit((unsigned char)s[i])) c++;\n    else s[i] = toupper((unsigned char)s[i]);\n}\nprintf(\"%s %d\", s, c);\n```",
+      "acceptedAnswers": [
+        "A1B2 2"
+      ],
+      "hint": "Digits increment `c`; non-digits are converted to uppercase.",
+      "solution": "`'a'` becomes `'A'`, `'1'` increments `c` to `1`, `'B'` stays `'B'`, and `'2'` increments `c` to `2`. Output: `A1B2 2`."
+    },
+    {
+      "id": "q-egco-ch08-27",
+      "topicId": "ch08",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-02"
+      ],
+      "prompt": "Fill the blanks to copy at most 4 characters safely and guarantee null-termination:",
+      "codeTemplate": "char dst[5];\n{{0}}(dst, src, 4);\ndst[4] = {{1}};",
+      "blanks": [
+        "strncpy",
+        "'\\0'"
+      ],
+      "wordBank": [
+        "strncpy",
+        "strcpy",
+        "'\\0'",
+        "'\\n'",
+        "NULL"
+      ],
+      "hint": "`strncpy` does not always add `'\\0'` if `src` is 4+ characters long, so set the last byte manually.",
+      "solution": "`strncpy(dst, src, 4)` copies up to 4 characters, and `dst[4] = '\\0';` guarantees a valid C string."
+    },
+    {
+      "id": "q-egco-ch08-28",
+      "topicId": "ch08",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-06"
+      ],
+      "prompt": "Fill the blanks to parse the integer `21` out of string `s` into `age`:",
+      "codeTemplate": "char s[] = \"Age: 21\";\nint age = 0;\n{{0}}(s, \"Age: %d\", {{1}}age);",
+      "blanks": [
+        "sscanf",
+        "&"
+      ],
+      "wordBank": [
+        "sscanf",
+        "scanf",
+        "&",
+        "*",
+        "sprintf"
+      ],
+      "hint": "Use the string-reading version of `scanf`, and pass `age`'s address.",
+      "solution": "`sscanf(s, \"Age: %d\", &age)` reads formatted input from `s` and stores `21` at `&age`."
+    },
+    {
+      "id": "q-egco-ch08-29",
+      "topicId": "ch08",
+      "type": "bug",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-05"
+      ],
+      "prompt": "Click the line that compares pointers instead of string contents (always false here):",
+      "codeLines": [
+        "char a[] = \"yes\", b[] = \"yes\";",
+        "if (a == b)",
+        "    printf(\"Match\\n\");",
+        "else printf(\"Different\\n\");"
+      ],
+      "bugLine": 2,
+      "hint": "`a == b` compares memory addresses of two separate arrays.",
+      "solution": "Line 2 compares the addresses `a` and `b` rather than their text. Use `if (strcmp(a, b) == 0)`."
+    },
+    {
+      "id": "q-egco-ch08-30",
+      "topicId": "ch08",
+      "type": "bug",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "08-String.pdf",
+      "formulaIds": [
+        "f-egco-ch08-04"
+      ],
+      "prompt": "Click the line that causes a buffer overflow in `buf`:",
+      "codeLines": [
+        "char buf[6] = \"Hi\";",
+        "strcat(buf, \"Mahidol\");",
+        "printf(\"%s\\n\", buf);"
+      ],
+      "bugLine": 2,
+      "hint": "`buf` only holds 5 characters plus `'\\0'`.",
+      "solution": "Line 2 appends `\"Mahidol\"` (7 chars) onto `\"Hi\"` (2 chars) inside a 6-byte array, overflowing `buf`."
+    },
+    {
+      "id": "q-egco-ch09-25",
+      "topicId": "ch09",
+      "type": "fill",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "formulaIds": [
+        "f-egco-ch09-04"
+      ],
+      "caseSensitive": false,
+      "placeholder": "Integer output",
+      "prompt": "What integer does this pointer subtraction print?\n```c\nint a[6] = {5, 10, 15, 20, 25, 30};\nint *p1 = &a[1];\nint *p2 = &a[5];\nprintf(\"%d\", (int)(p2 - p1));\n```",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "hint": "Pointer subtraction yields the number of elements (not bytes) between `p1` and `p2`.",
+      "solution": "`p2 - p1` counts elements (`5 - 1 = 4`), so it prints `4`."
+    },
+    {
+      "id": "q-egco-ch09-26",
+      "topicId": "ch09",
+      "type": "fill",
+      "difficulty": "hard",
+      "category": "calculation",
+      "sourceFile": "09-Pointer.pdf",
+      "formulaIds": [
+        "f-egco-ch09-06"
+      ],
+      "caseSensitive": true,
+      "placeholder": "e.g. 10 20",
+      "prompt": "What exact output does this double-pointer (`int **`) trace print?\n```c\nint a = 10, b = 20;\nint *p = &a;\nint **pp = &p;\n*pp = &b;\n**pp += 5;\nprintf(\"%d %d\", a, b);\n```",
+      "acceptedAnswers": [
+        "10 25"
+      ],
+      "hint": "`*pp` modifies `p` itself (repointing it to `b`), then `**pp` modifies what `p` points to.",
+      "solution": "`*pp = &b` makes `p` point to `b`. Then `**pp += 5` adds `5` to `b` (`25`) while `a` stays `10`. Output: `10 25`."
+    },
+    {
+      "id": "q-egco-ch09-27",
+      "topicId": "ch09",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "25-molloc.png",
+      "formulaIds": [
+        "f-egco-ch09-07",
+        "f-egco-ch09-08"
+      ],
+      "prompt": "Fill the blanks to allocate a zero-initialized array of 4 ints, print `v[3]` (`0`), and free it:",
+      "codeTemplate": "int *v = (int *){{0}}(4, sizeof(int));\nif (v != NULL) printf(\"%d\", v[3]);\n{{1}}(v);",
+      "blanks": [
+        "calloc",
+        "free"
+      ],
+      "wordBank": [
+        "calloc",
+        "malloc",
+        "free",
+        "realloc"
+      ],
+      "hint": "Unlike `malloc`, which function takes `(count, size)` and zeroes every byte?",
+      "solution": "`calloc(4, sizeof(int))` allocates 4 zeroed integers, and `free(v)` releases the block."
+    },
+    {
+      "id": "q-egco-ch09-28",
+      "topicId": "ch09",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "26-CountWords.png",
+      "formulaIds": [
+        "f-egco-ch09-03",
+        "f-egco-ch09-05"
+      ],
+      "prompt": "Complete the pointer-walking loop to count characters until the null terminator:",
+      "codeTemplate": "int count = 0;\nconst char *p = str;\nwhile ({{0}}p != {{1}}) {\n    count++;\n    {{2}};\n}",
+      "blanks": [
+        "*",
+        "'\\0'",
+        "p++"
+      ],
+      "wordBank": [
+        "*",
+        "&",
+        "'\\0'",
+        "p++",
+        "*p++"
+      ],
+      "hint": "Dereference `p` to check the character against `'\\0'`, then advance pointer `p` to the next byte.",
+      "solution": "`while (*p != '\\0')` inspects each character and `p++` advances the pointer one `char` at a time."
+    },
+    {
+      "id": "q-egco-ch09-29",
+      "topicId": "ch09",
+      "type": "bug",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "09-Pointer.pdf",
+      "formulaIds": [
+        "f-egco-ch09-05"
+      ],
+      "prompt": "Click the line that fails to compute the true array length because `arr` decayed to a pointer:",
+      "codeLines": [
+        "int countElements(int arr[]) {",
+        "    return sizeof(arr) / sizeof(arr[0]);",
+        "}",
+        "int main(void) {",
+        "    int a[10] = {0};",
+        "    printf(\"%d\", countElements(a));",
+        "}"
+      ],
+      "bugLine": 2,
+      "hint": "Inside a function, `int arr[]` is really `int *arr`, so `sizeof(arr)` is the size of a pointer.",
+      "solution": "Line 2 computes `sizeof(int *) / sizeof(int)` (typically `2` on 64-bit), not `10`. Always pass `size_t len` separately."
+    },
+    {
+      "id": "q-egco-ch09-30",
+      "topicId": "ch09",
+      "type": "bug",
+      "difficulty": "hard",
+      "category": "conceptual",
+      "sourceFile": "25-molloc.png",
+      "formulaIds": [
+        "f-egco-ch09-08"
+      ],
+      "prompt": "Click the line that causes a use-after-free bug:",
+      "codeLines": [
+        "int *p = malloc(3 * sizeof(int));",
+        "p[0] = 7;",
+        "free(p);",
+        "printf(\"%d\", p[0]);"
+      ],
+      "bugLine": 4,
+      "hint": "Once `free(p)` runs, `p` no longer owns valid memory.",
+      "solution": "Line 4 reads `p[0]` after `free(p)` already returned the heap block to the allocator (undefined behavior)."
+    },
+    {
+      "id": "q-egco-ch10-25",
+      "topicId": "ch10",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-04"
+      ],
+      "caseSensitive": false,
+      "placeholder": "Integer output",
+      "prompt": "What integer does `p2(5)` print?\n```c\nint p2(int n) {\n    if (n == 0) return 1;\n    return 2 * p2(n - 1);\n}\nint main(void) {\n    printf(\"%d\", p2(5));\n    return 0;\n}\n```",
+      "acceptedAnswers": [
+        "32"
+      ],
+      "hint": "`p2(n)` computes $2^n$.",
+      "solution": "`p2(5)` multiplies by `2` five times before reaching `p2(0) = 1`, giving $2^5 = 32$."
+    },
+    {
+      "id": "q-egco-ch10-26",
+      "topicId": "ch10",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-03"
+      ],
+      "caseSensitive": true,
+      "placeholder": "e.g. 12 12",
+      "prompt": "What exact output does this `static` local variable example print?\n```c\nint nextId(void) {\n    static int id = 10;\n    id += 2;\n    return id;\n}\nint main(void) {\n    printf(\"%d %d\", nextId(), nextId());\n    return 0;\n}\n```",
+      "acceptedAnswers": [
+        "12 14"
+      ],
+      "hint": "A `static` local variable is initialized only once and keeps its value between calls.",
+      "solution": "Even though argument evaluation order in C is unspecified, both calls increment `id` once (`12` then `14`) — in standard left-to-right traces in this course, `12 14` is printed."
+    },
+    {
+      "id": "q-egco-ch10-27",
+      "topicId": "ch10",
+      "type": "drag",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-01"
+      ],
+      "prompt": "Complete the function prototype above `main()` so the compiler knows `add`'s signature:",
+      "codeTemplate": "{{0}} add(int a, int b){{1}}\nint main(void) { printf(\"%d\", add(2, 3)); }\nint add(int a, int b) { return a + b; }",
+      "blanks": [
+        "int",
+        ";"
+      ],
+      "wordBank": [
+        "int",
+        "void",
+        ";",
+        "{"
+      ],
+      "hint": "A prototype matches the function's return type (`int`) and ends with a semicolon.",
+      "solution": "`int add(int a, int b);` declares the function above `main()` so `add(2, 3)` compiles cleanly."
+    },
+    {
+      "id": "q-egco-ch10-28",
+      "topicId": "ch10",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-02"
+      ],
+      "prompt": "Fill the blanks so `maxOut` writes the larger number back into `m` in `main()`:",
+      "codeTemplate": "void maxOut(int a, int b, int {{0}}out) {\n    *out = (a > b) ? a : b;\n}\nint main(void) {\n    int m = 0;\n    maxOut(4, 9, {{1}}m);\n}",
+      "blanks": [
+        "*",
+        "&"
+      ],
+      "wordBank": [
+        "*",
+        "&",
+        "->",
+        "int"
+      ],
+      "hint": "Declare `out` as a pointer (`*`) and pass the address (`&m`) from `main()`.",
+      "solution": "`int *out` receives `&m`, so `*out = ...` updates `m` to `9`."
+    },
+    {
+      "id": "q-egco-ch10-29",
+      "topicId": "ch10",
+      "type": "bug",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-02"
+      ],
+      "prompt": "Click the line that passes an `int` value where a pointer (`int *`) is required:",
+      "codeLines": [
+        "void reset(int *p) { *p = 0; }",
+        "int main(void) {",
+        "    int score = 50;",
+        "    reset(score);",
+        "    return 0;",
+        "}"
+      ],
+      "bugLine": 4,
+      "hint": "`reset` expects `int *p`, so `main` must pass an address.",
+      "solution": "Line 4 passes `score` (`int`) instead of `&score` (`int *`)."
+    },
+    {
+      "id": "q-egco-ch10-30",
+      "topicId": "ch10",
+      "type": "bug",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "10-Function.pdf",
+      "formulaIds": [
+        "f-egco-ch10-03"
+      ],
+      "prompt": "Click the line that triggers a redeclaration compile error by declaring a variable with the same name as parameter `x`:",
+      "codeLines": [
+        "int doubleIt(int x) {",
+        "    int x = 10;",
+        "    return x * 2;",
+        "}"
+      ],
+      "bugLine": 2,
+      "hint": "A parameter is already in the function's top-level scope.",
+      "solution": "Line 2 redeclares `x` in the same function scope as parameter `int x`, causing a redeclaration error."
+    },
+    {
+      "id": "q-egco-ch11-25",
+      "topicId": "ch11",
+      "type": "fill",
+      "difficulty": "easy",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-01"
+      ],
+      "caseSensitive": true,
+      "placeholder": "File contents",
+      "prompt": "Suppose `\"log.txt\"` already contains `\"A\"`. What are its exact contents after this code runs?\n```c\nFILE *fp = fopen(\"log.txt\", \"a\");\nfprintf(fp, \"B\");\nfclose(fp);\n```",
+      "acceptedAnswers": [
+        "AB"
+      ],
+      "hint": "`\"a\"` (append mode) keeps existing contents and writes at the end.",
+      "solution": "Opening in `\"a\"` mode preserves `\"A\"` and appends `\"B\"` at the end, leaving `AB`."
+    },
+    {
+      "id": "q-egco-ch11-26",
+      "topicId": "ch11",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-02"
+      ],
+      "caseSensitive": false,
+      "placeholder": "Integer output",
+      "prompt": "Suppose `\"nums.txt\"` contains `3 6 9`. What does this loop print?\n```c\nint x, sum = 0;\nwhile (fscanf(fp, \"%d\", &x) == 1) {\n    sum += x;\n}\nprintf(\"%d\", sum);\n```",
+      "acceptedAnswers": [
+        "18"
+      ],
+      "hint": "`fscanf` returns `1` for each integer successfully read (`3`, `6`, `9`).",
+      "solution": "The loop adds `3 + 6 + 9` and stops cleanly at EOF when `fscanf` returns `EOF`, printing `18`."
+    },
+    {
+      "id": "q-egco-ch11-27",
+      "topicId": "ch11",
+      "type": "drag",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-01",
+        "f-egco-ch11-04"
+      ],
+      "prompt": "Fill the blanks to append `\"Done\\n\"` to `\"out.txt\"`, guarding against open failure:",
+      "codeTemplate": "FILE *fp = fopen(\"out.txt\", {{0}});\nif (fp == {{1}}) return 1;\n{{2}}(fp, \"Done\\n\");\nfclose(fp);",
+      "blanks": [
+        "\"a\"",
+        "NULL",
+        "fprintf"
+      ],
+      "wordBank": [
+        "\"a\"",
+        "\"r\"",
+        "NULL",
+        "EOF",
+        "fprintf"
+      ],
+      "hint": "Use append mode `\"a\"`, check `fp == NULL`, and print to `fp`.",
+      "solution": "`fopen(..., \"a\")` opens for append, `fp == NULL` checks for open failure, and `fprintf(fp, ...)` writes formatted text."
+    },
+    {
+      "id": "q-egco-ch11-28",
+      "topicId": "ch11",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-02"
+      ],
+      "prompt": "Complete the safe integer file-reading loop (avoiding the `feof()` trap):",
+      "codeTemplate": "int val;\nwhile ({{0}}(fp, \"%d\", {{1}}val) == {{2}}) {\n    printf(\"%d \", val);\n}",
+      "blanks": [
+        "fscanf",
+        "&",
+        "1"
+      ],
+      "wordBank": [
+        "fscanf",
+        "fprintf",
+        "&",
+        "*",
+        "1",
+        "EOF"
+      ],
+      "hint": "Loop while `fscanf` successfully converts `1` integer into `&val`.",
+      "solution": "`while (fscanf(fp, \"%d\", &val) == 1)` stops immediately when reading fails or EOF is reached."
+    },
+    {
+      "id": "q-egco-ch11-29",
+      "topicId": "ch11",
+      "type": "bug",
+      "difficulty": "hard",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-02"
+      ],
+      "prompt": "Click the line responsible for printing the last number twice at end-of-file:",
+      "codeLines": [
+        "int x;",
+        "while (!feof(fp)) {",
+        "    fscanf(fp, \"%d\", &x);",
+        "    printf(\"%d\\n\", x);",
+        "}"
+      ],
+      "bugLine": 2,
+      "hint": "`feof(fp)` only becomes true *after* a read attempt hits EOF.",
+      "solution": "Line 2 uses `while (!feof(fp))`, which enters the loop one extra time after the last number so `fscanf` fails and `printf` prints the stale `x` again. Use `while (fscanf(fp, \"%d\", &x) == 1)`."
+    },
+    {
+      "id": "q-egco-ch11-30",
+      "topicId": "ch11",
+      "type": "bug",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "11-File.pdf",
+      "formulaIds": [
+        "f-egco-ch11-01"
+      ],
+      "prompt": "Click the line that attempts an invalid write to a read-only file stream:",
+      "codeLines": [
+        "FILE *fp = fopen(\"scores.txt\", \"r\");",
+        "if (fp != NULL) {",
+        "    fprintf(fp, \"100\\n\");",
+        "    fclose(fp);",
+        "}"
+      ],
+      "bugLine": 3,
+      "hint": "Check the mode passed to `fopen` on line 1.",
+      "solution": "Line 3 calls `fprintf` on a file opened in `\"r\"` (read-only) mode. Use `\"w\"`, `\"a\"`, or `\"r+\"` to write."
+    },
+    {
+      "id": "q-egco-ch12-25",
+      "topicId": "ch12",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-01",
+        "f-egco-ch12-02"
+      ],
+      "caseSensitive": true,
+      "placeholder": "e.g. 12-5",
+      "prompt": "What exact output does this nested struct snippet print?\n```c\ntypedef struct { int d, m; } Date;\ntypedef struct { int id; Date due; } Task;\nTask t = {7, {12, 5}};\nprintf(\"%d-%d\", t.due.d, t.due.m);\n```",
+      "acceptedAnswers": [
+        "12-5"
+      ],
+      "hint": "`{12, 5}` initializes `t.due.d = 12` and `t.due.m = 5`.",
+      "solution": "`t.due.d` is `12` and `t.due.m` is `5`, so `printf` outputs `12-5`."
+    },
+    {
+      "id": "q-egco-ch12-26",
+      "topicId": "ch12",
+      "type": "fill",
+      "difficulty": "medium",
+      "category": "calculation",
+      "sourceFile": "30-SquadMVP.png",
+      "formulaIds": [
+        "f-egco-ch12-04"
+      ],
+      "caseSensitive": false,
+      "placeholder": "Integer output",
+      "prompt": "What integer does this array-of-structs loop print?\n```c\ntypedef struct { char tag; int pts; } Item;\nItem a[3] = {{'A', 10}, {'B', 25}, {'C', 15}};\nint s = 0;\nfor (int i = 0; i < 3; i++) s += a[i].pts;\nprintf(\"%d\", s);\n```",
+      "acceptedAnswers": [
+        "50"
+      ],
+      "hint": "Sum `pts` across all 3 structs: `10 + 25 + 15`.",
+      "solution": "`a[0].pts + a[1].pts + a[2].pts` = `10 + 25 + 15` = `50`."
+    },
+    {
+      "id": "q-egco-ch12-27",
+      "topicId": "ch12",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-03"
+      ],
+      "prompt": "Fill the blanks so `levelUp` modifies `p.hp` in place via a struct pointer:",
+      "codeTemplate": "void levelUp(Hero {{0}}h) {\n    h{{1}}hp += 20;\n}\nint main(void) {\n    Hero p = {80};\n    levelUp({{2}}p);\n}",
+      "blanks": [
+        "*",
+        "->",
+        "&"
+      ],
+      "wordBank": [
+        "*",
+        "->",
+        ".",
+        "&"
+      ],
+      "hint": "Pass `&p` into `Hero *h`, and use `->` inside `levelUp`.",
+      "solution": "`Hero *h` accepts `&p`, and `h->hp += 20` adds `20` directly to `p.hp`."
+    },
+    {
+      "id": "q-egco-ch12-28",
+      "topicId": "ch12",
+      "type": "drag",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-03"
+      ],
+      "prompt": "Complete both ways to access struct members through pointer `pv`:",
+      "codeTemplate": "typedef struct { int x, y; } Vec;\nVec v = {3, 4}, *pv = &v;\nprintf(\"%d %d\", ({{0}}pv){{1}}x, pv{{2}}y);",
+      "blanks": [
+        "*",
+        ".",
+        "->"
+      ],
+      "wordBank": [
+        "*",
+        ".",
+        "->",
+        "&"
+      ],
+      "hint": "`(*pv).x` dereferences first before using `.`, whereas `pv->y` does both in one operator.",
+      "solution": "`(*pv).x` and `pv->y` are equivalent ways to access struct fields through a pointer."
+    },
+    {
+      "id": "q-egco-ch12-29",
+      "topicId": "ch12",
+      "type": "bug",
+      "difficulty": "easy",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-02"
+      ],
+      "prompt": "Click the line that fails to compile because structs cannot be compared with `==`:",
+      "codeLines": [
+        "typedef struct { int x, y; } Point;",
+        "Point p1 = {1, 2}, p2 = {1, 2};",
+        "if (p1 == p2) printf(\"Equal\\n\");",
+        "else printf(\"Not equal\\n\");"
+      ],
+      "bugLine": 3,
+      "hint": "You can assign `p1 = p2`, but C does not support `==` on whole structs.",
+      "solution": "Line 3 fails to compile because `==` cannot compare structs directly in C (due to possible padding bytes). Compare fields individually (`p1.x == p2.x && p1.y == p2.y`)."
+    },
+    {
+      "id": "q-egco-ch12-30",
+      "topicId": "ch12",
+      "type": "bug",
+      "difficulty": "medium",
+      "category": "conceptual",
+      "sourceFile": "12-Structure.pdf",
+      "formulaIds": [
+        "f-egco-ch12-01"
+      ],
+      "prompt": "Click the line that fails to compile when updating a `char` array member inside a struct:",
+      "codeLines": [
+        "typedef struct { int id; char name[20]; } User;",
+        "User u = {1, \"Bob\"};",
+        "u.name = \"Ann\";",
+        "printf(\"%s\", u.name);"
+      ],
+      "bugLine": 3,
+      "hint": "`u.name` is a fixed `char` array inside `u` — you cannot assign to an array with `=`.",
+      "solution": "Line 3 fails to compile because `u.name` is an array, not a pointer. Use `strcpy(u.name, \"Ann\");` instead."
     }
   ]
 }

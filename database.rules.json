@@ -26,6 +26,9 @@
         "difficulty": {
           ".validate": "newData.isString() && newData.val().length <= 32"
         },
+        "questionType": {
+          ".validate": "newData.isString() && newData.val().length <= 16"
+        },
         "startedAt": {
           ".validate": "newData.isNumber()"
         },
